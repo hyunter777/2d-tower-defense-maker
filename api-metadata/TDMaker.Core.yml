@@ -7,29 +7,47 @@ items:
   - TDMaker.Core.BeamBinding
   - TDMaker.Core.CommandFailure
   - TDMaker.Core.CommandLog
+  - TDMaker.Core.CommandLogFormatException
   - TDMaker.Core.CommandRecord
   - TDMaker.Core.CompanionSlot
   - TDMaker.Core.CustomDataSlots
   - TDMaker.Core.DamageContext
   - TDMaker.Core.DamageOrigin
   - TDMaker.Core.DamageResult
+  - TDMaker.Core.DeathContext
+  - TDMaker.Core.DeathResult
   - TDMaker.Core.DeploymentPhase
   - TDMaker.Core.EarlyCallRewardPreview
   - TDMaker.Core.Entity
   - TDMaker.Core.EntityKind
   - TDMaker.Core.EntityStore
+  - TDMaker.Core.ExtensionFault
+  - TDMaker.Core.ExtensionStage
   - TDMaker.Core.GamePhase
   - TDMaker.Core.GameState
+  - TDMaker.Core.GoldChangeContext
+  - TDMaker.Core.GoldChangeResult
+  - TDMaker.Core.GoldReason
   - TDMaker.Core.IAbilityAction
   - TDMaker.Core.ICommandCodec
   - TDMaker.Core.ICommandHandler`1
   - TDMaker.Core.ICustomComponent
   - TDMaker.Core.IDamageHook
+  - TDMaker.Core.IDeathHook
+  - TDMaker.Core.IEconomyHook
+  - TDMaker.Core.ILifeHook
   - TDMaker.Core.ISimProfiler
+  - TDMaker.Core.ISpawnHook
   - TDMaker.Core.IStateHashContributor
+  - TDMaker.Core.IStatusHook
   - TDMaker.Core.ITargetSelector
+  - TDMaker.Core.ITowerHook
+  - TDMaker.Core.InstalledModule
+  - TDMaker.Core.LifeLossContext
+  - TDMaker.Core.LifeLossResult
   - TDMaker.Core.MechanicEndReason
   - TDMaker.Core.RemainsRecord
+  - TDMaker.Core.ReplayCheck
   - TDMaker.Core.ResolutionKind
   - TDMaker.Core.RevivalPhase
   - TDMaker.Core.SimConfig
@@ -42,8 +60,16 @@ items:
   - TDMaker.Core.Simulation
   - TDMaker.Core.SimulationClock
   - TDMaker.Core.SpatialQueryBuffer
+  - TDMaker.Core.SpawnContext
+  - TDMaker.Core.SpawnOrigin
+  - TDMaker.Core.SpawnResult
   - TDMaker.Core.StateHasher
+  - TDMaker.Core.StatusApplyContext
+  - TDMaker.Core.StatusEvent
   - TDMaker.Core.TargetQuery
+  - TDMaker.Core.TowerAction
+  - TDMaker.Core.TowerActionContext
+  - TDMaker.Core.TowerActionResult
   - TDMaker.Core.TrapBinding
   - TDMaker.Core.UpgradeShopRules
   - TDMaker.Core.Vec2
@@ -94,6 +120,13 @@ references:
   name: ICommandCodec
   nameWithType: ICommandCodec
   fullName: TDMaker.Core.ICommandCodec
+- uid: TDMaker.Core.CommandLogFormatException
+  commentId: T:TDMaker.Core.CommandLogFormatException
+  isExternal: true
+  href: TDMaker.Core.CommandLogFormatException.html
+  name: CommandLogFormatException
+  nameWithType: CommandLogFormatException
+  fullName: TDMaker.Core.CommandLogFormatException
 - uid: TDMaker.Core.CommandLog
   commentId: T:TDMaker.Core.CommandLog
   parent: TDMaker.Core
@@ -249,6 +282,189 @@ references:
   name: IStateHashContributor
   nameWithType: IStateHashContributor
   fullName: TDMaker.Core.IStateHashContributor
+- uid: TDMaker.Core.GoldReason
+  commentId: T:TDMaker.Core.GoldReason
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.GoldReason.html
+  name: GoldReason
+  nameWithType: GoldReason
+  fullName: TDMaker.Core.GoldReason
+- uid: TDMaker.Core.GoldChangeContext
+  commentId: T:TDMaker.Core.GoldChangeContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.GoldChangeContext.html
+  name: GoldChangeContext
+  nameWithType: GoldChangeContext
+  fullName: TDMaker.Core.GoldChangeContext
+- uid: TDMaker.Core.GoldChangeResult
+  commentId: T:TDMaker.Core.GoldChangeResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.GoldChangeResult.html
+  name: GoldChangeResult
+  nameWithType: GoldChangeResult
+  fullName: TDMaker.Core.GoldChangeResult
+- uid: TDMaker.Core.IEconomyHook
+  commentId: T:TDMaker.Core.IEconomyHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.IEconomyHook.html
+  name: IEconomyHook
+  nameWithType: IEconomyHook
+  fullName: TDMaker.Core.IEconomyHook
+- uid: TDMaker.Core.SpawnOrigin
+  commentId: T:TDMaker.Core.SpawnOrigin
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.SpawnOrigin.html
+  name: SpawnOrigin
+  nameWithType: SpawnOrigin
+  fullName: TDMaker.Core.SpawnOrigin
+- uid: TDMaker.Core.SpawnContext
+  commentId: T:TDMaker.Core.SpawnContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html
+  name: SpawnContext
+  nameWithType: SpawnContext
+  fullName: TDMaker.Core.SpawnContext
+- uid: TDMaker.Core.SpawnResult
+  commentId: T:TDMaker.Core.SpawnResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.SpawnResult.html
+  name: SpawnResult
+  nameWithType: SpawnResult
+  fullName: TDMaker.Core.SpawnResult
+- uid: TDMaker.Core.ISpawnHook
+  commentId: T:TDMaker.Core.ISpawnHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ISpawnHook.html
+  name: ISpawnHook
+  nameWithType: ISpawnHook
+  fullName: TDMaker.Core.ISpawnHook
+- uid: TDMaker.Core.TowerAction
+  commentId: T:TDMaker.Core.TowerAction
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.TowerAction.html
+  name: TowerAction
+  nameWithType: TowerAction
+  fullName: TDMaker.Core.TowerAction
+- uid: TDMaker.Core.TowerActionContext
+  commentId: T:TDMaker.Core.TowerActionContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html
+  name: TowerActionContext
+  nameWithType: TowerActionContext
+  fullName: TDMaker.Core.TowerActionContext
+- uid: TDMaker.Core.TowerActionResult
+  commentId: T:TDMaker.Core.TowerActionResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.TowerActionResult.html
+  name: TowerActionResult
+  nameWithType: TowerActionResult
+  fullName: TDMaker.Core.TowerActionResult
+- uid: TDMaker.Core.ITowerHook
+  commentId: T:TDMaker.Core.ITowerHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ITowerHook.html
+  name: ITowerHook
+  nameWithType: ITowerHook
+  fullName: TDMaker.Core.ITowerHook
+- uid: TDMaker.Core.LifeLossContext
+  commentId: T:TDMaker.Core.LifeLossContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.LifeLossContext.html
+  name: LifeLossContext
+  nameWithType: LifeLossContext
+  fullName: TDMaker.Core.LifeLossContext
+- uid: TDMaker.Core.LifeLossResult
+  commentId: T:TDMaker.Core.LifeLossResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.LifeLossResult.html
+  name: LifeLossResult
+  nameWithType: LifeLossResult
+  fullName: TDMaker.Core.LifeLossResult
+- uid: TDMaker.Core.ILifeHook
+  commentId: T:TDMaker.Core.ILifeHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ILifeHook.html
+  name: ILifeHook
+  nameWithType: ILifeHook
+  fullName: TDMaker.Core.ILifeHook
+- uid: TDMaker.Core.StatusApplyContext
+  commentId: T:TDMaker.Core.StatusApplyContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.StatusApplyContext.html
+  name: StatusApplyContext
+  nameWithType: StatusApplyContext
+  fullName: TDMaker.Core.StatusApplyContext
+- uid: TDMaker.Core.StatusEvent
+  commentId: T:TDMaker.Core.StatusEvent
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.StatusEvent.html
+  name: StatusEvent
+  nameWithType: StatusEvent
+  fullName: TDMaker.Core.StatusEvent
+- uid: TDMaker.Core.IStatusHook
+  commentId: T:TDMaker.Core.IStatusHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.IStatusHook.html
+  name: IStatusHook
+  nameWithType: IStatusHook
+  fullName: TDMaker.Core.IStatusHook
+- uid: TDMaker.Core.DeathContext
+  commentId: T:TDMaker.Core.DeathContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.DeathContext.html
+  name: DeathContext
+  nameWithType: DeathContext
+  fullName: TDMaker.Core.DeathContext
+- uid: TDMaker.Core.DeathResult
+  commentId: T:TDMaker.Core.DeathResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.DeathResult.html
+  name: DeathResult
+  nameWithType: DeathResult
+  fullName: TDMaker.Core.DeathResult
+- uid: TDMaker.Core.IDeathHook
+  commentId: T:TDMaker.Core.IDeathHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.IDeathHook.html
+  name: IDeathHook
+  nameWithType: IDeathHook
+  fullName: TDMaker.Core.IDeathHook
+- uid: TDMaker.Core.ExtensionStage
+  commentId: T:TDMaker.Core.ExtensionStage
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ExtensionStage.html
+  name: ExtensionStage
+  nameWithType: ExtensionStage
+  fullName: TDMaker.Core.ExtensionStage
+- uid: TDMaker.Core.ExtensionFault
+  commentId: T:TDMaker.Core.ExtensionFault
+  isExternal: true
+  href: TDMaker.Core.ExtensionFault.html
+  name: ExtensionFault
+  nameWithType: ExtensionFault
+  fullName: TDMaker.Core.ExtensionFault
 - uid: TDMaker.Core.ResolutionKind
   commentId: T:TDMaker.Core.ResolutionKind
   parent: TDMaker.Core
@@ -366,6 +582,13 @@ references:
   name: GameState
   nameWithType: GameState
   fullName: TDMaker.Core.GameState
+- uid: TDMaker.Core.InstalledModule
+  commentId: T:TDMaker.Core.InstalledModule
+  isExternal: true
+  href: TDMaker.Core.InstalledModule.html
+  name: InstalledModule
+  nameWithType: InstalledModule
+  fullName: TDMaker.Core.InstalledModule
 - uid: TDMaker.Core.EarlyCallRewardPreview
   commentId: T:TDMaker.Core.EarlyCallRewardPreview
   parent: TDMaker.Core
@@ -389,6 +612,14 @@ references:
   name: ISimProfiler
   nameWithType: ISimProfiler
   fullName: TDMaker.Core.ISimProfiler
+- uid: TDMaker.Core.ReplayCheck
+  commentId: T:TDMaker.Core.ReplayCheck
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ReplayCheck.html
+  name: ReplayCheck
+  nameWithType: ReplayCheck
+  fullName: TDMaker.Core.ReplayCheck
 - uid: TDMaker.Core.SpatialQueryBuffer
   commentId: T:TDMaker.Core.SpatialQueryBuffer
   parent: TDMaker.Core

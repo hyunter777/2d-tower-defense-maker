@@ -8,14 +8,18 @@ items:
   - TDMaker.Core.Simulation.#ctor(TDMaker.Core.Defs.TemplateRegistry,TDMaker.Core.Defs.LevelDef,TDMaker.Core.SimConfig,System.UInt32)
   - TDMaker.Core.Simulation.ActiveBeamCount
   - TDMaker.Core.Simulation.ActiveChainCount
+  - TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)
   - TDMaker.Core.Simulation.AddHeroExperience(System.Int32,System.Double)
   - TDMaker.Core.Simulation.Beams
   - TDMaker.Core.Simulation.CancelBeam(System.Int32)
   - TDMaker.Core.Simulation.CapacityFailureCount
+  - TDMaker.Core.Simulation.CheckReplay(TDMaker.Core.CommandLog)
   - TDMaker.Core.Simulation.ClearEvents
   - TDMaker.Core.Simulation.ComputeStateHash
   - TDMaker.Core.Simulation.Config
   - TDMaker.Core.Simulation.ConfigureSpatialIndex(System.Single,System.Boolean)
+  - TDMaker.Core.Simulation.ContentFingerprint
+  - TDMaker.Core.Simulation.CoreRulesVersion
   - TDMaker.Core.Simulation.DeltaTime
   - TDMaker.Core.Simulation.Deploy(TDMaker.Core.Defs.DeploymentPlanDef,System.Int32)
   - TDMaker.Core.Simulation.DroppedDamageCount
@@ -24,11 +28,16 @@ items:
   - TDMaker.Core.Simulation.Enqueue(TDMaker.Core.Commands.ICommand)
   - TDMaker.Core.Simulation.Entities
   - TDMaker.Core.Simulation.Events
+  - TDMaker.Core.Simulation.ExtensionFaulted
+  - TDMaker.Core.Simulation.Faults
   - TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery@)
   - TDMaker.Core.Simulation.FindTarget(TDMaker.Core.TargetQuery@)
   - TDMaker.Core.Simulation.GetTowerAtSlot(System.Int32)
+  - TDMaker.Core.Simulation.InstallModule(System.String,System.Int32,System.Action{TDMaker.Core.Simulation})
   - TDMaker.Core.Simulation.IsEligibleTarget(TDMaker.Core.Entity,TDMaker.Core.TargetQuery@)
   - TDMaker.Core.Simulation.Level
+  - TDMaker.Core.Simulation.ModuleFingerprint
+  - TDMaker.Core.Simulation.Modules
   - TDMaker.Core.Simulation.PendingRecoveryCount
   - TDMaker.Core.Simulation.PlaceTrap(TDMaker.Core.Defs.TrapDef,TDMaker.Core.Vec2,System.Int32)
   - TDMaker.Core.Simulation.PredictTargetPosition(System.Int32,System.Single)
@@ -45,13 +54,21 @@ items:
   - TDMaker.Core.Simulation.RegisterCommandHandler``1(TDMaker.Core.ICommandHandler{``0})
   - TDMaker.Core.Simulation.RegisterComponent``1(System.Func{``0})
   - TDMaker.Core.Simulation.RegisterDamageHook(TDMaker.Core.IDamageHook)
+  - TDMaker.Core.Simulation.RegisterDeathHook(TDMaker.Core.IDeathHook)
+  - TDMaker.Core.Simulation.RegisterEconomyHook(TDMaker.Core.IEconomyHook)
+  - TDMaker.Core.Simulation.RegisterLifeHook(TDMaker.Core.ILifeHook)
+  - TDMaker.Core.Simulation.RegisterSpawnHook(TDMaker.Core.ISpawnHook)
   - TDMaker.Core.Simulation.RegisterStateHashContributor(TDMaker.Core.IStateHashContributor)
+  - TDMaker.Core.Simulation.RegisterStatusHook(TDMaker.Core.IStatusHook)
   - TDMaker.Core.Simulation.RegisterSystem(TDMaker.Core.Systems.ISimSystem,TDMaker.Core.SimStage,System.Boolean)
   - TDMaker.Core.Simulation.RegisterTargetSelector(TDMaker.Core.ITargetSelector)
+  - TDMaker.Core.Simulation.RegisterTowerHook(TDMaker.Core.ITowerHook)
   - TDMaker.Core.Simulation.Remains
   - TDMaker.Core.Simulation.RemoveTrap(System.Int32)
   - TDMaker.Core.Simulation.RepositionCompanions(System.Int32,TDMaker.Core.Vec2)
   - TDMaker.Core.Simulation.RequestDamage(TDMaker.Core.DamageContext)
+  - TDMaker.Core.Simulation.RestoreHealth(System.Int32,System.Single,System.Int32)
+  - TDMaker.Core.Simulation.RulesFingerprint
   - TDMaker.Core.Simulation.ScheduledActionCount
   - TDMaker.Core.Simulation.Seed
   - TDMaker.Core.Simulation.SetEntityPosition(System.Int32,TDMaker.Core.Vec2,System.Boolean)
@@ -71,6 +88,7 @@ items:
   - TDMaker.Core.Simulation.Traps
   - TDMaker.Core.Simulation.TryResolvePoint(TDMaker.Core.Defs.PointRuleDef,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
   - TDMaker.Core.Simulation.TryResolveRallyPoint(System.Int32,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
+  - TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
   - TDMaker.Core.Simulation.TryTransferToPath(System.Int32,TDMaker.Core.Defs.PathDestinationDef,System.Int32)
   - TDMaker.Core.Simulation.TryTransferToPath(System.Int32,TDMaker.Core.Defs.PathDestinationDef,System.Int32,System.String)
   - TDMaker.Core.Simulation.TryValidateSpellPoint(System.Int32,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
@@ -99,6 +117,32 @@ items:
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.GetHashCode
+- uid: TDMaker.Core.Simulation.CoreRulesVersion
+  commentId: F:TDMaker.Core.Simulation.CoreRulesVersion
+  id: CoreRulesVersion
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: CoreRulesVersion
+  nameWithType: Simulation.CoreRulesVersion
+  fullName: TDMaker.Core.Simulation.CoreRulesVersion
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Version of the built-in rule behaviour recorded by <xref href="TDMaker.Core.Simulation.RulesFingerprint" data-throw-if-not-resolved="false"></xref>.
+  remarks: "Bump this constant whenever a change to built-in step order, formulas, caps or defaults can make an earlier recording\n
+    \           replay differently. A recording made by an older build then reports <xref href=\"TDMaker.Core.ReplayCheck.Rules\"
+    data-throw-if-not-resolved=\"false\"></xref> instead of diverging silently.\n            Do not bump it for naming, authoring,
+    tooling or pricing-only changes, and do not bump it for definition changes: the content\n            fingerprint already
+    covers templates, spells and level data."
+  example: []
+  syntax:
+    content: public const int CoreRulesVersion = 1
+    return:
+      type: System.Int32
+    content.vb: Public Const CoreRulesVersion As Integer = 1
 - uid: TDMaker.Core.Simulation.StartRecording(TDMaker.Core.CommandLog)
   commentId: M:TDMaker.Core.Simulation.StartRecording(TDMaker.Core.CommandLog)
   id: StartRecording(TDMaker.Core.CommandLog)
@@ -114,6 +158,8 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Begins fixed-capacity recording before the first Step. Only successfully queued external commands are recorded.
+  remarks: The log binds this world's upgrade, module, content and rule fingerprints, so a replay can be checked before it
+    starts.
   example: []
   syntax:
     content: public void StartRecording(CommandLog log)
@@ -142,31 +188,6 @@ items:
     content: public void StopRecording()
     content.vb: Public Sub StopRecording()
   overload: TDMaker.Core.Simulation.StopRecording*
-- uid: TDMaker.Core.Simulation.StartReplay(TDMaker.Core.CommandLog)
-  commentId: M:TDMaker.Core.Simulation.StartReplay(TDMaker.Core.CommandLog)
-  id: StartReplay(TDMaker.Core.CommandLog)
-  parent: TDMaker.Core.Simulation
-  langs:
-  - csharp
-  - vb
-  name: StartReplay(CommandLog)
-  nameWithType: Simulation.StartReplay(CommandLog)
-  fullName: TDMaker.Core.Simulation.StartReplay(TDMaker.Core.CommandLog)
-  type: Method
-  assemblies:
-  - TDMaker.Core
-  namespace: TDMaker.Core
-  summary: Injects recorded commands at their original ticks. Configure the same initial world and seed; live external input
-    is rejected.
-  example:
-  - <pre><code class="lang-csharp">var replay = new Simulation(templates, level, config, log.Seed); replay.StartReplay(log);</code></pre>
-  syntax:
-    content: public void StartReplay(CommandLog log)
-    parameters:
-    - id: log
-      type: TDMaker.Core.CommandLog
-    content.vb: Public Sub StartReplay(log As CommandLog)
-  overload: TDMaker.Core.Simulation.StartReplay*
 - uid: TDMaker.Core.Simulation.PlaceTrap(TDMaker.Core.Defs.TrapDef,TDMaker.Core.Vec2,System.Int32)
   commentId: M:TDMaker.Core.Simulation.PlaceTrap(TDMaker.Core.Defs.TrapDef,TDMaker.Core.Vec2,System.Int32)
   id: PlaceTrap(TDMaker.Core.Defs.TrapDef,TDMaker.Core.Vec2,System.Int32)
@@ -494,7 +515,10 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Queues an enemy at a validated path entry. Its first action is after the next Flush.
+  summary: Queues an enemy at a validated path entry through the spawn hooks. Its first action is after the next Flush.
+  remarks: "<xref href=\"TDMaker.Core.SpawnContext.Origin\" data-throw-if-not-resolved=\"false\"></xref> is <xref href=\"TDMaker.Core.SpawnOrigin.Summon\"
+    data-throw-if-not-resolved=\"false\"></xref> for this call; wave emission reports\n            <xref href=\"TDMaker.Core.SpawnOrigin.Wave\"
+    data-throw-if-not-resolved=\"false\"></xref>."
   example: []
   syntax:
     content: public Entity SpawnEnemy(string templateId, int pathIndex, int laneIndex = 0)
@@ -558,6 +582,8 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Inserts a system before or after a built-in stage. Registrations at the same location run in registration order.
+  remarks: "A custom system belongs to the extension unit that registered it: when its tick throws, that unit is disabled\n
+    \           for the rest of the run and the fault is recorded in <xref href=\"TDMaker.Core.Simulation.Faults\" data-throw-if-not-resolved=\"false\"></xref>."
   example:
   - '<pre><code class="lang-csharp">sim.RegisterSystem(new WeatherSystem(), SimStage.Damage, after: false);</code></pre>'
   syntax:
@@ -618,6 +644,8 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Registers the optional world-wide ranged selector. Candidate and definition data can distinguish actor types.
+  remarks: A selector that throws is disabled; selection then falls back to <xref href="TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery%40)"
+    data-throw-if-not-resolved="false"></xref>.
   example:
   - <pre><code class="lang-csharp">sim.RegisterTargetSelector(new LowestShieldSelector());</code></pre>
   syntax:
@@ -642,6 +670,9 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Adds a damage hook in deterministic registration order.
+  remarks: "A hook that throws in either callback is disabled for the rest of the run and the fault is recorded in\n            <xref
+    href=\"TDMaker.Core.Simulation.Faults\" data-throw-if-not-resolved=\"false\"></xref>; the remaining hooks and the request
+    itself continue."
   example:
   - <pre><code class="lang-csharp">sim.RegisterDamageHook(new ShieldDamageHook());</code></pre>
   syntax:
@@ -666,6 +697,8 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Registers an exact custom command type; built-in commands retain their original handlers.
+  remarks: A handler that throws is disabled; its commands are then rejected with <xref href="TDMaker.Core.CommandFailure.InvalidCommand"
+    data-throw-if-not-resolved="false"></xref>.
   example:
   - <pre><code class="lang-csharp">sim.RegisterCommandHandler&lt;SetStance&gt;(new SetStanceHandler());</code></pre>
   syntax:
@@ -778,8 +811,12 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Finds a ranged target using the registered selector or the original scoring and Id tie-breaks.
-  example: []
+  summary: 'Finds a ranged target: the template''s own selector, then the registered world selector, then the built-in scoring.'
+  remarks: "A selector that throws is disabled for the rest of the run; the call then continues with the next step in the\n
+    \           same tick, ending at <xref href=\"TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery%40)\"
+    data-throw-if-not-resolved=\"false\"></xref>. A selector returning null declines the attack."
+  example:
+  - <pre><code class="lang-csharp">Entity target = sim.FindTarget(new TargetQuery(tower, range));</code></pre>
   syntax:
     content: public Entity FindTarget(in TargetQuery query)
     parameters:
@@ -905,6 +942,224 @@ items:
       type: TDMaker.Core.SimEvent
     content.vb: Public Sub PublishEvent(value As SimEvent)
   overload: TDMaker.Core.Simulation.PublishEvent*
+- uid: TDMaker.Core.Simulation.RegisterEconomyHook(TDMaker.Core.IEconomyHook)
+  commentId: M:TDMaker.Core.Simulation.RegisterEconomyHook(TDMaker.Core.IEconomyHook)
+  id: RegisterEconomyHook(TDMaker.Core.IEconomyHook)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RegisterEconomyHook(IEconomyHook)
+  nameWithType: Simulation.RegisterEconomyHook(IEconomyHook)
+  fullName: TDMaker.Core.Simulation.RegisterEconomyHook(TDMaker.Core.IEconomyHook)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adds an economy hook in deterministic registration order.
+  example:
+  - <pre><code class="lang-csharp">sim.RegisterEconomyHook(new HalfBountyHook());</code></pre>
+  syntax:
+    content: public void RegisterEconomyHook(IEconomyHook hook)
+    parameters:
+    - id: hook
+      type: TDMaker.Core.IEconomyHook
+    content.vb: Public Sub RegisterEconomyHook(hook As IEconomyHook)
+  overload: TDMaker.Core.Simulation.RegisterEconomyHook*
+- uid: TDMaker.Core.Simulation.RegisterSpawnHook(TDMaker.Core.ISpawnHook)
+  commentId: M:TDMaker.Core.Simulation.RegisterSpawnHook(TDMaker.Core.ISpawnHook)
+  id: RegisterSpawnHook(TDMaker.Core.ISpawnHook)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RegisterSpawnHook(ISpawnHook)
+  nameWithType: Simulation.RegisterSpawnHook(ISpawnHook)
+  fullName: TDMaker.Core.Simulation.RegisterSpawnHook(TDMaker.Core.ISpawnHook)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adds a spawn hook in deterministic registration order.
+  example:
+  - <pre><code class="lang-csharp">sim.RegisterSpawnHook(new EliteSpawnHook());</code></pre>
+  syntax:
+    content: public void RegisterSpawnHook(ISpawnHook hook)
+    parameters:
+    - id: hook
+      type: TDMaker.Core.ISpawnHook
+    content.vb: Public Sub RegisterSpawnHook(hook As ISpawnHook)
+  overload: TDMaker.Core.Simulation.RegisterSpawnHook*
+- uid: TDMaker.Core.Simulation.RegisterTowerHook(TDMaker.Core.ITowerHook)
+  commentId: M:TDMaker.Core.Simulation.RegisterTowerHook(TDMaker.Core.ITowerHook)
+  id: RegisterTowerHook(TDMaker.Core.ITowerHook)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RegisterTowerHook(ITowerHook)
+  nameWithType: Simulation.RegisterTowerHook(ITowerHook)
+  fullName: TDMaker.Core.Simulation.RegisterTowerHook(TDMaker.Core.ITowerHook)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adds a tower hook in deterministic registration order.
+  example:
+  - <pre><code class="lang-csharp">sim.RegisterTowerHook(new NoSellHook());</code></pre>
+  syntax:
+    content: public void RegisterTowerHook(ITowerHook hook)
+    parameters:
+    - id: hook
+      type: TDMaker.Core.ITowerHook
+    content.vb: Public Sub RegisterTowerHook(hook As ITowerHook)
+  overload: TDMaker.Core.Simulation.RegisterTowerHook*
+- uid: TDMaker.Core.Simulation.RegisterLifeHook(TDMaker.Core.ILifeHook)
+  commentId: M:TDMaker.Core.Simulation.RegisterLifeHook(TDMaker.Core.ILifeHook)
+  id: RegisterLifeHook(TDMaker.Core.ILifeHook)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RegisterLifeHook(ILifeHook)
+  nameWithType: Simulation.RegisterLifeHook(ILifeHook)
+  fullName: TDMaker.Core.Simulation.RegisterLifeHook(TDMaker.Core.ILifeHook)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adds a life hook in deterministic registration order.
+  example:
+  - <pre><code class="lang-csharp">sim.RegisterLifeHook(new ShieldLifeHook());</code></pre>
+  syntax:
+    content: public void RegisterLifeHook(ILifeHook hook)
+    parameters:
+    - id: hook
+      type: TDMaker.Core.ILifeHook
+    content.vb: Public Sub RegisterLifeHook(hook As ILifeHook)
+  overload: TDMaker.Core.Simulation.RegisterLifeHook*
+- uid: TDMaker.Core.Simulation.RegisterStatusHook(TDMaker.Core.IStatusHook)
+  commentId: M:TDMaker.Core.Simulation.RegisterStatusHook(TDMaker.Core.IStatusHook)
+  id: RegisterStatusHook(TDMaker.Core.IStatusHook)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RegisterStatusHook(IStatusHook)
+  nameWithType: Simulation.RegisterStatusHook(IStatusHook)
+  fullName: TDMaker.Core.Simulation.RegisterStatusHook(TDMaker.Core.IStatusHook)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adds a status effect hook in deterministic registration order.
+  example:
+  - <pre><code class="lang-csharp">sim.RegisterStatusHook(new PurgeHook());</code></pre>
+  syntax:
+    content: public void RegisterStatusHook(IStatusHook hook)
+    parameters:
+    - id: hook
+      type: TDMaker.Core.IStatusHook
+    content.vb: Public Sub RegisterStatusHook(hook As IStatusHook)
+  overload: TDMaker.Core.Simulation.RegisterStatusHook*
+- uid: TDMaker.Core.Simulation.RegisterDeathHook(TDMaker.Core.IDeathHook)
+  commentId: M:TDMaker.Core.Simulation.RegisterDeathHook(TDMaker.Core.IDeathHook)
+  id: RegisterDeathHook(TDMaker.Core.IDeathHook)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RegisterDeathHook(IDeathHook)
+  nameWithType: Simulation.RegisterDeathHook(IDeathHook)
+  fullName: TDMaker.Core.Simulation.RegisterDeathHook(TDMaker.Core.IDeathHook)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adds a death hook in deterministic registration order.
+  example:
+  - <pre><code class="lang-csharp">sim.RegisterDeathHook(new BonusBountyHook());</code></pre>
+  syntax:
+    content: public void RegisterDeathHook(IDeathHook hook)
+    parameters:
+    - id: hook
+      type: TDMaker.Core.IDeathHook
+    content.vb: Public Sub RegisterDeathHook(hook As IDeathHook)
+  overload: TDMaker.Core.Simulation.RegisterDeathHook*
+- uid: TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)
+  commentId: M:TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)
+  id: AddGold(System.Int32,System.Int32)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: AddGold(int, int)
+  nameWithType: Simulation.AddGold(int, int)
+  fullName: TDMaker.Core.Simulation.AddGold(int, int)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Applies a custom gold delta through the economy hooks.
+  remarks: The delta uses <xref href="TDMaker.Core.GoldReason.Custom" data-throw-if-not-resolved="false"></xref>; hooks may
+    change or cancel it.
+  example:
+  - <pre><code class="lang-csharp">sim.AddGold(25, tower.Id);</code></pre>
+  syntax:
+    content: public bool AddGold(int amount, int entityId = 0)
+    parameters:
+    - id: amount
+      type: System.Int32
+    - id: entityId
+      type: System.Int32
+    return:
+      type: System.Boolean
+      description: False when a hook cancelled the delta or the wallet did not change.
+    content.vb: Public Function AddGold(amount As Integer, entityId As Integer = 0) As Boolean
+  overload: TDMaker.Core.Simulation.AddGold*
+  nameWithType.vb: Simulation.AddGold(Integer, Integer)
+  fullName.vb: TDMaker.Core.Simulation.AddGold(Integer, Integer)
+  name.vb: AddGold(Integer, Integer)
+- uid: TDMaker.Core.Simulation.RestoreHealth(System.Int32,System.Single,System.Int32)
+  commentId: M:TDMaker.Core.Simulation.RestoreHealth(System.Int32,System.Single,System.Int32)
+  id: RestoreHealth(System.Int32,System.Single,System.Int32)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RestoreHealth(int, float, int)
+  nameWithType: Simulation.RestoreHealth(int, float, int)
+  fullName: TDMaker.Core.Simulation.RestoreHealth(int, float, int)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: 'Restores health to a committed entity, clamped to its maximum, and publishes <xref href="TDMaker.Core.SimEventKind.Healed"
+    data-throw-if-not-resolved="false"></xref>.
+
+    Unlike the internal healing paths it also accepts an entity whose health already reached zero but whose death has not
+
+    been resolved yet, which is how <xref href="TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation%2cTDMaker.Core.DeathContext%40)"
+    data-throw-if-not-resolved="false"></xref> prevents a death.'
+  example:
+  - <pre><code class="lang-csharp">if (death.EntityId == bossId) { death.Prevented = sim.RestoreHealth(bossId, 200); }</code></pre>
+  syntax:
+    content: public bool RestoreHealth(int entityId, float amount, int sourceId = 0)
+    parameters:
+    - id: entityId
+      type: System.Int32
+    - id: amount
+      type: System.Single
+    - id: sourceId
+      type: System.Int32
+    return:
+      type: System.Boolean
+      description: False when the entity cannot be healed or nothing was restored.
+    content.vb: Public Function RestoreHealth(entityId As Integer, amount As Single, sourceId As Integer = 0) As Boolean
+  overload: TDMaker.Core.Simulation.RestoreHealth*
+  nameWithType.vb: Simulation.RestoreHealth(Integer, Single, Integer)
+  fullName.vb: TDMaker.Core.Simulation.RestoreHealth(Integer, Single, Integer)
+  name.vb: RestoreHealth(Integer, Single, Integer)
 - uid: TDMaker.Core.Simulation.RangeDistanceSquared(TDMaker.Core.Vec2,TDMaker.Core.Vec2)
   commentId: M:TDMaker.Core.Simulation.RangeDistanceSquared(TDMaker.Core.Vec2,TDMaker.Core.Vec2)
   id: RangeDistanceSquared(TDMaker.Core.Vec2,TDMaker.Core.Vec2)
@@ -1006,8 +1261,11 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Uses the shared point policy for previews, hero destinations, and spell approvals.
-  example: []
+  summary: Uses the shared point policy for UI previews, hero destinations, and spell approvals.
+  remarks: "This is the preview surface: a throwing custom rule records no fault, so a preview cannot change the state hash;\n
+    \           the call keeps the built-in result. Command and system paths call the recording overload instead."
+  example:
+  - <pre><code class="lang-csharp">if (sim.TryResolvePoint(rule, aim, out Vec2 accepted)) PlaceAt(accepted);</code></pre>
   syntax:
     content: public bool TryResolvePoint(PointRuleDef rule, Vec2 candidate, out Vec2 accepted)
     parameters:
@@ -1039,6 +1297,7 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Validates spell placement for UI previews without consuming cooldown or randomness.
+  remarks: A throwing custom rule keeps the built-in result without recording a fault; casting records it.
   example: []
   syntax:
     content: public bool TryValidateSpellPoint(int spellIndex, Vec2 position, out Vec2 accepted)
@@ -1119,6 +1378,46 @@ items:
   nameWithType.vb: Simulation.FindDefaultTarget(TargetQuery)
   fullName.vb: TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery)
   name.vb: FindDefaultTarget(TargetQuery)
+- uid: TDMaker.Core.Simulation.InstallModule(System.String,System.Int32,System.Action{TDMaker.Core.Simulation})
+  commentId: M:TDMaker.Core.Simulation.InstallModule(System.String,System.Int32,System.Action{TDMaker.Core.Simulation})
+  id: InstallModule(System.String,System.Int32,System.Action{TDMaker.Core.Simulation})
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: InstallModule(string, int, Action<Simulation>)
+  nameWithType: Simulation.InstallModule(string, int, Action<Simulation>)
+  fullName: TDMaker.Core.Simulation.InstallModule(string, int, System.Action<TDMaker.Core.Simulation>)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: 'Runs one module''s registrations as a single extension unit. Everything it registers while <code class="paramref">install</code>
+    runs
+
+    belongs to the module: when any of them throws, the whole module is disabled for the rest of the run. Setup only.'
+  example:
+  - <pre><code class="lang-csharp">sim.InstallModule("elite-waves", 2, module =&gt; module.RegisterSpawnHook(new EliteWaves(module)));</code></pre>
+  syntax:
+    content: public bool InstallModule(string id, int version, Action<Simulation> install)
+    parameters:
+    - id: id
+      type: System.String
+      description: Stable identifier; installing the same identifier twice throws.
+    - id: version
+      type: System.Int32
+      description: Behaviour version of the module, stored in <xref href="TDMaker.Core.Simulation.ModuleFingerprint" data-throw-if-not-resolved="false"></xref>.
+    - id: install
+      type: System.Action{TDMaker.Core.Simulation}
+      description: Registers systems, components, hooks, a target selector, command handlers and hash contributors.
+    return:
+      type: System.Boolean
+      description: True when the module installed without throwing; false when it threw and was disabled.
+    content.vb: Public Function InstallModule(id As String, version As Integer, install As Action(Of Simulation)) As Boolean
+  overload: TDMaker.Core.Simulation.InstallModule*
+  nameWithType.vb: Simulation.InstallModule(String, Integer, Action(Of Simulation))
+  fullName.vb: TDMaker.Core.Simulation.InstallModule(String, Integer, System.Action(Of TDMaker.Core.Simulation))
+  name.vb: InstallModule(String, Integer, Action(Of Simulation))
 - uid: TDMaker.Core.Simulation.TryResolveRallyPoint(System.Int32,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
   commentId: M:TDMaker.Core.Simulation.TryResolveRallyPoint(System.Int32,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
   id: TryResolveRallyPoint(System.Int32,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
@@ -1219,6 +1518,9 @@ items:
   namespace: TDMaker.Core
   summary: Returns the same nominal refund reported by TowerSold, before wallet saturation. Invalid, removing or non-tower
     entities return zero.
+  remarks: "Runs the same tower and economy pre-action hooks as selling, so an adjusted refund matches the actual one, but
+    never\n            runs the after-action hooks. Because a preview is outside the command log, a throwing hook is skipped
+    here without being\n            recorded as an extension fault."
   example:
   - <pre><code class="lang-csharp">int refund = sim.PreviewSellRefund(tower.Id);</code></pre>
   syntax:
@@ -1257,6 +1559,110 @@ items:
       type: TDMaker.Core.ISimProfiler
     content.vb: Public Sub SetProfiler(value As ISimProfiler)
   overload: TDMaker.Core.Simulation.SetProfiler*
+- uid: TDMaker.Core.Simulation.CheckReplay(TDMaker.Core.CommandLog)
+  commentId: M:TDMaker.Core.Simulation.CheckReplay(TDMaker.Core.CommandLog)
+  id: CheckReplay(TDMaker.Core.CommandLog)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: CheckReplay(CommandLog)
+  nameWithType: Simulation.CheckReplay(CommandLog)
+  fullName: TDMaker.Core.Simulation.CheckReplay(TDMaker.Core.CommandLog)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Compares a recorded log's setup with this world without starting a replay.
+  remarks: "Safe to call before the first Step and outside fixed ticks; it hashes definitions at most once per world.\n            A
+    recorded fingerprint of zero is unknown and skipped; a recorded nonzero value must match this world's value, so a log\n
+    \           recorded with extra upgrades, modules or content is refused by a world that lacks them."
+  example:
+  - <pre><code class="lang-csharp">var differences = sim.CheckReplay(log); if (differences != ReplayCheck.None) Report(differences);</code></pre>
+  syntax:
+    content: public ReplayCheck CheckReplay(CommandLog log)
+    parameters:
+    - id: log
+      type: TDMaker.Core.CommandLog
+    return:
+      type: TDMaker.Core.ReplayCheck
+      description: Zero when the log matches; otherwise the differing parts.
+    content.vb: Public Function CheckReplay(log As CommandLog) As ReplayCheck
+  overload: TDMaker.Core.Simulation.CheckReplay*
+- uid: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
+  commentId: M:TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
+  id: TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: TryStartReplay(CommandLog, out ReplayCheck)
+  nameWithType: Simulation.TryStartReplay(CommandLog, out ReplayCheck)
+  fullName: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog, out TDMaker.Core.ReplayCheck)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Starts a replay only when the log matches this world, so a rejected replay leaves the simulation unchanged.
+  example:
+  - <pre><code class="lang-csharp">if (!sim.TryStartReplay(log, out ReplayCheck differences)) Show(differences);</code></pre>
+  syntax:
+    content: public bool TryStartReplay(CommandLog log, out ReplayCheck differences)
+    parameters:
+    - id: log
+      type: TDMaker.Core.CommandLog
+      description: A sealed recording made from an identical world.
+    - id: differences
+      type: TDMaker.Core.ReplayCheck
+      description: Zero on success; otherwise why the log was refused.
+    return:
+      type: System.Boolean
+      description: True when the replay started.
+    content.vb: Public Function TryStartReplay(log As CommandLog, differences As ReplayCheck) As Boolean
+  overload: TDMaker.Core.Simulation.TryStartReplay*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: <code class="paramref">log</code> is null.
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: "The world already started, or a recording or replay is active, or input is queued.\n            This is
+      a usage error rather than a mismatch, so it is not reported through <code class=\"paramref\">differences</code>."
+  nameWithType.vb: Simulation.TryStartReplay(CommandLog, ReplayCheck)
+  fullName.vb: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog, TDMaker.Core.ReplayCheck)
+  name.vb: TryStartReplay(CommandLog, ReplayCheck)
+- uid: TDMaker.Core.Simulation.StartReplay(TDMaker.Core.CommandLog)
+  commentId: M:TDMaker.Core.Simulation.StartReplay(TDMaker.Core.CommandLog)
+  id: StartReplay(TDMaker.Core.CommandLog)
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: StartReplay(CommandLog)
+  nameWithType: Simulation.StartReplay(CommandLog)
+  fullName: TDMaker.Core.Simulation.StartReplay(TDMaker.Core.CommandLog)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Injects recorded commands at their original ticks. Configure the same initial world and seed; live external input
+    is rejected.
+  remarks: "Refuses a log whose seed, upgrade, module, content or rule fingerprint differs from this world and names every
+    difference\n            in the message. Use <xref href=\"TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog%2cTDMaker.Core.ReplayCheck%40)\"
+    data-throw-if-not-resolved=\"false\"></xref> to reject a replay without an exception."
+  example:
+  - <pre><code class="lang-csharp">var replay = new Simulation(templates, level, config, log.Seed); replay.StartReplay(log);</code></pre>
+  syntax:
+    content: public void StartReplay(CommandLog log)
+    parameters:
+    - id: log
+      type: TDMaker.Core.CommandLog
+    content.vb: Public Sub StartReplay(log As CommandLog)
+  overload: TDMaker.Core.Simulation.StartReplay*
+  exceptions:
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: The log does not match this world, or it is not sealed, or input is already queued.
 - uid: TDMaker.Core.Simulation.RaiseRemains(TDMaker.Core.Defs.RaiseRemainsDef,System.Int32)
   commentId: M:TDMaker.Core.Simulation.RaiseRemains(TDMaker.Core.Defs.RaiseRemainsDef,System.Int32)
   id: RaiseRemains(TDMaker.Core.Defs.RaiseRemainsDef,System.Int32)
@@ -1305,7 +1711,8 @@ items:
   summary: Hashes authoritative runtime state at a tick boundary, including pending work and RNG. Events and render-clock
     backlog are excluded.
   remarks: "Use identical definitions, extension registration and seed. Extensions must contribute their mutable state via
-    IStateHashContributor.\n            Exact floating-point bits diagnose same-runtime divergence; this is not a cross-platform
+    IStateHashContributor.\n            Recorded extension faults are part of the hash; a run without faults hashes exactly
+    as before they were recorded.\n            Exact floating-point bits diagnose same-runtime divergence; this is not a cross-platform
     numeric determinism guarantee."
   example:
   - <pre><code class="lang-csharp">ulong checkpoint = sim.ComputeStateHash();</code></pre>
@@ -1660,6 +2067,89 @@ items:
       type: System.UInt32
     content.vb: Public ReadOnly Property Seed As UInteger
   overload: TDMaker.Core.Simulation.Seed*
+- uid: TDMaker.Core.Simulation.ContentFingerprint
+  commentId: P:TDMaker.Core.Simulation.ContentFingerprint
+  id: ContentFingerprint
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: ContentFingerprint
+  nameWithType: Simulation.ContentFingerprint
+  fullName: TDMaker.Core.Simulation.ContentFingerprint
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: "Stable hash of the definitions this world runs: templates in registry order, spells in level order, plus level
+    geometry,\n            waves, build slots, starting gold and lives, and economy rules. Computed once on first use, never
+    inside a fixed tick."
+  remarks: "Application-defined data that does not implement <xref href=\"TDMaker.Core.IStateHashContributor\" data-throw-if-not-resolved=\"false\"></xref>
+    is represented by its type name instead of\n            throwing, so custom definitions can still be recorded; two different
+    values of such a type share that contribution.\n            Unlike <xref href=\"TDMaker.Core.Simulation.UpgradeFingerprint\"
+    data-throw-if-not-resolved=\"false\"></xref> this covers all custom template data, so a definition change that alters
+    gameplay also\n            changes the content fingerprint. A format 1 or 2 command log stores zero, which skips the content
+    comparison."
+  example:
+  - <pre><code class="lang-csharp">if (sim.ContentFingerprint != log.ContentFingerprint) ShowContentChanged();</code></pre>
+  syntax:
+    content: public ulong ContentFingerprint { get; }
+    parameters: []
+    return:
+      type: System.UInt64
+    content.vb: Public ReadOnly Property ContentFingerprint As ULong
+  overload: TDMaker.Core.Simulation.ContentFingerprint*
+- uid: TDMaker.Core.Simulation.RulesFingerprint
+  commentId: P:TDMaker.Core.Simulation.RulesFingerprint
+  id: RulesFingerprint
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: RulesFingerprint
+  nameWithType: Simulation.RulesFingerprint
+  fullName: TDMaker.Core.Simulation.RulesFingerprint
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: "Stable hash of the built-in rule set: <xref href=\"TDMaker.Core.Simulation.CoreRulesVersion\" data-throw-if-not-resolved=\"false\"></xref>,
+    tick rate, overkill experience and the resolved\n            range scale. Computed once on first use, never inside a fixed
+    tick."
+  remarks: This identifies the engine build's rules, not the content. A format 1 or 2 command log stores zero, which skips
+    the check.
+  example:
+  - <pre><code class="lang-csharp">if (sim.RulesFingerprint != log.RulesFingerprint) ShowDifferentBuild();</code></pre>
+  syntax:
+    content: public ulong RulesFingerprint { get; }
+    parameters: []
+    return:
+      type: System.UInt64
+    content.vb: Public ReadOnly Property RulesFingerprint As ULong
+  overload: TDMaker.Core.Simulation.RulesFingerprint*
+- uid: TDMaker.Core.Simulation.Faults
+  commentId: P:TDMaker.Core.Simulation.Faults
+  id: Faults
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: Faults
+  nameWithType: Simulation.Faults
+  fullName: TDMaker.Core.Simulation.Faults
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Extension exceptions recorded so far, in the order they happened. Never cleared.
+  example: []
+  syntax:
+    content: public IReadOnlyList<ExtensionFault> Faults { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Core.ExtensionFault}
+    content.vb: Public ReadOnly Property Faults As IReadOnlyList(Of ExtensionFault)
+  overload: TDMaker.Core.Simulation.Faults*
 - uid: TDMaker.Core.Simulation.Effects
   commentId: P:TDMaker.Core.Simulation.Effects
   id: Effects
@@ -1798,6 +2288,53 @@ items:
       type: System.Int32
     content.vb: Public ReadOnly Property ActiveChainCount As Integer
   overload: TDMaker.Core.Simulation.ActiveChainCount*
+- uid: TDMaker.Core.Simulation.Modules
+  commentId: P:TDMaker.Core.Simulation.Modules
+  id: Modules
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: Modules
+  nameWithType: Simulation.Modules
+  fullName: TDMaker.Core.Simulation.Modules
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Modules installed in this world, in install order, with their current fault state.
+  example: []
+  syntax:
+    content: public IReadOnlyList<InstalledModule> Modules { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Core.InstalledModule}
+    content.vb: Public ReadOnly Property Modules As IReadOnlyList(Of InstalledModule)
+  overload: TDMaker.Core.Simulation.Modules*
+- uid: TDMaker.Core.Simulation.ModuleFingerprint
+  commentId: P:TDMaker.Core.Simulation.ModuleFingerprint
+  id: ModuleFingerprint
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: ModuleFingerprint
+  nameWithType: Simulation.ModuleFingerprint
+  fullName: TDMaker.Core.Simulation.ModuleFingerprint
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Stable hash of the installed module identifiers and versions in install order; zero when none is installed.
+  remarks: A faulty module stays in the list and in the fingerprint, so a recording made with it still identifies the run.
+  example: []
+  syntax:
+    content: public ulong ModuleFingerprint { get; }
+    parameters: []
+    return:
+      type: System.UInt64
+    content.vb: Public ReadOnly Property ModuleFingerprint As ULong
+  overload: TDMaker.Core.Simulation.ModuleFingerprint*
 - uid: TDMaker.Core.Simulation.SystemPipeline
   commentId: P:TDMaker.Core.Simulation.SystemPipeline
   id: SystemPipeline
@@ -1937,6 +2474,28 @@ items:
       type: System.Int32
     content.vb: Public ReadOnly Property PendingRecoveryCount As Integer
   overload: TDMaker.Core.Simulation.PendingRecoveryCount*
+- uid: TDMaker.Core.Simulation.ExtensionFaulted
+  commentId: E:TDMaker.Core.Simulation.ExtensionFaulted
+  id: ExtensionFaulted
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: ExtensionFaulted
+  nameWithType: Simulation.ExtensionFaulted
+  fullName: TDMaker.Core.Simulation.ExtensionFaulted
+  type: Event
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: "Raised for every extension exception, immediately after it is recorded and published as\n            <xref href=\"TDMaker.Core.SimEventKind.ExtensionFaulted\"
+    data-throw-if-not-resolved=\"false\"></xref>. Keep the handler allocation-free; it runs inside the fixed tick."
+  example: []
+  syntax:
+    content: public event Action<Simulation, ExtensionFault> ExtensionFaulted
+    return:
+      type: System.Action{TDMaker.Core.Simulation,TDMaker.Core.ExtensionFault}
+    content.vb: Public Event ExtensionFaulted As Action(Of Simulation, ExtensionFault)
 references:
 - uid: TDMaker.Core
   commentId: N:TDMaker.Core
@@ -2173,6 +2732,31 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: TDMaker.Core.Simulation.RulesFingerprint
+  commentId: P:TDMaker.Core.Simulation.RulesFingerprint
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RulesFingerprint
+  name: RulesFingerprint
+  nameWithType: Simulation.RulesFingerprint
+  fullName: TDMaker.Core.Simulation.RulesFingerprint
+- uid: TDMaker.Core.ReplayCheck.Rules
+  commentId: F:TDMaker.Core.ReplayCheck.Rules
+  isExternal: true
+  href: TDMaker.Core.ReplayCheck.html#TDMaker_Core_ReplayCheck_Rules
+  name: Rules
+  nameWithType: ReplayCheck.Rules
+  fullName: TDMaker.Core.ReplayCheck.Rules
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
 - uid: TDMaker.Core.Simulation.StartRecording*
   commentId: Overload:TDMaker.Core.Simulation.StartRecording
   isExternal: true
@@ -2195,13 +2779,6 @@ references:
   name: StopRecording
   nameWithType: Simulation.StopRecording
   fullName: TDMaker.Core.Simulation.StopRecording
-- uid: TDMaker.Core.Simulation.StartReplay*
-  commentId: Overload:TDMaker.Core.Simulation.StartReplay
-  isExternal: true
-  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_StartReplay_TDMaker_Core_CommandLog_
-  name: StartReplay
-  nameWithType: Simulation.StartReplay
-  fullName: TDMaker.Core.Simulation.StartReplay
 - uid: TDMaker.Core.Simulation.PlaceTrap*
   commentId: Overload:TDMaker.Core.Simulation.PlaceTrap
   isExternal: true
@@ -2225,17 +2802,6 @@ references:
   name: Vec2
   nameWithType: Vec2
   fullName: TDMaker.Core.Vec2
-- uid: System.Int32
-  commentId: T:System.Int32
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.int32
-  name: int
-  nameWithType: int
-  fullName: int
-  nameWithType.vb: Integer
-  fullName.vb: Integer
-  name.vb: Integer
 - uid: TDMaker.Core.Defs
   commentId: N:TDMaker.Core.Defs
   isExternal: true
@@ -2435,6 +3001,27 @@ references:
   name: GetTowerAtSlot
   nameWithType: Simulation.GetTowerAtSlot
   fullName: TDMaker.Core.Simulation.GetTowerAtSlot
+- uid: TDMaker.Core.SpawnContext.Origin
+  commentId: P:TDMaker.Core.SpawnContext.Origin
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_Origin
+  name: Origin
+  nameWithType: SpawnContext.Origin
+  fullName: TDMaker.Core.SpawnContext.Origin
+- uid: TDMaker.Core.SpawnOrigin.Summon
+  commentId: F:TDMaker.Core.SpawnOrigin.Summon
+  isExternal: true
+  href: TDMaker.Core.SpawnOrigin.html#TDMaker_Core_SpawnOrigin_Summon
+  name: Summon
+  nameWithType: SpawnOrigin.Summon
+  fullName: TDMaker.Core.SpawnOrigin.Summon
+- uid: TDMaker.Core.SpawnOrigin.Wave
+  commentId: F:TDMaker.Core.SpawnOrigin.Wave
+  isExternal: true
+  href: TDMaker.Core.SpawnOrigin.html#TDMaker_Core_SpawnOrigin_Wave
+  name: Wave
+  nameWithType: SpawnOrigin.Wave
+  fullName: TDMaker.Core.SpawnOrigin.Wave
 - uid: TDMaker.Core.Simulation.SpawnEnemy*
   commentId: Overload:TDMaker.Core.Simulation.SpawnEnemy
   isExternal: true
@@ -2465,6 +3052,13 @@ references:
   name: DeploymentPlanDef
   nameWithType: DeploymentPlanDef
   fullName: TDMaker.Core.Defs.DeploymentPlanDef
+- uid: TDMaker.Core.Simulation.Faults
+  commentId: P:TDMaker.Core.Simulation.Faults
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_Faults
+  name: Faults
+  nameWithType: Simulation.Faults
+  fullName: TDMaker.Core.Simulation.Faults
 - uid: TDMaker.Core.Simulation.RegisterSystem*
   commentId: Overload:TDMaker.Core.Simulation.RegisterSystem
   isExternal: true
@@ -2582,6 +3176,40 @@ references:
   - name: ' '
   - name: TResult
   - name: )
+- uid: TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery@)
+  commentId: M:TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery@)
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_FindDefaultTarget_TDMaker_Core_TargetQuery__
+  name: FindDefaultTarget(in TargetQuery)
+  nameWithType: Simulation.FindDefaultTarget(in TargetQuery)
+  fullName: TDMaker.Core.Simulation.FindDefaultTarget(in TDMaker.Core.TargetQuery)
+  nameWithType.vb: Simulation.FindDefaultTarget(TargetQuery)
+  fullName.vb: TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery)
+  name.vb: FindDefaultTarget(TargetQuery)
+  spec.csharp:
+  - uid: TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery@)
+    name: FindDefaultTarget
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_FindDefaultTarget_TDMaker_Core_TargetQuery__
+  - name: (
+  - name: in
+  - name: ' '
+  - uid: TDMaker.Core.TargetQuery
+    name: TargetQuery
+    isExternal: true
+    href: TDMaker.Core.TargetQuery.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery@)
+    name: FindDefaultTarget
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_FindDefaultTarget_TDMaker_Core_TargetQuery__
+  - name: (
+  - uid: TDMaker.Core.TargetQuery
+    name: TargetQuery
+    isExternal: true
+    href: TDMaker.Core.TargetQuery.html
+  - name: )
 - uid: TDMaker.Core.Simulation.RegisterTargetSelector*
   commentId: Overload:TDMaker.Core.Simulation.RegisterTargetSelector
   isExternal: true
@@ -2612,6 +3240,13 @@ references:
   name: IDamageHook
   nameWithType: IDamageHook
   fullName: TDMaker.Core.IDamageHook
+- uid: TDMaker.Core.CommandFailure.InvalidCommand
+  commentId: F:TDMaker.Core.CommandFailure.InvalidCommand
+  isExternal: true
+  href: TDMaker.Core.CommandFailure.html#TDMaker_Core_CommandFailure_InvalidCommand
+  name: InvalidCommand
+  nameWithType: CommandFailure.InvalidCommand
+  fullName: TDMaker.Core.CommandFailure.InvalidCommand
 - uid: TDMaker.Core.Simulation.RegisterCommandHandler*
   commentId: Overload:TDMaker.Core.Simulation.RegisterCommandHandler
   isExternal: true
@@ -2783,6 +3418,170 @@ references:
   name: SimEvent
   nameWithType: SimEvent
   fullName: TDMaker.Core.SimEvent
+- uid: TDMaker.Core.Simulation.RegisterEconomyHook*
+  commentId: Overload:TDMaker.Core.Simulation.RegisterEconomyHook
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RegisterEconomyHook_TDMaker_Core_IEconomyHook_
+  name: RegisterEconomyHook
+  nameWithType: Simulation.RegisterEconomyHook
+  fullName: TDMaker.Core.Simulation.RegisterEconomyHook
+- uid: TDMaker.Core.IEconomyHook
+  commentId: T:TDMaker.Core.IEconomyHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.IEconomyHook.html
+  name: IEconomyHook
+  nameWithType: IEconomyHook
+  fullName: TDMaker.Core.IEconomyHook
+- uid: TDMaker.Core.Simulation.RegisterSpawnHook*
+  commentId: Overload:TDMaker.Core.Simulation.RegisterSpawnHook
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RegisterSpawnHook_TDMaker_Core_ISpawnHook_
+  name: RegisterSpawnHook
+  nameWithType: Simulation.RegisterSpawnHook
+  fullName: TDMaker.Core.Simulation.RegisterSpawnHook
+- uid: TDMaker.Core.ISpawnHook
+  commentId: T:TDMaker.Core.ISpawnHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ISpawnHook.html
+  name: ISpawnHook
+  nameWithType: ISpawnHook
+  fullName: TDMaker.Core.ISpawnHook
+- uid: TDMaker.Core.Simulation.RegisterTowerHook*
+  commentId: Overload:TDMaker.Core.Simulation.RegisterTowerHook
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RegisterTowerHook_TDMaker_Core_ITowerHook_
+  name: RegisterTowerHook
+  nameWithType: Simulation.RegisterTowerHook
+  fullName: TDMaker.Core.Simulation.RegisterTowerHook
+- uid: TDMaker.Core.ITowerHook
+  commentId: T:TDMaker.Core.ITowerHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ITowerHook.html
+  name: ITowerHook
+  nameWithType: ITowerHook
+  fullName: TDMaker.Core.ITowerHook
+- uid: TDMaker.Core.Simulation.RegisterLifeHook*
+  commentId: Overload:TDMaker.Core.Simulation.RegisterLifeHook
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RegisterLifeHook_TDMaker_Core_ILifeHook_
+  name: RegisterLifeHook
+  nameWithType: Simulation.RegisterLifeHook
+  fullName: TDMaker.Core.Simulation.RegisterLifeHook
+- uid: TDMaker.Core.ILifeHook
+  commentId: T:TDMaker.Core.ILifeHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ILifeHook.html
+  name: ILifeHook
+  nameWithType: ILifeHook
+  fullName: TDMaker.Core.ILifeHook
+- uid: TDMaker.Core.Simulation.RegisterStatusHook*
+  commentId: Overload:TDMaker.Core.Simulation.RegisterStatusHook
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RegisterStatusHook_TDMaker_Core_IStatusHook_
+  name: RegisterStatusHook
+  nameWithType: Simulation.RegisterStatusHook
+  fullName: TDMaker.Core.Simulation.RegisterStatusHook
+- uid: TDMaker.Core.IStatusHook
+  commentId: T:TDMaker.Core.IStatusHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.IStatusHook.html
+  name: IStatusHook
+  nameWithType: IStatusHook
+  fullName: TDMaker.Core.IStatusHook
+- uid: TDMaker.Core.Simulation.RegisterDeathHook*
+  commentId: Overload:TDMaker.Core.Simulation.RegisterDeathHook
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RegisterDeathHook_TDMaker_Core_IDeathHook_
+  name: RegisterDeathHook
+  nameWithType: Simulation.RegisterDeathHook
+  fullName: TDMaker.Core.Simulation.RegisterDeathHook
+- uid: TDMaker.Core.IDeathHook
+  commentId: T:TDMaker.Core.IDeathHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.IDeathHook.html
+  name: IDeathHook
+  nameWithType: IDeathHook
+  fullName: TDMaker.Core.IDeathHook
+- uid: TDMaker.Core.GoldReason.Custom
+  commentId: F:TDMaker.Core.GoldReason.Custom
+  isExternal: true
+  href: TDMaker.Core.GoldReason.html#TDMaker_Core_GoldReason_Custom
+  name: Custom
+  nameWithType: GoldReason.Custom
+  fullName: TDMaker.Core.GoldReason.Custom
+- uid: TDMaker.Core.Simulation.AddGold*
+  commentId: Overload:TDMaker.Core.Simulation.AddGold
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_AddGold_System_Int32_System_Int32_
+  name: AddGold
+  nameWithType: Simulation.AddGold
+  fullName: TDMaker.Core.Simulation.AddGold
+- uid: TDMaker.Core.SimEventKind.Healed
+  commentId: F:TDMaker.Core.SimEventKind.Healed
+  isExternal: true
+  href: TDMaker.Core.SimEventKind.html#TDMaker_Core_SimEventKind_Healed
+  name: Healed
+  nameWithType: SimEventKind.Healed
+  fullName: TDMaker.Core.SimEventKind.Healed
+- uid: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+  commentId: M:TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+  isExternal: true
+  href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_BeforeDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathContext__
+  name: BeforeDeath(Simulation, ref DeathContext)
+  nameWithType: IDeathHook.BeforeDeath(Simulation, ref DeathContext)
+  fullName: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation, ref TDMaker.Core.DeathContext)
+  nameWithType.vb: IDeathHook.BeforeDeath(Simulation, DeathContext)
+  fullName.vb: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation, TDMaker.Core.DeathContext)
+  name.vb: BeforeDeath(Simulation, DeathContext)
+  spec.csharp:
+  - uid: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+    name: BeforeDeath
+    isExternal: true
+    href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_BeforeDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathContext__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - name: ref
+  - name: ' '
+  - uid: TDMaker.Core.DeathContext
+    name: DeathContext
+    isExternal: true
+    href: TDMaker.Core.DeathContext.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+    name: BeforeDeath
+    isExternal: true
+    href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_BeforeDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathContext__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.DeathContext
+    name: DeathContext
+    isExternal: true
+    href: TDMaker.Core.DeathContext.html
+  - name: )
+- uid: TDMaker.Core.Simulation.RestoreHealth*
+  commentId: Overload:TDMaker.Core.Simulation.RestoreHealth
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RestoreHealth_System_Int32_System_Single_System_Int32_
+  name: RestoreHealth
+  nameWithType: Simulation.RestoreHealth
+  fullName: TDMaker.Core.Simulation.RestoreHealth
 - uid: TDMaker.Core.Simulation.RangeDistanceSquared*
   commentId: Overload:TDMaker.Core.Simulation.RangeDistanceSquared
   isExternal: true
@@ -2851,6 +3650,83 @@ references:
   name: FindDefaultTarget
   nameWithType: Simulation.FindDefaultTarget
   fullName: TDMaker.Core.Simulation.FindDefaultTarget
+- uid: TDMaker.Core.Simulation.ModuleFingerprint
+  commentId: P:TDMaker.Core.Simulation.ModuleFingerprint
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_ModuleFingerprint
+  name: ModuleFingerprint
+  nameWithType: Simulation.ModuleFingerprint
+  fullName: TDMaker.Core.Simulation.ModuleFingerprint
+- uid: TDMaker.Core.Simulation.InstallModule*
+  commentId: Overload:TDMaker.Core.Simulation.InstallModule
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_InstallModule_System_String_System_Int32_System_Action_TDMaker_Core_Simulation__
+  name: InstallModule
+  nameWithType: Simulation.InstallModule
+  fullName: TDMaker.Core.Simulation.InstallModule
+- uid: System.Action{TDMaker.Core.Simulation}
+  commentId: T:System.Action{TDMaker.Core.Simulation}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<Simulation>
+  nameWithType: Action<Simulation>
+  fullName: System.Action<TDMaker.Core.Simulation>
+  nameWithType.vb: Action(Of Simulation)
+  fullName.vb: System.Action(Of TDMaker.Core.Simulation)
+  name.vb: Action(Of Simulation)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T
+  - name: )
 - uid: TDMaker.Core.Simulation.TryResolveRallyPoint*
   commentId: Overload:TDMaker.Core.Simulation.TryResolveRallyPoint
   isExternal: true
@@ -2902,6 +3778,95 @@ references:
   name: ISimProfiler
   nameWithType: ISimProfiler
   fullName: TDMaker.Core.ISimProfiler
+- uid: TDMaker.Core.Simulation.CheckReplay*
+  commentId: Overload:TDMaker.Core.Simulation.CheckReplay
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_CheckReplay_TDMaker_Core_CommandLog_
+  name: CheckReplay
+  nameWithType: Simulation.CheckReplay
+  fullName: TDMaker.Core.Simulation.CheckReplay
+- uid: TDMaker.Core.ReplayCheck
+  commentId: T:TDMaker.Core.ReplayCheck
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ReplayCheck.html
+  name: ReplayCheck
+  nameWithType: ReplayCheck
+  fullName: TDMaker.Core.ReplayCheck
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: System.InvalidOperationException
+  commentId: T:System.InvalidOperationException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+  name: InvalidOperationException
+  nameWithType: InvalidOperationException
+  fullName: System.InvalidOperationException
+- uid: TDMaker.Core.Simulation.TryStartReplay*
+  commentId: Overload:TDMaker.Core.Simulation.TryStartReplay
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_TryStartReplay_TDMaker_Core_CommandLog_TDMaker_Core_ReplayCheck__
+  name: TryStartReplay
+  nameWithType: Simulation.TryStartReplay
+  fullName: TDMaker.Core.Simulation.TryStartReplay
+- uid: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
+  commentId: M:TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_TryStartReplay_TDMaker_Core_CommandLog_TDMaker_Core_ReplayCheck__
+  name: TryStartReplay(CommandLog, out ReplayCheck)
+  nameWithType: Simulation.TryStartReplay(CommandLog, out ReplayCheck)
+  fullName: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog, out TDMaker.Core.ReplayCheck)
+  nameWithType.vb: Simulation.TryStartReplay(CommandLog, ReplayCheck)
+  fullName.vb: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog, TDMaker.Core.ReplayCheck)
+  name.vb: TryStartReplay(CommandLog, ReplayCheck)
+  spec.csharp:
+  - uid: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
+    name: TryStartReplay
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_TryStartReplay_TDMaker_Core_CommandLog_TDMaker_Core_ReplayCheck__
+  - name: (
+  - uid: TDMaker.Core.CommandLog
+    name: CommandLog
+    isExternal: true
+    href: TDMaker.Core.CommandLog.html
+  - name: ','
+  - name: ' '
+  - name: out
+  - name: ' '
+  - uid: TDMaker.Core.ReplayCheck
+    name: ReplayCheck
+    isExternal: true
+    href: TDMaker.Core.ReplayCheck.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)
+    name: TryStartReplay
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_TryStartReplay_TDMaker_Core_CommandLog_TDMaker_Core_ReplayCheck__
+  - name: (
+  - uid: TDMaker.Core.CommandLog
+    name: CommandLog
+    isExternal: true
+    href: TDMaker.Core.CommandLog.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.ReplayCheck
+    name: ReplayCheck
+    isExternal: true
+    href: TDMaker.Core.ReplayCheck.html
+  - name: )
+- uid: TDMaker.Core.Simulation.StartReplay*
+  commentId: Overload:TDMaker.Core.Simulation.StartReplay
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_StartReplay_TDMaker_Core_CommandLog_
+  name: StartReplay
+  nameWithType: Simulation.StartReplay
+  fullName: TDMaker.Core.Simulation.StartReplay
 - uid: TDMaker.Core.Simulation.RaiseRemains*
   commentId: Overload:TDMaker.Core.Simulation.RaiseRemains
   isExternal: true
@@ -3234,6 +4199,76 @@ references:
   name: Seed
   nameWithType: Simulation.Seed
   fullName: TDMaker.Core.Simulation.Seed
+- uid: TDMaker.Core.Simulation.UpgradeFingerprint
+  commentId: P:TDMaker.Core.Simulation.UpgradeFingerprint
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_UpgradeFingerprint
+  name: UpgradeFingerprint
+  nameWithType: Simulation.UpgradeFingerprint
+  fullName: TDMaker.Core.Simulation.UpgradeFingerprint
+- uid: TDMaker.Core.Simulation.ContentFingerprint*
+  commentId: Overload:TDMaker.Core.Simulation.ContentFingerprint
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_ContentFingerprint
+  name: ContentFingerprint
+  nameWithType: Simulation.ContentFingerprint
+  fullName: TDMaker.Core.Simulation.ContentFingerprint
+- uid: TDMaker.Core.Simulation.CoreRulesVersion
+  commentId: F:TDMaker.Core.Simulation.CoreRulesVersion
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_CoreRulesVersion
+  name: CoreRulesVersion
+  nameWithType: Simulation.CoreRulesVersion
+  fullName: TDMaker.Core.Simulation.CoreRulesVersion
+- uid: TDMaker.Core.Simulation.RulesFingerprint*
+  commentId: Overload:TDMaker.Core.Simulation.RulesFingerprint
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RulesFingerprint
+  name: RulesFingerprint
+  nameWithType: Simulation.RulesFingerprint
+  fullName: TDMaker.Core.Simulation.RulesFingerprint
+- uid: TDMaker.Core.Simulation.Faults*
+  commentId: Overload:TDMaker.Core.Simulation.Faults
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_Faults
+  name: Faults
+  nameWithType: Simulation.Faults
+  fullName: TDMaker.Core.Simulation.Faults
+- uid: System.Collections.Generic.IReadOnlyList{TDMaker.Core.ExtensionFault}
+  commentId: T:System.Collections.Generic.IReadOnlyList{TDMaker.Core.ExtensionFault}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ExtensionFault>
+  nameWithType: IReadOnlyList<ExtensionFault>
+  fullName: System.Collections.Generic.IReadOnlyList<TDMaker.Core.ExtensionFault>
+  nameWithType.vb: IReadOnlyList(Of ExtensionFault)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of TDMaker.Core.ExtensionFault)
+  name.vb: IReadOnlyList(Of ExtensionFault)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Core.ExtensionFault
+    name: ExtensionFault
+    isExternal: true
+    href: TDMaker.Core.ExtensionFault.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Core.ExtensionFault
+    name: ExtensionFault
+    isExternal: true
+    href: TDMaker.Core.ExtensionFault.html
+  - name: )
 - uid: TDMaker.Core.Simulation.Effects*
   commentId: Overload:TDMaker.Core.Simulation.Effects
   isExternal: true
@@ -3360,6 +4395,55 @@ references:
   name: ActiveChainCount
   nameWithType: Simulation.ActiveChainCount
   fullName: TDMaker.Core.Simulation.ActiveChainCount
+- uid: TDMaker.Core.Simulation.Modules*
+  commentId: Overload:TDMaker.Core.Simulation.Modules
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_Modules
+  name: Modules
+  nameWithType: Simulation.Modules
+  fullName: TDMaker.Core.Simulation.Modules
+- uid: System.Collections.Generic.IReadOnlyList{TDMaker.Core.InstalledModule}
+  commentId: T:System.Collections.Generic.IReadOnlyList{TDMaker.Core.InstalledModule}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<InstalledModule>
+  nameWithType: IReadOnlyList<InstalledModule>
+  fullName: System.Collections.Generic.IReadOnlyList<TDMaker.Core.InstalledModule>
+  nameWithType.vb: IReadOnlyList(Of InstalledModule)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of TDMaker.Core.InstalledModule)
+  name.vb: IReadOnlyList(Of InstalledModule)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Core.InstalledModule
+    name: InstalledModule
+    isExternal: true
+    href: TDMaker.Core.InstalledModule.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Core.InstalledModule
+    name: InstalledModule
+    isExternal: true
+    href: TDMaker.Core.InstalledModule.html
+  - name: )
+- uid: TDMaker.Core.Simulation.ModuleFingerprint*
+  commentId: Overload:TDMaker.Core.Simulation.ModuleFingerprint
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_ModuleFingerprint
+  name: ModuleFingerprint
+  nameWithType: Simulation.ModuleFingerprint
+  fullName: TDMaker.Core.Simulation.ModuleFingerprint
 - uid: TDMaker.Core.Simulation.SystemPipeline*
   commentId: Overload:TDMaker.Core.Simulation.SystemPipeline
   isExternal: true
@@ -3472,3 +4556,91 @@ references:
   name: PendingRecoveryCount
   nameWithType: Simulation.PendingRecoveryCount
   fullName: TDMaker.Core.Simulation.PendingRecoveryCount
+- uid: TDMaker.Core.SimEventKind.ExtensionFaulted
+  commentId: F:TDMaker.Core.SimEventKind.ExtensionFaulted
+  isExternal: true
+  href: TDMaker.Core.SimEventKind.html#TDMaker_Core_SimEventKind_ExtensionFaulted
+  name: ExtensionFaulted
+  nameWithType: SimEventKind.ExtensionFaulted
+  fullName: TDMaker.Core.SimEventKind.ExtensionFaulted
+- uid: System.Action{TDMaker.Core.Simulation,TDMaker.Core.ExtensionFault}
+  commentId: T:System.Action{TDMaker.Core.Simulation,TDMaker.Core.ExtensionFault}
+  parent: System
+  definition: System.Action`2
+  href: https://learn.microsoft.com/dotnet/api/system.action-2
+  name: Action<Simulation, ExtensionFault>
+  nameWithType: Action<Simulation, ExtensionFault>
+  fullName: System.Action<TDMaker.Core.Simulation, TDMaker.Core.ExtensionFault>
+  nameWithType.vb: Action(Of Simulation, ExtensionFault)
+  fullName.vb: System.Action(Of TDMaker.Core.Simulation, TDMaker.Core.ExtensionFault)
+  name.vb: Action(Of Simulation, ExtensionFault)
+  spec.csharp:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.ExtensionFault
+    name: ExtensionFault
+    isExternal: true
+    href: TDMaker.Core.ExtensionFault.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.ExtensionFault
+    name: ExtensionFault
+    isExternal: true
+    href: TDMaker.Core.ExtensionFault.html
+  - name: )
+- uid: System.Action`2
+  commentId: T:System.Action`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-2
+  name: Action<T1, T2>
+  nameWithType: Action<T1, T2>
+  fullName: System.Action<T1, T2>
+  nameWithType.vb: Action(Of T1, T2)
+  fullName.vb: System.Action(Of T1, T2)
+  name.vb: Action(Of T1, T2)
+  spec.csharp:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T1
+  - name: ','
+  - name: ' '
+  - name: T2
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T1
+  - name: ','
+  - name: ' '
+  - name: T2
+  - name: )

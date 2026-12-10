@@ -9,6 +9,7 @@ items:
   - TDMaker.Unity.Authoring.ImpactPayloadData.ToDef
   - TDMaker.Unity.Authoring.ImpactPayloadData.area
   - TDMaker.Unity.Authoring.ImpactPayloadData.chance
+  - TDMaker.Unity.Authoring.ImpactPayloadData.customAction
   - TDMaker.Unity.Authoring.ImpactPayloadData.destination
   - TDMaker.Unity.Authoring.ImpactPayloadData.displacement
   - TDMaker.Unity.Authoring.ImpactPayloadData.enabled
@@ -290,6 +291,40 @@ items:
     return:
       type: TDMaker.Unity.Authoring.PathDestinationData
     content.vb: Public destination As PathDestinationData
+- uid: TDMaker.Unity.Authoring.ImpactPayloadData.customAction
+  commentId: F:TDMaker.Unity.Authoring.ImpactPayloadData.customAction
+  id: customAction
+  parent: TDMaker.Unity.Authoring.ImpactPayloadData
+  langs:
+  - csharp
+  - vb
+  name: customAction
+  nameWithType: ImpactPayloadData.customAction
+  fullName: TDMaker.Unity.Authoring.ImpactPayloadData.customAction
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Optional custom action executed after the built-in operations on every eligible hit.
+  example: []
+  syntax:
+    content: '[Tooltip("Optional custom action after the built-in operations on every eligible hit (create an ImpactActionAsset).
+      Needs Enabled above.")]
+
+      public ImpactActionAsset customAction'
+    return:
+      type: TDMaker.Unity.Authoring.ImpactActionAsset
+    content.vb: '<Tooltip("Optional custom action after the built-in operations on every eligible hit (create an ImpactActionAsset).
+      Needs Enabled above.")>
+
+      Public customAction As ImpactActionAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Optional custom action after the built-in operations on every eligible hit (create an ImpactActionAsset). Needs
+        Enabled above.
 - uid: TDMaker.Unity.Authoring.ImpactPayloadData.ToDef
   commentId: M:TDMaker.Unity.Authoring.ImpactPayloadData.ToDef
   id: ToDef
@@ -690,6 +725,14 @@ references:
   name: PathDestinationData
   nameWithType: PathDestinationData
   fullName: TDMaker.Unity.Authoring.PathDestinationData
+- uid: TDMaker.Unity.Authoring.ImpactActionAsset
+  commentId: T:TDMaker.Unity.Authoring.ImpactActionAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.ImpactActionAsset.html
+  name: ImpactActionAsset
+  nameWithType: ImpactActionAsset
+  fullName: TDMaker.Unity.Authoring.ImpactActionAsset
 - uid: TDMaker.Unity.Authoring.ImpactPayloadData.ToDef*
   commentId: Overload:TDMaker.Unity.Authoring.ImpactPayloadData.ToDef
   isExternal: true

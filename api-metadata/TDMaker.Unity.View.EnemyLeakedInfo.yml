@@ -1,0 +1,448 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Unity.View.EnemyLeakedInfo
+  commentId: T:TDMaker.Unity.View.EnemyLeakedInfo
+  id: EnemyLeakedInfo
+  parent: TDMaker.Unity.View
+  children:
+  - TDMaker.Unity.View.EnemyLeakedInfo.#ctor(System.Int32,System.String,System.Int32)
+  - TDMaker.Unity.View.EnemyLeakedInfo.EntityId
+  - TDMaker.Unity.View.EnemyLeakedInfo.LivesLost
+  - TDMaker.Unity.View.EnemyLeakedInfo.TemplateId
+  langs:
+  - csharp
+  - vb
+  name: EnemyLeakedInfo
+  nameWithType: EnemyLeakedInfo
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo
+  type: Struct
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Payload of <xref href="TDMaker.Unity.View.TDGameEvents.EnemyLeaked" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public readonly struct EnemyLeakedInfo
+    content.vb: Public Structure EnemyLeakedInfo
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.GetType
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.#ctor(System.Int32,System.String,System.Int32)
+  commentId: M:TDMaker.Unity.View.EnemyLeakedInfo.#ctor(System.Int32,System.String,System.Int32)
+  id: '#ctor(System.Int32,System.String,System.Int32)'
+  parent: TDMaker.Unity.View.EnemyLeakedInfo
+  langs:
+  - csharp
+  - vb
+  name: EnemyLeakedInfo(int, string, int)
+  nameWithType: EnemyLeakedInfo.EnemyLeakedInfo(int, string, int)
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.EnemyLeakedInfo(int, string, int)
+  type: Constructor
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Creates the payload.
+  example: []
+  syntax:
+    content: public EnemyLeakedInfo(int entityId, string templateId, int livesLost)
+    parameters:
+    - id: entityId
+      type: System.Int32
+    - id: templateId
+      type: System.String
+    - id: livesLost
+      type: System.Int32
+    content.vb: Public Sub New(entityId As Integer, templateId As String, livesLost As Integer)
+  overload: TDMaker.Unity.View.EnemyLeakedInfo.#ctor*
+  nameWithType.vb: EnemyLeakedInfo.New(Integer, String, Integer)
+  fullName.vb: TDMaker.Unity.View.EnemyLeakedInfo.New(Integer, String, Integer)
+  name.vb: New(Integer, String, Integer)
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.EntityId
+  commentId: P:TDMaker.Unity.View.EnemyLeakedInfo.EntityId
+  id: EntityId
+  parent: TDMaker.Unity.View.EnemyLeakedInfo
+  langs:
+  - csharp
+  - vb
+  name: EntityId
+  nameWithType: EnemyLeakedInfo.EntityId
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.EntityId
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Identifier of the enemy that reached its exit.
+  example: []
+  syntax:
+    content: public int EntityId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property EntityId As Integer
+  overload: TDMaker.Unity.View.EnemyLeakedInfo.EntityId*
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.TemplateId
+  commentId: P:TDMaker.Unity.View.EnemyLeakedInfo.TemplateId
+  id: TemplateId
+  parent: TDMaker.Unity.View.EnemyLeakedInfo
+  langs:
+  - csharp
+  - vb
+  name: TemplateId
+  nameWithType: EnemyLeakedInfo.TemplateId
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.TemplateId
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Template the enemy was spawned from, or null when it could not be resolved (see <xref href="TDMaker.Unity.View.TDGameEvents"
+    data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public string TemplateId { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property TemplateId As String
+  overload: TDMaker.Unity.View.EnemyLeakedInfo.TemplateId*
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.LivesLost
+  commentId: P:TDMaker.Unity.View.EnemyLeakedInfo.LivesLost
+  id: LivesLost
+  parent: TDMaker.Unity.View.EnemyLeakedInfo
+  langs:
+  - csharp
+  - vb
+  name: LivesLost
+  nameWithType: EnemyLeakedInfo.LivesLost
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.LivesLost
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Lives actually lost, after life hooks and the zero clamp (a leak that costs no life raises no event).
+  example: []
+  syntax:
+    content: public int LivesLost { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property LivesLost As Integer
+  overload: TDMaker.Unity.View.EnemyLeakedInfo.LivesLost*
+references:
+- uid: TDMaker.Unity.View.TDGameEvents.EnemyLeaked
+  commentId: E:TDMaker.Unity.View.TDGameEvents.EnemyLeaked
+  isExternal: true
+  href: TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_EnemyLeaked
+  name: EnemyLeaked
+  nameWithType: TDGameEvents.EnemyLeaked
+  fullName: TDMaker.Unity.View.TDGameEvents.EnemyLeaked
+- uid: TDMaker.Unity.View
+  commentId: N:TDMaker.Unity.View
+  isExternal: true
+  name: TDMaker.Unity.View
+  nameWithType: TDMaker.Unity.View
+  fullName: TDMaker.Unity.View
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.View
+    name: View
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.View
+    name: View
+    isExternal: true
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.#ctor*
+  commentId: Overload:TDMaker.Unity.View.EnemyLeakedInfo.#ctor
+  isExternal: true
+  href: TDMaker.Unity.View.EnemyLeakedInfo.html#TDMaker_Unity_View_EnemyLeakedInfo__ctor_System_Int32_System_String_System_Int32_
+  name: EnemyLeakedInfo
+  nameWithType: EnemyLeakedInfo.EnemyLeakedInfo
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.EnemyLeakedInfo
+  nameWithType.vb: EnemyLeakedInfo.New
+  fullName.vb: TDMaker.Unity.View.EnemyLeakedInfo.New
+  name.vb: New
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.EntityId*
+  commentId: Overload:TDMaker.Unity.View.EnemyLeakedInfo.EntityId
+  isExternal: true
+  href: TDMaker.Unity.View.EnemyLeakedInfo.html#TDMaker_Unity_View_EnemyLeakedInfo_EntityId
+  name: EntityId
+  nameWithType: EnemyLeakedInfo.EntityId
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.EntityId
+- uid: TDMaker.Unity.View.TDGameEvents
+  commentId: T:TDMaker.Unity.View.TDGameEvents
+  isExternal: true
+  href: TDMaker.Unity.View.TDGameEvents.html
+  name: TDGameEvents
+  nameWithType: TDGameEvents
+  fullName: TDMaker.Unity.View.TDGameEvents
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.TemplateId*
+  commentId: Overload:TDMaker.Unity.View.EnemyLeakedInfo.TemplateId
+  isExternal: true
+  href: TDMaker.Unity.View.EnemyLeakedInfo.html#TDMaker_Unity_View_EnemyLeakedInfo_TemplateId
+  name: TemplateId
+  nameWithType: EnemyLeakedInfo.TemplateId
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.TemplateId
+- uid: TDMaker.Unity.View.EnemyLeakedInfo.LivesLost*
+  commentId: Overload:TDMaker.Unity.View.EnemyLeakedInfo.LivesLost
+  isExternal: true
+  href: TDMaker.Unity.View.EnemyLeakedInfo.html#TDMaker_Unity_View_EnemyLeakedInfo_LivesLost
+  name: LivesLost
+  nameWithType: EnemyLeakedInfo.LivesLost
+  fullName: TDMaker.Unity.View.EnemyLeakedInfo.LivesLost

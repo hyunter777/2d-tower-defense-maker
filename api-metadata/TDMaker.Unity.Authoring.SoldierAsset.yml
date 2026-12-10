@@ -31,12 +31,8 @@ items:
   summary: A friendly unit produced by a barracks tower to block enemies.
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Soldier", fileName = "Soldier", order = 12)]
-
-      public sealed class SoldierAsset : EntityAssetBase, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Soldier", fileName:="Soldier", order:=12)>
-
-      Public NotInheritable Class SoldierAsset Inherits EntityAssetBase Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class SoldierAsset : EntityAssetBase, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class SoldierAsset Inherits EntityAssetBase Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -50,6 +46,7 @@ items:
   - TDMaker.Unity.Authoring.EntityAssetBase.displayName
   - TDMaker.Unity.Authoring.EntityAssetBase.view
   - TDMaker.Unity.Authoring.EntityAssetBase.extensions
+  - TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
   - TDMaker.Unity.Authoring.EntityAssetBase.BakeTemplate
   - TDMaker.Unity.Authoring.EntityAssetBase.CollectReferences(System.Collections.Generic.List{TDMaker.Unity.Authoring.EntityAssetBase})
   - TDMaker.Unity.Authoring.EntityAssetBase.TemplateId
@@ -133,20 +130,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Soldier
-    - name: fileName
-      type: System.String
-      value: Soldier
-    - name: order
-      type: System.Int32
-      value: 12
 - uid: TDMaker.Unity.Authoring.SoldierAsset.health
   commentId: F:TDMaker.Unity.Authoring.SoldierAsset.health
   id: health
@@ -607,6 +590,14 @@ references:
   name: extensions
   nameWithType: EntityAssetBase.extensions
   fullName: TDMaker.Unity.Authoring.EntityAssetBase.extensions
+- uid: TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
+  commentId: F:TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
+  parent: TDMaker.Unity.Authoring.EntityAssetBase
+  isExternal: true
+  href: TDMaker.Unity.Authoring.EntityAssetBase.html#TDMaker_Unity_Authoring_EntityAssetBase_targetSelector
+  name: targetSelector
+  nameWithType: EntityAssetBase.targetSelector
+  fullName: TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
 - uid: TDMaker.Unity.Authoring.EntityAssetBase.BakeTemplate
   commentId: M:TDMaker.Unity.Authoring.EntityAssetBase.BakeTemplate
   parent: TDMaker.Unity.Authoring.EntityAssetBase

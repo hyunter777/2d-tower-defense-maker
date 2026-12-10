@@ -1,0 +1,512 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.TowerActionContext
+  commentId: T:TDMaker.Core.TowerActionContext
+  id: TowerActionContext
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.TowerActionContext.Action
+  - TDMaker.Core.TowerActionContext.Cancelled
+  - TDMaker.Core.TowerActionContext.Gold
+  - TDMaker.Core.TowerActionContext.Slot
+  - TDMaker.Core.TowerActionContext.TemplateId
+  - TDMaker.Core.TowerActionContext.TowerId
+  langs:
+  - csharp
+  - vb
+  name: TowerActionContext
+  nameWithType: TowerActionContext
+  fullName: TDMaker.Core.TowerActionContext
+  type: Struct
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: A tower operation proposed by the simulation, handed to <xref href="TDMaker.Core.ITowerHook" data-throw-if-not-resolved="false"></xref>
+    before it is applied.
+  example: []
+  syntax:
+    content: public struct TowerActionContext
+    content.vb: Public Structure TowerActionContext
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.GetType
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: TDMaker.Core.TowerActionContext.Action
+  commentId: P:TDMaker.Core.TowerActionContext.Action
+  id: Action
+  parent: TDMaker.Core.TowerActionContext
+  langs:
+  - csharp
+  - vb
+  name: Action
+  nameWithType: TowerActionContext.Action
+  fullName: TDMaker.Core.TowerActionContext.Action
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Operation kind.
+  example: []
+  syntax:
+    content: public readonly TowerAction Action { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.TowerAction
+    content.vb: Public ReadOnly Property Action As TowerAction
+  overload: TDMaker.Core.TowerActionContext.Action*
+- uid: TDMaker.Core.TowerActionContext.Slot
+  commentId: P:TDMaker.Core.TowerActionContext.Slot
+  id: Slot
+  parent: TDMaker.Core.TowerActionContext
+  langs:
+  - csharp
+  - vb
+  name: Slot
+  nameWithType: TowerActionContext.Slot
+  fullName: TDMaker.Core.TowerActionContext.Slot
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Build slot index of the seat.
+  example: []
+  syntax:
+    content: public readonly int Slot { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Slot As Integer
+  overload: TDMaker.Core.TowerActionContext.Slot*
+- uid: TDMaker.Core.TowerActionContext.TowerId
+  commentId: P:TDMaker.Core.TowerActionContext.TowerId
+  id: TowerId
+  parent: TDMaker.Core.TowerActionContext
+  langs:
+  - csharp
+  - vb
+  name: TowerId
+  nameWithType: TowerActionContext.TowerId
+  fullName: TDMaker.Core.TowerActionContext.TowerId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Existing tower entity, or zero for a build.
+  example: []
+  syntax:
+    content: public readonly int TowerId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property TowerId As Integer
+  overload: TDMaker.Core.TowerActionContext.TowerId*
+- uid: TDMaker.Core.TowerActionContext.TemplateId
+  commentId: P:TDMaker.Core.TowerActionContext.TemplateId
+  id: TemplateId
+  parent: TDMaker.Core.TowerActionContext
+  langs:
+  - csharp
+  - vb
+  name: TemplateId
+  nameWithType: TowerActionContext.TemplateId
+  fullName: TDMaker.Core.TowerActionContext.TemplateId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Template being built, upgraded to or sold.
+  example: []
+  syntax:
+    content: public readonly string TemplateId { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property TemplateId As String
+  overload: TDMaker.Core.TowerActionContext.TemplateId*
+- uid: TDMaker.Core.TowerActionContext.Gold
+  commentId: P:TDMaker.Core.TowerActionContext.Gold
+  id: Gold
+  parent: TDMaker.Core.TowerActionContext
+  langs:
+  - csharp
+  - vb
+  name: Gold
+  nameWithType: TowerActionContext.Gold
+  fullName: TDMaker.Core.TowerActionContext.Gold
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Gold cost (build, upgrade) or refund (sell), always a nonnegative nominal amount; hooks may change it.
+  example: []
+  syntax:
+    content: public int Gold { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Gold As Integer
+  overload: TDMaker.Core.TowerActionContext.Gold*
+- uid: TDMaker.Core.TowerActionContext.Cancelled
+  commentId: P:TDMaker.Core.TowerActionContext.Cancelled
+  id: Cancelled
+  parent: TDMaker.Core.TowerActionContext
+  langs:
+  - csharp
+  - vb
+  name: Cancelled
+  nameWithType: TowerActionContext.Cancelled
+  fullName: TDMaker.Core.TowerActionContext.Cancelled
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Cancels the operation; the command is rejected with <xref href="TDMaker.Core.CommandFailure.Blocked" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public bool Cancelled { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Cancelled As Boolean
+  overload: TDMaker.Core.TowerActionContext.Cancelled*
+references:
+- uid: TDMaker.Core.ITowerHook
+  commentId: T:TDMaker.Core.ITowerHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ITowerHook.html
+  name: ITowerHook
+  nameWithType: ITowerHook
+  fullName: TDMaker.Core.ITowerHook
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Core.TowerActionContext.Action*
+  commentId: Overload:TDMaker.Core.TowerActionContext.Action
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html#TDMaker_Core_TowerActionContext_Action
+  name: Action
+  nameWithType: TowerActionContext.Action
+  fullName: TDMaker.Core.TowerActionContext.Action
+- uid: TDMaker.Core.TowerAction
+  commentId: T:TDMaker.Core.TowerAction
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.TowerAction.html
+  name: TowerAction
+  nameWithType: TowerAction
+  fullName: TDMaker.Core.TowerAction
+- uid: TDMaker.Core.TowerActionContext.Slot*
+  commentId: Overload:TDMaker.Core.TowerActionContext.Slot
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html#TDMaker_Core_TowerActionContext_Slot
+  name: Slot
+  nameWithType: TowerActionContext.Slot
+  fullName: TDMaker.Core.TowerActionContext.Slot
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Core.TowerActionContext.TowerId*
+  commentId: Overload:TDMaker.Core.TowerActionContext.TowerId
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html#TDMaker_Core_TowerActionContext_TowerId
+  name: TowerId
+  nameWithType: TowerActionContext.TowerId
+  fullName: TDMaker.Core.TowerActionContext.TowerId
+- uid: TDMaker.Core.TowerActionContext.TemplateId*
+  commentId: Overload:TDMaker.Core.TowerActionContext.TemplateId
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html#TDMaker_Core_TowerActionContext_TemplateId
+  name: TemplateId
+  nameWithType: TowerActionContext.TemplateId
+  fullName: TDMaker.Core.TowerActionContext.TemplateId
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: TDMaker.Core.TowerActionContext.Gold*
+  commentId: Overload:TDMaker.Core.TowerActionContext.Gold
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html#TDMaker_Core_TowerActionContext_Gold
+  name: Gold
+  nameWithType: TowerActionContext.Gold
+  fullName: TDMaker.Core.TowerActionContext.Gold
+- uid: TDMaker.Core.CommandFailure.Blocked
+  commentId: F:TDMaker.Core.CommandFailure.Blocked
+  isExternal: true
+  href: TDMaker.Core.CommandFailure.html#TDMaker_Core_CommandFailure_Blocked
+  name: Blocked
+  nameWithType: CommandFailure.Blocked
+  fullName: TDMaker.Core.CommandFailure.Blocked
+- uid: TDMaker.Core.TowerActionContext.Cancelled*
+  commentId: Overload:TDMaker.Core.TowerActionContext.Cancelled
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html#TDMaker_Core_TowerActionContext_Cancelled
+  name: Cancelled
+  nameWithType: TowerActionContext.Cancelled
+  fullName: TDMaker.Core.TowerActionContext.Cancelled
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

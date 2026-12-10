@@ -45,12 +45,8 @@ items:
   summary: A path-following hostile unit.
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Enemy", fileName = "Enemy", order = 10)]
-
-      public sealed class EnemyAsset : EntityAssetBase, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Enemy", fileName:="Enemy", order:=10)>
-
-      Public NotInheritable Class EnemyAsset Inherits EntityAssetBase Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class EnemyAsset : EntityAssetBase, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class EnemyAsset Inherits EntityAssetBase Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -64,6 +60,7 @@ items:
   - TDMaker.Unity.Authoring.EntityAssetBase.displayName
   - TDMaker.Unity.Authoring.EntityAssetBase.view
   - TDMaker.Unity.Authoring.EntityAssetBase.extensions
+  - TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
   - TDMaker.Unity.Authoring.EntityAssetBase.BakeTemplate
   - TDMaker.Unity.Authoring.EntityAssetBase.TemplateId
   - TDMaker.Unity.Authoring.EntityAssetBase.DisplayName
@@ -146,20 +143,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Enemy
-    - name: fileName
-      type: System.String
-      value: Enemy
-    - name: order
-      type: System.Int32
-      value: 10
 - uid: TDMaker.Unity.Authoring.EnemyAsset.health
   commentId: F:TDMaker.Unity.Authoring.EnemyAsset.health
   id: health
@@ -1010,6 +993,14 @@ references:
   name: extensions
   nameWithType: EntityAssetBase.extensions
   fullName: TDMaker.Unity.Authoring.EntityAssetBase.extensions
+- uid: TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
+  commentId: F:TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
+  parent: TDMaker.Unity.Authoring.EntityAssetBase
+  isExternal: true
+  href: TDMaker.Unity.Authoring.EntityAssetBase.html#TDMaker_Unity_Authoring_EntityAssetBase_targetSelector
+  name: targetSelector
+  nameWithType: EntityAssetBase.targetSelector
+  fullName: TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
 - uid: TDMaker.Unity.Authoring.EntityAssetBase.BakeTemplate
   commentId: M:TDMaker.Unity.Authoring.EntityAssetBase.BakeTemplate
   parent: TDMaker.Unity.Authoring.EntityAssetBase

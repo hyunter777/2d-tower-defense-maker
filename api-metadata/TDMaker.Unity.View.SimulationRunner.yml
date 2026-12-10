@@ -30,6 +30,7 @@ items:
   - TDMaker.Unity.View.SimulationRunner.RemoveTemplateDecorator(TDMaker.Unity.View.TemplateDecorator)
   - TDMaker.Unity.View.SimulationRunner.ReplayFile
   - TDMaker.Unity.View.SimulationRunner.ReplayOnStart
+  - TDMaker.Unity.View.SimulationRunner.ReplayRejected
   - TDMaker.Unity.View.SimulationRunner.ReplayUpgrades
   - TDMaker.Unity.View.SimulationRunner.Restart
   - TDMaker.Unity.View.SimulationRunner.ResumeScale
@@ -1337,6 +1338,36 @@ items:
     return:
       type: TDMaker.Unity.View.SimEventHandler
     content.vb: Public Event EventRaised As SimEventHandler
+- uid: TDMaker.Unity.View.SimulationRunner.ReplayRejected
+  commentId: E:TDMaker.Unity.View.SimulationRunner.ReplayRejected
+  id: ReplayRejected
+  parent: TDMaker.Unity.View.SimulationRunner
+  langs:
+  - csharp
+  - vb
+  name: ReplayRejected
+  nameWithType: SimulationRunner.ReplayRejected
+  fullName: TDMaker.Unity.View.SimulationRunner.ReplayRejected
+  type: Event
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'Raised when a replay was refused because the recorded log does not match this build''s world (content, rules,
+    modules,
+
+    permanent upgrades, seed, or an unfinished recording). The simulation is not started, so the level stays unplayed until
+    the
+
+    scene decides what to do (start live, show a message, restart). Not raised when the replay file itself cannot be read:
+    that
+
+    file is kept as <code>&lt;file&gt;.bad</code> and the run starts without a replay.'
+  example: []
+  syntax:
+    content: public event Action<ReplayCheck> ReplayRejected
+    return:
+      type: System.Action{TDMaker.Core.ReplayCheck}
+    content.vb: Public Event ReplayRejected As Action(Of ReplayCheck)
 references:
 - uid: TDMaker.Unity.View.SimulationRunner.Simulation
   commentId: P:TDMaker.Unity.View.SimulationRunner.Simulation
@@ -9518,3 +9549,36 @@ references:
   name: SimEventHandler
   nameWithType: SimEventHandler
   fullName: TDMaker.Unity.View.SimEventHandler
+- uid: System.Action{TDMaker.Core.ReplayCheck}
+  commentId: T:System.Action{TDMaker.Core.ReplayCheck}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<ReplayCheck>
+  nameWithType: Action<ReplayCheck>
+  fullName: System.Action<TDMaker.Core.ReplayCheck>
+  nameWithType.vb: Action(Of ReplayCheck)
+  fullName.vb: System.Action(Of TDMaker.Core.ReplayCheck)
+  name.vb: Action(Of ReplayCheck)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: TDMaker.Core.ReplayCheck
+    name: ReplayCheck
+    isExternal: true
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Core.ReplayCheck
+    name: ReplayCheck
+    isExternal: true
+  - name: )

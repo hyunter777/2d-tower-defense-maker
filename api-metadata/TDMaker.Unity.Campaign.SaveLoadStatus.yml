@@ -100,7 +100,7 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: The content could not be read. It was kept as a backup and the slot starts empty.
+  summary: The content could not be read. It was kept as a backup (<code>.bad</code>) and the slot starts empty.
   example: []
   syntax:
     content: Corrupt = 3
@@ -120,7 +120,10 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: The content was written by a newer schema version. It was kept as a backup and the slot starts empty.
+  summary: 'The content was written by a newer schema version. It stays in place (a copy is kept as <code>.newer</code>) and
+    this code does
+
+    not open it, so a save of a later version is never lost.'
   example: []
   syntax:
     content: NewerVersion = 4

@@ -14,6 +14,7 @@ items:
   - TDMaker.Unity.Authoring.LevelAsset.extraTemplates
   - TDMaker.Unity.Authoring.LevelAsset.heroSpawn
   - TDMaker.Unity.Authoring.LevelAsset.heroes
+  - TDMaker.Unity.Authoring.LevelAsset.modules
   - TDMaker.Unity.Authoring.LevelAsset.music
   - TDMaker.Unity.Authoring.LevelAsset.overrideRangeYScale
   - TDMaker.Unity.Authoring.LevelAsset.paths
@@ -23,6 +24,7 @@ items:
   - TDMaker.Unity.Authoring.LevelAsset.starRating
   - TDMaker.Unity.Authoring.LevelAsset.startingGold
   - TDMaker.Unity.Authoring.LevelAsset.startingLives
+  - TDMaker.Unity.Authoring.LevelAsset.useProjectModules
   - TDMaker.Unity.Authoring.LevelAsset.waves
   langs:
   - csharp
@@ -41,12 +43,8 @@ items:
     data-throw-if-not-resolved="false"></xref>.'
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Level", fileName = "Level", order = 0)]
-
-      public sealed class LevelAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Level", fileName:="Level", order:=0)>
-
-      Public NotInheritable Class LevelAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class LevelAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class LevelAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -133,20 +131,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Level
-    - name: fileName
-      type: System.String
-      value: Level
-    - name: order
-      type: System.Int32
-      value: 0
 - uid: TDMaker.Unity.Authoring.LevelAsset.paths
   commentId: F:TDMaker.Unity.Authoring.LevelAsset.paths
   id: paths
@@ -314,6 +298,60 @@ items:
     return:
       type: System.Collections.Generic.List{TDMaker.Unity.Authoring.EntityAssetBase}
     content.vb: Public extraTemplates As List(Of EntityAssetBase)
+- uid: TDMaker.Unity.Authoring.LevelAsset.modules
+  commentId: F:TDMaker.Unity.Authoring.LevelAsset.modules
+  id: modules
+  parent: TDMaker.Unity.Authoring.LevelAsset
+  langs:
+  - csharp
+  - vb
+  name: modules
+  nameWithType: LevelAsset.modules
+  fullName: TDMaker.Unity.Authoring.LevelAsset.modules
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Scripting modules installed for this level (systems, hooks, selectors, command handlers). They run in the runner,
+
+    Dry Run and the workshop sandbox alike; see <xref href="TDMaker.Unity.Authoring.SimulationModuleAsset" data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: '[Header("Scripting")]
+
+      public List<SimulationModuleAsset> modules'
+    return:
+      type: System.Collections.Generic.List{TDMaker.Unity.Authoring.SimulationModuleAsset}
+    content.vb: '<Header("Scripting")>
+
+      Public modules As List(Of SimulationModuleAsset)'
+  attributes:
+  - type: UnityEngine.HeaderAttribute
+    ctor: UnityEngine.HeaderAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Scripting
+- uid: TDMaker.Unity.Authoring.LevelAsset.useProjectModules
+  commentId: F:TDMaker.Unity.Authoring.LevelAsset.useProjectModules
+  id: useProjectModules
+  parent: TDMaker.Unity.Authoring.LevelAsset
+  langs:
+  - csharp
+  - vb
+  name: useProjectModules
+  nameWithType: LevelAsset.useProjectModules
+  fullName: TDMaker.Unity.Authoring.LevelAsset.useProjectModules
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Also install the project-wide module set (<code>Resources/TDMakerModules</code>) before this level's own list.
+  example: []
+  syntax:
+    content: public bool useProjectModules
+    return:
+      type: System.Boolean
+    content.vb: Public useProjectModules As Boolean
 - uid: TDMaker.Unity.Authoring.LevelAsset.overrideRangeYScale
   commentId: F:TDMaker.Unity.Authoring.LevelAsset.overrideRangeYScale
   id: overrideRangeYScale
@@ -332,10 +370,20 @@ items:
     overrides the runner's default.
   example: []
   syntax:
-    content: public bool overrideRangeYScale
+    content: '[Header("Range Shape")]
+
+      public bool overrideRangeYScale'
     return:
       type: System.Boolean
-    content.vb: Public overrideRangeYScale As Boolean
+    content.vb: '<Header("Range Shape")>
+
+      Public overrideRangeYScale As Boolean'
+  attributes:
+  - type: UnityEngine.HeaderAttribute
+    ctor: UnityEngine.HeaderAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Range Shape
 - uid: TDMaker.Unity.Authoring.LevelAsset.rangeYScale
   commentId: F:TDMaker.Unity.Authoring.LevelAsset.rangeYScale
   id: rangeYScale
@@ -5932,13 +5980,49 @@ references:
     isExternal: true
     href: TDMaker.Unity.Authoring.EntityAssetBase.html
   - name: )
-- uid: TDMaker.Unity.Authoring.LevelAsset.rangeYScale
-  commentId: F:TDMaker.Unity.Authoring.LevelAsset.rangeYScale
+- uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+  commentId: T:TDMaker.Unity.Authoring.SimulationModuleAsset
+  parent: TDMaker.Unity.Authoring
   isExternal: true
-  href: TDMaker.Unity.Authoring.LevelAsset.html#TDMaker_Unity_Authoring_LevelAsset_rangeYScale
-  name: rangeYScale
-  nameWithType: LevelAsset.rangeYScale
-  fullName: TDMaker.Unity.Authoring.LevelAsset.rangeYScale
+  href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
+  name: SimulationModuleAsset
+  nameWithType: SimulationModuleAsset
+  fullName: TDMaker.Unity.Authoring.SimulationModuleAsset
+- uid: System.Collections.Generic.List{TDMaker.Unity.Authoring.SimulationModuleAsset}
+  commentId: T:System.Collections.Generic.List{TDMaker.Unity.Authoring.SimulationModuleAsset}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<SimulationModuleAsset>
+  nameWithType: List<SimulationModuleAsset>
+  fullName: System.Collections.Generic.List<TDMaker.Unity.Authoring.SimulationModuleAsset>
+  nameWithType.vb: List(Of SimulationModuleAsset)
+  fullName.vb: System.Collections.Generic.List(Of TDMaker.Unity.Authoring.SimulationModuleAsset)
+  name.vb: List(Of SimulationModuleAsset)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+    name: SimulationModuleAsset
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+    name: SimulationModuleAsset
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
+  - name: )
 - uid: System.Boolean
   commentId: T:System.Boolean
   parent: System
@@ -5950,6 +6034,13 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: TDMaker.Unity.Authoring.LevelAsset.rangeYScale
+  commentId: F:TDMaker.Unity.Authoring.LevelAsset.rangeYScale
+  isExternal: true
+  href: TDMaker.Unity.Authoring.LevelAsset.html#TDMaker_Unity_Authoring_LevelAsset_rangeYScale
+  name: rangeYScale
+  nameWithType: LevelAsset.rangeYScale
+  fullName: TDMaker.Unity.Authoring.LevelAsset.rangeYScale
 - uid: TDMaker.Unity.Authoring.RangeShape
   commentId: T:TDMaker.Unity.Authoring.RangeShape
   isExternal: true

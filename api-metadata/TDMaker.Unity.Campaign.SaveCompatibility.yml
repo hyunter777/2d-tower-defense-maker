@@ -1,0 +1,134 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Unity.Campaign.SaveCompatibility
+  commentId: T:TDMaker.Unity.Campaign.SaveCompatibility
+  id: SaveCompatibility
+  parent: TDMaker.Unity.Campaign
+  children:
+  - TDMaker.Unity.Campaign.SaveCompatibility.ContentChanged
+  - TDMaker.Unity.Campaign.SaveCompatibility.Incompatible
+  - TDMaker.Unity.Campaign.SaveCompatibility.Same
+  langs:
+  - csharp
+  - vb
+  name: SaveCompatibility
+  nameWithType: SaveCompatibility
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility
+  type: Enum
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: How a save slot's content compares with the campaign of this build.
+  example: []
+  syntax:
+    content: public enum SaveCompatibility
+    content.vb: Public Enum SaveCompatibility
+- uid: TDMaker.Unity.Campaign.SaveCompatibility.Same
+  commentId: F:TDMaker.Unity.Campaign.SaveCompatibility.Same
+  id: Same
+  parent: TDMaker.Unity.Campaign.SaveCompatibility
+  langs:
+  - csharp
+  - vb
+  name: Same
+  nameWithType: SaveCompatibility.Same
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility.Same
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Same campaign, same content and same compatibility level - or a save made before schema version 2, which has no
+    stamp.
+  example: []
+  syntax:
+    content: Same = 0
+    return:
+      type: TDMaker.Unity.Campaign.SaveCompatibility
+- uid: TDMaker.Unity.Campaign.SaveCompatibility.ContentChanged
+  commentId: F:TDMaker.Unity.Campaign.SaveCompatibility.ContentChanged
+  id: ContentChanged
+  parent: TDMaker.Unity.Campaign.SaveCompatibility
+  langs:
+  - csharp
+  - vb
+  name: ContentChanged
+  nameWithType: SaveCompatibility.ContentChanged
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility.ContentChanged
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: The campaign's levels or star-upgrade shop changed since the save (or the project's simulation modules did). The
+    slot still opens and is restamped on its next save.
+  example: []
+  syntax:
+    content: ContentChanged = 1
+    return:
+      type: TDMaker.Unity.Campaign.SaveCompatibility
+- uid: TDMaker.Unity.Campaign.SaveCompatibility.Incompatible
+  commentId: F:TDMaker.Unity.Campaign.SaveCompatibility.Incompatible
+  id: Incompatible
+  parent: TDMaker.Unity.Campaign.SaveCompatibility
+  langs:
+  - csharp
+  - vb
+  name: Incompatible
+  nameWithType: SaveCompatibility.Incompatible
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility.Incompatible
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Another campaign, or a <xref href="TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility" data-throw-if-not-resolved="false"></xref>
+    the author declared breaking. The slot is never opened nor overwritten.
+  example: []
+  syntax:
+    content: Incompatible = 2
+    return:
+      type: TDMaker.Unity.Campaign.SaveCompatibility
+references:
+- uid: TDMaker.Unity.Campaign
+  commentId: N:TDMaker.Unity.Campaign
+  isExternal: true
+  name: TDMaker.Unity.Campaign
+  nameWithType: TDMaker.Unity.Campaign
+  fullName: TDMaker.Unity.Campaign
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+- uid: TDMaker.Unity.Campaign.SaveCompatibility
+  commentId: T:TDMaker.Unity.Campaign.SaveCompatibility
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveCompatibility.html
+  name: SaveCompatibility
+  nameWithType: SaveCompatibility
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility
+- uid: TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
+  commentId: F:TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignAsset.html#TDMaker_Unity_Campaign_CampaignAsset_saveCompatibility
+  name: saveCompatibility
+  nameWithType: CampaignAsset.saveCompatibility
+  fullName: TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility

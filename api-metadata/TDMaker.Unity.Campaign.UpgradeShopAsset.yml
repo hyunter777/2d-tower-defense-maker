@@ -44,12 +44,8 @@ items:
     Edit it in <b>Tools &gt; 2D Tower Defense Maker &gt; Upgrade Shop</b>.'
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Upgrade Shop", fileName = "UpgradeShop", order = 3)]
-
-      public sealed class UpgradeShopAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Upgrade Shop", fileName:="UpgradeShop", order:=3)>
-
-      Public NotInheritable Class UpgradeShopAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class UpgradeShopAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class UpgradeShopAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -136,20 +132,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Upgrade Shop
-    - name: fileName
-      type: System.String
-      value: UpgradeShop
-    - name: order
-      type: System.Int32
-      value: 3
 - uid: TDMaker.Unity.Campaign.UpgradeShopAsset.tracks
   commentId: F:TDMaker.Unity.Campaign.UpgradeShopAsset.tracks
   id: tracks
@@ -324,7 +306,8 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Units the effects bring into a battle (swap replacements, units summoned by added mechanics), for the level bake.
+  summary: Units the effects bring into a battle (swap replacements, units summoned by added mechanics and by custom effects),
+    for the level bake.
   example: []
   syntax:
     content: public void CollectReferences(List<EntityAssetBase> output)

@@ -11,6 +11,7 @@ items:
   - TDMaker.Unity.Campaign.TextSaveStore.DeleteText(System.Int32)
   - TDMaker.Unity.Campaign.TextSaveStore.Exists(System.Int32)
   - TDMaker.Unity.Campaign.TextSaveStore.HasText(System.Int32)
+  - TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
   - TDMaker.Unity.Campaign.TextSaveStore.LastError
   - TDMaker.Unity.Campaign.TextSaveStore.LastStatus
   - TDMaker.Unity.Campaign.TextSaveStore.Load(System.Int32,TDMaker.Unity.Campaign.ProfileData@)
@@ -30,9 +31,11 @@ items:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
   summary: 'Shared logic of the text-based stores: JSON through <xref href="TDMaker.Unity.Campaign.ProfileSerializer" data-throw-if-not-resolved="false"></xref>,
-    unreadable or newer content moved to a
+    unreadable content moved to a backup before
 
-    backup before the slot is treated as empty, and exceptions turned into results with a warning.'
+    the slot is treated as empty, content of a newer version copied aside while it stays in place, and exceptions turned into
+
+    results with a warning.'
   example: []
   syntax:
     content: 'public abstract class TextSaveStore : ISaveStore'
@@ -219,6 +222,42 @@ items:
   nameWithType.vb: TextSaveStore.Backup(Integer, String)
   fullName.vb: TDMaker.Unity.Campaign.TextSaveStore.Backup(Integer, String)
   name.vb: Backup(Integer, String)
+- uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  id: KeepCopy(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.TextSaveStore
+  langs:
+  - csharp
+  - vb
+  name: KeepCopy(int, string)
+  nameWithType: TextSaveStore.KeepCopy(int, string)
+  fullName: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(int, string)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Keeps a copy of slot content that must stay in place (a save written by a newer version) and leaves the original
+    untouched.
+
+    Returns where the copy went (for the warning). Stores that cannot copy fall back to moving the content away with
+
+    <xref href="TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32%2cSystem.String)" data-throw-if-not-resolved="false"></xref>,
+    which keeps it too.'
+  example: []
+  syntax:
+    content: protected virtual string KeepCopy(int slot, string text)
+    parameters:
+    - id: slot
+      type: System.Int32
+    - id: text
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Protected Overridable Function KeepCopy(slot As Integer, text As String) As String
+  overload: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy*
+  nameWithType.vb: TextSaveStore.KeepCopy(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(Integer, String)
+  name.vb: KeepCopy(Integer, String)
 - uid: TDMaker.Unity.Campaign.TextSaveStore.Valid(System.Int32)
   commentId: M:TDMaker.Unity.Campaign.TextSaveStore.Valid(System.Int32)
   id: Valid(System.Int32)
@@ -805,6 +844,66 @@ references:
   name: Backup
   nameWithType: TextSaveStore.Backup
   fullName: TDMaker.Unity.Campaign.TextSaveStore.Backup
+- uid: TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.TextSaveStore
+  isExternal: true
+  href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_Backup_System_Int32_System_String_
+  name: Backup(int, string)
+  nameWithType: TextSaveStore.Backup(int, string)
+  fullName: TDMaker.Unity.Campaign.TextSaveStore.Backup(int, string)
+  nameWithType.vb: TextSaveStore.Backup(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.TextSaveStore.Backup(Integer, String)
+  name.vb: Backup(Integer, String)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32,System.String)
+    name: Backup
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_Backup_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32,System.String)
+    name: Backup
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_Backup_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy*
+  commentId: Overload:TDMaker.Unity.Campaign.TextSaveStore.KeepCopy
+  isExternal: true
+  href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  name: KeepCopy
+  nameWithType: TextSaveStore.KeepCopy
+  fullName: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy
+- uid: TDMaker.Unity.Campaign.TextSaveStore
+  commentId: T:TDMaker.Unity.Campaign.TextSaveStore
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.TextSaveStore.html
+  name: TextSaveStore
+  nameWithType: TextSaveStore
+  fullName: TDMaker.Unity.Campaign.TextSaveStore
 - uid: TDMaker.Unity.Campaign.TextSaveStore.Valid*
   commentId: Overload:TDMaker.Unity.Campaign.TextSaveStore.Valid
   isExternal: true
@@ -1097,14 +1196,6 @@ references:
   name: LastStatus
   nameWithType: TextSaveStore.LastStatus
   fullName: TDMaker.Unity.Campaign.TextSaveStore.LastStatus
-- uid: TDMaker.Unity.Campaign.TextSaveStore
-  commentId: T:TDMaker.Unity.Campaign.TextSaveStore
-  parent: TDMaker.Unity.Campaign
-  isExternal: true
-  href: TDMaker.Unity.Campaign.TextSaveStore.html
-  name: TextSaveStore
-  nameWithType: TextSaveStore
-  fullName: TDMaker.Unity.Campaign.TextSaveStore
 - uid: TDMaker.Unity.Campaign.TextSaveStore.LastError*
   commentId: Overload:TDMaker.Unity.Campaign.TextSaveStore.LastError
   isExternal: true

@@ -17,7 +17,12 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Damage hooks run in registration order. Implementations must not allocate or recursively request damage in BeforeDamage.
+  summary: Damage hooks run in registration order.
+  remarks: "Implementations must not allocate. A hook that throws is disabled for the rest of the run, the request keeps the\n
+    \           values accepted before the throw, and the fault is recorded in <xref href=\"TDMaker.Core.Simulation.Faults\"
+    data-throw-if-not-resolved=\"false\"></xref>. Requesting damage from inside\n            <xref href=\"TDMaker.Core.IDamageHook.BeforeDamage(TDMaker.Core.Simulation%2cTDMaker.Core.DamageContext%40)\"
+    data-throw-if-not-resolved=\"false\"></xref> is still refused by the re-entry guard; that refusal reaches the requesting
+    hook as an exception\n            and is recorded as a fault of that hook, so it cannot recurse."
   example:
   - <pre><code class="lang-csharp">public void BeforeDamage(Simulation sim, ref DamageContext hit) { hit.Amount *= 0.8f; }</code></pre>
   syntax:
@@ -37,7 +42,7 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Adjusts or cancels a request immediately before it enters the FIFO.
+  summary: Adjusts or cancels a request immediately before it enters the FIFO. Changes made before a throw are discarded.
   example: []
   syntax:
     content: void BeforeDamage(Simulation simulation, ref DamageContext request)
@@ -65,7 +70,7 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Observes each accepted request after resolution, even when it applied zero damage.
+  summary: Observes each accepted request after resolution, even when it applied zero damage. A throw disables this hook only.
   example: []
   syntax:
     content: void AfterDamage(Simulation simulation, in DamageResult result)
@@ -80,6 +85,59 @@ items:
   fullName.vb: TDMaker.Core.IDamageHook.AfterDamage(TDMaker.Core.Simulation, TDMaker.Core.DamageResult)
   name.vb: AfterDamage(Simulation, DamageResult)
 references:
+- uid: TDMaker.Core.Simulation.Faults
+  commentId: P:TDMaker.Core.Simulation.Faults
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_Faults
+  name: Faults
+  nameWithType: Simulation.Faults
+  fullName: TDMaker.Core.Simulation.Faults
+- uid: TDMaker.Core.IDamageHook.BeforeDamage(TDMaker.Core.Simulation,TDMaker.Core.DamageContext@)
+  commentId: M:TDMaker.Core.IDamageHook.BeforeDamage(TDMaker.Core.Simulation,TDMaker.Core.DamageContext@)
+  isExternal: true
+  href: TDMaker.Core.IDamageHook.html#TDMaker_Core_IDamageHook_BeforeDamage_TDMaker_Core_Simulation_TDMaker_Core_DamageContext__
+  name: BeforeDamage(Simulation, ref DamageContext)
+  nameWithType: IDamageHook.BeforeDamage(Simulation, ref DamageContext)
+  fullName: TDMaker.Core.IDamageHook.BeforeDamage(TDMaker.Core.Simulation, ref TDMaker.Core.DamageContext)
+  nameWithType.vb: IDamageHook.BeforeDamage(Simulation, DamageContext)
+  fullName.vb: TDMaker.Core.IDamageHook.BeforeDamage(TDMaker.Core.Simulation, TDMaker.Core.DamageContext)
+  name.vb: BeforeDamage(Simulation, DamageContext)
+  spec.csharp:
+  - uid: TDMaker.Core.IDamageHook.BeforeDamage(TDMaker.Core.Simulation,TDMaker.Core.DamageContext@)
+    name: BeforeDamage
+    isExternal: true
+    href: TDMaker.Core.IDamageHook.html#TDMaker_Core_IDamageHook_BeforeDamage_TDMaker_Core_Simulation_TDMaker_Core_DamageContext__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - name: ref
+  - name: ' '
+  - uid: TDMaker.Core.DamageContext
+    name: DamageContext
+    isExternal: true
+    href: TDMaker.Core.DamageContext.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.IDamageHook.BeforeDamage(TDMaker.Core.Simulation,TDMaker.Core.DamageContext@)
+    name: BeforeDamage
+    isExternal: true
+    href: TDMaker.Core.IDamageHook.html#TDMaker_Core_IDamageHook_BeforeDamage_TDMaker_Core_Simulation_TDMaker_Core_DamageContext__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.DamageContext
+    name: DamageContext
+    isExternal: true
+    href: TDMaker.Core.DamageContext.html
+  - name: )
 - uid: TDMaker.Core
   commentId: N:TDMaker.Core
   isExternal: true

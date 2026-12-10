@@ -1,0 +1,142 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.ISpawnHook
+  commentId: T:TDMaker.Core.ISpawnHook
+  id: ISpawnHook
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.ISpawnHook.AfterSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnResult@)
+  - TDMaker.Core.ISpawnHook.BeforeSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnContext@)
+  langs:
+  - csharp
+  - vb
+  name: ISpawnHook
+  nameWithType: ISpawnHook
+  fullName: TDMaker.Core.ISpawnHook
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Replaces or vetoes enemy spawns and observes what was queued, in registration order.
+  remarks: 'Hooks run inside the fixed tick: do not allocate and do not spawn from a hook.'
+  example: []
+  syntax:
+    content: public interface ISpawnHook
+    content.vb: Public Interface ISpawnHook
+- uid: TDMaker.Core.ISpawnHook.BeforeSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnContext@)
+  commentId: M:TDMaker.Core.ISpawnHook.BeforeSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnContext@)
+  id: BeforeSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnContext@)
+  parent: TDMaker.Core.ISpawnHook
+  langs:
+  - csharp
+  - vb
+  name: BeforeSpawn(Simulation, ref SpawnContext)
+  nameWithType: ISpawnHook.BeforeSpawn(Simulation, ref SpawnContext)
+  fullName: TDMaker.Core.ISpawnHook.BeforeSpawn(TDMaker.Core.Simulation, ref TDMaker.Core.SpawnContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts or cancels a spawn. The context is restored when this method throws.
+  example: []
+  syntax:
+    content: void BeforeSpawn(Simulation simulation, ref SpawnContext spawn)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: spawn
+      type: TDMaker.Core.SpawnContext
+    content.vb: Sub BeforeSpawn(simulation As Simulation, spawn As SpawnContext)
+  overload: TDMaker.Core.ISpawnHook.BeforeSpawn*
+  nameWithType.vb: ISpawnHook.BeforeSpawn(Simulation, SpawnContext)
+  fullName.vb: TDMaker.Core.ISpawnHook.BeforeSpawn(TDMaker.Core.Simulation, TDMaker.Core.SpawnContext)
+  name.vb: BeforeSpawn(Simulation, SpawnContext)
+- uid: TDMaker.Core.ISpawnHook.AfterSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnResult@)
+  commentId: M:TDMaker.Core.ISpawnHook.AfterSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnResult@)
+  id: AfterSpawn(TDMaker.Core.Simulation,TDMaker.Core.SpawnResult@)
+  parent: TDMaker.Core.ISpawnHook
+  langs:
+  - csharp
+  - vb
+  name: AfterSpawn(Simulation, in SpawnResult)
+  nameWithType: ISpawnHook.AfterSpawn(Simulation, in SpawnResult)
+  fullName: TDMaker.Core.ISpawnHook.AfterSpawn(TDMaker.Core.Simulation, in TDMaker.Core.SpawnResult)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Observes an accepted spawn. Does not run when a pre-spawn hook cancelled it.
+  example: []
+  syntax:
+    content: void AfterSpawn(Simulation simulation, in SpawnResult result)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: result
+      type: TDMaker.Core.SpawnResult
+    content.vb: Sub AfterSpawn(simulation As Simulation, result As SpawnResult)
+  overload: TDMaker.Core.ISpawnHook.AfterSpawn*
+  nameWithType.vb: ISpawnHook.AfterSpawn(Simulation, SpawnResult)
+  fullName.vb: TDMaker.Core.ISpawnHook.AfterSpawn(TDMaker.Core.Simulation, TDMaker.Core.SpawnResult)
+  name.vb: AfterSpawn(Simulation, SpawnResult)
+references:
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.ISpawnHook.BeforeSpawn*
+  commentId: Overload:TDMaker.Core.ISpawnHook.BeforeSpawn
+  isExternal: true
+  href: TDMaker.Core.ISpawnHook.html#TDMaker_Core_ISpawnHook_BeforeSpawn_TDMaker_Core_Simulation_TDMaker_Core_SpawnContext__
+  name: BeforeSpawn
+  nameWithType: ISpawnHook.BeforeSpawn
+  fullName: TDMaker.Core.ISpawnHook.BeforeSpawn
+- uid: TDMaker.Core.Simulation
+  commentId: T:TDMaker.Core.Simulation
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Simulation.html
+  name: Simulation
+  nameWithType: Simulation
+  fullName: TDMaker.Core.Simulation
+- uid: TDMaker.Core.SpawnContext
+  commentId: T:TDMaker.Core.SpawnContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html
+  name: SpawnContext
+  nameWithType: SpawnContext
+  fullName: TDMaker.Core.SpawnContext
+- uid: TDMaker.Core.ISpawnHook.AfterSpawn*
+  commentId: Overload:TDMaker.Core.ISpawnHook.AfterSpawn
+  isExternal: true
+  href: TDMaker.Core.ISpawnHook.html#TDMaker_Core_ISpawnHook_AfterSpawn_TDMaker_Core_Simulation_TDMaker_Core_SpawnResult__
+  name: AfterSpawn
+  nameWithType: ISpawnHook.AfterSpawn
+  fullName: TDMaker.Core.ISpawnHook.AfterSpawn
+- uid: TDMaker.Core.SpawnResult
+  commentId: T:TDMaker.Core.SpawnResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.SpawnResult.html
+  name: SpawnResult
+  nameWithType: SpawnResult
+  fullName: TDMaker.Core.SpawnResult

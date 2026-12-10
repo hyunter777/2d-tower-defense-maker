@@ -27,6 +27,7 @@ items:
   - TDMaker.Core.Defs.EntityTemplate.StatusImmunity
   - TDMaker.Core.Defs.EntityTemplate.Tower
   - TDMaker.Core.Defs.EntityTemplate.WithCustomData``1(``0)
+  - TDMaker.Core.Defs.EntityTemplate.WithHealth(TDMaker.Core.Defs.HealthDef)
   - TDMaker.Core.Defs.EntityTemplate.WithRules(TDMaker.Core.Defs.EntityRulesDef)
   langs:
   - csharp
@@ -187,6 +188,33 @@ items:
       type: TDMaker.Core.Defs.EntityTemplate
     content.vb: Public Function WithRules(rules As EntityRulesDef) As EntityTemplate
   overload: TDMaker.Core.Defs.EntityTemplate.WithRules*
+- uid: TDMaker.Core.Defs.EntityTemplate.WithHealth(TDMaker.Core.Defs.HealthDef)
+  commentId: M:TDMaker.Core.Defs.EntityTemplate.WithHealth(TDMaker.Core.Defs.HealthDef)
+  id: WithHealth(TDMaker.Core.Defs.HealthDef)
+  parent: TDMaker.Core.Defs.EntityTemplate
+  langs:
+  - csharp
+  - vb
+  name: WithHealth(HealthDef)
+  nameWithType: EntityTemplate.WithHealth(HealthDef)
+  fullName: TDMaker.Core.Defs.EntityTemplate.WithHealth(TDMaker.Core.Defs.HealthDef)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Creates a template copy with a different health definition, keeping rules and custom data.
+  example:
+  - <pre><code class="lang-csharp">public EntityTemplate ApplyTemplate(EntityTemplate t) =&gt; t.WithHealth(new HealthDef(t.Health.Maximum
+    + 100));</code></pre>
+  syntax:
+    content: public EntityTemplate WithHealth(HealthDef health)
+    parameters:
+    - id: health
+      type: TDMaker.Core.Defs.HealthDef
+    return:
+      type: TDMaker.Core.Defs.EntityTemplate
+    content.vb: Public Function WithHealth(health As HealthDef) As EntityTemplate
+  overload: TDMaker.Core.Defs.EntityTemplate.WithHealth*
 - uid: TDMaker.Core.Defs.EntityTemplate.CustomData
   commentId: P:TDMaker.Core.Defs.EntityTemplate.CustomData
   id: CustomData
@@ -1080,6 +1108,13 @@ references:
   name: EntityRulesDef
   nameWithType: EntityRulesDef
   fullName: TDMaker.Core.Defs.EntityRulesDef
+- uid: TDMaker.Core.Defs.EntityTemplate.WithHealth*
+  commentId: Overload:TDMaker.Core.Defs.EntityTemplate.WithHealth
+  isExternal: true
+  href: TDMaker.Core.Defs.EntityTemplate.html#TDMaker_Core_Defs_EntityTemplate_WithHealth_TDMaker_Core_Defs_HealthDef_
+  name: WithHealth
+  nameWithType: EntityTemplate.WithHealth
+  fullName: TDMaker.Core.Defs.EntityTemplate.WithHealth
 - uid: TDMaker.Core.Defs.EntityTemplate.CustomData*
   commentId: Overload:TDMaker.Core.Defs.EntityTemplate.CustomData
   isExternal: true

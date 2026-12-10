@@ -8,13 +8,16 @@ items:
   - TDMaker.Core.Defs.ImpactPayloadDef.#ctor(TDMaker.Core.Defs.DamageDef,TDMaker.Core.Defs.AreaEffectDef,TDMaker.Core.Defs.PathDisplacementDef,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
   - TDMaker.Core.Defs.ImpactPayloadDef.Area
   - TDMaker.Core.Defs.ImpactPayloadDef.Chance
+  - TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom(TDMaker.Core.Defs.IImpactAction,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
   - TDMaker.Core.Defs.ImpactPayloadDef.CreateTransfer(TDMaker.Core.Defs.PathDestinationDef,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
+  - TDMaker.Core.Defs.ImpactPayloadDef.Custom
   - TDMaker.Core.Defs.ImpactPayloadDef.Displacement
   - TDMaker.Core.Defs.ImpactPayloadDef.SecondaryDamage
   - TDMaker.Core.Defs.ImpactPayloadDef.Targets
   - TDMaker.Core.Defs.ImpactPayloadDef.Transfer
   - TDMaker.Core.Defs.ImpactPayloadDef.TransferKey
   - TDMaker.Core.Defs.ImpactPayloadDef.TriggerOnZeroDamage
+  - TDMaker.Core.Defs.ImpactPayloadDef.WithCustom(TDMaker.Core.Defs.IImpactAction)
   - TDMaker.Core.Defs.ImpactPayloadDef.WithTransfer(TDMaker.Core.Defs.PathDestinationDef)
   - TDMaker.Core.Defs.ImpactPayloadDef.WithTransferKey(System.String)
   langs:
@@ -132,6 +135,69 @@ items:
   nameWithType.vb: ImpactPayloadDef.CreateTransfer(PathDestinationDef, Single, Boolean, MechanicTargetDef)
   fullName.vb: TDMaker.Core.Defs.ImpactPayloadDef.CreateTransfer(TDMaker.Core.Defs.PathDestinationDef, Single, Boolean, TDMaker.Core.Defs.MechanicTargetDef)
   name.vb: CreateTransfer(PathDestinationDef, Single, Boolean, MechanicTargetDef)
+- uid: TDMaker.Core.Defs.ImpactPayloadDef.WithCustom(TDMaker.Core.Defs.IImpactAction)
+  commentId: M:TDMaker.Core.Defs.ImpactPayloadDef.WithCustom(TDMaker.Core.Defs.IImpactAction)
+  id: WithCustom(TDMaker.Core.Defs.IImpactAction)
+  parent: TDMaker.Core.Defs.ImpactPayloadDef
+  langs:
+  - csharp
+  - vb
+  name: WithCustom(IImpactAction)
+  nameWithType: ImpactPayloadDef.WithCustom(IImpactAction)
+  fullName: TDMaker.Core.Defs.ImpactPayloadDef.WithCustom(TDMaker.Core.Defs.IImpactAction)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Copies this payload with a custom action appended after its built-in operations.
+  example:
+  - <pre><code class="lang-csharp">var payload = builtIn.WithCustom(new BloodSplash());</code></pre>
+  syntax:
+    content: public ImpactPayloadDef WithCustom(IImpactAction custom)
+    parameters:
+    - id: custom
+      type: TDMaker.Core.Defs.IImpactAction
+    return:
+      type: TDMaker.Core.Defs.ImpactPayloadDef
+    content.vb: Public Function WithCustom(custom As IImpactAction) As ImpactPayloadDef
+  overload: TDMaker.Core.Defs.ImpactPayloadDef.WithCustom*
+- uid: TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom(TDMaker.Core.Defs.IImpactAction,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
+  commentId: M:TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom(TDMaker.Core.Defs.IImpactAction,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
+  id: CreateCustom(TDMaker.Core.Defs.IImpactAction,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
+  parent: TDMaker.Core.Defs.ImpactPayloadDef
+  langs:
+  - csharp
+  - vb
+  name: CreateCustom(IImpactAction, float, bool, MechanicTargetDef)
+  nameWithType: ImpactPayloadDef.CreateCustom(IImpactAction, float, bool, MechanicTargetDef)
+  fullName: TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom(TDMaker.Core.Defs.IImpactAction, float, bool, TDMaker.Core.Defs.MechanicTargetDef)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Creates a payload whose only operation is a custom action; the standard constructor requires a built-in operation.
+  example:
+  - <pre><code class="lang-csharp">var payload = ImpactPayloadDef.CreateCustom(new BloodSplash());</code></pre>
+  syntax:
+    content: public static ImpactPayloadDef CreateCustom(IImpactAction action, float chance = 1, bool triggerOnZeroDamage
+      = false, MechanicTargetDef targets = null)
+    parameters:
+    - id: action
+      type: TDMaker.Core.Defs.IImpactAction
+    - id: chance
+      type: System.Single
+    - id: triggerOnZeroDamage
+      type: System.Boolean
+    - id: targets
+      type: TDMaker.Core.Defs.MechanicTargetDef
+    return:
+      type: TDMaker.Core.Defs.ImpactPayloadDef
+    content.vb: Public Shared Function CreateCustom(action As IImpactAction, chance As Single = 1, triggerOnZeroDamage As
+      Boolean = False, targets As MechanicTargetDef = Nothing) As ImpactPayloadDef
+  overload: TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom*
+  nameWithType.vb: ImpactPayloadDef.CreateCustom(IImpactAction, Single, Boolean, MechanicTargetDef)
+  fullName.vb: TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom(TDMaker.Core.Defs.IImpactAction, Single, Boolean, TDMaker.Core.Defs.MechanicTargetDef)
+  name.vb: CreateCustom(IImpactAction, Single, Boolean, MechanicTargetDef)
 - uid: TDMaker.Core.Defs.ImpactPayloadDef.#ctor(TDMaker.Core.Defs.DamageDef,TDMaker.Core.Defs.AreaEffectDef,TDMaker.Core.Defs.PathDisplacementDef,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
   commentId: M:TDMaker.Core.Defs.ImpactPayloadDef.#ctor(TDMaker.Core.Defs.DamageDef,TDMaker.Core.Defs.AreaEffectDef,TDMaker.Core.Defs.PathDisplacementDef,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)
   id: '#ctor(TDMaker.Core.Defs.DamageDef,TDMaker.Core.Defs.AreaEffectDef,TDMaker.Core.Defs.PathDisplacementDef,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)'
@@ -218,6 +284,29 @@ items:
       type: System.String
     content.vb: Public ReadOnly Property TransferKey As String
   overload: TDMaker.Core.Defs.ImpactPayloadDef.TransferKey*
+- uid: TDMaker.Core.Defs.ImpactPayloadDef.Custom
+  commentId: P:TDMaker.Core.Defs.ImpactPayloadDef.Custom
+  id: Custom
+  parent: TDMaker.Core.Defs.ImpactPayloadDef
+  langs:
+  - csharp
+  - vb
+  name: Custom
+  nameWithType: ImpactPayloadDef.Custom
+  fullName: TDMaker.Core.Defs.ImpactPayloadDef.Custom
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Optional custom action executed after the built-in operations.
+  example: []
+  syntax:
+    content: public IImpactAction Custom { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.Defs.IImpactAction
+    content.vb: Public ReadOnly Property Custom As IImpactAction
+  overload: TDMaker.Core.Defs.ImpactPayloadDef.Custom*
 - uid: TDMaker.Core.Defs.ImpactPayloadDef.SecondaryDamage
   commentId: P:TDMaker.Core.Defs.ImpactPayloadDef.SecondaryDamage
   id: SecondaryDamage
@@ -678,6 +767,28 @@ references:
   name: MechanicTargetDef
   nameWithType: MechanicTargetDef
   fullName: TDMaker.Core.Defs.MechanicTargetDef
+- uid: TDMaker.Core.Defs.ImpactPayloadDef.WithCustom*
+  commentId: Overload:TDMaker.Core.Defs.ImpactPayloadDef.WithCustom
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactPayloadDef.html#TDMaker_Core_Defs_ImpactPayloadDef_WithCustom_TDMaker_Core_Defs_IImpactAction_
+  name: WithCustom
+  nameWithType: ImpactPayloadDef.WithCustom
+  fullName: TDMaker.Core.Defs.ImpactPayloadDef.WithCustom
+- uid: TDMaker.Core.Defs.IImpactAction
+  commentId: T:TDMaker.Core.Defs.IImpactAction
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.IImpactAction.html
+  name: IImpactAction
+  nameWithType: IImpactAction
+  fullName: TDMaker.Core.Defs.IImpactAction
+- uid: TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom*
+  commentId: Overload:TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactPayloadDef.html#TDMaker_Core_Defs_ImpactPayloadDef_CreateCustom_TDMaker_Core_Defs_IImpactAction_System_Single_System_Boolean_TDMaker_Core_Defs_MechanicTargetDef_
+  name: CreateCustom
+  nameWithType: ImpactPayloadDef.CreateCustom
+  fullName: TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom
 - uid: TDMaker.Core.Defs.ImpactPayloadDef.#ctor*
   commentId: Overload:TDMaker.Core.Defs.ImpactPayloadDef.#ctor
   isExternal: true
@@ -726,6 +837,13 @@ references:
   name: TransferKey
   nameWithType: ImpactPayloadDef.TransferKey
   fullName: TDMaker.Core.Defs.ImpactPayloadDef.TransferKey
+- uid: TDMaker.Core.Defs.ImpactPayloadDef.Custom*
+  commentId: Overload:TDMaker.Core.Defs.ImpactPayloadDef.Custom
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactPayloadDef.html#TDMaker_Core_Defs_ImpactPayloadDef_Custom
+  name: Custom
+  nameWithType: ImpactPayloadDef.Custom
+  fullName: TDMaker.Core.Defs.ImpactPayloadDef.Custom
 - uid: TDMaker.Core.Defs.ImpactPayloadDef.SecondaryDamage*
   commentId: Overload:TDMaker.Core.Defs.ImpactPayloadDef.SecondaryDamage
   isExternal: true

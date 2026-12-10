@@ -6,6 +6,7 @@ items:
   parent: TDMaker.Unity.Campaign
   children:
   - TDMaker.Unity.Campaign.UpgradeEffectKind.AddMechanic
+  - TDMaker.Unity.Campaign.UpgradeEffectKind.Custom
   - TDMaker.Unity.Campaign.UpgradeEffectKind.Stat
   - TDMaker.Unity.Campaign.UpgradeEffectKind.SwapTemplate
   langs:
@@ -83,6 +84,27 @@ items:
     content: SwapTemplate = 2
     return:
       type: TDMaker.Unity.Campaign.UpgradeEffectKind
+- uid: TDMaker.Unity.Campaign.UpgradeEffectKind.Custom
+  commentId: F:TDMaker.Unity.Campaign.UpgradeEffectKind.Custom
+  id: Custom
+  parent: TDMaker.Unity.Campaign.UpgradeEffectKind
+  langs:
+  - csharp
+  - vb
+  name: Custom
+  nameWithType: UpgradeEffectKind.Custom
+  fullName: TDMaker.Unity.Campaign.UpgradeEffectKind.Custom
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Rewrites the selected templates or spells with your own <xref href="TDMaker.Unity.Authoring.UpgradeEffectAsset"
+    data-throw-if-not-resolved="false"></xref> (<xref href="TDMaker.Unity.Campaign.UpgradeEffectData.customEffect" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: Custom = 3
+    return:
+      type: TDMaker.Unity.Campaign.UpgradeEffectKind
 references:
 - uid: TDMaker.Unity.Campaign
   commentId: N:TDMaker.Unity.Campaign
@@ -122,3 +144,48 @@ references:
   name: UpgradeEffectKind
   nameWithType: UpgradeEffectKind
   fullName: TDMaker.Unity.Campaign.UpgradeEffectKind
+- uid: TDMaker.Unity.Authoring.UpgradeEffectAsset
+  commentId: T:TDMaker.Unity.Authoring.UpgradeEffectAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.UpgradeEffectAsset.html
+  name: UpgradeEffectAsset
+  nameWithType: UpgradeEffectAsset
+  fullName: TDMaker.Unity.Authoring.UpgradeEffectAsset
+- uid: TDMaker.Unity.Campaign.UpgradeEffectData.customEffect
+  commentId: F:TDMaker.Unity.Campaign.UpgradeEffectData.customEffect
+  isExternal: true
+  href: TDMaker.Unity.Campaign.UpgradeEffectData.html#TDMaker_Unity_Campaign_UpgradeEffectData_customEffect
+  name: customEffect
+  nameWithType: UpgradeEffectData.customEffect
+  fullName: TDMaker.Unity.Campaign.UpgradeEffectData.customEffect
+- uid: TDMaker.Unity.Authoring
+  commentId: N:TDMaker.Unity.Authoring
+  isExternal: true
+  name: TDMaker.Unity.Authoring
+  nameWithType: TDMaker.Unity.Authoring
+  fullName: TDMaker.Unity.Authoring
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Authoring
+    name: Authoring
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Authoring
+    name: Authoring
+    isExternal: true

@@ -9,6 +9,7 @@ items:
   - TDMaker.Unity.Campaign.PlayerPrefsSaveStore.Backup(System.Int32,System.String)
   - TDMaker.Unity.Campaign.PlayerPrefsSaveStore.DeleteText(System.Int32)
   - TDMaker.Unity.Campaign.PlayerPrefsSaveStore.HasText(System.Int32)
+  - TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy(System.Int32,System.String)
   - TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeyOf(System.Int32)
   - TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeyPrefix
   - TDMaker.Unity.Campaign.PlayerPrefsSaveStore.ReadText(System.Int32)
@@ -26,8 +27,11 @@ items:
   summary: 'Store in <xref href="UnityEngine.PlayerPrefs" data-throw-if-not-resolved="false"></xref>: one string per slot
     under <code>prefix + slot number</code>.
 
-    Unreadable content is copied to <code>key.bak</code> before the slot is cleared. Flushes with <xref href="UnityEngine.PlayerPrefs.Save"
-    data-throw-if-not-resolved="false"></xref> on every write.'
+    Unreadable content is copied to <code>key.bad</code> before the slot is cleared; content of a newer version stays under
+    its key with a
+
+    copy at <code>key.newer</code>. Flushes with <xref href="UnityEngine.PlayerPrefs.Save" data-throw-if-not-resolved="false"></xref>
+    on every write.'
   example: []
   syntax:
     content: 'public sealed class PlayerPrefsSaveStore : TextSaveStore, ISaveStore'
@@ -252,6 +256,43 @@ items:
   nameWithType.vb: PlayerPrefsSaveStore.Backup(Integer, String)
   fullName.vb: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.Backup(Integer, String)
   name.vb: Backup(Integer, String)
+- uid: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy(System.Int32,System.String)
+  id: KeepCopy(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.PlayerPrefsSaveStore
+  langs:
+  - csharp
+  - vb
+  name: KeepCopy(int, string)
+  nameWithType: PlayerPrefsSaveStore.KeepCopy(int, string)
+  fullName: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy(int, string)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Keeps a copy of slot content that must stay in place (a save written by a newer version) and leaves the original
+    untouched.
+
+    Returns where the copy went (for the warning). Stores that cannot copy fall back to moving the content away with
+
+    <xref href="TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32%2cSystem.String)" data-throw-if-not-resolved="false"></xref>,
+    which keeps it too.'
+  example: []
+  syntax:
+    content: protected override string KeepCopy(int slot, string text)
+    parameters:
+    - id: slot
+      type: System.Int32
+    - id: text
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Protected Overrides Function KeepCopy(slot As Integer, text As String) As String
+  overridden: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  overload: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy*
+  nameWithType.vb: PlayerPrefsSaveStore.KeepCopy(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy(Integer, String)
+  name.vb: KeepCopy(Integer, String)
 - uid: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeyPrefix
   commentId: P:TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeyPrefix
   id: KeyPrefix
@@ -1015,6 +1056,58 @@ references:
   name: Backup
   nameWithType: PlayerPrefsSaveStore.Backup
   fullName: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.Backup
+- uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.TextSaveStore
+  isExternal: true
+  href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  name: KeepCopy(int, string)
+  nameWithType: TextSaveStore.KeepCopy(int, string)
+  fullName: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(int, string)
+  nameWithType.vb: TextSaveStore.KeepCopy(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(Integer, String)
+  name.vb: KeepCopy(Integer, String)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+    name: KeepCopy
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+    name: KeepCopy
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy*
+  commentId: Overload:TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy
+  isExternal: true
+  href: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.html#TDMaker_Unity_Campaign_PlayerPrefsSaveStore_KeepCopy_System_Int32_System_String_
+  name: KeepCopy
+  nameWithType: PlayerPrefsSaveStore.KeepCopy
+  fullName: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeepCopy
 - uid: TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeyPrefix*
   commentId: Overload:TDMaker.Unity.Campaign.PlayerPrefsSaveStore.KeyPrefix
   isExternal: true

@@ -14,6 +14,7 @@ Everything on this page lives in the Unity layer (`TDMaker.Unity.View`, `TDMaker
 | Music Player | `MusicPlayer` | Menu / battle / intense loops with crossfade, victory and defeat stingers |
 | Camera Controller | `TDCameraController` | Frames the level (whole map by default; optional scrolling framings with pan and zoom) |
 | Game Settings | `TDGameSettings` | Player-facing toggles read by the camera, HUD and feedback |
+| TD Game Events | `TDGameEvents` | Re-publishes the simulation's events as friendly C# events and UnityEvents ([below](#tdgameevents)) |
 | Ellipse Renderer | `EllipseRenderer` | Draws a range ellipse (fill + outline) with the simulation's shape |
 | TD Hud | `TDHud` | Minimal IMGUI HUD, used by the sample as an **F1** debug overlay |
 
@@ -33,6 +34,56 @@ Everything on this page lives in the Unity layer (`TDMaker.Unity.View`, `TDMaker
 | `AddTemplateDecorator` / `RemoveTemplateDecorator` | Change baked templates before each start ([Extending the Framework](extending.md#registering-extensions-in-a-unity-scene)). |
 | `RecordCommands`, `RecordingFile`, `ReplayOnStart`, `ReplayFile`, `CommandLog`, `IsReplaying`, `CommandCodec`, `SaveRecording()` | Built-in recording and replay ([Determinism and Replay](determinism-and-replay.md)). |
 | `SimulationStarted`, `EventRaised` | Events: new world created (register extensions); every simulation event, once per frame in emission order (the frame's events must fit `Event Capacity`; a warning is logged once per run if any are dropped). |
+| `ReplayRejected` | The replay file did not match this build; the level starts without it ([Determinism and Replay](determinism-and-replay.md#recording-and-replaying-with-simulationrunner)). |
+
+## TDGameEvents
+
+**Add Component > 2D Tower Defense Maker > TD Game Events** (`TDMaker.Unity.View.TDGameEvents`). It listens to a `SimulationRunner` and re-publishes the raw event stream as gameplay events, so a HUD, a camera effect, a tutorial, an achievement or an analytics call does not have to decode `SimEvent`. It only reads the simulation: it never queues commands and never changes the outcome of a run.
+
+Leave **Runner** empty to use the runner on the same GameObject and then the first runner in the scene. Every event is raised twice – as a C# event with a small readonly payload struct (no allocation per event) and as an `UnityEvent` field for the Inspector:
+
+| Event | Payload struct / UnityEvent arguments | Raised when |
+|---|---|---|
+| `EnemyKilled` | `EnemyKilledInfo`: entity id, template id, position, bounty | An enemy's health was exhausted by damage |
+| `EnemyLeaked` | `EnemyLeakedInfo`: entity id, template id, lives lost | An enemy reached its exit |
+| `GoldChanged` | `GoldChangedInfo`: gold, signed delta | Spendable gold changed for any reason |
+| `LivesChanged` | `LivesChangedInfo`: lives, signed delta | Lives changed (leaks and everything else) |
+| `WaveStarted` | `WaveStartedInfo`: one-based wave number, authored total | A wave started |
+| `TowerBuilt` | `TowerBuiltInfo`: slot, tower id, template id, gold paid | A tower was built |
+| `TowerUpgraded` | `TowerUpgradedInfo`: slot, tower id, new template id, gold paid for this upgrade | A tower changed tier |
+| `TowerSold` | `TowerSoldInfo`: slot, tower id, previous template id, gold refunded | A tower was sold |
+| `HeroLevelChanged` | `HeroLevelChangedInfo`: hero id, one-based level | A hero gained a level |
+| `SpellCast` | `SpellCastInfo`: spell id, slot, position | A spell cast was approved |
+| `Victory` | `VictoryInfo`: star rating | The run ended in victory |
+| `Defeat` | – | The run ended in defeat |
+| `ExtensionFaulted` | `ExtensionFaultInfo`: owner label, `ExtensionStage` | A scripting extension threw and was disabled ([Scripting](scripting.md#fault-policy)) |
+
+```csharp
+using TDMaker.Unity.View;
+using UnityEngine;
+
+public sealed class KillStreak : MonoBehaviour
+{
+    [SerializeField] private TDGameEvents events;
+    [SerializeField] private AudioSource cue;
+
+    private void OnEnable() => events.EnemyKilled += OnEnemyKilled;
+    private void OnDisable() => events.EnemyKilled -= OnEnemyKilled;
+
+    private void OnEnemyKilled(EnemyKilledInfo kill)
+    {
+        // kill.EntityId, kill.TemplateId, kill.Position, kill.Bounty
+        cue.PlayOneShot(cue.clip);
+    }
+}
+```
+
+Things worth knowing:
+
+- **UnityEvent arguments are simple types** (`int`, `float`, `string`, enums), because Unity can only store those in a persistent Inspector call; a position therefore arrives as two floats (x and y). Use the C# events when the whole struct is needed.
+- **Template ids are remembered.** A death or leak event carries an entity id, and the entity is usually removed before the event is dispatched, so the component remembers the template id, bounty and tower spend of every entity it sees spawn (and of those alive when it starts listening) and falls back to the live entity store. A kill whose entity was never seen – it spawned and died inside one dispatched frame, or it existed before the component was enabled and is already gone – cannot be classified and is not reported; a leak in the same situation is reported with an empty template id.
+- **Bounty is the authored value** read at spawn; suppression rules, lineage payments and death hooks can pay something else, and every actual payment is also reported by `GoldChanged`. The upgrade amount is the difference against the tower's previous spend.
+- **No per-frame work without events**: subscribing and unsubscribing are plain C# events; the UnityEvent fields are invoked whether or not anything is wired to them.
 
 ## GameHud
 
@@ -239,7 +290,7 @@ Options menu API: `GetVolume(AudioChannel)`, `SetVolume(AudioChannel, value)`, `
 
 ### Sample audio
 
-The samples use the sound effects and music in `Samples/Audio` (`Sfx/<key>.ogg`, `Music/<key>.ogg`, generated with Stable Audio, see `ThirdPartyNotices.txt`). The sample generator assigns them by key (`TDMaker.Editor.SampleAudio`): tower families get shot sounds (`tower_arrow_shot`, `tower_cannon_fire`, `tower_magic_cast`), projectiles impact sounds (`arrow_hit`, `cannon_explosion`, `magic_impact`), enemies `enemy_hit` and `enemy_death_small` / `enemy_death_big` by size, soldiers `sword_clash` / `soldier_death`, spells their cast sounds, the audio player the global and mechanic cues, levels `music_battle` / `music_battle_intense` / `music_victory` / `music_defeat`, and the Demo scene `music_menu`. A missing file leaves its cue empty, so generation works (and stays deterministic) without the folder.
+The samples use the sound effects and music in `Samples/Audio` (`Sfx/<key>.ogg`, `Music/<key>.ogg`, CC0 recordings, see `ThirdPartyNotices.txt`). The sample generator assigns them by key (`TDMaker.Editor.SampleAudio`): tower families get shot sounds (`tower_arrow_shot`, `tower_cannon_fire`, `tower_magic_cast`), projectiles impact sounds (`arrow_hit`, `cannon_explosion`, `magic_impact`), enemies `enemy_hit` and `enemy_death_small` / `enemy_death_big` by size, soldiers `sword_clash` / `soldier_death`, spells their cast sounds, the audio player the global and mechanic cues, levels `music_battle` / `music_battle_intense` / `music_victory` / `music_defeat`, and the Demo scene `music_menu`. A missing file leaves its cue empty, so generation works (and stays deterministic) without the folder.
 
 ### Editor preview
 
@@ -248,6 +299,8 @@ The samples use the sound effects and music in `Samples/Audio` (`Sfx/<key>.ogg`,
 ## Art sets
 
 An `ArtSet` (Create › 2D Tower Defense Maker › Art Set) maps template view keys to sprites so a whole look can be swapped without code. Assign it on the `EntityViewRegistry`; keys without an entry fall back to the asset's prefab or a generated primitive. All three samples use `BasicArtSet`: original vector units, towers and separate map images. The Hound, Revenant, Gravecaller and Husk have their own entries. Imported sprites remain available even when external authoring tools are absent.
+
+The sample characters are animated: each of the 16 sample units has **idle, walk, attack and death** frame loops in `Samples/Art/Units/Anim/<unit>/` (451 frames in all, 160 pixels per unit, pivot at the feet), filled into the art-set entries by the sample generator. Walk and attack use their own frame rates, and idle is repeated, so it plays at a slower cadence than its authored rate. There are no hurt frames – a hit shows the existing flash – and units without frames keep their single sprite. After changing the art, reimport with **Tools > 2D Tower Defense Maker (Dev) > Reimport Sample Art** and regenerate the sample content so the entries pick up the frames.
 
 Per entry: `View Key`, `Sprite`, optional frame loops (`Walk`, `Idle`, `Attack`, `Hurt`, `Death` frames with their frames-per-second), `Death Sprite` + `Death Hold` (e.g. a grave shown briefly), `Icon` (menus and portraits), `Scale`, health-bar height/width, `Walk Bob`, and for projectiles `Rotate To Flight`, `Impact Sprite` / `Impact Frames`, `Impact Size`. Set-wide: build-slot sprite and scale, `Draw Build Slots`, health-bar back/fill/low sprites.
 

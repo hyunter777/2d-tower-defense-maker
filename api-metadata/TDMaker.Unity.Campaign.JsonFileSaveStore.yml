@@ -13,6 +13,7 @@ items:
   - TDMaker.Unity.Campaign.JsonFileSaveStore.Folder
   - TDMaker.Unity.Campaign.JsonFileSaveStore.GetBackups(System.Int32)
   - TDMaker.Unity.Campaign.JsonFileSaveStore.HasText(System.Int32)
+  - TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy(System.Int32,System.String)
   - TDMaker.Unity.Campaign.JsonFileSaveStore.PathOf(System.Int32)
   - TDMaker.Unity.Campaign.JsonFileSaveStore.ReadText(System.Int32)
   - TDMaker.Unity.Campaign.JsonFileSaveStore.WriteText(System.Int32,System.String)
@@ -26,16 +27,21 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: 'Default store: one JSON file per slot under <xref href="UnityEngine.Application.persistentDataPath" data-throw-if-not-resolved="false"></xref>
+  summary: 'Default store: one JSON file per slot under <xref href="TDMaker.Unity.Campaign.SaveLocations.Root" data-throw-if-not-resolved="false"></xref>
     (folder <code>TDMakerSaves</code>, files
 
-    <code>slot1.json</code>, <code>slot2.json</code>, ...). Writes go to a temporary file that then replaces the slot file,
-    so a crash
+    <code>slot1.json</code>, <code>slot2.json</code>, ... - <xref href="UnityEngine.Application.persistentDataPath" data-throw-if-not-resolved="false"></xref>
+    in builds, a folder per project in the
 
-    mid-write leaves the previous save intact. An unreadable file is renamed to <code>slotN.json.bak</code> (or <code>.bak2</code>,
-    ...)
+    editor). Writes go to a temporary file that then replaces the slot file, so a crash mid-write leaves the previous save
+    intact.
 
-    and kept. Needs a writable file system; otherwise use <xref href="TDMaker.Unity.Campaign.PlayerPrefsSaveStore" data-throw-if-not-resolved="false"></xref>
+    An unreadable file is renamed to <code>slotN.json.bad</code> (or <code>.bad2</code>, ...) and kept; a file of a newer
+    version stays in place
+
+    with a copy next to it as <code>slotN.json.newer</code>. Needs a writable file system; otherwise use <xref href="TDMaker.Unity.Campaign.PlayerPrefsSaveStore"
+    data-throw-if-not-resolved="false"></xref>
+
     (or <xref href="TDMaker.Unity.Campaign.SaveStoreFactory.CreateDefault(System.Int32%2cSystem.String)" data-throw-if-not-resolved="false"></xref>,
     which picks one).'
   example: []
@@ -75,7 +81,7 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Default folder name under <xref href="UnityEngine.Application.persistentDataPath" data-throw-if-not-resolved="false"></xref>.
+  summary: Default folder name under <xref href="TDMaker.Unity.Campaign.SaveLocations.Root" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
     content: public const string DefaultFolderName = "TDMakerSaves"
@@ -96,7 +102,7 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Creates a store. <code class="paramref">folder</code> null uses <code>persistentDataPath/TDMakerSaves</code>.
+  summary: Creates a store. <code class="paramref">folder</code> null uses <code>SaveLocations.Root/TDMakerSaves</code>.
   example: []
   syntax:
     content: public JsonFileSaveStore(string folder = null, int slots = 3, string filePrefix = "slot")
@@ -285,6 +291,43 @@ items:
   nameWithType.vb: JsonFileSaveStore.Backup(Integer, String)
   fullName.vb: TDMaker.Unity.Campaign.JsonFileSaveStore.Backup(Integer, String)
   name.vb: Backup(Integer, String)
+- uid: TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy(System.Int32,System.String)
+  id: KeepCopy(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.JsonFileSaveStore
+  langs:
+  - csharp
+  - vb
+  name: KeepCopy(int, string)
+  nameWithType: JsonFileSaveStore.KeepCopy(int, string)
+  fullName: TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy(int, string)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Keeps a copy of slot content that must stay in place (a save written by a newer version) and leaves the original
+    untouched.
+
+    Returns where the copy went (for the warning). Stores that cannot copy fall back to moving the content away with
+
+    <xref href="TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32%2cSystem.String)" data-throw-if-not-resolved="false"></xref>,
+    which keeps it too.'
+  example: []
+  syntax:
+    content: protected override string KeepCopy(int slot, string text)
+    parameters:
+    - id: slot
+      type: System.Int32
+    - id: text
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Protected Overrides Function KeepCopy(slot As Integer, text As String) As String
+  overridden: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  overload: TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy*
+  nameWithType.vb: JsonFileSaveStore.KeepCopy(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy(Integer, String)
+  name.vb: KeepCopy(Integer, String)
 - uid: TDMaker.Unity.Campaign.JsonFileSaveStore.GetBackups(System.Int32)
   commentId: M:TDMaker.Unity.Campaign.JsonFileSaveStore.GetBackups(System.Int32)
   id: GetBackups(System.Int32)
@@ -299,7 +342,10 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Backup files of <code class="paramref">slot</code> kept after unreadable loads (oldest first).
+  summary: 'Backups of <code class="paramref">slot</code> kept after unreadable loads, in a stable order: the <code>.bad</code>,
+    <code>.bad2</code>, ... files of
+
+    this version first, then the <code>.bak</code>, <code>.bak2</code>, ... files earlier versions wrote.'
   example: []
   syntax:
     content: public List<string> GetBackups(int slot)
@@ -360,6 +406,13 @@ items:
     content.vb: Public ReadOnly Property FilePrefix As String
   overload: TDMaker.Unity.Campaign.JsonFileSaveStore.FilePrefix*
 references:
+- uid: TDMaker.Unity.Campaign.SaveLocations.Root
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.Root
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_Root
+  name: Root
+  nameWithType: SaveLocations.Root
+  fullName: TDMaker.Unity.Campaign.SaveLocations.Root
 - uid: UnityEngine.Application.persistentDataPath
   commentId: P:UnityEngine.Application.persistentDataPath
   isExternal: true
@@ -1132,6 +1185,58 @@ references:
   name: Backup
   nameWithType: JsonFileSaveStore.Backup
   fullName: TDMaker.Unity.Campaign.JsonFileSaveStore.Backup
+- uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.TextSaveStore
+  isExternal: true
+  href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  name: KeepCopy(int, string)
+  nameWithType: TextSaveStore.KeepCopy(int, string)
+  fullName: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(int, string)
+  nameWithType.vb: TextSaveStore.KeepCopy(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(Integer, String)
+  name.vb: KeepCopy(Integer, String)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+    name: KeepCopy
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+    name: KeepCopy
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy*
+  commentId: Overload:TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy
+  isExternal: true
+  href: TDMaker.Unity.Campaign.JsonFileSaveStore.html#TDMaker_Unity_Campaign_JsonFileSaveStore_KeepCopy_System_Int32_System_String_
+  name: KeepCopy
+  nameWithType: JsonFileSaveStore.KeepCopy
+  fullName: TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy
 - uid: TDMaker.Unity.Campaign.JsonFileSaveStore.GetBackups*
   commentId: Overload:TDMaker.Unity.Campaign.JsonFileSaveStore.GetBackups
   isExternal: true

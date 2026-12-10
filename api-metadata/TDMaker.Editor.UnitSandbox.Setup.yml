@@ -11,6 +11,7 @@ items:
   - TDMaker.Editor.UnitSandbox.Setup.interval
   - TDMaker.Editor.UnitSandbox.Setup.laneLength
   - TDMaker.Editor.UnitSandbox.Setup.maxSeconds
+  - TDMaker.Editor.UnitSandbox.Setup.modules
   - TDMaker.Editor.UnitSandbox.Setup.opponent
   - TDMaker.Editor.UnitSandbox.Setup.rangeYScale
   - TDMaker.Editor.UnitSandbox.Setup.seed
@@ -300,6 +301,27 @@ items:
     return:
       type: System.Boolean
     content.vb: Public buyAbilities As Boolean
+- uid: TDMaker.Editor.UnitSandbox.Setup.modules
+  commentId: F:TDMaker.Editor.UnitSandbox.Setup.modules
+  id: modules
+  parent: TDMaker.Editor.UnitSandbox.Setup
+  langs:
+  - csharp
+  - vb
+  name: modules
+  nameWithType: UnitSandbox.Setup.modules
+  fullName: TDMaker.Editor.UnitSandbox.Setup.modules
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Scripting modules copied into the sandbox level (the project-wide set is added by the bake).
+  example: []
+  syntax:
+    content: public List<SimulationModuleAsset> modules
+    return:
+      type: System.Collections.Generic.List{TDMaker.Unity.Authoring.SimulationModuleAsset}
+    content.vb: Public modules As List(Of SimulationModuleAsset)
 - uid: TDMaker.Editor.UnitSandbox.Setup.#ctor
   commentId: M:TDMaker.Editor.UnitSandbox.Setup.#ctor
   id: '#ctor'
@@ -747,6 +769,41 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: System.Collections.Generic.List{TDMaker.Unity.Authoring.SimulationModuleAsset}
+  commentId: T:System.Collections.Generic.List{TDMaker.Unity.Authoring.SimulationModuleAsset}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<SimulationModuleAsset>
+  nameWithType: List<SimulationModuleAsset>
+  fullName: System.Collections.Generic.List<TDMaker.Unity.Authoring.SimulationModuleAsset>
+  nameWithType.vb: List(Of SimulationModuleAsset)
+  fullName.vb: System.Collections.Generic.List(Of TDMaker.Unity.Authoring.SimulationModuleAsset)
+  name.vb: List(Of SimulationModuleAsset)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+    name: SimulationModuleAsset
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+    name: SimulationModuleAsset
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
+  - name: )
 - uid: TDMaker.Editor.UnitSandbox.Setup.#ctor*
   commentId: Overload:TDMaker.Editor.UnitSandbox.Setup.#ctor
   isExternal: true

@@ -1,0 +1,189 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.IDeathHook
+  commentId: T:TDMaker.Core.IDeathHook
+  id: IDeathHook
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+  - TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+  langs:
+  - csharp
+  - vb
+  name: IDeathHook
+  nameWithType: IDeathHook
+  fullName: TDMaker.Core.IDeathHook
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts bounties, replaces the death handling or observes deaths, in registration order.
+  remarks: "Hooks run inside the fixed tick and must not allocate. Revivals and death summons follow\n            <xref href=\"TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation%2cTDMaker.Core.DeathResult%40)\"
+    data-throw-if-not-resolved=\"false\"></xref> and are not affected by a prevented death."
+  example: []
+  syntax:
+    content: public interface IDeathHook
+    content.vb: Public Interface IDeathHook
+- uid: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+  commentId: M:TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+  id: BeforeDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathContext@)
+  parent: TDMaker.Core.IDeathHook
+  langs:
+  - csharp
+  - vb
+  name: BeforeDeath(Simulation, ref DeathContext)
+  nameWithType: IDeathHook.BeforeDeath(Simulation, ref DeathContext)
+  fullName: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation, ref TDMaker.Core.DeathContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts the bounty or prevents the death. The context is restored when this method throws.
+  example: []
+  syntax:
+    content: void BeforeDeath(Simulation simulation, ref DeathContext death)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: death
+      type: TDMaker.Core.DeathContext
+    content.vb: Sub BeforeDeath(simulation As Simulation, death As DeathContext)
+  overload: TDMaker.Core.IDeathHook.BeforeDeath*
+  nameWithType.vb: IDeathHook.BeforeDeath(Simulation, DeathContext)
+  fullName.vb: TDMaker.Core.IDeathHook.BeforeDeath(TDMaker.Core.Simulation, TDMaker.Core.DeathContext)
+  name.vb: BeforeDeath(Simulation, DeathContext)
+- uid: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+  commentId: M:TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+  id: AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+  parent: TDMaker.Core.IDeathHook
+  langs:
+  - csharp
+  - vb
+  name: AfterDeath(Simulation, in DeathResult)
+  nameWithType: IDeathHook.AfterDeath(Simulation, in DeathResult)
+  fullName: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation, in TDMaker.Core.DeathResult)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Observes a resolved death after its bounty and before revival and death summons.
+  example: []
+  syntax:
+    content: void AfterDeath(Simulation simulation, in DeathResult result)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: result
+      type: TDMaker.Core.DeathResult
+    content.vb: Sub AfterDeath(simulation As Simulation, result As DeathResult)
+  overload: TDMaker.Core.IDeathHook.AfterDeath*
+  nameWithType.vb: IDeathHook.AfterDeath(Simulation, DeathResult)
+  fullName.vb: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation, TDMaker.Core.DeathResult)
+  name.vb: AfterDeath(Simulation, DeathResult)
+references:
+- uid: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+  commentId: M:TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+  isExternal: true
+  href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_AfterDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathResult__
+  name: AfterDeath(Simulation, in DeathResult)
+  nameWithType: IDeathHook.AfterDeath(Simulation, in DeathResult)
+  fullName: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation, in TDMaker.Core.DeathResult)
+  nameWithType.vb: IDeathHook.AfterDeath(Simulation, DeathResult)
+  fullName.vb: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation, TDMaker.Core.DeathResult)
+  name.vb: AfterDeath(Simulation, DeathResult)
+  spec.csharp:
+  - uid: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+    name: AfterDeath
+    isExternal: true
+    href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_AfterDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathResult__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - name: in
+  - name: ' '
+  - uid: TDMaker.Core.DeathResult
+    name: DeathResult
+    isExternal: true
+    href: TDMaker.Core.DeathResult.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.IDeathHook.AfterDeath(TDMaker.Core.Simulation,TDMaker.Core.DeathResult@)
+    name: AfterDeath
+    isExternal: true
+    href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_AfterDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathResult__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.DeathResult
+    name: DeathResult
+    isExternal: true
+    href: TDMaker.Core.DeathResult.html
+  - name: )
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.IDeathHook.BeforeDeath*
+  commentId: Overload:TDMaker.Core.IDeathHook.BeforeDeath
+  isExternal: true
+  href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_BeforeDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathContext__
+  name: BeforeDeath
+  nameWithType: IDeathHook.BeforeDeath
+  fullName: TDMaker.Core.IDeathHook.BeforeDeath
+- uid: TDMaker.Core.Simulation
+  commentId: T:TDMaker.Core.Simulation
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Simulation.html
+  name: Simulation
+  nameWithType: Simulation
+  fullName: TDMaker.Core.Simulation
+- uid: TDMaker.Core.DeathContext
+  commentId: T:TDMaker.Core.DeathContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.DeathContext.html
+  name: DeathContext
+  nameWithType: DeathContext
+  fullName: TDMaker.Core.DeathContext
+- uid: TDMaker.Core.IDeathHook.AfterDeath*
+  commentId: Overload:TDMaker.Core.IDeathHook.AfterDeath
+  isExternal: true
+  href: TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_AfterDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathResult__
+  name: AfterDeath
+  nameWithType: IDeathHook.AfterDeath
+  fullName: TDMaker.Core.IDeathHook.AfterDeath
+- uid: TDMaker.Core.DeathResult
+  commentId: T:TDMaker.Core.DeathResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.DeathResult.html
+  name: DeathResult
+  nameWithType: DeathResult
+  fullName: TDMaker.Core.DeathResult

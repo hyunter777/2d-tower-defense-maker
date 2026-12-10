@@ -120,6 +120,7 @@ items:
   - TDMaker.Unity.Localization.HudTexts.ShopTitle
   - TDMaker.Unity.Localization.HudTexts.SkillNextLevel
   - TDMaker.Unity.Localization.HudTexts.SkillNextPoints
+  - TDMaker.Unity.Localization.HudTexts.SlotContentChanged
   - TDMaker.Unity.Localization.HudTexts.SlotContinue
   - TDMaker.Unity.Localization.HudTexts.SlotDelete
   - TDMaker.Unity.Localization.HudTexts.SlotDeleteCancel
@@ -127,8 +128,10 @@ items:
   - TDMaker.Unity.Localization.HudTexts.SlotDeleteText
   - TDMaker.Unity.Localization.HudTexts.SlotDeleteTitle
   - TDMaker.Unity.Localization.HudTexts.SlotEmpty
+  - TDMaker.Unity.Localization.HudTexts.SlotIncompatible
   - TDMaker.Unity.Localization.HudTexts.SlotName
   - TDMaker.Unity.Localization.HudTexts.SlotNew
+  - TDMaker.Unity.Localization.HudTexts.SlotNewer
   - TDMaker.Unity.Localization.HudTexts.SlotProgress
   - TDMaker.Unity.Localization.HudTexts.SlotSaved
   - TDMaker.Unity.Localization.HudTexts.SlotUnreadable
@@ -3259,6 +3262,69 @@ items:
     return:
       type: System.String
     content.vb: Public Const SlotUnreadable As String = "campaign.slots.unreadable"
+- uid: TDMaker.Unity.Localization.HudTexts.SlotNewer
+  commentId: F:TDMaker.Unity.Localization.HudTexts.SlotNewer
+  id: SlotNewer
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: SlotNewer
+  nameWithType: HudTexts.SlotNewer
+  fullName: TDMaker.Unity.Localization.HudTexts.SlotNewer
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: Slot saved by a newer version of the game (kept, not opened, deletable).
+  example: []
+  syntax:
+    content: public const string SlotNewer = "campaign.slots.newer"
+    return:
+      type: System.String
+    content.vb: Public Const SlotNewer As String = "campaign.slots.newer"
+- uid: TDMaker.Unity.Localization.HudTexts.SlotIncompatible
+  commentId: F:TDMaker.Unity.Localization.HudTexts.SlotIncompatible
+  id: SlotIncompatible
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: SlotIncompatible
+  nameWithType: HudTexts.SlotIncompatible
+  fullName: TDMaker.Unity.Localization.HudTexts.SlotIncompatible
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: Slot this version cannot open (another campaign, or a compatibility level the author declared breaking).
+  example: []
+  syntax:
+    content: public const string SlotIncompatible = "campaign.slots.incompatible"
+    return:
+      type: System.String
+    content.vb: Public Const SlotIncompatible As String = "campaign.slots.incompatible"
+- uid: TDMaker.Unity.Localization.HudTexts.SlotContentChanged
+  commentId: F:TDMaker.Unity.Localization.HudTexts.SlotContentChanged
+  id: SlotContentChanged
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: SlotContentChanged
+  nameWithType: HudTexts.SlotContentChanged
+  fullName: TDMaker.Unity.Localization.HudTexts.SlotContentChanged
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: Slot whose campaign content changed since it was saved (it still opens).
+  example: []
+  syntax:
+    content: public const string SlotContentChanged = "campaign.slots.contentChanged"
+    return:
+      type: System.String
+    content.vb: Public Const SlotContentChanged As String = "campaign.slots.contentChanged"
 - uid: TDMaker.Unity.Localization.HudTexts.SlotContinue
   commentId: F:TDMaker.Unity.Localization.HudTexts.SlotContinue
   id: SlotContinue

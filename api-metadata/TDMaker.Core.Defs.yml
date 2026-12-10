@@ -39,9 +39,13 @@ items:
   - TDMaker.Core.Defs.HeroProfileDef
   - TDMaker.Core.Defs.HeroSkillDef
   - TDMaker.Core.Defs.HeroSkillMode
+  - TDMaker.Core.Defs.IImpactAction
   - TDMaker.Core.Defs.ILevelCompletionRule
   - TDMaker.Core.Defs.IMovementPolicy
   - TDMaker.Core.Defs.IPointRule
+  - TDMaker.Core.Defs.IStatusEffectBehavior
+  - TDMaker.Core.Defs.IUpgradeEffect
+  - TDMaker.Core.Defs.ImpactContext
   - TDMaker.Core.Defs.ImpactPayloadDef
   - TDMaker.Core.Defs.LaneSelection
   - TDMaker.Core.Defs.LevelDef
@@ -76,12 +80,14 @@ items:
   - TDMaker.Core.Defs.SpawnEntryDef
   - TDMaker.Core.Defs.SpellDef
   - TDMaker.Core.Defs.StatModifierDef
+  - TDMaker.Core.Defs.StatusEffectContext
   - TDMaker.Core.Defs.StatusEffectDef
   - TDMaker.Core.Defs.StatusImmunityDef
   - TDMaker.Core.Defs.StrikeSequenceDef
   - TDMaker.Core.Defs.SuccessorBountyPolicy
   - TDMaker.Core.Defs.SummonDef
   - TDMaker.Core.Defs.TargetPriority
+  - TDMaker.Core.Defs.TargetSelectorDef
   - TDMaker.Core.Defs.TargetTraitsDef
   - TDMaker.Core.Defs.TemplateData
   - TDMaker.Core.Defs.TemplateRegistry
@@ -350,6 +356,61 @@ references:
   name: RangedDef
   nameWithType: RangedDef
   fullName: TDMaker.Core.Defs.RangedDef
+- uid: TDMaker.Core.Defs.TargetSelectorDef
+  commentId: T:TDMaker.Core.Defs.TargetSelectorDef
+  isExternal: true
+  href: TDMaker.Core.Defs.TargetSelectorDef.html
+  name: TargetSelectorDef
+  nameWithType: TargetSelectorDef
+  fullName: TDMaker.Core.Defs.TargetSelectorDef
+- uid: TDMaker.Core.Defs.ImpactContext
+  commentId: T:TDMaker.Core.Defs.ImpactContext
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html
+  name: ImpactContext
+  nameWithType: ImpactContext
+  fullName: TDMaker.Core.Defs.ImpactContext
+- uid: TDMaker.Core.Defs.IImpactAction
+  commentId: T:TDMaker.Core.Defs.IImpactAction
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.IImpactAction.html
+  name: IImpactAction
+  nameWithType: IImpactAction
+  fullName: TDMaker.Core.Defs.IImpactAction
+- uid: TDMaker.Core.Defs.StatusEffectContext
+  commentId: T:TDMaker.Core.Defs.StatusEffectContext
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.StatusEffectContext.html
+  name: StatusEffectContext
+  nameWithType: StatusEffectContext
+  fullName: TDMaker.Core.Defs.StatusEffectContext
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior
+  commentId: T:TDMaker.Core.Defs.IStatusEffectBehavior
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.IStatusEffectBehavior.html
+  name: IStatusEffectBehavior
+  nameWithType: IStatusEffectBehavior
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior
+- uid: TDMaker.Core.Defs.IUpgradeEffect
+  commentId: T:TDMaker.Core.Defs.IUpgradeEffect
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.IUpgradeEffect.html
+  name: IUpgradeEffect
+  nameWithType: IUpgradeEffect
+  fullName: TDMaker.Core.Defs.IUpgradeEffect
+- uid: TDMaker.Core.Defs.UpgradeEffectDef
+  commentId: T:TDMaker.Core.Defs.UpgradeEffectDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.UpgradeEffectDef.html
+  name: UpgradeEffectDef
+  nameWithType: UpgradeEffectDef
+  fullName: TDMaker.Core.Defs.UpgradeEffectDef
 - uid: TDMaker.Core.Defs.TowerDef
   commentId: T:TDMaker.Core.Defs.TowerDef
   parent: TDMaker.Core.Defs
@@ -826,14 +887,6 @@ references:
   name: UpgradeTargetDef
   nameWithType: UpgradeTargetDef
   fullName: TDMaker.Core.Defs.UpgradeTargetDef
-- uid: TDMaker.Core.Defs.UpgradeEffectDef
-  commentId: T:TDMaker.Core.Defs.UpgradeEffectDef
-  parent: TDMaker.Core.Defs
-  isExternal: true
-  href: TDMaker.Core.Defs.UpgradeEffectDef.html
-  name: UpgradeEffectDef
-  nameWithType: UpgradeEffectDef
-  fullName: TDMaker.Core.Defs.UpgradeEffectDef
 - uid: TDMaker.Core.Defs.UpgradeStageDef
   commentId: T:TDMaker.Core.Defs.UpgradeStageDef
   isExternal: true

@@ -7,7 +7,9 @@ items:
   children:
   - TDMaker.Core.Effects.EffectBinding.#ctor
   - TDMaker.Core.Effects.EffectBinding.AppliedAt
+  - TDMaker.Core.Effects.EffectBinding.BehaviorState
   - TDMaker.Core.Effects.EffectBinding.Definition
+  - TDMaker.Core.Effects.EffectBinding.Duration
   - TDMaker.Core.Effects.EffectBinding.Id
   - TDMaker.Core.Effects.EffectBinding.IsPending
   - TDMaker.Core.Effects.EffectBinding.IsRemoving
@@ -176,6 +178,54 @@ items:
       type: System.Double
     content.vb: Public ReadOnly Property AppliedAt As Double
   overload: TDMaker.Core.Effects.EffectBinding.AppliedAt*
+- uid: TDMaker.Core.Effects.EffectBinding.Duration
+  commentId: P:TDMaker.Core.Effects.EffectBinding.Duration
+  id: Duration
+  parent: TDMaker.Core.Effects.EffectBinding
+  langs:
+  - csharp
+  - vb
+  name: Duration
+  nameWithType: EffectBinding.Duration
+  fullName: TDMaker.Core.Effects.EffectBinding.Duration
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Effects
+  summary: Lifetime in game seconds after <xref href="TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation%2cTDMaker.Core.StatusApplyContext%40)"
+    data-throw-if-not-resolved="false"></xref>; the expiry check uses this value.
+  example: []
+  syntax:
+    content: public double Duration { get; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public ReadOnly Property Duration As Double
+  overload: TDMaker.Core.Effects.EffectBinding.Duration*
+- uid: TDMaker.Core.Effects.EffectBinding.BehaviorState
+  commentId: P:TDMaker.Core.Effects.EffectBinding.BehaviorState
+  id: BehaviorState
+  parent: TDMaker.Core.Effects.EffectBinding
+  langs:
+  - csharp
+  - vb
+  name: BehaviorState
+  nameWithType: EffectBinding.BehaviorState
+  fullName: TDMaker.Core.Effects.EffectBinding.BehaviorState
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Effects
+  summary: Free scratch value for <xref href="TDMaker.Core.Defs.IStatusEffectBehavior" data-throw-if-not-resolved="false"></xref>;
+    reset when the binding is reused and included in the state hash.
+  example: []
+  syntax:
+    content: public long BehaviorState { get; set; }
+    parameters: []
+    return:
+      type: System.Int64
+    content.vb: Public Property BehaviorState As Long
+  overload: TDMaker.Core.Effects.EffectBinding.BehaviorState*
 - uid: TDMaker.Core.Effects.EffectBinding.NextPeriodicAt
   commentId: P:TDMaker.Core.Effects.EffectBinding.NextPeriodicAt
   id: NextPeriodicAt
@@ -651,6 +701,74 @@ references:
   nameWithType.vb: Double
   fullName.vb: Double
   name.vb: Double
+- uid: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+  commentId: M:TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+  isExternal: true
+  href: TDMaker.Core.IStatusHook.html#TDMaker_Core_IStatusHook_BeforeApply_TDMaker_Core_Simulation_TDMaker_Core_StatusApplyContext__
+  name: BeforeApply(Simulation, ref StatusApplyContext)
+  nameWithType: IStatusHook.BeforeApply(Simulation, ref StatusApplyContext)
+  fullName: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation, ref TDMaker.Core.StatusApplyContext)
+  nameWithType.vb: IStatusHook.BeforeApply(Simulation, StatusApplyContext)
+  fullName.vb: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation, TDMaker.Core.StatusApplyContext)
+  name.vb: BeforeApply(Simulation, StatusApplyContext)
+  spec.csharp:
+  - uid: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+    name: BeforeApply
+    isExternal: true
+    href: TDMaker.Core.IStatusHook.html#TDMaker_Core_IStatusHook_BeforeApply_TDMaker_Core_Simulation_TDMaker_Core_StatusApplyContext__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - name: ref
+  - name: ' '
+  - uid: TDMaker.Core.StatusApplyContext
+    name: StatusApplyContext
+    isExternal: true
+    href: TDMaker.Core.StatusApplyContext.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+    name: BeforeApply
+    isExternal: true
+    href: TDMaker.Core.IStatusHook.html#TDMaker_Core_IStatusHook_BeforeApply_TDMaker_Core_Simulation_TDMaker_Core_StatusApplyContext__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.StatusApplyContext
+    name: StatusApplyContext
+    isExternal: true
+    href: TDMaker.Core.StatusApplyContext.html
+  - name: )
+- uid: TDMaker.Core.Effects.EffectBinding.Duration*
+  commentId: Overload:TDMaker.Core.Effects.EffectBinding.Duration
+  isExternal: true
+  href: TDMaker.Core.Effects.EffectBinding.html#TDMaker_Core_Effects_EffectBinding_Duration
+  name: Duration
+  nameWithType: EffectBinding.Duration
+  fullName: TDMaker.Core.Effects.EffectBinding.Duration
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior
+  commentId: T:TDMaker.Core.Defs.IStatusEffectBehavior
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.IStatusEffectBehavior.html
+  name: IStatusEffectBehavior
+  nameWithType: IStatusEffectBehavior
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior
+- uid: TDMaker.Core.Effects.EffectBinding.BehaviorState*
+  commentId: Overload:TDMaker.Core.Effects.EffectBinding.BehaviorState
+  isExternal: true
+  href: TDMaker.Core.Effects.EffectBinding.html#TDMaker_Core_Effects_EffectBinding_BehaviorState
+  name: BehaviorState
+  nameWithType: EffectBinding.BehaviorState
+  fullName: TDMaker.Core.Effects.EffectBinding.BehaviorState
 - uid: TDMaker.Core.Effects.EffectBinding.NextPeriodicAt*
   commentId: Overload:TDMaker.Core.Effects.EffectBinding.NextPeriodicAt
   isExternal: true

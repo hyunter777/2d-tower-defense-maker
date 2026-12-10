@@ -1,0 +1,666 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.Defs.ImpactContext
+  commentId: T:TDMaker.Core.Defs.ImpactContext
+  id: ImpactContext
+  parent: TDMaker.Core.Defs
+  children:
+  - TDMaker.Core.Defs.ImpactContext.Applied
+  - TDMaker.Core.Defs.ImpactContext.Damage
+  - TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId
+  - TDMaker.Core.Defs.ImpactContext.Origin
+  - TDMaker.Core.Defs.ImpactContext.OutputScale
+  - TDMaker.Core.Defs.ImpactContext.Point
+  - TDMaker.Core.Defs.ImpactContext.RootRequestId
+  - TDMaker.Core.Defs.ImpactContext.RootSourceId
+  - TDMaker.Core.Defs.ImpactContext.SourceId
+  - TDMaker.Core.Defs.ImpactContext.TargetId
+  langs:
+  - csharp
+  - vb
+  name: ImpactContext
+  nameWithType: ImpactContext
+  fullName: TDMaker.Core.Defs.ImpactContext
+  type: Struct
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: One resolved hit with the damage that already reached the victim.
+  example: []
+  syntax:
+    content: public readonly struct ImpactContext
+    content.vb: Public Structure ImpactContext
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.GetType
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: TDMaker.Core.Defs.ImpactContext.SourceId
+  commentId: P:TDMaker.Core.Defs.ImpactContext.SourceId
+  id: SourceId
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: SourceId
+  nameWithType: ImpactContext.SourceId
+  fullName: TDMaker.Core.Defs.ImpactContext.SourceId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Originating entity, or zero.
+  example: []
+  syntax:
+    content: public int SourceId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property SourceId As Integer
+  overload: TDMaker.Core.Defs.ImpactContext.SourceId*
+- uid: TDMaker.Core.Defs.ImpactContext.TargetId
+  commentId: P:TDMaker.Core.Defs.ImpactContext.TargetId
+  id: TargetId
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: TargetId
+  nameWithType: ImpactContext.TargetId
+  fullName: TDMaker.Core.Defs.ImpactContext.TargetId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: The victim the packet applied to.
+  example: []
+  syntax:
+    content: public int TargetId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property TargetId As Integer
+  overload: TDMaker.Core.Defs.ImpactContext.TargetId*
+- uid: TDMaker.Core.Defs.ImpactContext.Point
+  commentId: P:TDMaker.Core.Defs.ImpactContext.Point
+  id: Point
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: Point
+  nameWithType: ImpactContext.Point
+  fullName: TDMaker.Core.Defs.ImpactContext.Point
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Victim position at impact, also the center of the built-in payload operations.
+  example: []
+  syntax:
+    content: public Vec2 Point { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.Vec2
+    content.vb: Public ReadOnly Property Point As Vec2
+  overload: TDMaker.Core.Defs.ImpactContext.Point*
+- uid: TDMaker.Core.Defs.ImpactContext.Damage
+  commentId: P:TDMaker.Core.Defs.ImpactContext.Damage
+  id: Damage
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: Damage
+  nameWithType: ImpactContext.Damage
+  fullName: TDMaker.Core.Defs.ImpactContext.Damage
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: The applied damage definition, including its own impact payload.
+  example: []
+  syntax:
+    content: public DamageDef Damage { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.Defs.DamageDef
+    content.vb: Public ReadOnly Property Damage As DamageDef
+  overload: TDMaker.Core.Defs.ImpactContext.Damage*
+- uid: TDMaker.Core.Defs.ImpactContext.Applied
+  commentId: P:TDMaker.Core.Defs.ImpactContext.Applied
+  id: Applied
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: Applied
+  nameWithType: ImpactContext.Applied
+  fullName: TDMaker.Core.Defs.ImpactContext.Applied
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Health the packet actually removed; zero when only a zero-damage payload was allowed to fire.
+  example: []
+  syntax:
+    content: public float Applied { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property Applied As Single
+  overload: TDMaker.Core.Defs.ImpactContext.Applied*
+- uid: TDMaker.Core.Defs.ImpactContext.Origin
+  commentId: P:TDMaker.Core.Defs.ImpactContext.Origin
+  id: Origin
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: Origin
+  nameWithType: ImpactContext.Origin
+  fullName: TDMaker.Core.Defs.ImpactContext.Origin
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Mechanism classification of the packet, kept from the causal lineage.
+  example: []
+  syntax:
+    content: public DamageOrigin Origin { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.DamageOrigin
+    content.vb: Public ReadOnly Property Origin As DamageOrigin
+  overload: TDMaker.Core.Defs.ImpactContext.Origin*
+- uid: TDMaker.Core.Defs.ImpactContext.OutputScale
+  commentId: P:TDMaker.Core.Defs.ImpactContext.OutputScale
+  id: OutputScale
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: OutputScale
+  nameWithType: ImpactContext.OutputScale
+  fullName: TDMaker.Core.Defs.ImpactContext.OutputScale
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Outgoing scale captured by the packet; pass it to damage you request.
+  example: []
+  syntax:
+    content: public float OutputScale { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property OutputScale As Single
+  overload: TDMaker.Core.Defs.ImpactContext.OutputScale*
+- uid: TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId
+  commentId: P:TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId
+  id: ExperienceRecipientId
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: ExperienceRecipientId
+  nameWithType: ImpactContext.ExperienceRecipientId
+  fullName: TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Experience recipient the packet credited, or zero.
+  example: []
+  syntax:
+    content: public int ExperienceRecipientId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ExperienceRecipientId As Integer
+  overload: TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId*
+- uid: TDMaker.Core.Defs.ImpactContext.RootRequestId
+  commentId: P:TDMaker.Core.Defs.ImpactContext.RootRequestId
+  id: RootRequestId
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: RootRequestId
+  nameWithType: ImpactContext.RootRequestId
+  fullName: TDMaker.Core.Defs.ImpactContext.RootRequestId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: First request of the causal lineage, or zero.
+  example: []
+  syntax:
+    content: public long RootRequestId { get; }
+    parameters: []
+    return:
+      type: System.Int64
+    content.vb: Public ReadOnly Property RootRequestId As Long
+  overload: TDMaker.Core.Defs.ImpactContext.RootRequestId*
+- uid: TDMaker.Core.Defs.ImpactContext.RootSourceId
+  commentId: P:TDMaker.Core.Defs.ImpactContext.RootSourceId
+  id: RootSourceId
+  parent: TDMaker.Core.Defs.ImpactContext
+  langs:
+  - csharp
+  - vb
+  name: RootSourceId
+  nameWithType: ImpactContext.RootSourceId
+  fullName: TDMaker.Core.Defs.ImpactContext.RootSourceId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Source of the lineage root, even when that entity no longer exists.
+  example: []
+  syntax:
+    content: public int RootSourceId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property RootSourceId As Integer
+  overload: TDMaker.Core.Defs.ImpactContext.RootSourceId*
+references:
+- uid: TDMaker.Core.Defs
+  commentId: N:TDMaker.Core.Defs
+  isExternal: true
+  name: TDMaker.Core.Defs
+  nameWithType: TDMaker.Core.Defs
+  fullName: TDMaker.Core.Defs
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Core.Defs.ImpactContext.SourceId*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.SourceId
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_SourceId
+  name: SourceId
+  nameWithType: ImpactContext.SourceId
+  fullName: TDMaker.Core.Defs.ImpactContext.SourceId
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Core.Defs.ImpactContext.TargetId*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.TargetId
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_TargetId
+  name: TargetId
+  nameWithType: ImpactContext.TargetId
+  fullName: TDMaker.Core.Defs.ImpactContext.TargetId
+- uid: TDMaker.Core.Defs.ImpactContext.Point*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.Point
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_Point
+  name: Point
+  nameWithType: ImpactContext.Point
+  fullName: TDMaker.Core.Defs.ImpactContext.Point
+- uid: TDMaker.Core.Vec2
+  commentId: T:TDMaker.Core.Vec2
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Vec2.html
+  name: Vec2
+  nameWithType: Vec2
+  fullName: TDMaker.Core.Vec2
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.Defs.ImpactContext.Damage*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.Damage
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_Damage
+  name: Damage
+  nameWithType: ImpactContext.Damage
+  fullName: TDMaker.Core.Defs.ImpactContext.Damage
+- uid: TDMaker.Core.Defs.DamageDef
+  commentId: T:TDMaker.Core.Defs.DamageDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.DamageDef.html
+  name: DamageDef
+  nameWithType: DamageDef
+  fullName: TDMaker.Core.Defs.DamageDef
+- uid: TDMaker.Core.Defs.ImpactContext.Applied*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.Applied
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_Applied
+  name: Applied
+  nameWithType: ImpactContext.Applied
+  fullName: TDMaker.Core.Defs.ImpactContext.Applied
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: TDMaker.Core.Defs.ImpactContext.Origin*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.Origin
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_Origin
+  name: Origin
+  nameWithType: ImpactContext.Origin
+  fullName: TDMaker.Core.Defs.ImpactContext.Origin
+- uid: TDMaker.Core.DamageOrigin
+  commentId: T:TDMaker.Core.DamageOrigin
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.DamageOrigin.html
+  name: DamageOrigin
+  nameWithType: DamageOrigin
+  fullName: TDMaker.Core.DamageOrigin
+- uid: TDMaker.Core.Defs.ImpactContext.OutputScale*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.OutputScale
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_OutputScale
+  name: OutputScale
+  nameWithType: ImpactContext.OutputScale
+  fullName: TDMaker.Core.Defs.ImpactContext.OutputScale
+- uid: TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_ExperienceRecipientId
+  name: ExperienceRecipientId
+  nameWithType: ImpactContext.ExperienceRecipientId
+  fullName: TDMaker.Core.Defs.ImpactContext.ExperienceRecipientId
+- uid: TDMaker.Core.Defs.ImpactContext.RootRequestId*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.RootRequestId
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_RootRequestId
+  name: RootRequestId
+  nameWithType: ImpactContext.RootRequestId
+  fullName: TDMaker.Core.Defs.ImpactContext.RootRequestId
+- uid: System.Int64
+  commentId: T:System.Int64
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int64
+  name: long
+  nameWithType: long
+  fullName: long
+  nameWithType.vb: Long
+  fullName.vb: Long
+  name.vb: Long
+- uid: TDMaker.Core.Defs.ImpactContext.RootSourceId*
+  commentId: Overload:TDMaker.Core.Defs.ImpactContext.RootSourceId
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html#TDMaker_Core_Defs_ImpactContext_RootSourceId
+  name: RootSourceId
+  nameWithType: ImpactContext.RootSourceId
+  fullName: TDMaker.Core.Defs.ImpactContext.RootSourceId

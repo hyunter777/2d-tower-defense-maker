@@ -26,6 +26,7 @@ items:
   - TDMaker.Unity.Authoring.ClickAreaSettings
   - TDMaker.Unity.Authoring.CombatModifierData
   - TDMaker.Unity.Authoring.CompanionData
+  - TDMaker.Unity.Authoring.CompletionRuleAsset
   - TDMaker.Unity.Authoring.CompositeAbilityAction
   - TDMaker.Unity.Authoring.DamageData
   - TDMaker.Unity.Authoring.DeathSuccessionData
@@ -39,6 +40,7 @@ items:
   - TDMaker.Unity.Authoring.HeroLevelData
   - TDMaker.Unity.Authoring.ISubclassVersionedAsset
   - TDMaker.Unity.Authoring.IVersionedAsset
+  - TDMaker.Unity.Authoring.ImpactActionAsset
   - TDMaker.Unity.Authoring.ImpactPayloadData
   - TDMaker.Unity.Authoring.LaneBuilder
   - TDMaker.Unity.Authoring.LevelAsset
@@ -51,6 +53,7 @@ items:
   - TDMaker.Unity.Authoring.MechanicVisualKind
   - TDMaker.Unity.Authoring.MeleeData
   - TDMaker.Unity.Authoring.MineFieldData
+  - TDMaker.Unity.Authoring.MovementPolicyAsset
   - TDMaker.Unity.Authoring.MultiTargetAttackData
   - TDMaker.Unity.Authoring.PathAuthoring
   - TDMaker.Unity.Authoring.PathData
@@ -59,6 +62,7 @@ items:
   - TDMaker.Unity.Authoring.PathTransferData
   - TDMaker.Unity.Authoring.PeriodicDamageData
   - TDMaker.Unity.Authoring.PeriodicHealingData
+  - TDMaker.Unity.Authoring.PointRuleAsset
   - TDMaker.Unity.Authoring.PointRuleData
   - TDMaker.Unity.Authoring.PresentationHooks
   - TDMaker.Unity.Authoring.PrimitiveShape
@@ -70,6 +74,9 @@ items:
   - TDMaker.Unity.Authoring.ReflectionData
   - TDMaker.Unity.Authoring.ReviveData
   - TDMaker.Unity.Authoring.ShieldData
+  - TDMaker.Unity.Authoring.SimulationModuleAsset
+  - TDMaker.Unity.Authoring.SimulationModuleSet
+  - TDMaker.Unity.Authoring.SimulationModules
   - TDMaker.Unity.Authoring.SoldierAsset
   - TDMaker.Unity.Authoring.SpawnEntryData
   - TDMaker.Unity.Authoring.SpellAsset
@@ -77,12 +84,15 @@ items:
   - TDMaker.Unity.Authoring.StarRatingData
   - TDMaker.Unity.Authoring.StatModifierData
   - TDMaker.Unity.Authoring.StatusEffectAsset
+  - TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
   - TDMaker.Unity.Authoring.StrikeData
   - TDMaker.Unity.Authoring.SummonData
   - TDMaker.Unity.Authoring.TagMask
+  - TDMaker.Unity.Authoring.TargetSelectorAsset
   - TDMaker.Unity.Authoring.TemplateExtensionAsset
   - TDMaker.Unity.Authoring.TowerAsset
   - TDMaker.Unity.Authoring.TrapData
+  - TDMaker.Unity.Authoring.UpgradeEffectAsset
   - TDMaker.Unity.Authoring.VictoryRatingData
   - TDMaker.Unity.Authoring.ViewSettings
   - TDMaker.Unity.Authoring.WaveData
@@ -567,6 +577,7 @@ references:
   fullName: TDMaker.Unity.Authoring.AbilityActionAsset
 - uid: TDMaker.Unity.Authoring.TemplateExtensionAsset
   commentId: T:TDMaker.Unity.Authoring.TemplateExtensionAsset
+  parent: TDMaker.Unity.Authoring
   isExternal: true
   href: TDMaker.Unity.Authoring.TemplateExtensionAsset.html
   name: TemplateExtensionAsset
@@ -688,6 +699,85 @@ references:
   name: RaiseRemainsData
   nameWithType: RaiseRemainsData
   fullName: TDMaker.Unity.Authoring.RaiseRemainsData
+- uid: TDMaker.Unity.Authoring.TargetSelectorAsset
+  commentId: T:TDMaker.Unity.Authoring.TargetSelectorAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.TargetSelectorAsset.html
+  name: TargetSelectorAsset
+  nameWithType: TargetSelectorAsset
+  fullName: TDMaker.Unity.Authoring.TargetSelectorAsset
+- uid: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
+  commentId: T:TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset.html
+  name: StatusEffectBehaviorAsset
+  nameWithType: StatusEffectBehaviorAsset
+  fullName: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
+- uid: TDMaker.Unity.Authoring.ImpactActionAsset
+  commentId: T:TDMaker.Unity.Authoring.ImpactActionAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.ImpactActionAsset.html
+  name: ImpactActionAsset
+  nameWithType: ImpactActionAsset
+  fullName: TDMaker.Unity.Authoring.ImpactActionAsset
+- uid: TDMaker.Unity.Authoring.CompletionRuleAsset
+  commentId: T:TDMaker.Unity.Authoring.CompletionRuleAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.CompletionRuleAsset.html
+  name: CompletionRuleAsset
+  nameWithType: CompletionRuleAsset
+  fullName: TDMaker.Unity.Authoring.CompletionRuleAsset
+- uid: TDMaker.Unity.Authoring.MovementPolicyAsset
+  commentId: T:TDMaker.Unity.Authoring.MovementPolicyAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.MovementPolicyAsset.html
+  name: MovementPolicyAsset
+  nameWithType: MovementPolicyAsset
+  fullName: TDMaker.Unity.Authoring.MovementPolicyAsset
+- uid: TDMaker.Unity.Authoring.PointRuleAsset
+  commentId: T:TDMaker.Unity.Authoring.PointRuleAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PointRuleAsset.html
+  name: PointRuleAsset
+  nameWithType: PointRuleAsset
+  fullName: TDMaker.Unity.Authoring.PointRuleAsset
+- uid: TDMaker.Unity.Authoring.UpgradeEffectAsset
+  commentId: T:TDMaker.Unity.Authoring.UpgradeEffectAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.UpgradeEffectAsset.html
+  name: UpgradeEffectAsset
+  nameWithType: UpgradeEffectAsset
+  fullName: TDMaker.Unity.Authoring.UpgradeEffectAsset
+- uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+  commentId: T:TDMaker.Unity.Authoring.SimulationModuleAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
+  name: SimulationModuleAsset
+  nameWithType: SimulationModuleAsset
+  fullName: TDMaker.Unity.Authoring.SimulationModuleAsset
+- uid: TDMaker.Unity.Authoring.SimulationModuleSet
+  commentId: T:TDMaker.Unity.Authoring.SimulationModuleSet
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.SimulationModuleSet.html
+  name: SimulationModuleSet
+  nameWithType: SimulationModuleSet
+  fullName: TDMaker.Unity.Authoring.SimulationModuleSet
+- uid: TDMaker.Unity.Authoring.SimulationModules
+  commentId: T:TDMaker.Unity.Authoring.SimulationModules
+  isExternal: true
+  href: TDMaker.Unity.Authoring.SimulationModules.html
+  name: SimulationModules
+  nameWithType: SimulationModules
+  fullName: TDMaker.Unity.Authoring.SimulationModules
 - uid: TDMaker.Unity.Authoring.SoldierAsset
   commentId: T:TDMaker.Unity.Authoring.SoldierAsset
   parent: TDMaker.Unity.Authoring

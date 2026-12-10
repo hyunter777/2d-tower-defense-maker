@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.2.0 (coming soon)
+
+1.2.0 is the update for your own logic: project data can now carry code, so a mechanic of yours runs in the game and in the editor's
+test runs alike. Nothing you authored for 1.0 or 1.1 has to change – old assets, saves and replays keep working.
+
+### Scripting
+
+- **Simulation modules.** A `SimulationModuleAsset` attaches systems, hooks, per-entity state, target selectors and command handlers to a level, either in the level's own **Modules** list or in a project-wide set (`Assets/Resources/TDMakerModules.asset`, **Create > 2D Tower Defense Maker > Simulation Module Set (Project Default)**). The runner, **Dry Run**, the Unit Workshop sandbox and the upgrade-shop preview all install the same list, so what you test is what ships. The old scene wiring (`SimulationRunner.SimulationStarted`, `AddTemplateDecorator`) still works and is still the way to touch templates and views.
+- **Six hook families** in the core: economy (`IEconomyHook`), spawns (`ISpawnHook`), build / upgrade / sell (`ITowerHook`), life loss (`ILifeHook`), status effects (`IStatusHook`) and death (`IDeathHook`). A `Before…` callback may adjust values or cancel the operation; a matching `After…` callback observes the result. Hooks run in registration order, allocate nothing and are part of the state hash.
+- **Seven new custom asset kinds**, each with a field in the maker editors: per-template target selectors, status-effect behaviors, impact actions, completion rules, movement policies, point rules and permanent-upgrade effects. `AbilityActionAsset` and `TemplateExtensionAsset` work as before.
+- **Create > 2D Tower Defense Maker > Scripting** writes a compiling skeleton for each of the ten kinds, and every scripting field grows a **New** button: `Custom ▸ your class` creates the asset next to the one you are editing, `New script…` writes another skeleton.
+- **A broken extension cannot break the game.** An extension that throws is reported once and disabled for the rest of the run, with a defined fallback for each point, while the game continues. Dry Run lists the installed modules and every fault; **Project Check** has a **Scripting** category for missing scripts, stateful extensions without a hash and a custom impact action on a disabled payload.
+- **Determinism is built in**: modules have an id and a version that join the run fingerprint, so a replay made with another module list is refused instead of diverging, and the state hash covers custom state through `IStateHashContributor`.
+- **New guides:** [Scripting](scripting.md) (extension map, determinism rules, fault policy, debugging, API promise) and [Scripting recipes](recipes.md) (eight worked examples).
+
+### Sample recipes
+
+- `Samples/Extending` now ships eight recipes, one extension point each: lowest-health targeting, a bounty bonus, a boss phase, a spreading burn, per-wave scaling, a survive-time victory, a no-sell zone and a custom player command with its replay codec. Each is a commented class plus a ready-made asset, and the folder also has `ExtendingModule`, the data form of the old scene example. The sample generator writes them, including `RecipesLevel`, a copy of the Basic level with the recipes switched on for **Dry Run** and **Play Level**.
+
+### Editor tools
+
+- **Spell Editor** (**Tools > 2D Tower Defense Maker > Spell Editor**): a list, a grouped form and a preview column for spells – cast rules, point rule (including custom rules), strikes and their impact payload, lingering areas, cast VFX and audio, plus a status line that runs the Validator's spell checks and a trial bake.
+- **Content JSON**: **Content > Export Selected to JSON…** writes maker assets (with their references) to a readable, deterministic file, and **Content > Import JSON…** plans the import first – matching assets by guid or path, showing every field change, every unresolved reference and every warning – and only then applies it, in one undo step. Unknown asset types, newer files and newer schema versions are refused with the reason.
+- **Upgrade Tree**: the side panel no longer develops a horizontal scrollbar when the window is narrow.
+- **Unit Workshop**: the preview's action buttons and its Play / Pause, Restart and Grid controls use the maker theme, so the selected action is visible in both editor skins.
+- **New Save menus**: **Open Save Folder** and **Clear Play Level Saves** ([Saves](#saves)).
+
+### Saves
+
+- Every save now records a **stamp**: the campaign, a content hash of its levels and shop (plus the project's modules) and the campaign's **Save Compatibility** value. A save whose content changed still opens, says **Content changed since this save** and is restamped; a save of another campaign or of an older compatibility level is shown as **Not compatible with this version of the game**, cannot be played and is never overwritten. Raise **Save Compatibility** on the Campaign asset when an update changes what saved values mean.
+- A save written by a **newer** version is left in place (a copy is kept as `.newer`), shown as **Saved by a newer version**, and can only be deleted. Unreadable saves are moved aside as `.bad` (`.bad2`, …) instead of `.bak`; files earlier versions wrote are still listed.
+- **Editor saves get their own folder per project** (`persistentDataPath/TDMakerEditor/<product>-<project hash>/`), and **Play Level** keeps its saves in `PlayLevel/` below it, so a test play never mixes with campaign progress. Existing editor saves are copied over once, and **Tools > 2D Tower Defense Maker > Open Save Folder** opens the place where they are.
+
+### Replay
+
+- The command log format 3 stores four fingerprints – permanent upgrades, simulation modules, content and rules – next to the seed. `CheckReplay` reports what differs without starting anything, `TryStartReplay` starts a matching log and otherwise returns the differences, and `SimulationRunner` turns a refusal into one readable error plus a `ReplayRejected` event instead of an exception. An unreadable replay file is renamed `.bad` and the level starts normally. Older logs still replay: a fingerprint of 0 means "unknown" and is skipped.
+
+### Presentation
+
+- **TD Game Events** (**Add Component > 2D Tower Defense Maker > TD Game Events**) re-publishes gameplay as friendly events – enemy killed and leaked, gold and lives changed, wave started, tower built / upgraded / sold, hero level, spell cast, victory, defeat and an extension fault – as C# events with payload structs and as UnityEvents for the Inspector. It only reads the simulation.
+- The sample characters are **animated**: idle, walk, attack and death frame loops for all 16 sample units (451 frames), replacing the single walking sprite.
+- **Animated effects**: an art set can now play a build animation when a tower is built, upgraded or sold (**Build Frames**; empty keeps the old flash). The samples use new animated pixel-art impacts (the existing **Impact Frames** of an art set entry) for cannon, mortar, arcane, storm, void and shield-bash hits, and a dust puff for building and selling.
+- **New sample sounds**: the 32 sample effects and 5 music tracks were replaced with CC0 recordings (file names and GUIDs unchanged, credits in `ThirdPartyNotices.txt`).
+
+### Documentation
+
+- New **Scripting** and **Scripting recipes** chapters; updated authoring reference (target selector, behavior, custom action, completion rule, movement policy, custom point rule, custom upgrade effect, simulation modules), editor tools (Spell Editor, Content JSON, scripting menus, Project Check, save menus), campaigns (save stamp and compatibility, save folders, Play Level saves), determinism and replay (log format 3, fingerprints, replay checks) and presentation (TD Game Events, animated samples).
+
 ## 1.1.0 (2026-11-21)
 
 1.1.0 is an update to the editor experience. It does not change simulation rules or the runtime API, so projects made with 1.0.0 keep working.

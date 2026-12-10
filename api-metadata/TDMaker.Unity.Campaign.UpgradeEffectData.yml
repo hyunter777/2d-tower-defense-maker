@@ -7,6 +7,7 @@ items:
   children:
   - TDMaker.Unity.Campaign.UpgradeEffectData.#ctor
   - TDMaker.Unity.Campaign.UpgradeEffectData.ToDef
+  - TDMaker.Unity.Campaign.UpgradeEffectData.customEffect
   - TDMaker.Unity.Campaign.UpgradeEffectData.field
   - TDMaker.Unity.Campaign.UpgradeEffectData.kind
   - TDMaker.Unity.Campaign.UpgradeEffectData.mechanic
@@ -325,6 +326,40 @@ items:
     arguments:
     - type: System.String
       value: Replacement unit (SwapTemplate). It is registered for the battle automatically.
+- uid: TDMaker.Unity.Campaign.UpgradeEffectData.customEffect
+  commentId: F:TDMaker.Unity.Campaign.UpgradeEffectData.customEffect
+  id: customEffect
+  parent: TDMaker.Unity.Campaign.UpgradeEffectData
+  langs:
+  - csharp
+  - vb
+  name: customEffect
+  nameWithType: UpgradeEffectData.customEffect
+  fullName: TDMaker.Unity.Campaign.UpgradeEffectData.customEffect
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'The custom effect (Custom only): rewrites the selected templates and spells.'
+  example: []
+  syntax:
+    content: '[Tooltip("Custom effect asset (Custom). It rewrites the matching templates and spells while the battle starts
+      (create an UpgradeEffectAsset).")]
+
+      public UpgradeEffectAsset customEffect'
+    return:
+      type: TDMaker.Unity.Authoring.UpgradeEffectAsset
+    content.vb: '<Tooltip("Custom effect asset (Custom). It rewrites the matching templates and spells while the battle starts
+      (create an UpgradeEffectAsset).")>
+
+      Public customEffect As UpgradeEffectAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Custom effect asset (Custom). It rewrites the matching templates and spells while the battle starts (create an
+        UpgradeEffectAsset).
 - uid: TDMaker.Unity.Campaign.UpgradeEffectData.ToDef
   commentId: M:TDMaker.Unity.Campaign.UpgradeEffectData.ToDef
   id: ToDef
@@ -757,6 +792,14 @@ references:
   name: EntityAssetBase
   nameWithType: EntityAssetBase
   fullName: TDMaker.Unity.Authoring.EntityAssetBase
+- uid: TDMaker.Unity.Authoring.UpgradeEffectAsset
+  commentId: T:TDMaker.Unity.Authoring.UpgradeEffectAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.UpgradeEffectAsset.html
+  name: UpgradeEffectAsset
+  nameWithType: UpgradeEffectAsset
+  fullName: TDMaker.Unity.Authoring.UpgradeEffectAsset
 - uid: TDMaker.Unity.Campaign.UpgradeEffectData.ToDef*
   commentId: Overload:TDMaker.Unity.Campaign.UpgradeEffectData.ToDef
   isExternal: true

@@ -16,6 +16,7 @@ items:
   - TDMaker.Unity.Authoring.EntityAssetBase.ViewKey
   - TDMaker.Unity.Authoring.EntityAssetBase.displayName
   - TDMaker.Unity.Authoring.EntityAssetBase.extensions
+  - TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
   - TDMaker.Unity.Authoring.EntityAssetBase.templateId
   - TDMaker.Unity.Authoring.EntityAssetBase.view
   langs:
@@ -216,6 +217,41 @@ items:
     return:
       type: System.Collections.Generic.List{TDMaker.Unity.Authoring.TemplateExtensionAsset}
     content.vb: Public extensions As List(Of TemplateExtensionAsset)
+- uid: TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
+  commentId: F:TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
+  id: targetSelector
+  parent: TDMaker.Unity.Authoring.EntityAssetBase
+  langs:
+  - csharp
+  - vb
+  name: targetSelector
+  nameWithType: EntityAssetBase.targetSelector
+  fullName: TDMaker.Unity.Authoring.EntityAssetBase.targetSelector
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Optional custom target selection for every attack of this template; empty uses the world selector and the built-in
+    scoring.
+  example: []
+  syntax:
+    content: '[Tooltip("Optional custom target selection for every attack of this template (create a TargetSelectorAsset).
+      Empty uses the world selector, then the built-in scoring.")]
+
+      public TargetSelectorAsset targetSelector'
+    return:
+      type: TDMaker.Unity.Authoring.TargetSelectorAsset
+    content.vb: '<Tooltip("Optional custom target selection for every attack of this template (create a TargetSelectorAsset).
+      Empty uses the world selector, then the built-in scoring.")>
+
+      Public targetSelector As TargetSelectorAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Optional custom target selection for every attack of this template (create a TargetSelectorAsset). Empty uses
+        the world selector, then the built-in scoring.
 - uid: TDMaker.Unity.Authoring.EntityAssetBase.BuildTemplate
   commentId: M:TDMaker.Unity.Authoring.EntityAssetBase.BuildTemplate
   id: BuildTemplate
@@ -5686,6 +5722,14 @@ references:
     name: Generic
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: TDMaker.Unity.Authoring.TargetSelectorAsset
+  commentId: T:TDMaker.Unity.Authoring.TargetSelectorAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.TargetSelectorAsset.html
+  name: TargetSelectorAsset
+  nameWithType: TargetSelectorAsset
+  fullName: TDMaker.Unity.Authoring.TargetSelectorAsset
 - uid: TDMaker.Unity.Authoring.EntityAssetBase.BuildTemplate*
   commentId: Overload:TDMaker.Unity.Authoring.EntityAssetBase.BuildTemplate
   isExternal: true

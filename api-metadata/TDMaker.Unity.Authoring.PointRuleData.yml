@@ -7,6 +7,7 @@ items:
   children:
   - TDMaker.Unity.Authoring.PointRuleData.#ctor
   - TDMaker.Unity.Authoring.PointRuleData.ToDef
+  - TDMaker.Unity.Authoring.PointRuleData.custom
   - TDMaker.Unity.Authoring.PointRuleData.maximum
   - TDMaker.Unity.Authoring.PointRuleData.minimum
   - TDMaker.Unity.Authoring.PointRuleData.pathTolerance
@@ -152,6 +153,40 @@ items:
     return:
       type: UnityEngine.Vector2
     content.vb: Public maximum As Vector2
+- uid: TDMaker.Unity.Authoring.PointRuleData.custom
+  commentId: F:TDMaker.Unity.Authoring.PointRuleData.custom
+  id: custom
+  parent: TDMaker.Unity.Authoring.PointRuleData
+  langs:
+  - csharp
+  - vb
+  name: custom
+  nameWithType: PointRuleData.custom
+  fullName: TDMaker.Unity.Authoring.PointRuleData.custom
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Optional extra validation after the checks above; a rejected point cancels the cast or order.
+  example: []
+  syntax:
+    content: '[Tooltip("Optional custom point validation on top of these checks (create a PointRuleAsset). A rejected point
+      cancels the cast or order.")]
+
+      public PointRuleAsset custom'
+    return:
+      type: TDMaker.Unity.Authoring.PointRuleAsset
+    content.vb: '<Tooltip("Optional custom point validation on top of these checks (create a PointRuleAsset). A rejected point
+      cancels the cast or order.")>
+
+      Public custom As PointRuleAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Optional custom point validation on top of these checks (create a PointRuleAsset). A rejected point cancels the
+        cast or order.
 - uid: TDMaker.Unity.Authoring.PointRuleData.ToDef
   commentId: M:TDMaker.Unity.Authoring.PointRuleData.ToDef
   id: ToDef
@@ -512,6 +547,14 @@ references:
   name: UnityEngine
   nameWithType: UnityEngine
   fullName: UnityEngine
+- uid: TDMaker.Unity.Authoring.PointRuleAsset
+  commentId: T:TDMaker.Unity.Authoring.PointRuleAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PointRuleAsset.html
+  name: PointRuleAsset
+  nameWithType: PointRuleAsset
+  fullName: TDMaker.Unity.Authoring.PointRuleAsset
 - uid: TDMaker.Unity.Authoring.PointRuleData.ToDef*
   commentId: Overload:TDMaker.Unity.Authoring.PointRuleData.ToDef
   isExternal: true

@@ -6,7 +6,11 @@ items:
   parent: TDMaker.Unity.View
   children:
   - TDMaker.Unity.View.ArtSet.#ctor
+  - TDMaker.Unity.View.ArtSet.HasBuildFrames
   - TDMaker.Unity.View.ArtSet.TryGet(System.String,TDMaker.Unity.View.ArtSet.Entry@)
+  - TDMaker.Unity.View.ArtSet.buildFrames
+  - TDMaker.Unity.View.ArtSet.buildFramesPerSecond
+  - TDMaker.Unity.View.ArtSet.buildFxSize
   - TDMaker.Unity.View.ArtSet.buildSlot
   - TDMaker.Unity.View.ArtSet.buildSlotScale
   - TDMaker.Unity.View.ArtSet.drawBuildSlots
@@ -38,12 +42,8 @@ items:
     Create one with <code>Assets/Create/2D Tower Defense Maker/Art Set</code>.'
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Art Set", fileName = "ArtSet", order = 41)]
-
-      public sealed class ArtSet : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Art Set", fileName:="ArtSet", order:=41)>
-
-      Public NotInheritable Class ArtSet Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class ArtSet : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class ArtSet Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -130,20 +130,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Art Set
-    - name: fileName
-      type: System.String
-      value: ArtSet
-    - name: order
-      type: System.Int32
-      value: 41
 - uid: TDMaker.Unity.View.ArtSet.entries
   commentId: F:TDMaker.Unity.View.ArtSet.entries
   id: entries
@@ -261,6 +247,116 @@ items:
     arguments:
     - type: System.String
       value: Draw a marker on every build slot. Turn off when the painted map already shows the plots.
+- uid: TDMaker.Unity.View.ArtSet.buildFrames
+  commentId: F:TDMaker.Unity.View.ArtSet.buildFrames
+  id: buildFrames
+  parent: TDMaker.Unity.View.ArtSet
+  langs:
+  - csharp
+  - vb
+  name: buildFrames
+  nameWithType: ArtSet.buildFrames
+  fullName: TDMaker.Unity.View.ArtSet.buildFrames
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Optional animation played once on a tower when it is built, upgraded or sold (sprites authored one
+      world unit wide at size 1, pivot at the tower base). Empty keeps the soft flash on build and upgrade and nothing on
+      sale.")]
+
+      public Sprite[] buildFrames'
+    return:
+      type: UnityEngine.Sprite[]
+    content.vb: '<Tooltip("Optional animation played once on a tower when it is built, upgraded or sold (sprites authored
+      one world unit wide at size 1, pivot at the tower base). Empty keeps the soft flash on build and upgrade and nothing
+      on sale.")>
+
+      Public buildFrames As Sprite()'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Optional animation played once on a tower when it is built, upgraded or sold (sprites authored one world unit
+        wide at size 1, pivot at the tower base). Empty keeps the soft flash on build and upgrade and nothing on sale.
+- uid: TDMaker.Unity.View.ArtSet.buildFramesPerSecond
+  commentId: F:TDMaker.Unity.View.ArtSet.buildFramesPerSecond
+  id: buildFramesPerSecond
+  parent: TDMaker.Unity.View.ArtSet
+  langs:
+  - csharp
+  - vb
+  name: buildFramesPerSecond
+  nameWithType: ArtSet.buildFramesPerSecond
+  fullName: TDMaker.Unity.View.ArtSet.buildFramesPerSecond
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Frame rate of the build animation.")]
+
+      [Min(0.1)]
+
+      public float buildFramesPerSecond'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Frame rate of the build animation.")>
+
+      <Min(0.1)>
+
+      Public buildFramesPerSecond As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Frame rate of the build animation.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0.1
+- uid: TDMaker.Unity.View.ArtSet.buildFxSize
+  commentId: F:TDMaker.Unity.View.ArtSet.buildFxSize
+  id: buildFxSize
+  parent: TDMaker.Unity.View.ArtSet
+  langs:
+  - csharp
+  - vb
+  name: buildFxSize
+  nameWithType: ArtSet.buildFxSize
+  fullName: TDMaker.Unity.View.ArtSet.buildFxSize
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("World size of the build animation.")]
+
+      [Min(0.01)]
+
+      public float buildFxSize'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("World size of the build animation.")>
+
+      <Min(0.01)>
+
+      Public buildFxSize As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: World size of the build animation.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0.01
 - uid: TDMaker.Unity.View.ArtSet.healthBarBack
   commentId: F:TDMaker.Unity.View.ArtSet.healthBarBack
   id: healthBarBack
@@ -437,6 +533,29 @@ items:
   nameWithType.vb: ArtSet.New()
   fullName.vb: TDMaker.Unity.View.ArtSet.New()
   name.vb: New()
+- uid: TDMaker.Unity.View.ArtSet.HasBuildFrames
+  commentId: P:TDMaker.Unity.View.ArtSet.HasBuildFrames
+  id: HasBuildFrames
+  parent: TDMaker.Unity.View.ArtSet
+  langs:
+  - csharp
+  - vb
+  name: HasBuildFrames
+  nameWithType: ArtSet.HasBuildFrames
+  fullName: TDMaker.Unity.View.ArtSet.HasBuildFrames
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Whether a build animation is set.
+  example: []
+  syntax:
+    content: public bool HasBuildFrames { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasBuildFrames As Boolean
+  overload: TDMaker.Unity.View.ArtSet.HasBuildFrames*
 references:
 - uid: TDMaker.Unity.View.EntityViewRegistry
   commentId: T:TDMaker.Unity.View.EntityViewRegistry
@@ -5600,6 +5719,26 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: UnityEngine.Sprite[]
+  isExternal: true
+  name: Sprite[]
+  nameWithType: Sprite[]
+  fullName: UnityEngine.Sprite[]
+  nameWithType.vb: Sprite()
+  fullName.vb: UnityEngine.Sprite()
+  name.vb: Sprite()
+  spec.csharp:
+  - uid: UnityEngine.Sprite
+    name: Sprite
+    isExternal: true
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: UnityEngine.Sprite
+    name: Sprite
+    isExternal: true
+  - name: (
+  - name: )
 - uid: UnityEngine.Vector2
   commentId: T:UnityEngine.Vector2
   parent: UnityEngine
@@ -5663,3 +5802,10 @@ references:
   nameWithType.vb: ArtSet.New
   fullName.vb: TDMaker.Unity.View.ArtSet.New
   name.vb: New
+- uid: TDMaker.Unity.View.ArtSet.HasBuildFrames*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.HasBuildFrames
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.html#TDMaker_Unity_View_ArtSet_HasBuildFrames
+  name: HasBuildFrames
+  nameWithType: ArtSet.HasBuildFrames
+  fullName: TDMaker.Unity.View.ArtSet.HasBuildFrames

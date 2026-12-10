@@ -14,6 +14,7 @@ items:
   - TDMaker.Unity.Authoring.BakedLevel.Heroes
   - TDMaker.Unity.Authoring.BakedLevel.IsBossWave(System.Int32)
   - TDMaker.Unity.Authoring.BakedLevel.Level
+  - TDMaker.Unity.Authoring.BakedLevel.Modules
   - TDMaker.Unity.Authoring.BakedLevel.Music
   - TDMaker.Unity.Authoring.BakedLevel.Paths
   - TDMaker.Unity.Authoring.BakedLevel.RaisesRemains
@@ -553,6 +554,33 @@ items:
       type: System.Collections.Generic.IReadOnlyList{UnityEngine.Vector2}
     content.vb: Public ReadOnly Property HeroSpawns As IReadOnlyList(Of Vector2)
   overload: TDMaker.Unity.Authoring.BakedLevel.HeroSpawns*
+- uid: TDMaker.Unity.Authoring.BakedLevel.Modules
+  commentId: P:TDMaker.Unity.Authoring.BakedLevel.Modules
+  id: Modules
+  parent: TDMaker.Unity.Authoring.BakedLevel
+  langs:
+  - csharp
+  - vb
+  name: Modules
+  nameWithType: BakedLevel.Modules
+  fullName: TDMaker.Unity.Authoring.BakedLevel.Modules
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Scripting modules the bake resolved: the project-wide set first (when the level allows it), then the level''s
+    own list,
+
+    de-duplicated. Install them with <xref href="TDMaker.Unity.Authoring.SimulationModules.Install(TDMaker.Core.Simulation%2cTDMaker.Unity.Authoring.BakedLevel)"
+    data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: public IReadOnlyList<SimulationModuleAsset> Modules { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.SimulationModuleAsset}
+    content.vb: Public ReadOnly Property Modules As IReadOnlyList(Of SimulationModuleAsset)
+  overload: TDMaker.Unity.Authoring.BakedLevel.Modules*
 - uid: TDMaker.Unity.Authoring.BakedLevel.RaisesRemains
   commentId: P:TDMaker.Unity.Authoring.BakedLevel.RaisesRemains
   id: RaisesRemains
@@ -1335,6 +1363,87 @@ references:
   - uid: UnityEngine.Vector2
     name: Vector2
     isExternal: true
+  - name: )
+- uid: TDMaker.Unity.Authoring.SimulationModules.Install(TDMaker.Core.Simulation,TDMaker.Unity.Authoring.BakedLevel)
+  commentId: M:TDMaker.Unity.Authoring.SimulationModules.Install(TDMaker.Core.Simulation,TDMaker.Unity.Authoring.BakedLevel)
+  isExternal: true
+  href: TDMaker.Unity.Authoring.SimulationModules.html#TDMaker_Unity_Authoring_SimulationModules_Install_TDMaker_Core_Simulation_TDMaker_Unity_Authoring_BakedLevel_
+  name: Install(Simulation, BakedLevel)
+  nameWithType: SimulationModules.Install(Simulation, BakedLevel)
+  fullName: TDMaker.Unity.Authoring.SimulationModules.Install(TDMaker.Core.Simulation, TDMaker.Unity.Authoring.BakedLevel)
+  spec.csharp:
+  - uid: TDMaker.Unity.Authoring.SimulationModules.Install(TDMaker.Core.Simulation,TDMaker.Unity.Authoring.BakedLevel)
+    name: Install
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModules.html#TDMaker_Unity_Authoring_SimulationModules_Install_TDMaker_Core_Simulation_TDMaker_Unity_Authoring_BakedLevel_
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.BakedLevel
+    name: BakedLevel
+    isExternal: true
+    href: TDMaker.Unity.Authoring.BakedLevel.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Authoring.SimulationModules.Install(TDMaker.Core.Simulation,TDMaker.Unity.Authoring.BakedLevel)
+    name: Install
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModules.html#TDMaker_Unity_Authoring_SimulationModules_Install_TDMaker_Core_Simulation_TDMaker_Unity_Authoring_BakedLevel_
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.BakedLevel
+    name: BakedLevel
+    isExternal: true
+    href: TDMaker.Unity.Authoring.BakedLevel.html
+  - name: )
+- uid: TDMaker.Unity.Authoring.BakedLevel.Modules*
+  commentId: Overload:TDMaker.Unity.Authoring.BakedLevel.Modules
+  isExternal: true
+  href: TDMaker.Unity.Authoring.BakedLevel.html#TDMaker_Unity_Authoring_BakedLevel_Modules
+  name: Modules
+  nameWithType: BakedLevel.Modules
+  fullName: TDMaker.Unity.Authoring.BakedLevel.Modules
+- uid: System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.SimulationModuleAsset}
+  commentId: T:System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.SimulationModuleAsset}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<SimulationModuleAsset>
+  nameWithType: IReadOnlyList<SimulationModuleAsset>
+  fullName: System.Collections.Generic.IReadOnlyList<TDMaker.Unity.Authoring.SimulationModuleAsset>
+  nameWithType.vb: IReadOnlyList(Of SimulationModuleAsset)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of TDMaker.Unity.Authoring.SimulationModuleAsset)
+  name.vb: IReadOnlyList(Of SimulationModuleAsset)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+    name: SimulationModuleAsset
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+    name: SimulationModuleAsset
+    isExternal: true
+    href: TDMaker.Unity.Authoring.SimulationModuleAsset.html
   - name: )
 - uid: TDMaker.Unity.Authoring.BakedLevel.RaisesRemains*
   commentId: Overload:TDMaker.Unity.Authoring.BakedLevel.RaisesRemains

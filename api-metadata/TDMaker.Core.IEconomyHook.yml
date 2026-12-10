@@ -1,0 +1,188 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.IEconomyHook
+  commentId: T:TDMaker.Core.IEconomyHook
+  id: IEconomyHook
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+  - TDMaker.Core.IEconomyHook.BeforeGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeContext@)
+  langs:
+  - csharp
+  - vb
+  name: IEconomyHook
+  nameWithType: IEconomyHook
+  fullName: TDMaker.Core.IEconomyHook
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts or vetoes gold changes and observes the applied result, in registration order.
+  remarks: "Hooks run inside the fixed tick: do not allocate, do not call <xref href=\"TDMaker.Core.Simulation.AddGold(System.Int32%2cSystem.Int32)\"
+    data-throw-if-not-resolved=\"false\"></xref> or another\n            gold-changing call from a hook (that is reported
+    as an extension fault and disables the hook)."
+  example: []
+  syntax:
+    content: public interface IEconomyHook
+    content.vb: Public Interface IEconomyHook
+- uid: TDMaker.Core.IEconomyHook.BeforeGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeContext@)
+  commentId: M:TDMaker.Core.IEconomyHook.BeforeGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeContext@)
+  id: BeforeGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeContext@)
+  parent: TDMaker.Core.IEconomyHook
+  langs:
+  - csharp
+  - vb
+  name: BeforeGoldChange(Simulation, ref GoldChangeContext)
+  nameWithType: IEconomyHook.BeforeGoldChange(Simulation, ref GoldChangeContext)
+  fullName: TDMaker.Core.IEconomyHook.BeforeGoldChange(TDMaker.Core.Simulation, ref TDMaker.Core.GoldChangeContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts or cancels a proposed gold delta. The context is restored when this method throws.
+  example: []
+  syntax:
+    content: void BeforeGoldChange(Simulation simulation, ref GoldChangeContext change)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: change
+      type: TDMaker.Core.GoldChangeContext
+    content.vb: Sub BeforeGoldChange(simulation As Simulation, change As GoldChangeContext)
+  overload: TDMaker.Core.IEconomyHook.BeforeGoldChange*
+  nameWithType.vb: IEconomyHook.BeforeGoldChange(Simulation, GoldChangeContext)
+  fullName.vb: TDMaker.Core.IEconomyHook.BeforeGoldChange(TDMaker.Core.Simulation, TDMaker.Core.GoldChangeContext)
+  name.vb: BeforeGoldChange(Simulation, GoldChangeContext)
+- uid: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+  commentId: M:TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+  id: AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+  parent: TDMaker.Core.IEconomyHook
+  langs:
+  - csharp
+  - vb
+  name: AfterGoldChange(Simulation, in GoldChangeResult)
+  nameWithType: IEconomyHook.AfterGoldChange(Simulation, in GoldChangeResult)
+  fullName: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation, in TDMaker.Core.GoldChangeResult)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Observes an applied change. Does not run when a pre-change hook cancelled it.
+  example: []
+  syntax:
+    content: void AfterGoldChange(Simulation simulation, in GoldChangeResult result)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: result
+      type: TDMaker.Core.GoldChangeResult
+    content.vb: Sub AfterGoldChange(simulation As Simulation, result As GoldChangeResult)
+  overload: TDMaker.Core.IEconomyHook.AfterGoldChange*
+  nameWithType.vb: IEconomyHook.AfterGoldChange(Simulation, GoldChangeResult)
+  fullName.vb: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation, TDMaker.Core.GoldChangeResult)
+  name.vb: AfterGoldChange(Simulation, GoldChangeResult)
+references:
+- uid: TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)
+  commentId: M:TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_AddGold_System_Int32_System_Int32_
+  name: AddGold(int, int)
+  nameWithType: Simulation.AddGold(int, int)
+  fullName: TDMaker.Core.Simulation.AddGold(int, int)
+  nameWithType.vb: Simulation.AddGold(Integer, Integer)
+  fullName.vb: TDMaker.Core.Simulation.AddGold(Integer, Integer)
+  name.vb: AddGold(Integer, Integer)
+  spec.csharp:
+  - uid: TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)
+    name: AddGold
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_AddGold_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)
+    name: AddGold
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_AddGold_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.IEconomyHook.BeforeGoldChange*
+  commentId: Overload:TDMaker.Core.IEconomyHook.BeforeGoldChange
+  isExternal: true
+  href: TDMaker.Core.IEconomyHook.html#TDMaker_Core_IEconomyHook_BeforeGoldChange_TDMaker_Core_Simulation_TDMaker_Core_GoldChangeContext__
+  name: BeforeGoldChange
+  nameWithType: IEconomyHook.BeforeGoldChange
+  fullName: TDMaker.Core.IEconomyHook.BeforeGoldChange
+- uid: TDMaker.Core.Simulation
+  commentId: T:TDMaker.Core.Simulation
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Simulation.html
+  name: Simulation
+  nameWithType: Simulation
+  fullName: TDMaker.Core.Simulation
+- uid: TDMaker.Core.GoldChangeContext
+  commentId: T:TDMaker.Core.GoldChangeContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.GoldChangeContext.html
+  name: GoldChangeContext
+  nameWithType: GoldChangeContext
+  fullName: TDMaker.Core.GoldChangeContext
+- uid: TDMaker.Core.IEconomyHook.AfterGoldChange*
+  commentId: Overload:TDMaker.Core.IEconomyHook.AfterGoldChange
+  isExternal: true
+  href: TDMaker.Core.IEconomyHook.html#TDMaker_Core_IEconomyHook_AfterGoldChange_TDMaker_Core_Simulation_TDMaker_Core_GoldChangeResult__
+  name: AfterGoldChange
+  nameWithType: IEconomyHook.AfterGoldChange
+  fullName: TDMaker.Core.IEconomyHook.AfterGoldChange
+- uid: TDMaker.Core.GoldChangeResult
+  commentId: T:TDMaker.Core.GoldChangeResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.GoldChangeResult.html
+  name: GoldChangeResult
+  nameWithType: GoldChangeResult
+  fullName: TDMaker.Core.GoldChangeResult

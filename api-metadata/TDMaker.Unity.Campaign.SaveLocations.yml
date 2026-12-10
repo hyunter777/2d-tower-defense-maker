@@ -1,0 +1,681 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Unity.Campaign.SaveLocations
+  commentId: T:TDMaker.Unity.Campaign.SaveLocations
+  id: SaveLocations
+  parent: TDMaker.Unity.Campaign
+  children:
+  - TDMaker.Unity.Campaign.SaveLocations.EditorFolderName
+  - TDMaker.Unity.Campaign.SaveLocations.EditorRoot
+  - TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName
+  - TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix
+  - TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+  - TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName
+  - TDMaker.Unity.Campaign.SaveLocations.ResolvePath(System.String)
+  - TDMaker.Unity.Campaign.SaveLocations.Root
+  - TDMaker.Unity.Campaign.SaveLocations.SessionKind
+  langs:
+  - csharp
+  - vb
+  name: SaveLocations
+  nameWithType: SaveLocations
+  fullName: TDMaker.Unity.Campaign.SaveLocations
+  type: Class
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Where the saves of 2D Tower Defense Maker live. Builds keep <xref href="UnityEngine.Application.persistentDataPath"
+    data-throw-if-not-resolved="false"></xref> unchanged, so players of
+
+    shipped games find their saves where they always were. In the editor every project gets its own folder
+
+    (<code>persistentDataPath/TDMakerEditor/&lt;product name&gt;-&lt;8 hex FNV of the project path&gt;</code>), so two projects
+    opened on
+
+    one machine - and the editor compared to a build - no longer share save slots.'
+  remarks: 'A Play Level session (set by editor tools through <xref href="TDMaker.Unity.Campaign.SaveLocations.SessionKind"
+    data-throw-if-not-resolved="false"></xref>) keeps its files in a <xref href="TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName"
+    data-throw-if-not-resolved="false"></xref>
+
+    subfolder and its <xref href="UnityEngine.PlayerPrefs" data-throw-if-not-resolved="false"></xref> keys under <xref href="TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix"
+    data-throw-if-not-resolved="false"></xref>, so trying a level never touches a real
+
+    slot. The first time the editor folder is used, the save folders of earlier versions (<code>*Saves</code> directly under
+
+    <code>persistentDataPath</code>) are copied in once; the originals stay in place.'
+  example: []
+  syntax:
+    content: public static class SaveLocations
+    content.vb: Public Module SaveLocations
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ToString
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.GetHashCode
+- uid: TDMaker.Unity.Campaign.SaveLocations.EditorFolderName
+  commentId: F:TDMaker.Unity.Campaign.SaveLocations.EditorFolderName
+  id: EditorFolderName
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: EditorFolderName
+  nameWithType: SaveLocations.EditorFolderName
+  fullName: TDMaker.Unity.Campaign.SaveLocations.EditorFolderName
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Editor-only folder that holds one folder per project.
+  example: []
+  syntax:
+    content: public const string EditorFolderName = "TDMakerEditor"
+    return:
+      type: System.String
+    content.vb: Public Const EditorFolderName As String = "TDMakerEditor"
+- uid: TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName
+  commentId: F:TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName
+  id: PlayLevelFolderName
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: PlayLevelFolderName
+  nameWithType: SaveLocations.PlayLevelFolderName
+  fullName: TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Subfolder of the editor root used by Play Level sessions.
+  example: []
+  syntax:
+    content: public const string PlayLevelFolderName = "PlayLevel"
+    return:
+      type: System.String
+    content.vb: Public Const PlayLevelFolderName As String = "PlayLevel"
+- uid: TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix
+  commentId: F:TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix
+  id: PlayLevelPlayerPrefsSuffix
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: PlayLevelPlayerPrefsSuffix
+  nameWithType: SaveLocations.PlayLevelPlayerPrefsSuffix
+  fullName: TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Suffix added to the PlayerPrefs key prefix of a Play Level session.
+  example: []
+  syntax:
+    content: public const string PlayLevelPlayerPrefsSuffix = ".PlayLevel"
+    return:
+      type: System.String
+    content.vb: Public Const PlayLevelPlayerPrefsSuffix As String = ".PlayLevel"
+- uid: TDMaker.Unity.Campaign.SaveLocations.ResolvePath(System.String)
+  commentId: M:TDMaker.Unity.Campaign.SaveLocations.ResolvePath(System.String)
+  id: ResolvePath(System.String)
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: ResolvePath(string)
+  nameWithType: SaveLocations.ResolvePath(string)
+  fullName: TDMaker.Unity.Campaign.SaveLocations.ResolvePath(string)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Absolute path of <code class="paramref">file</code>: rooted paths are returned unchanged, relative ones resolve
+    under <xref href="TDMaker.Unity.Campaign.SaveLocations.Root" data-throw-if-not-resolved="false"></xref>.
+
+    Returns null for an empty value.'
+  example: []
+  syntax:
+    content: public static string ResolvePath(string file)
+    parameters:
+    - id: file
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Public Shared Function ResolvePath(file As String) As String
+  overload: TDMaker.Unity.Campaign.SaveLocations.ResolvePath*
+  nameWithType.vb: SaveLocations.ResolvePath(String)
+  fullName.vb: TDMaker.Unity.Campaign.SaveLocations.ResolvePath(String)
+  name.vb: ResolvePath(String)
+- uid: TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName
+  commentId: M:TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName
+  id: ProjectFolderName
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: ProjectFolderName()
+  nameWithType: SaveLocations.ProjectFolderName()
+  fullName: TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName()
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Folder name of this project, <code>&lt;product name&gt;-&lt;8 hex FNV-1a of Application.dataPath&gt;</code> (editor
+    only).
+  example: []
+  syntax:
+    content: public static string ProjectFolderName()
+    return:
+      type: System.String
+    content.vb: Public Shared Function ProjectFolderName() As String
+  overload: TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName*
+- uid: TDMaker.Unity.Campaign.SaveLocations.SessionKind
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.SessionKind
+  id: SessionKind
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: SessionKind
+  nameWithType: SaveLocations.SessionKind
+  fullName: TDMaker.Unity.Campaign.SaveLocations.SessionKind
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Session of this run. Editor tools set it to <xref href="TDMaker.Unity.Campaign.SaveSessionKind.PlayLevel" data-throw-if-not-resolved="false"></xref>
+    for a Play Level session and back to
+
+    <xref href="TDMaker.Unity.Campaign.SaveSessionKind.Campaign" data-throw-if-not-resolved="false"></xref> afterwards; normal
+    play leaves it alone. Builds ignore it (they always resolve to
+
+    <xref href="UnityEngine.Application.persistentDataPath" data-throw-if-not-resolved="false"></xref>).'
+  example: []
+  syntax:
+    content: public static SaveSessionKind SessionKind { get; set; }
+    parameters: []
+    return:
+      type: TDMaker.Unity.Campaign.SaveSessionKind
+    content.vb: Public Shared Property SessionKind As SaveSessionKind
+  overload: TDMaker.Unity.Campaign.SaveLocations.SessionKind*
+- uid: TDMaker.Unity.Campaign.SaveLocations.Root
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.Root
+  id: Root
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: Root
+  nameWithType: SaveLocations.Root
+  fullName: TDMaker.Unity.Campaign.SaveLocations.Root
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Folder of the current session, Play Level subfolder included: <xref href="UnityEngine.Application.persistentDataPath"
+    data-throw-if-not-resolved="false"></xref> in builds and the
+
+    project folder under <xref href="TDMaker.Unity.Campaign.SaveLocations.EditorFolderName" data-throw-if-not-resolved="false"></xref>
+    in the editor. Stores put their own subfolder under it.'
+  example: []
+  syntax:
+    content: public static string Root { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Shared ReadOnly Property Root As String
+  overload: TDMaker.Unity.Campaign.SaveLocations.Root*
+- uid: TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+  id: PlayerPrefsSuffix
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: PlayerPrefsSuffix
+  nameWithType: SaveLocations.PlayerPrefsSuffix
+  fullName: TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Suffix appended to PlayerPrefs key prefixes of the session (<xref href="TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix"
+    data-throw-if-not-resolved="false"></xref> for a Play Level
+
+    session, otherwise empty), so its preferences never mix with the real ones.'
+  example: []
+  syntax:
+    content: public static string PlayerPrefsSuffix { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Shared ReadOnly Property PlayerPrefsSuffix As String
+  overload: TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix*
+- uid: TDMaker.Unity.Campaign.SaveLocations.EditorRoot
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.EditorRoot
+  id: EditorRoot
+  parent: TDMaker.Unity.Campaign.SaveLocations
+  langs:
+  - csharp
+  - vb
+  name: EditorRoot
+  nameWithType: SaveLocations.EditorRoot
+  fullName: TDMaker.Unity.Campaign.SaveLocations.EditorRoot
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Folder of this project in the editor, without the Play Level subfolder (editor only): editor tools open it in
+    the file
+
+    browser and tests compare it. Created on first use together with the one-time copy of earlier saves.'
+  example: []
+  syntax:
+    content: public static string EditorRoot { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Shared ReadOnly Property EditorRoot As String
+  overload: TDMaker.Unity.Campaign.SaveLocations.EditorRoot*
+references:
+- uid: UnityEngine.Application.persistentDataPath
+  commentId: P:UnityEngine.Application.persistentDataPath
+  isExternal: true
+  name: persistentDataPath
+  nameWithType: Application.persistentDataPath
+  fullName: UnityEngine.Application.persistentDataPath
+- uid: TDMaker.Unity.Campaign.SaveLocations.SessionKind
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.SessionKind
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_SessionKind
+  name: SessionKind
+  nameWithType: SaveLocations.SessionKind
+  fullName: TDMaker.Unity.Campaign.SaveLocations.SessionKind
+- uid: TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName
+  commentId: F:TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_PlayLevelFolderName
+  name: PlayLevelFolderName
+  nameWithType: SaveLocations.PlayLevelFolderName
+  fullName: TDMaker.Unity.Campaign.SaveLocations.PlayLevelFolderName
+- uid: UnityEngine.PlayerPrefs
+  commentId: T:UnityEngine.PlayerPrefs
+  isExternal: true
+  name: PlayerPrefs
+  nameWithType: PlayerPrefs
+  fullName: UnityEngine.PlayerPrefs
+- uid: TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_PlayerPrefsSuffix
+  name: PlayerPrefsSuffix
+  nameWithType: SaveLocations.PlayerPrefsSuffix
+  fullName: TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+- uid: TDMaker.Unity.Campaign
+  commentId: N:TDMaker.Unity.Campaign
+  isExternal: true
+  name: TDMaker.Unity.Campaign
+  nameWithType: TDMaker.Unity.Campaign
+  fullName: TDMaker.Unity.Campaign
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: TDMaker.Unity.Campaign.SaveLocations.Root
+  commentId: P:TDMaker.Unity.Campaign.SaveLocations.Root
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_Root
+  name: Root
+  nameWithType: SaveLocations.Root
+  fullName: TDMaker.Unity.Campaign.SaveLocations.Root
+- uid: TDMaker.Unity.Campaign.SaveLocations.ResolvePath*
+  commentId: Overload:TDMaker.Unity.Campaign.SaveLocations.ResolvePath
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_ResolvePath_System_String_
+  name: ResolvePath
+  nameWithType: SaveLocations.ResolvePath
+  fullName: TDMaker.Unity.Campaign.SaveLocations.ResolvePath
+- uid: TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName*
+  commentId: Overload:TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_ProjectFolderName
+  name: ProjectFolderName
+  nameWithType: SaveLocations.ProjectFolderName
+  fullName: TDMaker.Unity.Campaign.SaveLocations.ProjectFolderName
+- uid: TDMaker.Unity.Campaign.SaveSessionKind.PlayLevel
+  commentId: F:TDMaker.Unity.Campaign.SaveSessionKind.PlayLevel
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveSessionKind.html#TDMaker_Unity_Campaign_SaveSessionKind_PlayLevel
+  name: PlayLevel
+  nameWithType: SaveSessionKind.PlayLevel
+  fullName: TDMaker.Unity.Campaign.SaveSessionKind.PlayLevel
+- uid: TDMaker.Unity.Campaign.SaveSessionKind.Campaign
+  commentId: F:TDMaker.Unity.Campaign.SaveSessionKind.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveSessionKind.html#TDMaker_Unity_Campaign_SaveSessionKind_Campaign
+  name: Campaign
+  nameWithType: SaveSessionKind.Campaign
+  fullName: TDMaker.Unity.Campaign.SaveSessionKind.Campaign
+- uid: TDMaker.Unity.Campaign.SaveLocations.SessionKind*
+  commentId: Overload:TDMaker.Unity.Campaign.SaveLocations.SessionKind
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_SessionKind
+  name: SessionKind
+  nameWithType: SaveLocations.SessionKind
+  fullName: TDMaker.Unity.Campaign.SaveLocations.SessionKind
+- uid: TDMaker.Unity.Campaign.SaveSessionKind
+  commentId: T:TDMaker.Unity.Campaign.SaveSessionKind
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveSessionKind.html
+  name: SaveSessionKind
+  nameWithType: SaveSessionKind
+  fullName: TDMaker.Unity.Campaign.SaveSessionKind
+- uid: TDMaker.Unity.Campaign.SaveLocations.EditorFolderName
+  commentId: F:TDMaker.Unity.Campaign.SaveLocations.EditorFolderName
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_EditorFolderName
+  name: EditorFolderName
+  nameWithType: SaveLocations.EditorFolderName
+  fullName: TDMaker.Unity.Campaign.SaveLocations.EditorFolderName
+- uid: TDMaker.Unity.Campaign.SaveLocations.Root*
+  commentId: Overload:TDMaker.Unity.Campaign.SaveLocations.Root
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_Root
+  name: Root
+  nameWithType: SaveLocations.Root
+  fullName: TDMaker.Unity.Campaign.SaveLocations.Root
+- uid: TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix
+  commentId: F:TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_PlayLevelPlayerPrefsSuffix
+  name: PlayLevelPlayerPrefsSuffix
+  nameWithType: SaveLocations.PlayLevelPlayerPrefsSuffix
+  fullName: TDMaker.Unity.Campaign.SaveLocations.PlayLevelPlayerPrefsSuffix
+- uid: TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix*
+  commentId: Overload:TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_PlayerPrefsSuffix
+  name: PlayerPrefsSuffix
+  nameWithType: SaveLocations.PlayerPrefsSuffix
+  fullName: TDMaker.Unity.Campaign.SaveLocations.PlayerPrefsSuffix
+- uid: TDMaker.Unity.Campaign.SaveLocations.EditorRoot*
+  commentId: Overload:TDMaker.Unity.Campaign.SaveLocations.EditorRoot
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_EditorRoot
+  name: EditorRoot
+  nameWithType: SaveLocations.EditorRoot
+  fullName: TDMaker.Unity.Campaign.SaveLocations.EditorRoot

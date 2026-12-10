@@ -9,6 +9,7 @@ items:
   - TDMaker.Unity.Authoring.StatusEffectAsset.DisplayName
   - TDMaker.Unity.Authoring.StatusEffectAsset.EffectId
   - TDMaker.Unity.Authoring.StatusEffectAsset.ToDef
+  - TDMaker.Unity.Authoring.StatusEffectAsset.behavior
   - TDMaker.Unity.Authoring.StatusEffectAsset.displayName
   - TDMaker.Unity.Authoring.StatusEffectAsset.duration
   - TDMaker.Unity.Authoring.StatusEffectAsset.effectId
@@ -46,12 +47,8 @@ items:
     area effects, abilities or spells.'
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Status Effect", fileName = "StatusEffect", order = 15)]
-
-      public sealed class StatusEffectAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Status Effect", fileName:="StatusEffect", order:=15)>
-
-      Public NotInheritable Class StatusEffectAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class StatusEffectAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class StatusEffectAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -138,20 +135,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Status Effect
-    - name: fileName
-      type: System.String
-      value: StatusEffect
-    - name: order
-      type: System.Int32
-      value: 15
 - uid: TDMaker.Unity.Authoring.StatusEffectAsset.effectId
   commentId: F:TDMaker.Unity.Authoring.StatusEffectAsset.effectId
   id: effectId
@@ -559,6 +542,40 @@ items:
     return:
       type: TDMaker.Unity.Authoring.ShieldData
     content.vb: Public shield As ShieldData
+- uid: TDMaker.Unity.Authoring.StatusEffectAsset.behavior
+  commentId: F:TDMaker.Unity.Authoring.StatusEffectAsset.behavior
+  id: behavior
+  parent: TDMaker.Unity.Authoring.StatusEffectAsset
+  langs:
+  - csharp
+  - vb
+  name: behavior
+  nameWithType: StatusEffectAsset.behavior
+  fullName: TDMaker.Unity.Authoring.StatusEffectAsset.behavior
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Optional custom behavior (attach, refresh, tick and removal callbacks) run next to the payloads above.
+  example: []
+  syntax:
+    content: '[Tooltip("Optional custom behavior of this effect (create a StatusEffectBehaviorAsset): callbacks on attach,
+      refresh, every tick and removal, next to the payloads above.")]
+
+      public StatusEffectBehaviorAsset behavior'
+    return:
+      type: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
+    content.vb: '<Tooltip("Optional custom behavior of this effect (create a StatusEffectBehaviorAsset): callbacks on attach,
+      refresh, every tick and removal, next to the payloads above.")>
+
+      Public behavior As StatusEffectBehaviorAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Optional custom behavior of this effect (create a StatusEffectBehaviorAsset): callbacks on attach, refresh,
+        every tick and removal, next to the payloads above.'
 - uid: TDMaker.Unity.Authoring.StatusEffectAsset.tint
   commentId: F:TDMaker.Unity.Authoring.StatusEffectAsset.tint
   id: tint
@@ -5941,6 +5958,14 @@ references:
   name: ShieldData
   nameWithType: ShieldData
   fullName: TDMaker.Unity.Authoring.ShieldData
+- uid: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
+  commentId: T:TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset.html
+  name: StatusEffectBehaviorAsset
+  nameWithType: StatusEffectBehaviorAsset
+  fullName: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
 - uid: UnityEngine.Color
   commentId: T:UnityEngine.Color
   parent: UnityEngine

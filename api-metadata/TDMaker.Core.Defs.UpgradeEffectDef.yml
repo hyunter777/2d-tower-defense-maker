@@ -7,6 +7,8 @@ items:
   children:
   - TDMaker.Core.Defs.UpgradeEffectDef.#ctor(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.UpgradeField,TDMaker.Core.Defs.UpgradeOperation,System.Single)
   - TDMaker.Core.Defs.UpgradeEffectDef.AddMechanic(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.AbilityActionDef)
+  - TDMaker.Core.Defs.UpgradeEffectDef.Custom(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.IUpgradeEffect)
+  - TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect
   - TDMaker.Core.Defs.UpgradeEffectDef.Field
   - TDMaker.Core.Defs.UpgradeEffectDef.FromTemplateId
   - TDMaker.Core.Defs.UpgradeEffectDef.Mechanic
@@ -25,7 +27,7 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core.Defs
-  summary: An immutable numeric patch, behavior attachment, or nested template-reference substitution.
+  summary: An immutable numeric patch, behavior attachment, nested template-reference substitution, or custom rewrite.
   example: []
   syntax:
     content: public sealed class UpgradeEffectDef
@@ -39,6 +41,34 @@ items:
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.GetHashCode
+- uid: TDMaker.Core.Defs.UpgradeEffectDef.Custom(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.IUpgradeEffect)
+  commentId: M:TDMaker.Core.Defs.UpgradeEffectDef.Custom(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.IUpgradeEffect)
+  id: Custom(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.IUpgradeEffect)
+  parent: TDMaker.Core.Defs.UpgradeEffectDef
+  langs:
+  - csharp
+  - vb
+  name: Custom(UpgradeTargetDef, IUpgradeEffect)
+  nameWithType: UpgradeEffectDef.Custom(UpgradeTargetDef, IUpgradeEffect)
+  fullName: TDMaker.Core.Defs.UpgradeEffectDef.Custom(TDMaker.Core.Defs.UpgradeTargetDef, TDMaker.Core.Defs.IUpgradeEffect)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Creates an effect that rewrites matching templates and spells with custom code instead of a numeric patch.
+  example:
+  - '<pre><code class="lang-csharp">UpgradeEffectDef.Custom(new UpgradeTargetDef(kinds: UpgradeTargetKind.Tower), new VeteranBonus());</code></pre>'
+  syntax:
+    content: public static UpgradeEffectDef Custom(UpgradeTargetDef target, IUpgradeEffect effect)
+    parameters:
+    - id: target
+      type: TDMaker.Core.Defs.UpgradeTargetDef
+    - id: effect
+      type: TDMaker.Core.Defs.IUpgradeEffect
+    return:
+      type: TDMaker.Core.Defs.UpgradeEffectDef
+    content.vb: Public Shared Function Custom(target As UpgradeTargetDef, effect As IUpgradeEffect) As UpgradeEffectDef
+  overload: TDMaker.Core.Defs.UpgradeEffectDef.Custom*
 - uid: TDMaker.Core.Defs.UpgradeEffectDef.#ctor(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.UpgradeField,TDMaker.Core.Defs.UpgradeOperation,System.Single)
   commentId: M:TDMaker.Core.Defs.UpgradeEffectDef.#ctor(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.UpgradeField,TDMaker.Core.Defs.UpgradeOperation,System.Single)
   id: '#ctor(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.UpgradeField,TDMaker.Core.Defs.UpgradeOperation,System.Single)'
@@ -134,6 +164,29 @@ items:
   nameWithType.vb: UpgradeEffectDef.SwapTemplate(UpgradeTargetDef, String, String)
   fullName.vb: TDMaker.Core.Defs.UpgradeEffectDef.SwapTemplate(TDMaker.Core.Defs.UpgradeTargetDef, String, String)
   name.vb: SwapTemplate(UpgradeTargetDef, String, String)
+- uid: TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect
+  commentId: P:TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect
+  id: CustomEffect
+  parent: TDMaker.Core.Defs.UpgradeEffectDef
+  langs:
+  - csharp
+  - vb
+  name: CustomEffect
+  nameWithType: UpgradeEffectDef.CustomEffect
+  fullName: TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Optional custom transformation, null for numeric, mechanic and template-swap effects.
+  example: []
+  syntax:
+    content: public IUpgradeEffect CustomEffect { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.Defs.IUpgradeEffect
+    content.vb: Public ReadOnly Property CustomEffect As IUpgradeEffect
+  overload: TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect*
 - uid: TDMaker.Core.Defs.UpgradeEffectDef.Target
   commentId: P:TDMaker.Core.Defs.UpgradeEffectDef.Target
   id: Target
@@ -539,6 +592,37 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: TDMaker.Core.Defs.UpgradeEffectDef.Custom*
+  commentId: Overload:TDMaker.Core.Defs.UpgradeEffectDef.Custom
+  isExternal: true
+  href: TDMaker.Core.Defs.UpgradeEffectDef.html#TDMaker_Core_Defs_UpgradeEffectDef_Custom_TDMaker_Core_Defs_UpgradeTargetDef_TDMaker_Core_Defs_IUpgradeEffect_
+  name: Custom
+  nameWithType: UpgradeEffectDef.Custom
+  fullName: TDMaker.Core.Defs.UpgradeEffectDef.Custom
+- uid: TDMaker.Core.Defs.UpgradeTargetDef
+  commentId: T:TDMaker.Core.Defs.UpgradeTargetDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.UpgradeTargetDef.html
+  name: UpgradeTargetDef
+  nameWithType: UpgradeTargetDef
+  fullName: TDMaker.Core.Defs.UpgradeTargetDef
+- uid: TDMaker.Core.Defs.IUpgradeEffect
+  commentId: T:TDMaker.Core.Defs.IUpgradeEffect
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.IUpgradeEffect.html
+  name: IUpgradeEffect
+  nameWithType: IUpgradeEffect
+  fullName: TDMaker.Core.Defs.IUpgradeEffect
+- uid: TDMaker.Core.Defs.UpgradeEffectDef
+  commentId: T:TDMaker.Core.Defs.UpgradeEffectDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.UpgradeEffectDef.html
+  name: UpgradeEffectDef
+  nameWithType: UpgradeEffectDef
+  fullName: TDMaker.Core.Defs.UpgradeEffectDef
 - uid: TDMaker.Core.Defs.UpgradeEffectDef.#ctor*
   commentId: Overload:TDMaker.Core.Defs.UpgradeEffectDef.#ctor
   isExternal: true
@@ -549,14 +633,6 @@ references:
   nameWithType.vb: UpgradeEffectDef.New
   fullName.vb: TDMaker.Core.Defs.UpgradeEffectDef.New
   name.vb: New
-- uid: TDMaker.Core.Defs.UpgradeTargetDef
-  commentId: T:TDMaker.Core.Defs.UpgradeTargetDef
-  parent: TDMaker.Core.Defs
-  isExternal: true
-  href: TDMaker.Core.Defs.UpgradeTargetDef.html
-  name: UpgradeTargetDef
-  nameWithType: UpgradeTargetDef
-  fullName: TDMaker.Core.Defs.UpgradeTargetDef
 - uid: TDMaker.Core.Defs.UpgradeField
   commentId: T:TDMaker.Core.Defs.UpgradeField
   parent: TDMaker.Core.Defs
@@ -599,14 +675,6 @@ references:
   name: AbilityActionDef
   nameWithType: AbilityActionDef
   fullName: TDMaker.Core.Defs.AbilityActionDef
-- uid: TDMaker.Core.Defs.UpgradeEffectDef
-  commentId: T:TDMaker.Core.Defs.UpgradeEffectDef
-  parent: TDMaker.Core.Defs
-  isExternal: true
-  href: TDMaker.Core.Defs.UpgradeEffectDef.html
-  name: UpgradeEffectDef
-  nameWithType: UpgradeEffectDef
-  fullName: TDMaker.Core.Defs.UpgradeEffectDef
 - uid: TDMaker.Core.Defs.UpgradeEffectDef.SwapTemplate*
   commentId: Overload:TDMaker.Core.Defs.UpgradeEffectDef.SwapTemplate
   isExternal: true
@@ -625,6 +693,13 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
+- uid: TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect*
+  commentId: Overload:TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect
+  isExternal: true
+  href: TDMaker.Core.Defs.UpgradeEffectDef.html#TDMaker_Core_Defs_UpgradeEffectDef_CustomEffect
+  name: CustomEffect
+  nameWithType: UpgradeEffectDef.CustomEffect
+  fullName: TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect
 - uid: TDMaker.Core.Defs.UpgradeEffectDef.Target*
   commentId: Overload:TDMaker.Core.Defs.UpgradeEffectDef.Target
   isExternal: true

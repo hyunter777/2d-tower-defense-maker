@@ -1,0 +1,286 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior
+  commentId: T:TDMaker.Core.Defs.IStatusEffectBehavior
+  id: IStatusEffectBehavior
+  parent: TDMaker.Core.Defs
+  children:
+  - TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  - TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  - TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  - TDMaker.Core.Defs.IStatusEffectBehavior.OnTick(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  langs:
+  - csharp
+  - vb
+  name: IStatusEffectBehavior
+  nameWithType: IStatusEffectBehavior
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Custom per-attachment behavior of one status effect definition.
+  remarks: "Add it with <xref href=\"TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)\"
+    data-throw-if-not-resolved=\"false\"></xref>. The behavior instance is immutable configuration shared by every\n            run
+    and every recipient; keep per-binding state in <xref href=\"TDMaker.Core.Effects.EffectBinding.BehaviorState\" data-throw-if-not-resolved=\"false\"></xref>
+    or in a custom component, and\n            keep per-recipient state in custom components registered by a <code>SimulationModuleAsset</code>.
+    Callbacks run inside the fixed tick:\n            do not allocate and do not remove or attach effects recursively. A callback
+    that throws disables every behavior of that type for\n            the rest of the run while the built-in periodic, shield
+    and healing payloads keep working."
+  example:
+  - <pre><code class="lang-csharp">var bleed = new StatusEffectDef("bleed", 4).WithBehavior(new BleedBehavior());</code></pre>
+  syntax:
+    content: public interface IStatusEffectBehavior
+    content.vb: Public Interface IStatusEffectBehavior
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  commentId: M:TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  id: OnAttached(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  parent: TDMaker.Core.Defs.IStatusEffectBehavior
+  langs:
+  - csharp
+  - vb
+  name: OnAttached(Simulation, in StatusEffectContext)
+  nameWithType: IStatusEffectBehavior.OnAttached(Simulation, in StatusEffectContext)
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached(TDMaker.Core.Simulation, in TDMaker.Core.Defs.StatusEffectContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Runs once when a new binding becomes active, after <xref href="TDMaker.Core.SimEventKind.EffectAttached" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: void OnAttached(Simulation simulation, in StatusEffectContext effect)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: effect
+      type: TDMaker.Core.Defs.StatusEffectContext
+    content.vb: Sub OnAttached(simulation As Simulation, effect As StatusEffectContext)
+  overload: TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached*
+  nameWithType.vb: IStatusEffectBehavior.OnAttached(Simulation, StatusEffectContext)
+  fullName.vb: TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached(TDMaker.Core.Simulation, TDMaker.Core.Defs.StatusEffectContext)
+  name.vb: OnAttached(Simulation, StatusEffectContext)
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  commentId: M:TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  id: OnRefreshed(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  parent: TDMaker.Core.Defs.IStatusEffectBehavior
+  langs:
+  - csharp
+  - vb
+  name: OnRefreshed(Simulation, in StatusEffectContext)
+  nameWithType: IStatusEffectBehavior.OnRefreshed(Simulation, in StatusEffectContext)
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed(TDMaker.Core.Simulation, in TDMaker.Core.Defs.StatusEffectContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Runs when an equal-rank binding is refreshed instead of being attached again.
+  example: []
+  syntax:
+    content: void OnRefreshed(Simulation simulation, in StatusEffectContext effect)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: effect
+      type: TDMaker.Core.Defs.StatusEffectContext
+    content.vb: Sub OnRefreshed(simulation As Simulation, effect As StatusEffectContext)
+  overload: TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed*
+  nameWithType.vb: IStatusEffectBehavior.OnRefreshed(Simulation, StatusEffectContext)
+  fullName.vb: TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed(TDMaker.Core.Simulation, TDMaker.Core.Defs.StatusEffectContext)
+  name.vb: OnRefreshed(Simulation, StatusEffectContext)
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnTick(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  commentId: M:TDMaker.Core.Defs.IStatusEffectBehavior.OnTick(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  id: OnTick(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  parent: TDMaker.Core.Defs.IStatusEffectBehavior
+  langs:
+  - csharp
+  - vb
+  name: OnTick(Simulation, in StatusEffectContext)
+  nameWithType: IStatusEffectBehavior.OnTick(Simulation, in StatusEffectContext)
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnTick(TDMaker.Core.Simulation, in TDMaker.Core.Defs.StatusEffectContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Runs once per fixed tick for every live binding, after periodic damage and healing.
+  example: []
+  syntax:
+    content: void OnTick(Simulation simulation, in StatusEffectContext effect)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: effect
+      type: TDMaker.Core.Defs.StatusEffectContext
+    content.vb: Sub OnTick(simulation As Simulation, effect As StatusEffectContext)
+  overload: TDMaker.Core.Defs.IStatusEffectBehavior.OnTick*
+  nameWithType.vb: IStatusEffectBehavior.OnTick(Simulation, StatusEffectContext)
+  fullName.vb: TDMaker.Core.Defs.IStatusEffectBehavior.OnTick(TDMaker.Core.Simulation, TDMaker.Core.Defs.StatusEffectContext)
+  name.vb: OnTick(Simulation, StatusEffectContext)
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  commentId: M:TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  id: OnRemoved(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)
+  parent: TDMaker.Core.Defs.IStatusEffectBehavior
+  langs:
+  - csharp
+  - vb
+  name: OnRemoved(Simulation, in StatusEffectContext)
+  nameWithType: IStatusEffectBehavior.OnRemoved(Simulation, in StatusEffectContext)
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved(TDMaker.Core.Simulation, in TDMaker.Core.Defs.StatusEffectContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Runs after the binding left the active list, so attaching or removing effects here cannot corrupt the pass.
+  example: []
+  syntax:
+    content: void OnRemoved(Simulation simulation, in StatusEffectContext effect)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: effect
+      type: TDMaker.Core.Defs.StatusEffectContext
+    content.vb: Sub OnRemoved(simulation As Simulation, effect As StatusEffectContext)
+  overload: TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved*
+  nameWithType.vb: IStatusEffectBehavior.OnRemoved(Simulation, StatusEffectContext)
+  fullName.vb: TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved(TDMaker.Core.Simulation, TDMaker.Core.Defs.StatusEffectContext)
+  name.vb: OnRemoved(Simulation, StatusEffectContext)
+references:
+- uid: TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+  commentId: M:TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+  isExternal: true
+  href: TDMaker.Core.Defs.StatusEffectDef.html#TDMaker_Core_Defs_StatusEffectDef_WithBehavior_TDMaker_Core_Defs_IStatusEffectBehavior_
+  name: WithBehavior(IStatusEffectBehavior)
+  nameWithType: StatusEffectDef.WithBehavior(IStatusEffectBehavior)
+  fullName: TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+  spec.csharp:
+  - uid: TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+    name: WithBehavior
+    isExternal: true
+    href: TDMaker.Core.Defs.StatusEffectDef.html#TDMaker_Core_Defs_StatusEffectDef_WithBehavior_TDMaker_Core_Defs_IStatusEffectBehavior_
+  - name: (
+  - uid: TDMaker.Core.Defs.IStatusEffectBehavior
+    name: IStatusEffectBehavior
+    isExternal: true
+    href: TDMaker.Core.Defs.IStatusEffectBehavior.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+    name: WithBehavior
+    isExternal: true
+    href: TDMaker.Core.Defs.StatusEffectDef.html#TDMaker_Core_Defs_StatusEffectDef_WithBehavior_TDMaker_Core_Defs_IStatusEffectBehavior_
+  - name: (
+  - uid: TDMaker.Core.Defs.IStatusEffectBehavior
+    name: IStatusEffectBehavior
+    isExternal: true
+    href: TDMaker.Core.Defs.IStatusEffectBehavior.html
+  - name: )
+- uid: TDMaker.Core.Effects.EffectBinding.BehaviorState
+  commentId: P:TDMaker.Core.Effects.EffectBinding.BehaviorState
+  isExternal: true
+  href: TDMaker.Core.Effects.EffectBinding.html#TDMaker_Core_Effects_EffectBinding_BehaviorState
+  name: BehaviorState
+  nameWithType: EffectBinding.BehaviorState
+  fullName: TDMaker.Core.Effects.EffectBinding.BehaviorState
+- uid: TDMaker.Core.Defs
+  commentId: N:TDMaker.Core.Defs
+  isExternal: true
+  name: TDMaker.Core.Defs
+  nameWithType: TDMaker.Core.Defs
+  fullName: TDMaker.Core.Defs
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+- uid: TDMaker.Core.SimEventKind.EffectAttached
+  commentId: F:TDMaker.Core.SimEventKind.EffectAttached
+  isExternal: true
+  href: TDMaker.Core.SimEventKind.html#TDMaker_Core_SimEventKind_EffectAttached
+  name: EffectAttached
+  nameWithType: SimEventKind.EffectAttached
+  fullName: TDMaker.Core.SimEventKind.EffectAttached
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached*
+  commentId: Overload:TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached
+  isExternal: true
+  href: TDMaker.Core.Defs.IStatusEffectBehavior.html#TDMaker_Core_Defs_IStatusEffectBehavior_OnAttached_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__
+  name: OnAttached
+  nameWithType: IStatusEffectBehavior.OnAttached
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached
+- uid: TDMaker.Core.Simulation
+  commentId: T:TDMaker.Core.Simulation
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Simulation.html
+  name: Simulation
+  nameWithType: Simulation
+  fullName: TDMaker.Core.Simulation
+- uid: TDMaker.Core.Defs.StatusEffectContext
+  commentId: T:TDMaker.Core.Defs.StatusEffectContext
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.StatusEffectContext.html
+  name: StatusEffectContext
+  nameWithType: StatusEffectContext
+  fullName: TDMaker.Core.Defs.StatusEffectContext
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed*
+  commentId: Overload:TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed
+  isExternal: true
+  href: TDMaker.Core.Defs.IStatusEffectBehavior.html#TDMaker_Core_Defs_IStatusEffectBehavior_OnRefreshed_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__
+  name: OnRefreshed
+  nameWithType: IStatusEffectBehavior.OnRefreshed
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnTick*
+  commentId: Overload:TDMaker.Core.Defs.IStatusEffectBehavior.OnTick
+  isExternal: true
+  href: TDMaker.Core.Defs.IStatusEffectBehavior.html#TDMaker_Core_Defs_IStatusEffectBehavior_OnTick_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__
+  name: OnTick
+  nameWithType: IStatusEffectBehavior.OnTick
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnTick
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved*
+  commentId: Overload:TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved
+  isExternal: true
+  href: TDMaker.Core.Defs.IStatusEffectBehavior.html#TDMaker_Core_Defs_IStatusEffectBehavior_OnRemoved_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__
+  name: OnRemoved
+  nameWithType: IStatusEffectBehavior.OnRemoved
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved

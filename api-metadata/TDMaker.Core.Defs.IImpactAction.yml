@@ -1,0 +1,160 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.Defs.IImpactAction
+  commentId: T:TDMaker.Core.Defs.IImpactAction
+  id: IImpactAction
+  parent: TDMaker.Core.Defs
+  children:
+  - TDMaker.Core.Defs.IImpactAction.OnImpact(TDMaker.Core.Simulation,TDMaker.Core.Defs.ImpactContext@)
+  langs:
+  - csharp
+  - vb
+  name: IImpactAction
+  nameWithType: IImpactAction
+  fullName: TDMaker.Core.Defs.IImpactAction
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Custom work performed after an eligible impact payload's built-in operations.
+  remarks: "Runs inside the damage stage: do not allocate and do not request damage for the same packet. Damage requested
+    through\n            <xref href=\"TDMaker.Core.Simulation.RequestDamage(TDMaker.Core.DamageContext)\" data-throw-if-not-resolved=\"false\"></xref>
+    joins the FIFO and resolves in the same tick. Only packets that actually reached a victim\n            trigger an impact,
+    so an area projectile that hits no one never calls a custom action."
+  example: []
+  syntax:
+    content: public interface IImpactAction
+    content.vb: Public Interface IImpactAction
+- uid: TDMaker.Core.Defs.IImpactAction.OnImpact(TDMaker.Core.Simulation,TDMaker.Core.Defs.ImpactContext@)
+  commentId: M:TDMaker.Core.Defs.IImpactAction.OnImpact(TDMaker.Core.Simulation,TDMaker.Core.Defs.ImpactContext@)
+  id: OnImpact(TDMaker.Core.Simulation,TDMaker.Core.Defs.ImpactContext@)
+  parent: TDMaker.Core.Defs.IImpactAction
+  langs:
+  - csharp
+  - vb
+  name: OnImpact(Simulation, in ImpactContext)
+  nameWithType: IImpactAction.OnImpact(Simulation, in ImpactContext)
+  fullName: TDMaker.Core.Defs.IImpactAction.OnImpact(TDMaker.Core.Simulation, in TDMaker.Core.Defs.ImpactContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Acts on one resolved hit. A throw disables every impact action of that type for the rest of the run.
+  example: []
+  syntax:
+    content: void OnImpact(Simulation simulation, in ImpactContext hit)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: hit
+      type: TDMaker.Core.Defs.ImpactContext
+    content.vb: Sub OnImpact(simulation As Simulation, hit As ImpactContext)
+  overload: TDMaker.Core.Defs.IImpactAction.OnImpact*
+  nameWithType.vb: IImpactAction.OnImpact(Simulation, ImpactContext)
+  fullName.vb: TDMaker.Core.Defs.IImpactAction.OnImpact(TDMaker.Core.Simulation, TDMaker.Core.Defs.ImpactContext)
+  name.vb: OnImpact(Simulation, ImpactContext)
+references:
+- uid: TDMaker.Core.Simulation.RequestDamage(TDMaker.Core.DamageContext)
+  commentId: M:TDMaker.Core.Simulation.RequestDamage(TDMaker.Core.DamageContext)
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RequestDamage_TDMaker_Core_DamageContext_
+  name: RequestDamage(DamageContext)
+  nameWithType: Simulation.RequestDamage(DamageContext)
+  fullName: TDMaker.Core.Simulation.RequestDamage(TDMaker.Core.DamageContext)
+  spec.csharp:
+  - uid: TDMaker.Core.Simulation.RequestDamage(TDMaker.Core.DamageContext)
+    name: RequestDamage
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RequestDamage_TDMaker_Core_DamageContext_
+  - name: (
+  - uid: TDMaker.Core.DamageContext
+    name: DamageContext
+    isExternal: true
+    href: TDMaker.Core.DamageContext.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.Simulation.RequestDamage(TDMaker.Core.DamageContext)
+    name: RequestDamage
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RequestDamage_TDMaker_Core_DamageContext_
+  - name: (
+  - uid: TDMaker.Core.DamageContext
+    name: DamageContext
+    isExternal: true
+    href: TDMaker.Core.DamageContext.html
+  - name: )
+- uid: TDMaker.Core.Defs
+  commentId: N:TDMaker.Core.Defs
+  isExternal: true
+  name: TDMaker.Core.Defs
+  nameWithType: TDMaker.Core.Defs
+  fullName: TDMaker.Core.Defs
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+- uid: TDMaker.Core.Defs.IImpactAction.OnImpact*
+  commentId: Overload:TDMaker.Core.Defs.IImpactAction.OnImpact
+  isExternal: true
+  href: TDMaker.Core.Defs.IImpactAction.html#TDMaker_Core_Defs_IImpactAction_OnImpact_TDMaker_Core_Simulation_TDMaker_Core_Defs_ImpactContext__
+  name: OnImpact
+  nameWithType: IImpactAction.OnImpact
+  fullName: TDMaker.Core.Defs.IImpactAction.OnImpact
+- uid: TDMaker.Core.Simulation
+  commentId: T:TDMaker.Core.Simulation
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Simulation.html
+  name: Simulation
+  nameWithType: Simulation
+  fullName: TDMaker.Core.Simulation
+- uid: TDMaker.Core.Defs.ImpactContext
+  commentId: T:TDMaker.Core.Defs.ImpactContext
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.ImpactContext.html
+  name: ImpactContext
+  nameWithType: ImpactContext
+  fullName: TDMaker.Core.Defs.ImpactContext
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true

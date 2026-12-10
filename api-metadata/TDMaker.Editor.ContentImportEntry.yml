@@ -1,0 +1,901 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Editor.ContentImportEntry
+  commentId: T:TDMaker.Editor.ContentImportEntry
+  id: ContentImportEntry
+  parent: TDMaker.Editor
+  children:
+  - TDMaker.Editor.ContentImportEntry.#ctor
+  - TDMaker.Editor.ContentImportEntry.Action
+  - TDMaker.Editor.ContentImportEntry.AssemblyName
+  - TDMaker.Editor.ContentImportEntry.Changes
+  - TDMaker.Editor.ContentImportEntry.Guid
+  - TDMaker.Editor.ContentImportEntry.MatchNote
+  - TDMaker.Editor.ContentImportEntry.MissingReferences
+  - TDMaker.Editor.ContentImportEntry.Name
+  - TDMaker.Editor.ContentImportEntry.OriginalPath
+  - TDMaker.Editor.ContentImportEntry.Path
+  - TDMaker.Editor.ContentImportEntry.RejectReason
+  - TDMaker.Editor.ContentImportEntry.Schema
+  - TDMaker.Editor.ContentImportEntry.ShortType
+  - TDMaker.Editor.ContentImportEntry.SubclassSchema
+  - TDMaker.Editor.ContentImportEntry.Target
+  - TDMaker.Editor.ContentImportEntry.TargetHash
+  - TDMaker.Editor.ContentImportEntry.TypeName
+  - TDMaker.Editor.ContentImportEntry.Warnings
+  langs:
+  - csharp
+  - vb
+  name: ContentImportEntry
+  nameWithType: ContentImportEntry
+  fullName: TDMaker.Editor.ContentImportEntry
+  type: Class
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: What an import plan would do with one asset, with the field diff and the problems found.
+  example: []
+  syntax:
+    content: public sealed class ContentImportEntry
+    content.vb: Public NotInheritable Class ContentImportEntry
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.GetType
+  - System.Object.ToString
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.GetHashCode
+- uid: TDMaker.Editor.ContentImportEntry.Action
+  commentId: F:TDMaker.Editor.ContentImportEntry.Action
+  id: Action
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Action
+  nameWithType: ContentImportEntry.Action
+  fullName: TDMaker.Editor.ContentImportEntry.Action
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Planned action.
+  example: []
+  syntax:
+    content: public ContentImportAction Action
+    return:
+      type: TDMaker.Editor.ContentImportAction
+    content.vb: Public Action As ContentImportAction
+- uid: TDMaker.Editor.ContentImportEntry.Guid
+  commentId: F:TDMaker.Editor.ContentImportEntry.Guid
+  id: Guid
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Guid
+  nameWithType: ContentImportEntry.Guid
+  fullName: TDMaker.Editor.ContentImportEntry.Guid
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: GUID written in the file (empty when the file has none).
+  example: []
+  syntax:
+    content: public string Guid
+    return:
+      type: System.String
+    content.vb: Public Guid As String
+- uid: TDMaker.Editor.ContentImportEntry.Path
+  commentId: F:TDMaker.Editor.ContentImportEntry.Path
+  id: Path
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Path
+  nameWithType: ContentImportEntry.Path
+  fullName: TDMaker.Editor.ContentImportEntry.Path
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Project path the asset lands in (after the target folder rewrite).
+  example: []
+  syntax:
+    content: public string Path
+    return:
+      type: System.String
+    content.vb: Public Path As String
+- uid: TDMaker.Editor.ContentImportEntry.OriginalPath
+  commentId: F:TDMaker.Editor.ContentImportEntry.OriginalPath
+  id: OriginalPath
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: OriginalPath
+  nameWithType: ContentImportEntry.OriginalPath
+  fullName: TDMaker.Editor.ContentImportEntry.OriginalPath
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Project path written in the file, before any rewrite.
+  example: []
+  syntax:
+    content: public string OriginalPath
+    return:
+      type: System.String
+    content.vb: Public OriginalPath As String
+- uid: TDMaker.Editor.ContentImportEntry.TypeName
+  commentId: F:TDMaker.Editor.ContentImportEntry.TypeName
+  id: TypeName
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: TypeName
+  nameWithType: ContentImportEntry.TypeName
+  fullName: TDMaker.Editor.ContentImportEntry.TypeName
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Full type name written in the file.
+  example: []
+  syntax:
+    content: public string TypeName
+    return:
+      type: System.String
+    content.vb: Public TypeName As String
+- uid: TDMaker.Editor.ContentImportEntry.AssemblyName
+  commentId: F:TDMaker.Editor.ContentImportEntry.AssemblyName
+  id: AssemblyName
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: AssemblyName
+  nameWithType: ContentImportEntry.AssemblyName
+  fullName: TDMaker.Editor.ContentImportEntry.AssemblyName
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Assembly name written in the file (empty when absent).
+  example: []
+  syntax:
+    content: public string AssemblyName
+    return:
+      type: System.String
+    content.vb: Public AssemblyName As String
+- uid: TDMaker.Editor.ContentImportEntry.Name
+  commentId: F:TDMaker.Editor.ContentImportEntry.Name
+  id: Name
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: ContentImportEntry.Name
+  fullName: TDMaker.Editor.ContentImportEntry.Name
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Asset name written in the file.
+  example: []
+  syntax:
+    content: public string Name
+    return:
+      type: System.String
+    content.vb: Public Name As String
+- uid: TDMaker.Editor.ContentImportEntry.Schema
+  commentId: F:TDMaker.Editor.ContentImportEntry.Schema
+  id: Schema
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Schema
+  nameWithType: ContentImportEntry.Schema
+  fullName: TDMaker.Editor.ContentImportEntry.Schema
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Framework-track schema version in the file.
+  example: []
+  syntax:
+    content: public int Schema
+    return:
+      type: System.Int32
+    content.vb: Public Schema As Integer
+- uid: TDMaker.Editor.ContentImportEntry.SubclassSchema
+  commentId: F:TDMaker.Editor.ContentImportEntry.SubclassSchema
+  id: SubclassSchema
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: SubclassSchema
+  nameWithType: ContentImportEntry.SubclassSchema
+  fullName: TDMaker.Editor.ContentImportEntry.SubclassSchema
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Subclass-track schema version in the file.
+  example: []
+  syntax:
+    content: public int SubclassSchema
+    return:
+      type: System.Int32
+    content.vb: Public SubclassSchema As Integer
+- uid: TDMaker.Editor.ContentImportEntry.MatchNote
+  commentId: F:TDMaker.Editor.ContentImportEntry.MatchNote
+  id: MatchNote
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: MatchNote
+  nameWithType: ContentImportEntry.MatchNote
+  fullName: TDMaker.Editor.ContentImportEntry.MatchNote
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: How the existing asset was found ("matched by guid", "matched by path").
+  example: []
+  syntax:
+    content: public string MatchNote
+    return:
+      type: System.String
+    content.vb: Public MatchNote As String
+- uid: TDMaker.Editor.ContentImportEntry.RejectReason
+  commentId: F:TDMaker.Editor.ContentImportEntry.RejectReason
+  id: RejectReason
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: RejectReason
+  nameWithType: ContentImportEntry.RejectReason
+  fullName: TDMaker.Editor.ContentImportEntry.RejectReason
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Why the entry is rejected (empty otherwise).
+  example: []
+  syntax:
+    content: public string RejectReason
+    return:
+      type: System.String
+    content.vb: Public RejectReason As String
+- uid: TDMaker.Editor.ContentImportEntry.Target
+  commentId: F:TDMaker.Editor.ContentImportEntry.Target
+  id: Target
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Target
+  nameWithType: ContentImportEntry.Target
+  fullName: TDMaker.Editor.ContentImportEntry.Target
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: The asset that an update rewrites, or null for a create.
+  example: []
+  syntax:
+    content: public Object Target
+    return:
+      type: UnityEngine.Object
+    content.vb: Public Target As [Object]
+- uid: TDMaker.Editor.ContentImportEntry.TargetHash
+  commentId: F:TDMaker.Editor.ContentImportEntry.TargetHash
+  id: TargetHash
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: TargetHash
+  nameWithType: ContentImportEntry.TargetHash
+  fullName: TDMaker.Editor.ContentImportEntry.TargetHash
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Hash of the target's serialized state when the plan was made; <xref href="TDMaker.Editor.ContentJson.Apply(TDMaker.Editor.ContentImportPlan)"
+    data-throw-if-not-resolved="false"></xref> stops when it changed.
+  example: []
+  syntax:
+    content: public ulong TargetHash
+    return:
+      type: System.UInt64
+    content.vb: Public TargetHash As ULong
+- uid: TDMaker.Editor.ContentImportEntry.Changes
+  commentId: F:TDMaker.Editor.ContentImportEntry.Changes
+  id: Changes
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Changes
+  nameWithType: ContentImportEntry.Changes
+  fullName: TDMaker.Editor.ContentImportEntry.Changes
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Changed serialized fields (empty for creates).
+  example: []
+  syntax:
+    content: public readonly List<ContentFieldChange> Changes
+    return:
+      type: System.Collections.Generic.List{TDMaker.Editor.ContentFieldChange}
+    content.vb: Public ReadOnly Changes As List(Of ContentFieldChange)
+- uid: TDMaker.Editor.ContentImportEntry.MissingReferences
+  commentId: F:TDMaker.Editor.ContentImportEntry.MissingReferences
+  id: MissingReferences
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: MissingReferences
+  nameWithType: ContentImportEntry.MissingReferences
+  fullName: TDMaker.Editor.ContentImportEntry.MissingReferences
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: References of the file that could not be resolved, one line each.
+  example: []
+  syntax:
+    content: public readonly List<string> MissingReferences
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public ReadOnly MissingReferences As List(Of String)
+- uid: TDMaker.Editor.ContentImportEntry.Warnings
+  commentId: F:TDMaker.Editor.ContentImportEntry.Warnings
+  id: Warnings
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: Warnings
+  nameWithType: ContentImportEntry.Warnings
+  fullName: TDMaker.Editor.ContentImportEntry.Warnings
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Field-level notes (unknown keys, unsupported values, kept values).
+  example: []
+  syntax:
+    content: public readonly List<string> Warnings
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public ReadOnly Warnings As List(Of String)
+- uid: TDMaker.Editor.ContentImportEntry.#ctor
+  commentId: M:TDMaker.Editor.ContentImportEntry.#ctor
+  id: '#ctor'
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: ContentImportEntry()
+  nameWithType: ContentImportEntry.ContentImportEntry()
+  fullName: TDMaker.Editor.ContentImportEntry.ContentImportEntry()
+  type: Constructor
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  syntax:
+    content: public ContentImportEntry()
+    content.vb: Public Sub New()
+  overload: TDMaker.Editor.ContentImportEntry.#ctor*
+  nameWithType.vb: ContentImportEntry.New()
+  fullName.vb: TDMaker.Editor.ContentImportEntry.New()
+  name.vb: New()
+- uid: TDMaker.Editor.ContentImportEntry.ShortType
+  commentId: P:TDMaker.Editor.ContentImportEntry.ShortType
+  id: ShortType
+  parent: TDMaker.Editor.ContentImportEntry
+  langs:
+  - csharp
+  - vb
+  name: ShortType
+  nameWithType: ContentImportEntry.ShortType
+  fullName: TDMaker.Editor.ContentImportEntry.ShortType
+  type: Property
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: The short type name shown in the report.
+  example: []
+  syntax:
+    content: public string ShortType { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property ShortType As String
+  overload: TDMaker.Editor.ContentImportEntry.ShortType*
+references:
+- uid: TDMaker.Editor
+  commentId: N:TDMaker.Editor
+  isExternal: true
+  name: TDMaker.Editor
+  nameWithType: TDMaker.Editor
+  fullName: TDMaker.Editor
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Editor
+    name: Editor
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Editor
+    name: Editor
+    isExternal: true
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Editor.ContentImportAction
+  commentId: T:TDMaker.Editor.ContentImportAction
+  parent: TDMaker.Editor
+  isExternal: true
+  href: TDMaker.Editor.ContentImportAction.html
+  name: ContentImportAction
+  nameWithType: ContentImportAction
+  fullName: TDMaker.Editor.ContentImportAction
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: UnityEngine.Object
+  commentId: T:UnityEngine.Object
+  parent: UnityEngine
+  isExternal: true
+  name: Object
+  nameWithType: Object
+  fullName: UnityEngine.Object
+- uid: UnityEngine
+  commentId: N:UnityEngine
+  isExternal: true
+  name: UnityEngine
+  nameWithType: UnityEngine
+  fullName: UnityEngine
+- uid: TDMaker.Editor.ContentJson.Apply(TDMaker.Editor.ContentImportPlan)
+  commentId: M:TDMaker.Editor.ContentJson.Apply(TDMaker.Editor.ContentImportPlan)
+  isExternal: true
+  href: TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Apply_TDMaker_Editor_ContentImportPlan_
+  name: Apply(ContentImportPlan)
+  nameWithType: ContentJson.Apply(ContentImportPlan)
+  fullName: TDMaker.Editor.ContentJson.Apply(TDMaker.Editor.ContentImportPlan)
+  spec.csharp:
+  - uid: TDMaker.Editor.ContentJson.Apply(TDMaker.Editor.ContentImportPlan)
+    name: Apply
+    isExternal: true
+    href: TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Apply_TDMaker_Editor_ContentImportPlan_
+  - name: (
+  - uid: TDMaker.Editor.ContentImportPlan
+    name: ContentImportPlan
+    isExternal: true
+    href: TDMaker.Editor.ContentImportPlan.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Editor.ContentJson.Apply(TDMaker.Editor.ContentImportPlan)
+    name: Apply
+    isExternal: true
+    href: TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Apply_TDMaker_Editor_ContentImportPlan_
+  - name: (
+  - uid: TDMaker.Editor.ContentImportPlan
+    name: ContentImportPlan
+    isExternal: true
+    href: TDMaker.Editor.ContentImportPlan.html
+  - name: )
+- uid: System.UInt64
+  commentId: T:System.UInt64
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.uint64
+  name: ulong
+  nameWithType: ulong
+  fullName: ulong
+  nameWithType.vb: ULong
+  fullName.vb: ULong
+  name.vb: ULong
+- uid: System.Collections.Generic.List{TDMaker.Editor.ContentFieldChange}
+  commentId: T:System.Collections.Generic.List{TDMaker.Editor.ContentFieldChange}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ContentFieldChange>
+  nameWithType: List<ContentFieldChange>
+  fullName: System.Collections.Generic.List<TDMaker.Editor.ContentFieldChange>
+  nameWithType.vb: List(Of ContentFieldChange)
+  fullName.vb: System.Collections.Generic.List(Of TDMaker.Editor.ContentFieldChange)
+  name.vb: List(Of ContentFieldChange)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: TDMaker.Editor.ContentFieldChange
+    name: ContentFieldChange
+    isExternal: true
+    href: TDMaker.Editor.ContentFieldChange.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Editor.ContentFieldChange
+    name: ContentFieldChange
+    isExternal: true
+    href: TDMaker.Editor.ContentFieldChange.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: TDMaker.Editor.ContentImportEntry.#ctor*
+  commentId: Overload:TDMaker.Editor.ContentImportEntry.#ctor
+  isExternal: true
+  href: TDMaker.Editor.ContentImportEntry.html#TDMaker_Editor_ContentImportEntry__ctor
+  name: ContentImportEntry
+  nameWithType: ContentImportEntry.ContentImportEntry
+  fullName: TDMaker.Editor.ContentImportEntry.ContentImportEntry
+  nameWithType.vb: ContentImportEntry.New
+  fullName.vb: TDMaker.Editor.ContentImportEntry.New
+  name.vb: New
+- uid: TDMaker.Editor.ContentImportEntry.ShortType*
+  commentId: Overload:TDMaker.Editor.ContentImportEntry.ShortType
+  isExternal: true
+  href: TDMaker.Editor.ContentImportEntry.html#TDMaker_Editor_ContentImportEntry_ShortType
+  name: ShortType
+  nameWithType: ContentImportEntry.ShortType
+  fullName: TDMaker.Editor.ContentImportEntry.ShortType

@@ -43,12 +43,8 @@ items:
     by the HUD preview and the cast command.'
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Spell", fileName = "Spell", order = 16)]
-
-      public sealed class SpellAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Spell", fileName:="Spell", order:=16)>
-
-      Public NotInheritable Class SpellAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class SpellAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class SpellAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -135,20 +131,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Spell
-    - name: fileName
-      type: System.String
-      value: Spell
-    - name: order
-      type: System.Int32
-      value: 16
 - uid: TDMaker.Unity.Authoring.SpellAsset.spellId
   commentId: F:TDMaker.Unity.Authoring.SpellAsset.spellId
   id: spellId

@@ -1,6 +1,6 @@
 # Authoring Reference
 
-All gameplay content is authored as ScriptableObjects (**Create > 2D Tower Defense Maker > …**) plus a few scene components (**Add Component > 2D Tower Defense Maker > …**). At Play, `LevelAsset.Bake()` turns them into immutable core definitions.
+All gameplay content is authored as ScriptableObjects (**Create > 2D Tower Defense Maker > …**) plus a few scene components (**Add Component > 2D Tower Defense Maker > …**). At Play, `LevelAsset.Bake()` turns them into immutable core definitions. Campaigns and star-upgrade shop assets – including a **Custom** upgrade effect that runs your own `UpgradeEffectAsset` – are described in [Campaigns and upgrades](campaign.md#the-star-upgrade-shop).
 
 Units: distances in world units, times in game seconds, armor/resist values as fractions (0–1).
 
@@ -27,6 +27,7 @@ The built-in mechanic blocks (chains, multi-target attacks, impact payloads and 
 | `View > Drive Animator` | Drive an `Animator` on the prefab with the standard parameters ([Presentation](presentation.md#entity-views)). |
 | `View > Hooks` | Optional VFX prefabs and audio cues for spawn, attack, hit and death ([Presentation](presentation.md#presentation-hooks-vfx-and-audio)). |
 | `Extensions` | Optional `TemplateExtensionAsset`s (your subclasses) that decorate the baked template, for example with custom data ([Extending the Framework](extending.md#2-custom-data-template-definition-runtime-component)). |
+| `Target Selector` | Optional `TargetSelectorAsset` (your subclass) that chooses targets for this template only; the world selector and then the built-in scoring are the fallbacks ([Scripting](scripting.md#custom-asset-kinds)). The field belongs to one template, so every tier that should keep it needs it. |
 
 > Tip: add an `EntityView` component to custom prefabs to control sorting and which renderer is tinted; it is added automatically otherwise.
 
@@ -45,7 +46,7 @@ The built-in mechanic blocks (chains, multi-target attacks, impact payloads and 
 | `Impact` | Optional payload after each resolved hit: secondary blast, residual region, knockback and/or a path transfer ([Mechanic Library](mechanics.md#impact-payload-damage-impact)). |
 | `Life Steal` | Optional healing of the attacker from the health this hit actually removes ([Mechanic Library](mechanics.md#life-steal-damage-life-steal)). |
 
-Secondary blasts and region pulses use the same fields without `Impact` and `Life Steal` (`BasicDamageData`), so payloads cannot nest.
+Secondary blasts and region pulses use the same fields without `Impact` and `Life Steal` (`BasicDamageData`), so payloads cannot nest. An impact payload's **Custom Action** takes an `ImpactActionAsset` and runs after the payload's own operations on the same hit ([Scripting](scripting.md#custom-asset-kinds)).
 
 ### Melee
 
@@ -276,6 +277,7 @@ Straight and ballistic shots aim at a predicted position. Area-damage shots alwa
 | | `Periodic` | Damage over time: `Kind`, integer `Minimum`–`Maximum` per tick, `Interval`, optional `First Damage` on attach and `Last Damage` on natural expiry (negative = off). |
 | | `Healing` | Healing over time: `Healing` (amount + share of maximum health), `Interval`, `Heal On Attach`, `Heal On Expire`. |
 | | `Shield` | Damage-absorbing shield per attachment: `Amount`, `Maximum Health Share`, `Channels`, `Refill On Refresh` ([Mechanic Library](mechanics.md#shields)). |
+| | `Behavior` | Optional `StatusEffectBehaviorAsset` (your subclass): code that runs on attach, refresh, every tick and removal of this effect, next to its own payload ([Scripting](scripting.md#custom-asset-kinds)). |
 | View | `Tint`, `Tint Strength`, `Icon` | Body tint and icon above affected units (shields also use the tint for their bubble). |
 
 Units get their tags from the `Tags` field of Enemy, Soldier and Hero assets (32 bits in the Inspector). Effects with periodic damage, healing or a shield only attach to units with health.
@@ -304,6 +306,7 @@ Units get their tags from the `Tags` field of Enemy, Soldier and Hero assets (32
 | `Require Path` | Point must be near a lane; accepted points are projected onto it. |
 | `Path Tolerance` | Maximum distance to the nearest lane (range ellipse). |
 | `Use Bounds` / `Minimum` / `Maximum` | Restrict to a rectangle. |
+| `Custom Rule` | Optional `PointRuleAsset` (your subclass): your own accepted-point test, used by the HUD preview and by the command alike ([Scripting](scripting.md#custom-asset-kinds)). |
 
 The same rule is used for the HUD's valid/invalid preview and by the simulation when the command arrives.
 
@@ -383,9 +386,13 @@ The same rule is used for the HUD's valid/invalid preview and by the simulation 
 | | `Early Call Spell Cooldown Cut` | Early calls also shorten cooling spells. |
 | | `Early Call Cut Threshold` | Remaining time must exceed this for the spell cut. |
 | | `Victory Rating` | `Two Star Life Ratio` (default 0.5) and `Three Star Life Ratio` (default 1): share of starting lives (0..1) still left needed for two / three stars (inclusive). Rated by the simulation (`State.VictoryStars`). |
+| | `Completion Rule` | Optional `CompletionRuleAsset`: victory also needs this rule, besides every wave and enemy being cleared (for example "survive N seconds") ([Scripting](scripting.md#custom-asset-kinds)). |
+| | `Movement Policy` | Optional `MovementPolicyAsset`: your own waypoint logic for friendly actors; leave it empty for direct movement ([Scripting](scripting.md#custom-asset-kinds)). |
 | Player | `Spells` | Spells in button order. |
 | | `Heroes` | Heroes spawned at start. |
 | | `Hero Spawn` | Spawn point (additional heroes are offset sideways). |
+| Scripting | `Modules` | `SimulationModuleAsset`s installed with this level, after the project set ([Extending the Framework](extending.md#simulation-modules-install-from-data)). |
+| | `Use Project Modules` | Install `Assets/Resources/TDMakerModules.asset` first when the project has one (on by default). |
 
 Inspector buttons: **Validate Bake**, **Wave Timeline**, **Validate Project**.
 

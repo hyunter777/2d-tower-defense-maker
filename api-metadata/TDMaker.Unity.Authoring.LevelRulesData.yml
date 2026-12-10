@@ -7,10 +7,12 @@ items:
   children:
   - TDMaker.Unity.Authoring.LevelRulesData.#ctor
   - TDMaker.Unity.Authoring.LevelRulesData.ToDef(TDMaker.Core.Defs.SpellDef[])
+  - TDMaker.Unity.Authoring.LevelRulesData.completionRule
   - TDMaker.Unity.Authoring.LevelRulesData.earlyCallCutThreshold
   - TDMaker.Unity.Authoring.LevelRulesData.earlyCallRewardRate
   - TDMaker.Unity.Authoring.LevelRulesData.earlyCallSpellCooldownCut
   - TDMaker.Unity.Authoring.LevelRulesData.leakBountyShare
+  - TDMaker.Unity.Authoring.LevelRulesData.movementPolicy
   - TDMaker.Unity.Authoring.LevelRulesData.overrideEarlyCallRate
   - TDMaker.Unity.Authoring.LevelRulesData.refundShare
   - TDMaker.Unity.Authoring.LevelRulesData.victoryRating
@@ -230,6 +232,74 @@ items:
     return:
       type: TDMaker.Unity.Authoring.VictoryRatingData
     content.vb: Public victoryRating As VictoryRatingData
+- uid: TDMaker.Unity.Authoring.LevelRulesData.completionRule
+  commentId: F:TDMaker.Unity.Authoring.LevelRulesData.completionRule
+  id: completionRule
+  parent: TDMaker.Unity.Authoring.LevelRulesData
+  langs:
+  - csharp
+  - vb
+  name: completionRule
+  nameWithType: LevelRulesData.completionRule
+  fullName: TDMaker.Unity.Authoring.LevelRulesData.completionRule
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Optional extra victory condition beyond waves and enemy accounting.
+  example: []
+  syntax:
+    content: '[Tooltip("Optional extra victory condition (create a CompletionRuleAsset). The level is won only when the waves
+      are over, no enemy is left and the rule reports complete.")]
+
+      public CompletionRuleAsset completionRule'
+    return:
+      type: TDMaker.Unity.Authoring.CompletionRuleAsset
+    content.vb: '<Tooltip("Optional extra victory condition (create a CompletionRuleAsset). The level is won only when the
+      waves are over, no enemy is left and the rule reports complete.")>
+
+      Public completionRule As CompletionRuleAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Optional extra victory condition (create a CompletionRuleAsset). The level is won only when the waves are over,
+        no enemy is left and the rule reports complete.
+- uid: TDMaker.Unity.Authoring.LevelRulesData.movementPolicy
+  commentId: F:TDMaker.Unity.Authoring.LevelRulesData.movementPolicy
+  id: movementPolicy
+  parent: TDMaker.Unity.Authoring.LevelRulesData
+  langs:
+  - csharp
+  - vb
+  name: movementPolicy
+  nameWithType: LevelRulesData.movementPolicy
+  fullName: TDMaker.Unity.Authoring.LevelRulesData.movementPolicy
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Optional walked-waypoint provider for friendly units; empty walks straight to the destination.
+  example: []
+  syntax:
+    content: '[Tooltip("Optional walked-waypoint provider for friendly units (create a MovementPolicyAsset). Empty walks straight
+      to the destination; enemies keep their path movement.")]
+
+      public MovementPolicyAsset movementPolicy'
+    return:
+      type: TDMaker.Unity.Authoring.MovementPolicyAsset
+    content.vb: '<Tooltip("Optional walked-waypoint provider for friendly units (create a MovementPolicyAsset). Empty walks
+      straight to the destination; enemies keep their path movement.")>
+
+      Public movementPolicy As MovementPolicyAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Optional walked-waypoint provider for friendly units (create a MovementPolicyAsset). Empty walks straight to
+        the destination; enemies keep their path movement.
 - uid: TDMaker.Unity.Authoring.LevelRulesData.ToDef(TDMaker.Core.Defs.SpellDef[])
   commentId: M:TDMaker.Unity.Authoring.LevelRulesData.ToDef(TDMaker.Core.Defs.SpellDef[])
   id: ToDef(TDMaker.Core.Defs.SpellDef[])
@@ -598,6 +668,22 @@ references:
   name: VictoryRatingData
   nameWithType: VictoryRatingData
   fullName: TDMaker.Unity.Authoring.VictoryRatingData
+- uid: TDMaker.Unity.Authoring.CompletionRuleAsset
+  commentId: T:TDMaker.Unity.Authoring.CompletionRuleAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.CompletionRuleAsset.html
+  name: CompletionRuleAsset
+  nameWithType: CompletionRuleAsset
+  fullName: TDMaker.Unity.Authoring.CompletionRuleAsset
+- uid: TDMaker.Unity.Authoring.MovementPolicyAsset
+  commentId: T:TDMaker.Unity.Authoring.MovementPolicyAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.MovementPolicyAsset.html
+  name: MovementPolicyAsset
+  nameWithType: MovementPolicyAsset
+  fullName: TDMaker.Unity.Authoring.MovementPolicyAsset
 - uid: TDMaker.Unity.Authoring.LevelRulesData.ToDef*
   commentId: Overload:TDMaker.Unity.Authoring.LevelRulesData.ToDef
   isExternal: true

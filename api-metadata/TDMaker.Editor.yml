@@ -4,18 +4,29 @@ items:
   commentId: N:TDMaker.Editor
   id: TDMaker.Editor
   children:
+  - TDMaker.Editor.AbilityActionAssetDrawer
   - TDMaker.Editor.AssetFormatUpgrade
   - TDMaker.Editor.AudioCuePreview
   - TDMaker.Editor.BuildSlotAuthoringEditor
   - TDMaker.Editor.CampaignAssetEditor
   - TDMaker.Editor.CampaignEditing
   - TDMaker.Editor.CombatMath
+  - TDMaker.Editor.CompletionRuleAssetDrawer
   - TDMaker.Editor.ContentEditorWindow`1
+  - TDMaker.Editor.ContentFieldChange
+  - TDMaker.Editor.ContentImportAction
+  - TDMaker.Editor.ContentImportEntry
+  - TDMaker.Editor.ContentImportPlan
+  - TDMaker.Editor.ContentImportResult
+  - TDMaker.Editor.ContentJson
   - TDMaker.Editor.ContentView
   - TDMaker.Editor.EditorWindowLayout
   - TDMaker.Editor.EnemyAssetEditor
   - TDMaker.Editor.EntrySpan
+  - TDMaker.Editor.ExportOptions
   - TDMaker.Editor.FrameAction
+  - TDMaker.Editor.ImpactActionAssetDrawer
+  - TDMaker.Editor.ImportOptions
   - TDMaker.Editor.IssueSeverity
   - TDMaker.Editor.LevelAssetEditor
   - TDMaker.Editor.LevelAuthoringEditor
@@ -30,6 +41,7 @@ items:
   - TDMaker.Editor.MapEditorWindow
   - TDMaker.Editor.MapEditorWindow.Tool
   - TDMaker.Editor.MapSceneGUI
+  - TDMaker.Editor.MovementPolicyAssetDrawer
   - TDMaker.Editor.NewAssetDialog
   - TDMaker.Editor.NewLevelBuilder
   - TDMaker.Editor.NewLevelResult
@@ -38,6 +50,7 @@ items:
   - TDMaker.Editor.OnlineDocumentation
   - TDMaker.Editor.PathAuthoringEditor
   - TDMaker.Editor.PathEditing
+  - TDMaker.Editor.PointRuleAssetDrawer
   - TDMaker.Editor.ProjectOverviewWindow
   - TDMaker.Editor.ProjectValidator
   - TDMaker.Editor.RangePreview
@@ -48,11 +61,18 @@ items:
   - TDMaker.Editor.SampleScreenshot
   - TDMaker.Editor.SamplesView
   - TDMaker.Editor.ScenePreview
+  - TDMaker.Editor.ScriptingAssetDrawer
+  - TDMaker.Editor.SimulationModuleAssetDrawer
+  - TDMaker.Editor.SpellEditorWindow
   - TDMaker.Editor.StarterContent
+  - TDMaker.Editor.StatusEffectBehaviorAssetDrawer
   - TDMaker.Editor.TDEditorGUI
+  - TDMaker.Editor.TDMakerEditors
   - TDMaker.Editor.TDMakerMenus
   - TDMaker.Editor.TDMakerUi
   - TDMaker.Editor.TDMakerWindows
+  - TDMaker.Editor.TargetSelectorAssetDrawer
+  - TDMaker.Editor.TemplateExtensionAssetDrawer
   - TDMaker.Editor.TemplateInspectorBase
   - TDMaker.Editor.TextMeshProSetup
   - TDMaker.Editor.TowerAssetEditor
@@ -79,6 +99,7 @@ items:
   - TDMaker.Editor.UnitWorkshopWindow.Kind
   - TDMaker.Editor.UnitWorkshopWindow.MechanicCard
   - TDMaker.Editor.UnitWorkshopWindow.Tab
+  - TDMaker.Editor.UpgradeEffectAssetDrawer
   - TDMaker.Editor.UpgradeReport
   - TDMaker.Editor.UpgradeShopAssetEditor
   - TDMaker.Editor.UpgradeShopWindow
@@ -223,6 +244,13 @@ references:
   name: TDEditorGUI
   nameWithType: TDEditorGUI
   fullName: TDMaker.Editor.TDEditorGUI
+- uid: TDMaker.Editor.TDMakerEditors
+  commentId: T:TDMaker.Editor.TDMakerEditors
+  isExternal: true
+  href: TDMaker.Editor.TDMakerEditors.html
+  name: TDMakerEditors
+  nameWithType: TDMakerEditors
+  fullName: TDMaker.Editor.TDMakerEditors
 - uid: TDMaker.Editor.TDMakerMenus
   commentId: T:TDMaker.Editor.TDMakerMenus
   isExternal: true
@@ -258,6 +286,67 @@ references:
   name: ContentView
   nameWithType: ContentView
   fullName: TDMaker.Editor.ContentView
+- uid: TDMaker.Editor.ContentJson
+  commentId: T:TDMaker.Editor.ContentJson
+  isExternal: true
+  href: TDMaker.Editor.ContentJson.html
+  name: ContentJson
+  nameWithType: ContentJson
+  fullName: TDMaker.Editor.ContentJson
+- uid: TDMaker.Editor.ContentImportAction
+  commentId: T:TDMaker.Editor.ContentImportAction
+  parent: TDMaker.Editor
+  isExternal: true
+  href: TDMaker.Editor.ContentImportAction.html
+  name: ContentImportAction
+  nameWithType: ContentImportAction
+  fullName: TDMaker.Editor.ContentImportAction
+- uid: TDMaker.Editor.ContentFieldChange
+  commentId: T:TDMaker.Editor.ContentFieldChange
+  isExternal: true
+  href: TDMaker.Editor.ContentFieldChange.html
+  name: ContentFieldChange
+  nameWithType: ContentFieldChange
+  fullName: TDMaker.Editor.ContentFieldChange
+- uid: TDMaker.Editor.ContentImportEntry
+  commentId: T:TDMaker.Editor.ContentImportEntry
+  isExternal: true
+  href: TDMaker.Editor.ContentImportEntry.html
+  name: ContentImportEntry
+  nameWithType: ContentImportEntry
+  fullName: TDMaker.Editor.ContentImportEntry
+- uid: TDMaker.Editor.ContentImportPlan
+  commentId: T:TDMaker.Editor.ContentImportPlan
+  parent: TDMaker.Editor
+  isExternal: true
+  href: TDMaker.Editor.ContentImportPlan.html
+  name: ContentImportPlan
+  nameWithType: ContentImportPlan
+  fullName: TDMaker.Editor.ContentImportPlan
+- uid: TDMaker.Editor.ContentImportResult
+  commentId: T:TDMaker.Editor.ContentImportResult
+  parent: TDMaker.Editor
+  isExternal: true
+  href: TDMaker.Editor.ContentImportResult.html
+  name: ContentImportResult
+  nameWithType: ContentImportResult
+  fullName: TDMaker.Editor.ContentImportResult
+- uid: TDMaker.Editor.ExportOptions
+  commentId: T:TDMaker.Editor.ExportOptions
+  parent: TDMaker.Editor
+  isExternal: true
+  href: TDMaker.Editor.ExportOptions.html
+  name: ExportOptions
+  nameWithType: ExportOptions
+  fullName: TDMaker.Editor.ExportOptions
+- uid: TDMaker.Editor.ImportOptions
+  commentId: T:TDMaker.Editor.ImportOptions
+  parent: TDMaker.Editor
+  isExternal: true
+  href: TDMaker.Editor.ImportOptions.html
+  name: ImportOptions
+  nameWithType: ImportOptions
+  fullName: TDMaker.Editor.ImportOptions
 - uid: TDMaker.Editor.EnemyAssetEditor
   commentId: T:TDMaker.Editor.EnemyAssetEditor
   isExternal: true
@@ -265,6 +354,13 @@ references:
   name: EnemyAssetEditor
   nameWithType: EnemyAssetEditor
   fullName: TDMaker.Editor.EnemyAssetEditor
+- uid: TDMaker.Editor.ScenePreview
+  commentId: T:TDMaker.Editor.ScenePreview
+  isExternal: true
+  href: TDMaker.Editor.ScenePreview.html
+  name: ScenePreview
+  nameWithType: ScenePreview
+  fullName: TDMaker.Editor.ScenePreview
 - uid: TDMaker.Editor.TemplateInspectorBase
   commentId: T:TDMaker.Editor.TemplateInspectorBase
   parent: TDMaker.Editor
@@ -456,13 +552,92 @@ references:
   name: PathEditing
   nameWithType: PathEditing
   fullName: TDMaker.Editor.PathEditing
-- uid: TDMaker.Editor.ScenePreview
-  commentId: T:TDMaker.Editor.ScenePreview
+- uid: TDMaker.Editor.ScriptingAssetDrawer
+  commentId: T:TDMaker.Editor.ScriptingAssetDrawer
+  parent: TDMaker.Editor
   isExternal: true
-  href: TDMaker.Editor.ScenePreview.html
-  name: ScenePreview
-  nameWithType: ScenePreview
-  fullName: TDMaker.Editor.ScenePreview
+  href: TDMaker.Editor.ScriptingAssetDrawer.html
+  name: ScriptingAssetDrawer
+  nameWithType: ScriptingAssetDrawer
+  fullName: TDMaker.Editor.ScriptingAssetDrawer
+- uid: TDMaker.Editor.SimulationModuleAssetDrawer
+  commentId: T:TDMaker.Editor.SimulationModuleAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.SimulationModuleAssetDrawer.html
+  name: SimulationModuleAssetDrawer
+  nameWithType: SimulationModuleAssetDrawer
+  fullName: TDMaker.Editor.SimulationModuleAssetDrawer
+- uid: TDMaker.Editor.AbilityActionAssetDrawer
+  commentId: T:TDMaker.Editor.AbilityActionAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.AbilityActionAssetDrawer.html
+  name: AbilityActionAssetDrawer
+  nameWithType: AbilityActionAssetDrawer
+  fullName: TDMaker.Editor.AbilityActionAssetDrawer
+- uid: TDMaker.Editor.TemplateExtensionAssetDrawer
+  commentId: T:TDMaker.Editor.TemplateExtensionAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.TemplateExtensionAssetDrawer.html
+  name: TemplateExtensionAssetDrawer
+  nameWithType: TemplateExtensionAssetDrawer
+  fullName: TDMaker.Editor.TemplateExtensionAssetDrawer
+- uid: TDMaker.Editor.TargetSelectorAssetDrawer
+  commentId: T:TDMaker.Editor.TargetSelectorAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.TargetSelectorAssetDrawer.html
+  name: TargetSelectorAssetDrawer
+  nameWithType: TargetSelectorAssetDrawer
+  fullName: TDMaker.Editor.TargetSelectorAssetDrawer
+- uid: TDMaker.Editor.StatusEffectBehaviorAssetDrawer
+  commentId: T:TDMaker.Editor.StatusEffectBehaviorAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.StatusEffectBehaviorAssetDrawer.html
+  name: StatusEffectBehaviorAssetDrawer
+  nameWithType: StatusEffectBehaviorAssetDrawer
+  fullName: TDMaker.Editor.StatusEffectBehaviorAssetDrawer
+- uid: TDMaker.Editor.ImpactActionAssetDrawer
+  commentId: T:TDMaker.Editor.ImpactActionAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.ImpactActionAssetDrawer.html
+  name: ImpactActionAssetDrawer
+  nameWithType: ImpactActionAssetDrawer
+  fullName: TDMaker.Editor.ImpactActionAssetDrawer
+- uid: TDMaker.Editor.CompletionRuleAssetDrawer
+  commentId: T:TDMaker.Editor.CompletionRuleAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.CompletionRuleAssetDrawer.html
+  name: CompletionRuleAssetDrawer
+  nameWithType: CompletionRuleAssetDrawer
+  fullName: TDMaker.Editor.CompletionRuleAssetDrawer
+- uid: TDMaker.Editor.MovementPolicyAssetDrawer
+  commentId: T:TDMaker.Editor.MovementPolicyAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.MovementPolicyAssetDrawer.html
+  name: MovementPolicyAssetDrawer
+  nameWithType: MovementPolicyAssetDrawer
+  fullName: TDMaker.Editor.MovementPolicyAssetDrawer
+- uid: TDMaker.Editor.PointRuleAssetDrawer
+  commentId: T:TDMaker.Editor.PointRuleAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.PointRuleAssetDrawer.html
+  name: PointRuleAssetDrawer
+  nameWithType: PointRuleAssetDrawer
+  fullName: TDMaker.Editor.PointRuleAssetDrawer
+- uid: TDMaker.Editor.UpgradeEffectAssetDrawer
+  commentId: T:TDMaker.Editor.UpgradeEffectAssetDrawer
+  isExternal: true
+  href: TDMaker.Editor.UpgradeEffectAssetDrawer.html
+  name: UpgradeEffectAssetDrawer
+  nameWithType: UpgradeEffectAssetDrawer
+  fullName: TDMaker.Editor.UpgradeEffectAssetDrawer
+- uid: TDMaker.Editor.SpellEditorWindow
+  commentId: T:TDMaker.Editor.SpellEditorWindow
+  parent: TDMaker.Editor
+  isExternal: true
+  href: TDMaker.Editor.SpellEditorWindow.html
+  name: SpellEditorWindow
+  nameWithType: SpellEditorWindow
+  fullName: TDMaker.Editor.SpellEditorWindow
 - uid: TDMaker.Editor.TowerTree
   commentId: T:TDMaker.Editor.TowerTree
   isExternal: true

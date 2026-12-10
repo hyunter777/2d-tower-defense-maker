@@ -1,0 +1,224 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.IStatusHook
+  commentId: T:TDMaker.Core.IStatusHook
+  id: IStatusHook
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.IStatusHook.AfterApplied(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  - TDMaker.Core.IStatusHook.AfterRemoved(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  - TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+  langs:
+  - csharp
+  - vb
+  name: IStatusHook
+  nameWithType: IStatusHook
+  fullName: TDMaker.Core.IStatusHook
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts or vetoes status effect attachments and observes attachments, refreshes and removals, in registration order.
+  remarks: Hooks run inside the fixed tick and must not allocate or attach further effects.
+  example: []
+  syntax:
+    content: public interface IStatusHook
+    content.vb: Public Interface IStatusHook
+- uid: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+  commentId: M:TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+  id: BeforeApply(TDMaker.Core.Simulation,TDMaker.Core.StatusApplyContext@)
+  parent: TDMaker.Core.IStatusHook
+  langs:
+  - csharp
+  - vb
+  name: BeforeApply(Simulation, ref StatusApplyContext)
+  nameWithType: IStatusHook.BeforeApply(Simulation, ref StatusApplyContext)
+  fullName: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation, ref TDMaker.Core.StatusApplyContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts or cancels an attachment. The context is restored when this method throws.
+  example: []
+  syntax:
+    content: void BeforeApply(Simulation simulation, ref StatusApplyContext apply)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: apply
+      type: TDMaker.Core.StatusApplyContext
+    content.vb: Sub BeforeApply(simulation As Simulation, apply As StatusApplyContext)
+  overload: TDMaker.Core.IStatusHook.BeforeApply*
+  nameWithType.vb: IStatusHook.BeforeApply(Simulation, StatusApplyContext)
+  fullName.vb: TDMaker.Core.IStatusHook.BeforeApply(TDMaker.Core.Simulation, TDMaker.Core.StatusApplyContext)
+  name.vb: BeforeApply(Simulation, StatusApplyContext)
+- uid: TDMaker.Core.IStatusHook.AfterApplied(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  commentId: M:TDMaker.Core.IStatusHook.AfterApplied(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  id: AfterApplied(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  parent: TDMaker.Core.IStatusHook
+  langs:
+  - csharp
+  - vb
+  name: AfterApplied(Simulation, in StatusEvent)
+  nameWithType: IStatusHook.AfterApplied(Simulation, in StatusEvent)
+  fullName: TDMaker.Core.IStatusHook.AfterApplied(TDMaker.Core.Simulation, in TDMaker.Core.StatusEvent)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Observes an accepted attachment or refresh (<xref href="TDMaker.Core.StatusEvent.IsRefresh" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: void AfterApplied(Simulation simulation, in StatusEvent status)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: status
+      type: TDMaker.Core.StatusEvent
+    content.vb: Sub AfterApplied(simulation As Simulation, status As StatusEvent)
+  overload: TDMaker.Core.IStatusHook.AfterApplied*
+  nameWithType.vb: IStatusHook.AfterApplied(Simulation, StatusEvent)
+  fullName.vb: TDMaker.Core.IStatusHook.AfterApplied(TDMaker.Core.Simulation, TDMaker.Core.StatusEvent)
+  name.vb: AfterApplied(Simulation, StatusEvent)
+- uid: TDMaker.Core.IStatusHook.AfterRemoved(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  commentId: M:TDMaker.Core.IStatusHook.AfterRemoved(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  id: AfterRemoved(TDMaker.Core.Simulation,TDMaker.Core.StatusEvent@)
+  parent: TDMaker.Core.IStatusHook
+  langs:
+  - csharp
+  - vb
+  name: AfterRemoved(Simulation, in StatusEvent)
+  nameWithType: IStatusHook.AfterRemoved(Simulation, in StatusEvent)
+  fullName: TDMaker.Core.IStatusHook.AfterRemoved(TDMaker.Core.Simulation, in TDMaker.Core.StatusEvent)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Observes a removed binding with its <xref href="TDMaker.Core.Effects.EffectRemoval" data-throw-if-not-resolved="false"></xref>
+    reason.
+  example: []
+  syntax:
+    content: void AfterRemoved(Simulation simulation, in StatusEvent status)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: status
+      type: TDMaker.Core.StatusEvent
+    content.vb: Sub AfterRemoved(simulation As Simulation, status As StatusEvent)
+  overload: TDMaker.Core.IStatusHook.AfterRemoved*
+  nameWithType.vb: IStatusHook.AfterRemoved(Simulation, StatusEvent)
+  fullName.vb: TDMaker.Core.IStatusHook.AfterRemoved(TDMaker.Core.Simulation, TDMaker.Core.StatusEvent)
+  name.vb: AfterRemoved(Simulation, StatusEvent)
+references:
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.IStatusHook.BeforeApply*
+  commentId: Overload:TDMaker.Core.IStatusHook.BeforeApply
+  isExternal: true
+  href: TDMaker.Core.IStatusHook.html#TDMaker_Core_IStatusHook_BeforeApply_TDMaker_Core_Simulation_TDMaker_Core_StatusApplyContext__
+  name: BeforeApply
+  nameWithType: IStatusHook.BeforeApply
+  fullName: TDMaker.Core.IStatusHook.BeforeApply
+- uid: TDMaker.Core.Simulation
+  commentId: T:TDMaker.Core.Simulation
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Simulation.html
+  name: Simulation
+  nameWithType: Simulation
+  fullName: TDMaker.Core.Simulation
+- uid: TDMaker.Core.StatusApplyContext
+  commentId: T:TDMaker.Core.StatusApplyContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.StatusApplyContext.html
+  name: StatusApplyContext
+  nameWithType: StatusApplyContext
+  fullName: TDMaker.Core.StatusApplyContext
+- uid: TDMaker.Core.StatusEvent.IsRefresh
+  commentId: P:TDMaker.Core.StatusEvent.IsRefresh
+  isExternal: true
+  href: TDMaker.Core.StatusEvent.html#TDMaker_Core_StatusEvent_IsRefresh
+  name: IsRefresh
+  nameWithType: StatusEvent.IsRefresh
+  fullName: TDMaker.Core.StatusEvent.IsRefresh
+- uid: TDMaker.Core.IStatusHook.AfterApplied*
+  commentId: Overload:TDMaker.Core.IStatusHook.AfterApplied
+  isExternal: true
+  href: TDMaker.Core.IStatusHook.html#TDMaker_Core_IStatusHook_AfterApplied_TDMaker_Core_Simulation_TDMaker_Core_StatusEvent__
+  name: AfterApplied
+  nameWithType: IStatusHook.AfterApplied
+  fullName: TDMaker.Core.IStatusHook.AfterApplied
+- uid: TDMaker.Core.StatusEvent
+  commentId: T:TDMaker.Core.StatusEvent
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.StatusEvent.html
+  name: StatusEvent
+  nameWithType: StatusEvent
+  fullName: TDMaker.Core.StatusEvent
+- uid: TDMaker.Core.Effects.EffectRemoval
+  commentId: T:TDMaker.Core.Effects.EffectRemoval
+  parent: TDMaker.Core.Effects
+  isExternal: true
+  href: TDMaker.Core.Effects.EffectRemoval.html
+  name: EffectRemoval
+  nameWithType: EffectRemoval
+  fullName: TDMaker.Core.Effects.EffectRemoval
+- uid: TDMaker.Core.IStatusHook.AfterRemoved*
+  commentId: Overload:TDMaker.Core.IStatusHook.AfterRemoved
+  isExternal: true
+  href: TDMaker.Core.IStatusHook.html#TDMaker_Core_IStatusHook_AfterRemoved_TDMaker_Core_Simulation_TDMaker_Core_StatusEvent__
+  name: AfterRemoved
+  nameWithType: IStatusHook.AfterRemoved
+  fullName: TDMaker.Core.IStatusHook.AfterRemoved
+- uid: TDMaker.Core.Effects
+  commentId: N:TDMaker.Core.Effects
+  isExternal: true
+  name: TDMaker.Core.Effects
+  nameWithType: TDMaker.Core.Effects
+  fullName: TDMaker.Core.Effects
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Effects
+    name: Effects
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Effects
+    name: Effects
+    isExternal: true

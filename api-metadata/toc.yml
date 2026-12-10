@@ -13,6 +13,9 @@ items:
   - uid: TDMaker.Core.CommandLog
     name: CommandLog
     type: Class
+  - uid: TDMaker.Core.CommandLogFormatException
+    name: CommandLogFormatException
+    type: Class
   - uid: TDMaker.Core.CommandRecord
     name: CommandRecord
     type: Struct
@@ -31,6 +34,12 @@ items:
   - uid: TDMaker.Core.DamageResult
     name: DamageResult
     type: Struct
+  - uid: TDMaker.Core.DeathContext
+    name: DeathContext
+    type: Struct
+  - uid: TDMaker.Core.DeathResult
+    name: DeathResult
+    type: Struct
   - uid: TDMaker.Core.DeploymentPhase
     name: DeploymentPhase
     type: Enum
@@ -46,12 +55,27 @@ items:
   - uid: TDMaker.Core.EntityStore
     name: EntityStore
     type: Class
+  - uid: TDMaker.Core.ExtensionFault
+    name: ExtensionFault
+    type: Struct
+  - uid: TDMaker.Core.ExtensionStage
+    name: ExtensionStage
+    type: Enum
   - uid: TDMaker.Core.GamePhase
     name: GamePhase
     type: Enum
   - uid: TDMaker.Core.GameState
     name: GameState
     type: Class
+  - uid: TDMaker.Core.GoldChangeContext
+    name: GoldChangeContext
+    type: Struct
+  - uid: TDMaker.Core.GoldChangeResult
+    name: GoldChangeResult
+    type: Struct
+  - uid: TDMaker.Core.GoldReason
+    name: GoldReason
+    type: Enum
   - uid: TDMaker.Core.IAbilityAction
     name: IAbilityAction
     type: Interface
@@ -67,21 +91,51 @@ items:
   - uid: TDMaker.Core.IDamageHook
     name: IDamageHook
     type: Interface
+  - uid: TDMaker.Core.IDeathHook
+    name: IDeathHook
+    type: Interface
+  - uid: TDMaker.Core.IEconomyHook
+    name: IEconomyHook
+    type: Interface
+  - uid: TDMaker.Core.ILifeHook
+    name: ILifeHook
+    type: Interface
   - uid: TDMaker.Core.ISimProfiler
     name: ISimProfiler
+    type: Interface
+  - uid: TDMaker.Core.ISpawnHook
+    name: ISpawnHook
     type: Interface
   - uid: TDMaker.Core.IStateHashContributor
     name: IStateHashContributor
     type: Interface
+  - uid: TDMaker.Core.IStatusHook
+    name: IStatusHook
+    type: Interface
   - uid: TDMaker.Core.ITargetSelector
     name: ITargetSelector
     type: Interface
+  - uid: TDMaker.Core.ITowerHook
+    name: ITowerHook
+    type: Interface
+  - uid: TDMaker.Core.InstalledModule
+    name: InstalledModule
+    type: Struct
+  - uid: TDMaker.Core.LifeLossContext
+    name: LifeLossContext
+    type: Struct
+  - uid: TDMaker.Core.LifeLossResult
+    name: LifeLossResult
+    type: Struct
   - uid: TDMaker.Core.MechanicEndReason
     name: MechanicEndReason
     type: Enum
   - uid: TDMaker.Core.RemainsRecord
     name: RemainsRecord
     type: Class
+  - uid: TDMaker.Core.ReplayCheck
+    name: ReplayCheck
+    type: Enum
   - uid: TDMaker.Core.ResolutionKind
     name: ResolutionKind
     type: Enum
@@ -118,11 +172,35 @@ items:
   - uid: TDMaker.Core.SpatialQueryBuffer
     name: SpatialQueryBuffer
     type: Class
+  - uid: TDMaker.Core.SpawnContext
+    name: SpawnContext
+    type: Struct
+  - uid: TDMaker.Core.SpawnOrigin
+    name: SpawnOrigin
+    type: Enum
+  - uid: TDMaker.Core.SpawnResult
+    name: SpawnResult
+    type: Struct
   - uid: TDMaker.Core.StateHasher
     name: StateHasher
     type: Struct
+  - uid: TDMaker.Core.StatusApplyContext
+    name: StatusApplyContext
+    type: Struct
+  - uid: TDMaker.Core.StatusEvent
+    name: StatusEvent
+    type: Struct
   - uid: TDMaker.Core.TargetQuery
     name: TargetQuery
+    type: Struct
+  - uid: TDMaker.Core.TowerAction
+    name: TowerAction
+    type: Enum
+  - uid: TDMaker.Core.TowerActionContext
+    name: TowerActionContext
+    type: Struct
+  - uid: TDMaker.Core.TowerActionResult
+    name: TowerActionResult
     type: Struct
   - uid: TDMaker.Core.TrapBinding
     name: TrapBinding
@@ -343,6 +421,9 @@ items:
   - uid: TDMaker.Core.Defs.HeroSkillMode
     name: HeroSkillMode
     type: Enum
+  - uid: TDMaker.Core.Defs.IImpactAction
+    name: IImpactAction
+    type: Interface
   - uid: TDMaker.Core.Defs.ILevelCompletionRule
     name: ILevelCompletionRule
     type: Interface
@@ -352,6 +433,15 @@ items:
   - uid: TDMaker.Core.Defs.IPointRule
     name: IPointRule
     type: Interface
+  - uid: TDMaker.Core.Defs.IStatusEffectBehavior
+    name: IStatusEffectBehavior
+    type: Interface
+  - uid: TDMaker.Core.Defs.IUpgradeEffect
+    name: IUpgradeEffect
+    type: Interface
+  - uid: TDMaker.Core.Defs.ImpactContext
+    name: ImpactContext
+    type: Struct
   - uid: TDMaker.Core.Defs.ImpactPayloadDef
     name: ImpactPayloadDef
     type: Class
@@ -454,6 +544,9 @@ items:
   - uid: TDMaker.Core.Defs.StatModifierDef
     name: StatModifierDef
     type: Class
+  - uid: TDMaker.Core.Defs.StatusEffectContext
+    name: StatusEffectContext
+    type: Struct
   - uid: TDMaker.Core.Defs.StatusEffectDef
     name: StatusEffectDef
     type: Class
@@ -472,6 +565,9 @@ items:
   - uid: TDMaker.Core.Defs.TargetPriority
     name: TargetPriority
     type: Enum
+  - uid: TDMaker.Core.Defs.TargetSelectorDef
+    name: TargetSelectorDef
+    type: Class
   - uid: TDMaker.Core.Defs.TargetTraitsDef
     name: TargetTraitsDef
     type: Class
@@ -553,6 +649,9 @@ items:
   name: TDMaker.Editor
   type: Namespace
   items:
+  - uid: TDMaker.Editor.AbilityActionAssetDrawer
+    name: AbilityActionAssetDrawer
+    type: Class
   - uid: TDMaker.Editor.AssetFormatUpgrade
     name: AssetFormatUpgrade
     type: Class
@@ -571,8 +670,29 @@ items:
   - uid: TDMaker.Editor.CombatMath
     name: CombatMath
     type: Class
+  - uid: TDMaker.Editor.CompletionRuleAssetDrawer
+    name: CompletionRuleAssetDrawer
+    type: Class
   - uid: TDMaker.Editor.ContentEditorWindow`1
     name: ContentEditorWindow<TAsset>
+    type: Class
+  - uid: TDMaker.Editor.ContentFieldChange
+    name: ContentFieldChange
+    type: Class
+  - uid: TDMaker.Editor.ContentImportAction
+    name: ContentImportAction
+    type: Enum
+  - uid: TDMaker.Editor.ContentImportEntry
+    name: ContentImportEntry
+    type: Class
+  - uid: TDMaker.Editor.ContentImportPlan
+    name: ContentImportPlan
+    type: Class
+  - uid: TDMaker.Editor.ContentImportResult
+    name: ContentImportResult
+    type: Class
+  - uid: TDMaker.Editor.ContentJson
+    name: ContentJson
     type: Class
   - uid: TDMaker.Editor.ContentView
     name: ContentView
@@ -586,9 +706,18 @@ items:
   - uid: TDMaker.Editor.EntrySpan
     name: EntrySpan
     type: Struct
+  - uid: TDMaker.Editor.ExportOptions
+    name: ExportOptions
+    type: Class
   - uid: TDMaker.Editor.FrameAction
     name: FrameAction
     type: Enum
+  - uid: TDMaker.Editor.ImpactActionAssetDrawer
+    name: ImpactActionAssetDrawer
+    type: Class
+  - uid: TDMaker.Editor.ImportOptions
+    name: ImportOptions
+    type: Class
   - uid: TDMaker.Editor.IssueSeverity
     name: IssueSeverity
     type: Enum
@@ -631,6 +760,9 @@ items:
   - uid: TDMaker.Editor.MapSceneGUI
     name: MapSceneGUI
     type: Class
+  - uid: TDMaker.Editor.MovementPolicyAssetDrawer
+    name: MovementPolicyAssetDrawer
+    type: Class
   - uid: TDMaker.Editor.NewAssetDialog
     name: NewAssetDialog
     type: Class
@@ -654,6 +786,9 @@ items:
     type: Class
   - uid: TDMaker.Editor.PathEditing
     name: PathEditing
+    type: Class
+  - uid: TDMaker.Editor.PointRuleAssetDrawer
+    name: PointRuleAssetDrawer
     type: Class
   - uid: TDMaker.Editor.ProjectOverviewWindow
     name: ProjectOverviewWindow
@@ -685,11 +820,26 @@ items:
   - uid: TDMaker.Editor.ScenePreview
     name: ScenePreview
     type: Class
+  - uid: TDMaker.Editor.ScriptingAssetDrawer
+    name: ScriptingAssetDrawer
+    type: Class
+  - uid: TDMaker.Editor.SimulationModuleAssetDrawer
+    name: SimulationModuleAssetDrawer
+    type: Class
+  - uid: TDMaker.Editor.SpellEditorWindow
+    name: SpellEditorWindow
+    type: Class
   - uid: TDMaker.Editor.StarterContent
     name: StarterContent
     type: Enum
+  - uid: TDMaker.Editor.StatusEffectBehaviorAssetDrawer
+    name: StatusEffectBehaviorAssetDrawer
+    type: Class
   - uid: TDMaker.Editor.TDEditorGUI
     name: TDEditorGUI
+    type: Class
+  - uid: TDMaker.Editor.TDMakerEditors
+    name: TDMakerEditors
     type: Class
   - uid: TDMaker.Editor.TDMakerMenus
     name: TDMakerMenus
@@ -699,6 +849,12 @@ items:
     type: Class
   - uid: TDMaker.Editor.TDMakerWindows
     name: TDMakerWindows
+    type: Class
+  - uid: TDMaker.Editor.TargetSelectorAssetDrawer
+    name: TargetSelectorAssetDrawer
+    type: Class
+  - uid: TDMaker.Editor.TemplateExtensionAssetDrawer
+    name: TemplateExtensionAssetDrawer
     type: Class
   - uid: TDMaker.Editor.TemplateInspectorBase
     name: TemplateInspectorBase
@@ -778,6 +934,9 @@ items:
   - uid: TDMaker.Editor.UnitWorkshopWindow.Tab
     name: UnitWorkshopWindow.Tab
     type: Enum
+  - uid: TDMaker.Editor.UpgradeEffectAssetDrawer
+    name: UpgradeEffectAssetDrawer
+    type: Class
   - uid: TDMaker.Editor.UpgradeReport
     name: UpgradeReport
     type: Class
@@ -890,6 +1049,9 @@ items:
   - uid: TDMaker.Unity.Authoring.CompanionData
     name: CompanionData
     type: Class
+  - uid: TDMaker.Unity.Authoring.CompletionRuleAsset
+    name: CompletionRuleAsset
+    type: Class
   - uid: TDMaker.Unity.Authoring.CompositeAbilityAction
     name: CompositeAbilityAction
     type: Class
@@ -929,6 +1091,9 @@ items:
   - uid: TDMaker.Unity.Authoring.IVersionedAsset
     name: IVersionedAsset
     type: Interface
+  - uid: TDMaker.Unity.Authoring.ImpactActionAsset
+    name: ImpactActionAsset
+    type: Class
   - uid: TDMaker.Unity.Authoring.ImpactPayloadData
     name: ImpactPayloadData
     type: Class
@@ -965,6 +1130,9 @@ items:
   - uid: TDMaker.Unity.Authoring.MineFieldData
     name: MineFieldData
     type: Class
+  - uid: TDMaker.Unity.Authoring.MovementPolicyAsset
+    name: MovementPolicyAsset
+    type: Class
   - uid: TDMaker.Unity.Authoring.MultiTargetAttackData
     name: MultiTargetAttackData
     type: Class
@@ -988,6 +1156,9 @@ items:
     type: Class
   - uid: TDMaker.Unity.Authoring.PeriodicHealingData
     name: PeriodicHealingData
+    type: Class
+  - uid: TDMaker.Unity.Authoring.PointRuleAsset
+    name: PointRuleAsset
     type: Class
   - uid: TDMaker.Unity.Authoring.PointRuleData
     name: PointRuleData
@@ -1022,6 +1193,15 @@ items:
   - uid: TDMaker.Unity.Authoring.ShieldData
     name: ShieldData
     type: Class
+  - uid: TDMaker.Unity.Authoring.SimulationModuleAsset
+    name: SimulationModuleAsset
+    type: Class
+  - uid: TDMaker.Unity.Authoring.SimulationModuleSet
+    name: SimulationModuleSet
+    type: Class
+  - uid: TDMaker.Unity.Authoring.SimulationModules
+    name: SimulationModules
+    type: Class
   - uid: TDMaker.Unity.Authoring.SoldierAsset
     name: SoldierAsset
     type: Class
@@ -1043,6 +1223,9 @@ items:
   - uid: TDMaker.Unity.Authoring.StatusEffectAsset
     name: StatusEffectAsset
     type: Class
+  - uid: TDMaker.Unity.Authoring.StatusEffectBehaviorAsset
+    name: StatusEffectBehaviorAsset
+    type: Class
   - uid: TDMaker.Unity.Authoring.StrikeData
     name: StrikeData
     type: Class
@@ -1052,6 +1235,9 @@ items:
   - uid: TDMaker.Unity.Authoring.TagMask
     name: TagMask
     type: Class
+  - uid: TDMaker.Unity.Authoring.TargetSelectorAsset
+    name: TargetSelectorAsset
+    type: Class
   - uid: TDMaker.Unity.Authoring.TemplateExtensionAsset
     name: TemplateExtensionAsset
     type: Class
@@ -1060,6 +1246,9 @@ items:
     type: Class
   - uid: TDMaker.Unity.Authoring.TrapData
     name: TrapData
+    type: Class
+  - uid: TDMaker.Unity.Authoring.UpgradeEffectAsset
+    name: UpgradeEffectAsset
     type: Class
   - uid: TDMaker.Unity.Authoring.VictoryRatingData
     name: VictoryRatingData
@@ -1149,8 +1338,20 @@ items:
   - uid: TDMaker.Unity.Campaign.ProfileSerializer
     name: ProfileSerializer
     type: Class
+  - uid: TDMaker.Unity.Campaign.ProfileStamp
+    name: ProfileStamp
+    type: Class
+  - uid: TDMaker.Unity.Campaign.SaveCompatibility
+    name: SaveCompatibility
+    type: Enum
   - uid: TDMaker.Unity.Campaign.SaveLoadStatus
     name: SaveLoadStatus
+    type: Enum
+  - uid: TDMaker.Unity.Campaign.SaveLocations
+    name: SaveLocations
+    type: Class
+  - uid: TDMaker.Unity.Campaign.SaveSessionKind
+    name: SaveSessionKind
     type: Enum
   - uid: TDMaker.Unity.Campaign.SaveSlotScreen
     name: SaveSlotScreen
@@ -1158,6 +1359,9 @@ items:
   - uid: TDMaker.Unity.Campaign.SaveSlotSummary
     name: SaveSlotSummary
     type: Struct
+  - uid: TDMaker.Unity.Campaign.SaveStamp
+    name: SaveStamp
+    type: Class
   - uid: TDMaker.Unity.Campaign.SaveStoreFactory
     name: SaveStoreFactory
     type: Class
@@ -1284,8 +1488,23 @@ items:
   - uid: TDMaker.Unity.View.AudioCuePlayer.MechanicCues
     name: AudioCuePlayer.MechanicCues
     type: Class
+  - uid: TDMaker.Unity.View.DefeatUnityEvent
+    name: DefeatUnityEvent
+    type: Class
   - uid: TDMaker.Unity.View.EllipseRenderer
     name: EllipseRenderer
+    type: Class
+  - uid: TDMaker.Unity.View.EnemyKilledInfo
+    name: EnemyKilledInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.EnemyKilledUnityEvent
+    name: EnemyKilledUnityEvent
+    type: Class
+  - uid: TDMaker.Unity.View.EnemyLeakedInfo
+    name: EnemyLeakedInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.EnemyLeakedUnityEvent
+    name: EnemyLeakedUnityEvent
     type: Class
   - uid: TDMaker.Unity.View.EntityView
     name: EntityView
@@ -1299,14 +1518,38 @@ items:
   - uid: TDMaker.Unity.View.EntityViewRegistry.ViewOverride
     name: EntityViewRegistry.ViewOverride
     type: Class
+  - uid: TDMaker.Unity.View.ExtensionFaultInfo
+    name: ExtensionFaultInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.ExtensionFaultedUnityEvent
+    name: ExtensionFaultedUnityEvent
+    type: Class
+  - uid: TDMaker.Unity.View.GoldChangedInfo
+    name: GoldChangedInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.GoldChangedUnityEvent
+    name: GoldChangedUnityEvent
+    type: Class
   - uid: TDMaker.Unity.View.GroundStyle
     name: GroundStyle
     type: Enum
+  - uid: TDMaker.Unity.View.HeroLevelChangedInfo
+    name: HeroLevelChangedInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.HeroLevelChangedUnityEvent
+    name: HeroLevelChangedUnityEvent
+    type: Class
   - uid: TDMaker.Unity.View.IPooledVfx
     name: IPooledVfx
     type: Interface
   - uid: TDMaker.Unity.View.LevelView
     name: LevelView
+    type: Class
+  - uid: TDMaker.Unity.View.LivesChangedInfo
+    name: LivesChangedInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.LivesChangedUnityEvent
+    name: LivesChangedUnityEvent
     type: Class
   - uid: TDMaker.Unity.View.MusicPlayer
     name: MusicPlayer
@@ -1332,8 +1575,17 @@ items:
   - uid: TDMaker.Unity.View.SimulationRunner
     name: SimulationRunner
     type: Class
+  - uid: TDMaker.Unity.View.SpellCastInfo
+    name: SpellCastInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.SpellCastUnityEvent
+    name: SpellCastUnityEvent
+    type: Class
   - uid: TDMaker.Unity.View.TDCameraController
     name: TDCameraController
+    type: Class
+  - uid: TDMaker.Unity.View.TDGameEvents
+    name: TDGameEvents
     type: Class
   - uid: TDMaker.Unity.View.TDGameSettings
     name: TDGameSettings
@@ -1347,10 +1599,40 @@ items:
   - uid: TDMaker.Unity.View.TemplateDecorator
     name: TemplateDecorator
     type: Delegate
+  - uid: TDMaker.Unity.View.TowerBuiltInfo
+    name: TowerBuiltInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.TowerBuiltUnityEvent
+    name: TowerBuiltUnityEvent
+    type: Class
+  - uid: TDMaker.Unity.View.TowerSoldInfo
+    name: TowerSoldInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.TowerSoldUnityEvent
+    name: TowerSoldUnityEvent
+    type: Class
+  - uid: TDMaker.Unity.View.TowerUpgradedInfo
+    name: TowerUpgradedInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.TowerUpgradedUnityEvent
+    name: TowerUpgradedUnityEvent
+    type: Class
   - uid: TDMaker.Unity.View.UpgradeRunRecord
     name: UpgradeRunRecord
     type: Class
   - uid: TDMaker.Unity.View.VfxPool
     name: VfxPool
+    type: Class
+  - uid: TDMaker.Unity.View.VictoryInfo
+    name: VictoryInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.VictoryUnityEvent
+    name: VictoryUnityEvent
+    type: Class
+  - uid: TDMaker.Unity.View.WaveStartedInfo
+    name: WaveStartedInfo
+    type: Struct
+  - uid: TDMaker.Unity.View.WaveStartedUnityEvent
+    name: WaveStartedUnityEvent
     type: Class
 memberLayout: SamePage

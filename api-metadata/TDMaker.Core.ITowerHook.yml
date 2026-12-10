@@ -1,0 +1,176 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.ITowerHook
+  commentId: T:TDMaker.Core.ITowerHook
+  id: ITowerHook
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.ITowerHook.AfterTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionResult@)
+  - TDMaker.Core.ITowerHook.BeforeTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionContext@)
+  langs:
+  - csharp
+  - vb
+  name: ITowerHook
+  nameWithType: ITowerHook
+  fullName: TDMaker.Core.ITowerHook
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Allows, prices or vetoes build, upgrade and sell operations and observes the outcome, in registration order.
+  remarks: "Previews (<xref href=\"TDMaker.Core.Simulation.PreviewSellRefund(System.Int32)\" data-throw-if-not-resolved=\"false\"></xref>)
+    run the same pre-action hooks but never the after-action hook,\n            so an implementation must not depend on being
+    followed by one. Hooks run inside the fixed tick and must not allocate."
+  example: []
+  syntax:
+    content: public interface ITowerHook
+    content.vb: Public Interface ITowerHook
+- uid: TDMaker.Core.ITowerHook.BeforeTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionContext@)
+  commentId: M:TDMaker.Core.ITowerHook.BeforeTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionContext@)
+  id: BeforeTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionContext@)
+  parent: TDMaker.Core.ITowerHook
+  langs:
+  - csharp
+  - vb
+  name: BeforeTowerAction(Simulation, ref TowerActionContext)
+  nameWithType: ITowerHook.BeforeTowerAction(Simulation, ref TowerActionContext)
+  fullName: TDMaker.Core.ITowerHook.BeforeTowerAction(TDMaker.Core.Simulation, ref TDMaker.Core.TowerActionContext)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Adjusts or cancels a tower operation. The context is restored when this method throws.
+  example: []
+  syntax:
+    content: void BeforeTowerAction(Simulation simulation, ref TowerActionContext action)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: action
+      type: TDMaker.Core.TowerActionContext
+    content.vb: Sub BeforeTowerAction(simulation As Simulation, action As TowerActionContext)
+  overload: TDMaker.Core.ITowerHook.BeforeTowerAction*
+  nameWithType.vb: ITowerHook.BeforeTowerAction(Simulation, TowerActionContext)
+  fullName.vb: TDMaker.Core.ITowerHook.BeforeTowerAction(TDMaker.Core.Simulation, TDMaker.Core.TowerActionContext)
+  name.vb: BeforeTowerAction(Simulation, TowerActionContext)
+- uid: TDMaker.Core.ITowerHook.AfterTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionResult@)
+  commentId: M:TDMaker.Core.ITowerHook.AfterTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionResult@)
+  id: AfterTowerAction(TDMaker.Core.Simulation,TDMaker.Core.TowerActionResult@)
+  parent: TDMaker.Core.ITowerHook
+  langs:
+  - csharp
+  - vb
+  name: AfterTowerAction(Simulation, in TowerActionResult)
+  nameWithType: ITowerHook.AfterTowerAction(Simulation, in TowerActionResult)
+  fullName: TDMaker.Core.ITowerHook.AfterTowerAction(TDMaker.Core.Simulation, in TDMaker.Core.TowerActionResult)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Observes a completed operation. Never runs for a preview or a rejected operation.
+  example: []
+  syntax:
+    content: void AfterTowerAction(Simulation simulation, in TowerActionResult result)
+    parameters:
+    - id: simulation
+      type: TDMaker.Core.Simulation
+    - id: result
+      type: TDMaker.Core.TowerActionResult
+    content.vb: Sub AfterTowerAction(simulation As Simulation, result As TowerActionResult)
+  overload: TDMaker.Core.ITowerHook.AfterTowerAction*
+  nameWithType.vb: ITowerHook.AfterTowerAction(Simulation, TowerActionResult)
+  fullName.vb: TDMaker.Core.ITowerHook.AfterTowerAction(TDMaker.Core.Simulation, TDMaker.Core.TowerActionResult)
+  name.vb: AfterTowerAction(Simulation, TowerActionResult)
+references:
+- uid: TDMaker.Core.Simulation.PreviewSellRefund(System.Int32)
+  commentId: M:TDMaker.Core.Simulation.PreviewSellRefund(System.Int32)
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_PreviewSellRefund_System_Int32_
+  name: PreviewSellRefund(int)
+  nameWithType: Simulation.PreviewSellRefund(int)
+  fullName: TDMaker.Core.Simulation.PreviewSellRefund(int)
+  nameWithType.vb: Simulation.PreviewSellRefund(Integer)
+  fullName.vb: TDMaker.Core.Simulation.PreviewSellRefund(Integer)
+  name.vb: PreviewSellRefund(Integer)
+  spec.csharp:
+  - uid: TDMaker.Core.Simulation.PreviewSellRefund(System.Int32)
+    name: PreviewSellRefund
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_PreviewSellRefund_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.Simulation.PreviewSellRefund(System.Int32)
+    name: PreviewSellRefund
+    isExternal: true
+    href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_PreviewSellRefund_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.ITowerHook.BeforeTowerAction*
+  commentId: Overload:TDMaker.Core.ITowerHook.BeforeTowerAction
+  isExternal: true
+  href: TDMaker.Core.ITowerHook.html#TDMaker_Core_ITowerHook_BeforeTowerAction_TDMaker_Core_Simulation_TDMaker_Core_TowerActionContext__
+  name: BeforeTowerAction
+  nameWithType: ITowerHook.BeforeTowerAction
+  fullName: TDMaker.Core.ITowerHook.BeforeTowerAction
+- uid: TDMaker.Core.Simulation
+  commentId: T:TDMaker.Core.Simulation
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.Simulation.html
+  name: Simulation
+  nameWithType: Simulation
+  fullName: TDMaker.Core.Simulation
+- uid: TDMaker.Core.TowerActionContext
+  commentId: T:TDMaker.Core.TowerActionContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.TowerActionContext.html
+  name: TowerActionContext
+  nameWithType: TowerActionContext
+  fullName: TDMaker.Core.TowerActionContext
+- uid: TDMaker.Core.ITowerHook.AfterTowerAction*
+  commentId: Overload:TDMaker.Core.ITowerHook.AfterTowerAction
+  isExternal: true
+  href: TDMaker.Core.ITowerHook.html#TDMaker_Core_ITowerHook_AfterTowerAction_TDMaker_Core_Simulation_TDMaker_Core_TowerActionResult__
+  name: AfterTowerAction
+  nameWithType: ITowerHook.AfterTowerAction
+  fullName: TDMaker.Core.ITowerHook.AfterTowerAction
+- uid: TDMaker.Core.TowerActionResult
+  commentId: T:TDMaker.Core.TowerActionResult
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.TowerActionResult.html
+  name: TowerActionResult
+  nameWithType: TowerActionResult
+  fullName: TDMaker.Core.TowerActionResult

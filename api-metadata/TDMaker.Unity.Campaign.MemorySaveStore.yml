@@ -11,6 +11,7 @@ items:
   - TDMaker.Unity.Campaign.MemorySaveStore.DeleteText(System.Int32)
   - TDMaker.Unity.Campaign.MemorySaveStore.GetText(System.Int32)
   - TDMaker.Unity.Campaign.MemorySaveStore.HasText(System.Int32)
+  - TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy(System.Int32,System.String)
   - TDMaker.Unity.Campaign.MemorySaveStore.ReadText(System.Int32)
   - TDMaker.Unity.Campaign.MemorySaveStore.SetText(System.Int32,System.String)
   - TDMaker.Unity.Campaign.MemorySaveStore.WriteText(System.Int32,System.String)
@@ -275,6 +276,43 @@ items:
   nameWithType.vb: MemorySaveStore.Backup(Integer, String)
   fullName.vb: TDMaker.Unity.Campaign.MemorySaveStore.Backup(Integer, String)
   name.vb: Backup(Integer, String)
+- uid: TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy(System.Int32,System.String)
+  id: KeepCopy(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.MemorySaveStore
+  langs:
+  - csharp
+  - vb
+  name: KeepCopy(int, string)
+  nameWithType: MemorySaveStore.KeepCopy(int, string)
+  fullName: TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy(int, string)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Keeps a copy of slot content that must stay in place (a save written by a newer version) and leaves the original
+    untouched.
+
+    Returns where the copy went (for the warning). Stores that cannot copy fall back to moving the content away with
+
+    <xref href="TDMaker.Unity.Campaign.TextSaveStore.Backup(System.Int32%2cSystem.String)" data-throw-if-not-resolved="false"></xref>,
+    which keeps it too.'
+  example: []
+  syntax:
+    content: protected override string KeepCopy(int slot, string text)
+    parameters:
+    - id: slot
+      type: System.Int32
+    - id: text
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Protected Overrides Function KeepCopy(slot As Integer, text As String) As String
+  overridden: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  overload: TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy*
+  nameWithType.vb: MemorySaveStore.KeepCopy(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy(Integer, String)
+  name.vb: KeepCopy(Integer, String)
 - uid: TDMaker.Unity.Campaign.MemorySaveStore.Backups
   commentId: P:TDMaker.Unity.Campaign.MemorySaveStore.Backups
   id: Backups
@@ -289,7 +327,7 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Contents moved away by unreadable loads.
+  summary: Contents moved or copied aside by unreadable loads (and by newer-version saves, which keep their original).
   example: []
   syntax:
     content: public IReadOnlyList<string> Backups { get; }
@@ -1021,6 +1059,58 @@ references:
   name: Backup
   nameWithType: MemorySaveStore.Backup
   fullName: TDMaker.Unity.Campaign.MemorySaveStore.Backup
+- uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  commentId: M:TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+  parent: TDMaker.Unity.Campaign.TextSaveStore
+  isExternal: true
+  href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  name: KeepCopy(int, string)
+  nameWithType: TextSaveStore.KeepCopy(int, string)
+  fullName: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(int, string)
+  nameWithType.vb: TextSaveStore.KeepCopy(Integer, String)
+  fullName.vb: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(Integer, String)
+  name.vb: KeepCopy(Integer, String)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+    name: KeepCopy
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.TextSaveStore.KeepCopy(System.Int32,System.String)
+    name: KeepCopy
+    isExternal: true
+    href: TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_KeepCopy_System_Int32_System_String_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy*
+  commentId: Overload:TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy
+  isExternal: true
+  href: TDMaker.Unity.Campaign.MemorySaveStore.html#TDMaker_Unity_Campaign_MemorySaveStore_KeepCopy_System_Int32_System_String_
+  name: KeepCopy
+  nameWithType: MemorySaveStore.KeepCopy
+  fullName: TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy
 - uid: TDMaker.Unity.Campaign.MemorySaveStore.Backups*
   commentId: Overload:TDMaker.Unity.Campaign.MemorySaveStore.Backups
   isExternal: true

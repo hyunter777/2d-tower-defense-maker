@@ -1,0 +1,551 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.SpawnContext
+  commentId: T:TDMaker.Core.SpawnContext
+  id: SpawnContext
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.SpawnContext.#ctor(System.String,System.Int32,System.Int32,System.Int32,TDMaker.Core.SpawnOrigin)
+  - TDMaker.Core.SpawnContext.Cancelled
+  - TDMaker.Core.SpawnContext.Lane
+  - TDMaker.Core.SpawnContext.Origin
+  - TDMaker.Core.SpawnContext.PathIndex
+  - TDMaker.Core.SpawnContext.TemplateId
+  - TDMaker.Core.SpawnContext.WaveNumber
+  langs:
+  - csharp
+  - vb
+  name: SpawnContext
+  nameWithType: SpawnContext
+  fullName: TDMaker.Core.SpawnContext
+  type: Struct
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The enemy spawn proposed by the simulation, handed to <xref href="TDMaker.Core.ISpawnHook" data-throw-if-not-resolved="false"></xref>
+    before it is queued.
+  example: []
+  syntax:
+    content: public struct SpawnContext
+    content.vb: Public Structure SpawnContext
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.GetType
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: TDMaker.Core.SpawnContext.#ctor(System.String,System.Int32,System.Int32,System.Int32,TDMaker.Core.SpawnOrigin)
+  commentId: M:TDMaker.Core.SpawnContext.#ctor(System.String,System.Int32,System.Int32,System.Int32,TDMaker.Core.SpawnOrigin)
+  id: '#ctor(System.String,System.Int32,System.Int32,System.Int32,TDMaker.Core.SpawnOrigin)'
+  parent: TDMaker.Core.SpawnContext
+  langs:
+  - csharp
+  - vb
+  name: SpawnContext(string, int, int, int, SpawnOrigin)
+  nameWithType: SpawnContext.SpawnContext(string, int, int, int, SpawnOrigin)
+  fullName: TDMaker.Core.SpawnContext.SpawnContext(string, int, int, int, TDMaker.Core.SpawnOrigin)
+  type: Constructor
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Creates a proposed spawn.
+  example: []
+  syntax:
+    content: public SpawnContext(string templateId, int pathIndex, int lane, int waveNumber, SpawnOrigin origin)
+    parameters:
+    - id: templateId
+      type: System.String
+    - id: pathIndex
+      type: System.Int32
+    - id: lane
+      type: System.Int32
+    - id: waveNumber
+      type: System.Int32
+    - id: origin
+      type: TDMaker.Core.SpawnOrigin
+    content.vb: Public Sub New(templateId As String, pathIndex As Integer, lane As Integer, waveNumber As Integer, origin
+      As SpawnOrigin)
+  overload: TDMaker.Core.SpawnContext.#ctor*
+  nameWithType.vb: SpawnContext.New(String, Integer, Integer, Integer, SpawnOrigin)
+  fullName.vb: TDMaker.Core.SpawnContext.New(String, Integer, Integer, Integer, TDMaker.Core.SpawnOrigin)
+  name.vb: New(String, Integer, Integer, Integer, SpawnOrigin)
+- uid: TDMaker.Core.SpawnContext.TemplateId
+  commentId: P:TDMaker.Core.SpawnContext.TemplateId
+  id: TemplateId
+  parent: TDMaker.Core.SpawnContext
+  langs:
+  - csharp
+  - vb
+  name: TemplateId
+  nameWithType: SpawnContext.TemplateId
+  fullName: TDMaker.Core.SpawnContext.TemplateId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Template to spawn; hooks may replace it with another enemy template.
+  example: []
+  syntax:
+    content: public string TemplateId { readonly get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property TemplateId As String
+  overload: TDMaker.Core.SpawnContext.TemplateId*
+- uid: TDMaker.Core.SpawnContext.PathIndex
+  commentId: P:TDMaker.Core.SpawnContext.PathIndex
+  id: PathIndex
+  parent: TDMaker.Core.SpawnContext
+  langs:
+  - csharp
+  - vb
+  name: PathIndex
+  nameWithType: SpawnContext.PathIndex
+  fullName: TDMaker.Core.SpawnContext.PathIndex
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Path index in the level.
+  example: []
+  syntax:
+    content: public int PathIndex { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property PathIndex As Integer
+  overload: TDMaker.Core.SpawnContext.PathIndex*
+- uid: TDMaker.Core.SpawnContext.Lane
+  commentId: P:TDMaker.Core.SpawnContext.Lane
+  id: Lane
+  parent: TDMaker.Core.SpawnContext
+  langs:
+  - csharp
+  - vb
+  name: Lane
+  nameWithType: SpawnContext.Lane
+  fullName: TDMaker.Core.SpawnContext.Lane
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Sub-lane index inside the path.
+  example: []
+  syntax:
+    content: public int Lane { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Lane As Integer
+  overload: TDMaker.Core.SpawnContext.Lane*
+- uid: TDMaker.Core.SpawnContext.WaveNumber
+  commentId: P:TDMaker.Core.SpawnContext.WaveNumber
+  id: WaveNumber
+  parent: TDMaker.Core.SpawnContext
+  langs:
+  - csharp
+  - vb
+  name: WaveNumber
+  nameWithType: SpawnContext.WaveNumber
+  fullName: TDMaker.Core.SpawnContext.WaveNumber
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: One-based wave number, or zero when the spawn is not part of a wave.
+  example: []
+  syntax:
+    content: public readonly int WaveNumber { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property WaveNumber As Integer
+  overload: TDMaker.Core.SpawnContext.WaveNumber*
+- uid: TDMaker.Core.SpawnContext.Origin
+  commentId: P:TDMaker.Core.SpawnContext.Origin
+  id: Origin
+  parent: TDMaker.Core.SpawnContext
+  langs:
+  - csharp
+  - vb
+  name: Origin
+  nameWithType: SpawnContext.Origin
+  fullName: TDMaker.Core.SpawnContext.Origin
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Whether a wave or a summon asked for the spawn.
+  example: []
+  syntax:
+    content: public readonly SpawnOrigin Origin { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.SpawnOrigin
+    content.vb: Public ReadOnly Property Origin As SpawnOrigin
+  overload: TDMaker.Core.SpawnContext.Origin*
+- uid: TDMaker.Core.SpawnContext.Cancelled
+  commentId: P:TDMaker.Core.SpawnContext.Cancelled
+  id: Cancelled
+  parent: TDMaker.Core.SpawnContext
+  langs:
+  - csharp
+  - vb
+  name: Cancelled
+  nameWithType: SpawnContext.Cancelled
+  fullName: TDMaker.Core.SpawnContext.Cancelled
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Cancels the spawn. A cancelled wave entry still advances its schedule.
+  example: []
+  syntax:
+    content: public bool Cancelled { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Cancelled As Boolean
+  overload: TDMaker.Core.SpawnContext.Cancelled*
+references:
+- uid: TDMaker.Core.ISpawnHook
+  commentId: T:TDMaker.Core.ISpawnHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ISpawnHook.html
+  name: ISpawnHook
+  nameWithType: ISpawnHook
+  fullName: TDMaker.Core.ISpawnHook
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Core.SpawnContext.#ctor*
+  commentId: Overload:TDMaker.Core.SpawnContext.#ctor
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext__ctor_System_String_System_Int32_System_Int32_System_Int32_TDMaker_Core_SpawnOrigin_
+  name: SpawnContext
+  nameWithType: SpawnContext.SpawnContext
+  fullName: TDMaker.Core.SpawnContext.SpawnContext
+  nameWithType.vb: SpawnContext.New
+  fullName.vb: TDMaker.Core.SpawnContext.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Core.SpawnOrigin
+  commentId: T:TDMaker.Core.SpawnOrigin
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.SpawnOrigin.html
+  name: SpawnOrigin
+  nameWithType: SpawnOrigin
+  fullName: TDMaker.Core.SpawnOrigin
+- uid: TDMaker.Core.SpawnContext.TemplateId*
+  commentId: Overload:TDMaker.Core.SpawnContext.TemplateId
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_TemplateId
+  name: TemplateId
+  nameWithType: SpawnContext.TemplateId
+  fullName: TDMaker.Core.SpawnContext.TemplateId
+- uid: TDMaker.Core.SpawnContext.PathIndex*
+  commentId: Overload:TDMaker.Core.SpawnContext.PathIndex
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_PathIndex
+  name: PathIndex
+  nameWithType: SpawnContext.PathIndex
+  fullName: TDMaker.Core.SpawnContext.PathIndex
+- uid: TDMaker.Core.SpawnContext.Lane*
+  commentId: Overload:TDMaker.Core.SpawnContext.Lane
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_Lane
+  name: Lane
+  nameWithType: SpawnContext.Lane
+  fullName: TDMaker.Core.SpawnContext.Lane
+- uid: TDMaker.Core.SpawnContext.WaveNumber*
+  commentId: Overload:TDMaker.Core.SpawnContext.WaveNumber
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_WaveNumber
+  name: WaveNumber
+  nameWithType: SpawnContext.WaveNumber
+  fullName: TDMaker.Core.SpawnContext.WaveNumber
+- uid: TDMaker.Core.SpawnContext.Origin*
+  commentId: Overload:TDMaker.Core.SpawnContext.Origin
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_Origin
+  name: Origin
+  nameWithType: SpawnContext.Origin
+  fullName: TDMaker.Core.SpawnContext.Origin
+- uid: TDMaker.Core.SpawnContext.Cancelled*
+  commentId: Overload:TDMaker.Core.SpawnContext.Cancelled
+  isExternal: true
+  href: TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_Cancelled
+  name: Cancelled
+  nameWithType: SpawnContext.Cancelled
+  fullName: TDMaker.Core.SpawnContext.Cancelled
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

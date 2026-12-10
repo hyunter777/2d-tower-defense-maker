@@ -18,6 +18,7 @@ items:
   - TDMaker.Unity.Campaign.CampaignSaveSlots.SlotCount
   - TDMaker.Unity.Campaign.CampaignSaveSlots.SlotOpened
   - TDMaker.Unity.Campaign.CampaignSaveSlots.Store
+  - TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
   langs:
   - csharp
   - vb
@@ -87,7 +88,12 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Reads a slot for the picker (does not open it). Unreadable slots are backed up by the store and show as empty.
+  summary: 'Reads a slot for the picker (does not open it). Unreadable slots are moved aside by the store and show as empty;
+    slots saved
+
+    by a newer version stay in place (the store keeps a copy as <code>.newer</code> next to them) and show as empty with
+
+    <xref href="TDMaker.Unity.Campaign.SaveLoadStatus.NewerVersion" data-throw-if-not-resolved="false"></xref>.'
   example: []
   syntax:
     content: public SaveSlotSummary Peek(int slot)
@@ -118,7 +124,12 @@ items:
   summary: 'Opens a slot: loads it (a fresh profile when it is empty or unreadable), opens the levels whose rules hold and
     saves when
 
-    that changed anything or the slot was new. Pending victories stay pending until the map applies them. Returns the progress.'
+    that changed anything or the slot was new. Pending victories stay pending until the map applies them. Returns the progress.
+
+    This is the 1.1 behaviour: a slot this version cannot use is played as a fresh profile and written over on the next save,
+
+    so callers that must not lose a save use <xref href="TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32%2cTDMaker.Unity.Campaign.CampaignProgress%40%2cSystem.String%40)"
+    data-throw-if-not-resolved="false"></xref>.'
   example: []
   syntax:
     content: public CampaignProgress Open(int slot)
@@ -132,6 +143,53 @@ items:
   nameWithType.vb: CampaignSaveSlots.Open(Integer)
   fullName.vb: TDMaker.Unity.Campaign.CampaignSaveSlots.Open(Integer)
   name.vb: Open(Integer)
+- uid: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
+  commentId: M:TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
+  id: TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
+  parent: TDMaker.Unity.Campaign.CampaignSaveSlots
+  langs:
+  - csharp
+  - vb
+  name: TryOpen(int, out CampaignProgress, out string)
+  nameWithType: CampaignSaveSlots.TryOpen(int, out CampaignProgress, out string)
+  fullName: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(int, out TDMaker.Unity.Campaign.CampaignProgress, out string)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Opens a slot only when this build can use it. Returns false, with <code class="paramref">reason</code> explaining
+    it, for a slot saved by
+
+    a newer version (<xref href="TDMaker.Unity.Campaign.SaveLoadStatus.NewerVersion" data-throw-if-not-resolved="false"></xref>)
+    or one whose campaign or
+
+    <xref href="TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility" data-throw-if-not-resolved="false"></xref> differs
+    (<xref href="TDMaker.Unity.Campaign.SaveCompatibility.Incompatible" data-throw-if-not-resolved="false"></xref>); the slot''s
+    own file is
+
+    left untouched then, so such a save is never overwritten. Compatible and changed-content slots open exactly like
+
+    <xref href="TDMaker.Unity.Campaign.CampaignSaveSlots.Open(System.Int32)" data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: public bool TryOpen(int slot, out CampaignProgress progress, out string reason)
+    parameters:
+    - id: slot
+      type: System.Int32
+      description: Slot number.
+    - id: progress
+      type: TDMaker.Unity.Campaign.CampaignProgress
+      description: The opened progress, or null when the slot was refused.
+    - id: reason
+      type: System.String
+      description: Why the slot was refused (English, for logs and diagnostics), or null on success.
+    return:
+      type: System.Boolean
+    content.vb: Public Function TryOpen(slot As Integer, progress As CampaignProgress, reason As String) As Boolean
+  overload: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen*
+  nameWithType.vb: CampaignSaveSlots.TryOpen(Integer, CampaignProgress, String)
+  fullName.vb: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(Integer, TDMaker.Unity.Campaign.CampaignProgress, String)
+  name.vb: TryOpen(Integer, CampaignProgress, String)
 - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive
   commentId: M:TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive
   id: SaveActive
@@ -146,7 +204,8 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Writes the open slot. Returns false when no slot is open or the write failed.
+  summary: Writes the open slot (stamping the campaign content it belongs to). Returns false when no slot is open or the write
+    failed.
   example: []
   syntax:
     content: public bool SaveActive()
@@ -631,6 +690,13 @@ references:
   name: CampaignAsset
   nameWithType: CampaignAsset
   fullName: TDMaker.Unity.Campaign.CampaignAsset
+- uid: TDMaker.Unity.Campaign.SaveLoadStatus.NewerVersion
+  commentId: F:TDMaker.Unity.Campaign.SaveLoadStatus.NewerVersion
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLoadStatus.html#TDMaker_Unity_Campaign_SaveLoadStatus_NewerVersion
+  name: NewerVersion
+  nameWithType: SaveLoadStatus.NewerVersion
+  fullName: TDMaker.Unity.Campaign.SaveLoadStatus.NewerVersion
 - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.Peek*
   commentId: Overload:TDMaker.Unity.Campaign.CampaignSaveSlots.Peek
   isExternal: true
@@ -657,6 +723,66 @@ references:
   name: SaveSlotSummary
   nameWithType: SaveSlotSummary
   fullName: TDMaker.Unity.Campaign.SaveSlotSummary
+- uid: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
+  commentId: M:TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_TryOpen_System_Int32_TDMaker_Unity_Campaign_CampaignProgress__System_String__
+  name: TryOpen(int, out CampaignProgress, out string)
+  nameWithType: CampaignSaveSlots.TryOpen(int, out CampaignProgress, out string)
+  fullName: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(int, out TDMaker.Unity.Campaign.CampaignProgress, out string)
+  nameWithType.vb: CampaignSaveSlots.TryOpen(Integer, CampaignProgress, String)
+  fullName.vb: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(Integer, TDMaker.Unity.Campaign.CampaignProgress, String)
+  name.vb: TryOpen(Integer, CampaignProgress, String)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
+    name: TryOpen
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_TryOpen_System_Int32_TDMaker_Unity_Campaign_CampaignProgress__System_String__
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - name: out
+  - name: ' '
+  - uid: TDMaker.Unity.Campaign.CampaignProgress
+    name: CampaignProgress
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignProgress.html
+  - name: ','
+  - name: ' '
+  - name: out
+  - name: ' '
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)
+    name: TryOpen
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_TryOpen_System_Int32_TDMaker_Unity_Campaign_CampaignProgress__System_String__
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Unity.Campaign.CampaignProgress
+    name: CampaignProgress
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignProgress.html
+  - name: ','
+  - name: ' '
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
 - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.Open*
   commentId: Overload:TDMaker.Unity.Campaign.CampaignSaveSlots.Open
   isExternal: true
@@ -672,13 +798,70 @@ references:
   name: CampaignProgress
   nameWithType: CampaignProgress
   fullName: TDMaker.Unity.Campaign.CampaignProgress
-- uid: TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive*
-  commentId: Overload:TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive
+- uid: TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
+  commentId: F:TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
   isExternal: true
-  href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_SaveActive
-  name: SaveActive
-  nameWithType: CampaignSaveSlots.SaveActive
-  fullName: TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive
+  href: TDMaker.Unity.Campaign.CampaignAsset.html#TDMaker_Unity_Campaign_CampaignAsset_saveCompatibility
+  name: saveCompatibility
+  nameWithType: CampaignAsset.saveCompatibility
+  fullName: TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
+- uid: TDMaker.Unity.Campaign.SaveCompatibility.Incompatible
+  commentId: F:TDMaker.Unity.Campaign.SaveCompatibility.Incompatible
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Incompatible
+  name: Incompatible
+  nameWithType: SaveCompatibility.Incompatible
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility.Incompatible
+- uid: TDMaker.Unity.Campaign.CampaignSaveSlots.Open(System.Int32)
+  commentId: M:TDMaker.Unity.Campaign.CampaignSaveSlots.Open(System.Int32)
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_Open_System_Int32_
+  name: Open(int)
+  nameWithType: CampaignSaveSlots.Open(int)
+  fullName: TDMaker.Unity.Campaign.CampaignSaveSlots.Open(int)
+  nameWithType.vb: CampaignSaveSlots.Open(Integer)
+  fullName.vb: TDMaker.Unity.Campaign.CampaignSaveSlots.Open(Integer)
+  name.vb: Open(Integer)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.Open(System.Int32)
+    name: Open
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_Open_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.Open(System.Int32)
+    name: Open
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_Open_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen*
+  commentId: Overload:TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_TryOpen_System_Int32_TDMaker_Unity_Campaign_CampaignProgress__System_String__
+  name: TryOpen
+  nameWithType: CampaignSaveSlots.TryOpen
+  fullName: TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
 - uid: System.Boolean
   commentId: T:System.Boolean
   parent: System
@@ -690,6 +873,13 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive*
+  commentId: Overload:TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_SaveActive
+  name: SaveActive
+  nameWithType: CampaignSaveSlots.SaveActive
+  fullName: TDMaker.Unity.Campaign.CampaignSaveSlots.SaveActive
 - uid: TDMaker.Unity.Campaign.CampaignSaveSlots.Delete*
   commentId: Overload:TDMaker.Unity.Campaign.CampaignSaveSlots.Delete
   isExternal: true

@@ -43,12 +43,8 @@ items:
   summary: Projectile travel and presentation data shared by ranged attacks.
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Projectile", fileName = "Projectile", order = 14)]
-
-      public sealed class ProjectileAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Projectile", fileName:="Projectile", order:=14)>
-
-      Public NotInheritable Class ProjectileAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class ProjectileAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class ProjectileAsset Inherits ScriptableObject Implements IVersionedAsset, ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -135,20 +131,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Projectile
-    - name: fileName
-      type: System.String
-      value: Projectile
-    - name: order
-      type: System.Int32
-      value: 14
 - uid: TDMaker.Unity.Authoring.ProjectileAsset.kind
   commentId: F:TDMaker.Unity.Authoring.ProjectileAsset.kind
   id: kind

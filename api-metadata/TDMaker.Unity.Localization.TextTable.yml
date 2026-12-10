@@ -38,12 +38,9 @@ items:
     Several tables may share a language; later tables in the settings list override earlier ones.'
   example: []
   syntax:
-    content: '[CreateAssetMenu(menuName = "2D Tower Defense Maker/Text Table", fileName = "TextTable", order = 41)]
-
-      public sealed class TextTable : ScriptableObject, ITextProvider, IVersionedAsset, ISerializationCallbackReceiver'
-    content.vb: '<CreateAssetMenu(menuName:="2D Tower Defense Maker/Text Table", fileName:="TextTable", order:=41)>
-
-      Public NotInheritable Class TextTable Inherits ScriptableObject Implements ITextProvider, IVersionedAsset, ISerializationCallbackReceiver'
+    content: 'public sealed class TextTable : ScriptableObject, ITextProvider, IVersionedAsset, ISerializationCallbackReceiver'
+    content.vb: Public NotInheritable Class TextTable Inherits ScriptableObject Implements ITextProvider, IVersionedAsset,
+      ISerializationCallbackReceiver
   inheritance:
   - System.Object
   - UnityEngine.Object
@@ -131,20 +128,6 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
-  attributes:
-  - type: UnityEngine.CreateAssetMenuAttribute
-    ctor: UnityEngine.CreateAssetMenuAttribute.#ctor
-    arguments: []
-    namedArguments:
-    - name: menuName
-      type: System.String
-      value: 2D Tower Defense Maker/Text Table
-    - name: fileName
-      type: System.String
-      value: TextTable
-    - name: order
-      type: System.Int32
-      value: 41
 - uid: TDMaker.Unity.Localization.TextTable.TryGetText(System.String,System.String@)
   commentId: M:TDMaker.Unity.Localization.TextTable.TryGetText(System.String,System.String@)
   id: TryGetText(System.String,System.String@)

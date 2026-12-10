@@ -22,8 +22,8 @@ items:
   namespace: TDMaker.Editor
   summary: "\"Play this level\": saves, opens the saved scene that plays the level (or a temporary unsaved scene with the
     game rig when no\r\nscene does) and enters Play mode. When Play mode stops, the scenes that were open before are opened
-    again. Modelled on\r\n<xref href=\"TDMaker.Editor.UnitSandboxPlay\" data-throw-if-not-resolved=\"false\"></xref> (same
-    scene capture and restore); nothing is written to disk except the saves the user agrees to."
+    again. Modelled on\r\nthe Unit Workshop sandbox (same scene capture and restore, <xref href=\"TDMaker.Editor.OpenSceneSnapshot\"
+    data-throw-if-not-resolved=\"false\"></xref>); nothing is written to disk except the saves the user agrees to."
   example: []
   syntax:
     content: '[InitializeOnLoad]
@@ -175,13 +175,12 @@ items:
     content.vb: Public Shared Function FindLevelFor(waves As WaveSetAsset) As LevelAsset
   overload: TDMaker.Editor.LevelPlay.FindLevelFor*
 references:
-- uid: TDMaker.Editor.UnitSandboxPlay
-  commentId: T:TDMaker.Editor.UnitSandboxPlay
+- uid: TDMaker.Editor.OpenSceneSnapshot
+  commentId: T:TDMaker.Editor.OpenSceneSnapshot
   isExternal: true
-  href: TDMaker.Editor.UnitSandboxPlay.html
-  name: UnitSandboxPlay
-  nameWithType: UnitSandboxPlay
-  fullName: TDMaker.Editor.UnitSandboxPlay
+  name: OpenSceneSnapshot
+  nameWithType: OpenSceneSnapshot
+  fullName: TDMaker.Editor.OpenSceneSnapshot
 - uid: TDMaker.Editor
   commentId: N:TDMaker.Editor
   isExternal: true

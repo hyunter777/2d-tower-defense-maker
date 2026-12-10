@@ -15,8 +15,11 @@ items:
   - TDMaker.Editor.SampleContentGenerator.DemoRoot
   - TDMaker.Editor.SampleContentGenerator.DemoScenePath
   - TDMaker.Editor.SampleContentGenerator.EnglishTablePath
+  - TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder
+  - TDMaker.Editor.SampleContentGenerator.ExtendingRoot
   - TDMaker.Editor.SampleContentGenerator.FontRoot
   - TDMaker.Editor.SampleContentGenerator.Generate
+  - TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples
   - TDMaker.Editor.SampleContentGenerator.GenerateReleaseMechanicSamples
   - TDMaker.Editor.SampleContentGenerator.GenerateUpgradeShopSample
   - TDMaker.Editor.SampleContentGenerator.InterFontRoot
@@ -24,6 +27,7 @@ items:
   - TDMaker.Editor.SampleContentGenerator.KoreanFontAssetPath
   - TDMaker.Editor.SampleContentGenerator.KoreanFontFilePath
   - TDMaker.Editor.SampleContentGenerator.KoreanTablePath
+  - TDMaker.Editor.SampleContentGenerator.RecipesLevelPath
   - TDMaker.Editor.SampleContentGenerator.Root
   - TDMaker.Editor.SampleContentGenerator.SampleGroundArtPaths
   - TDMaker.Editor.SampleContentGenerator.SampleLevelPaths
@@ -278,6 +282,69 @@ items:
     return:
       type: System.String
     content.vb: Public Const DemoScenePath As String = "Assets/TDMaker/Samples/Demo/DemoSample.unity"
+- uid: TDMaker.Editor.SampleContentGenerator.ExtendingRoot
+  commentId: F:TDMaker.Editor.SampleContentGenerator.ExtendingRoot
+  id: ExtendingRoot
+  parent: TDMaker.Editor.SampleContentGenerator
+  langs:
+  - csharp
+  - vb
+  name: ExtendingRoot
+  nameWithType: SampleContentGenerator.ExtendingRoot
+  fullName: TDMaker.Editor.SampleContentGenerator.ExtendingRoot
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Folder of the Extending sample (its scripts live in <code>Scripts</code>, generated data in <code>Data</code>).
+  example: []
+  syntax:
+    content: public const string ExtendingRoot = "Assets/TDMaker/Samples/Extending"
+    return:
+      type: System.String
+    content.vb: Public Const ExtendingRoot As String = "Assets/TDMaker/Samples/Extending"
+- uid: TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder
+  commentId: F:TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder
+  id: ExtendingDataFolder
+  parent: TDMaker.Editor.SampleContentGenerator
+  langs:
+  - csharp
+  - vb
+  name: ExtendingDataFolder
+  nameWithType: SampleContentGenerator.ExtendingDataFolder
+  fullName: TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Folder that receives the generated recipe and module assets.
+  example: []
+  syntax:
+    content: public const string ExtendingDataFolder = "Assets/TDMaker/Samples/Extending/Data"
+    return:
+      type: System.String
+    content.vb: Public Const ExtendingDataFolder As String = "Assets/TDMaker/Samples/Extending/Data"
+- uid: TDMaker.Editor.SampleContentGenerator.RecipesLevelPath
+  commentId: F:TDMaker.Editor.SampleContentGenerator.RecipesLevelPath
+  id: RecipesLevelPath
+  parent: TDMaker.Editor.SampleContentGenerator
+  langs:
+  - csharp
+  - vb
+  name: RecipesLevelPath
+  nameWithType: SampleContentGenerator.RecipesLevelPath
+  fullName: TDMaker.Editor.SampleContentGenerator.RecipesLevelPath
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Playable variant of the Basic level that lists the recipes; generated only when the Basic sample exists.
+  example: []
+  syntax:
+    content: public const string RecipesLevelPath = "Assets/TDMaker/Samples/Extending/Data/RecipesLevel.asset"
+    return:
+      type: System.String
+    content.vb: Public Const RecipesLevelPath As String = "Assets/TDMaker/Samples/Extending/Data/RecipesLevel.asset"
 - uid: TDMaker.Editor.SampleContentGenerator.FontRoot
   commentId: F:TDMaker.Editor.SampleContentGenerator.FontRoot
   id: FontRoot
@@ -677,6 +744,34 @@ items:
     content: public static void Generate()
     content.vb: Public Shared Sub Generate()
   overload: TDMaker.Editor.SampleContentGenerator.Generate*
+- uid: TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples
+  commentId: M:TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples
+  id: GenerateExtendingSamples
+  parent: TDMaker.Editor.SampleContentGenerator
+  langs:
+  - csharp
+  - vb
+  name: GenerateExtendingSamples()
+  nameWithType: SampleContentGenerator.GenerateExtendingSamples()
+  fullName: TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples()
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Generates one asset per scripting recipe under <xref href="TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder"
+    data-throw-if-not-resolved="false"></xref>, a spreading-burn effect built from
+
+    the Basic sample''s venom, and <xref href="TDMaker.Editor.SampleContentGenerator.RecipesLevelPath" data-throw-if-not-resolved="false"></xref>
+    - a copy of the Basic level that lists the module
+
+    recipes, needs the survival completion rule and puts the lowest-health selector on its archer. Safe to call from
+
+    <code>-executeMethod</code> and from a menu-less editor script; re-running overwrites the existing assets in place.'
+  example: []
+  syntax:
+    content: public static void GenerateExtendingSamples()
+    content.vb: Public Shared Sub GenerateExtendingSamples()
+  overload: TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples*
 - uid: TDMaker.Editor.SampleContentGenerator.GenerateReleaseMechanicSamples
   commentId: M:TDMaker.Editor.SampleContentGenerator.GenerateReleaseMechanicSamples
   id: GenerateReleaseMechanicSamples
@@ -1086,6 +1181,27 @@ references:
   name: Generate
   nameWithType: SampleContentGenerator.Generate
   fullName: TDMaker.Editor.SampleContentGenerator.Generate
+- uid: TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder
+  commentId: F:TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder
+  isExternal: true
+  href: TDMaker.Editor.SampleContentGenerator.html#TDMaker_Editor_SampleContentGenerator_ExtendingDataFolder
+  name: ExtendingDataFolder
+  nameWithType: SampleContentGenerator.ExtendingDataFolder
+  fullName: TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder
+- uid: TDMaker.Editor.SampleContentGenerator.RecipesLevelPath
+  commentId: F:TDMaker.Editor.SampleContentGenerator.RecipesLevelPath
+  isExternal: true
+  href: TDMaker.Editor.SampleContentGenerator.html#TDMaker_Editor_SampleContentGenerator_RecipesLevelPath
+  name: RecipesLevelPath
+  nameWithType: SampleContentGenerator.RecipesLevelPath
+  fullName: TDMaker.Editor.SampleContentGenerator.RecipesLevelPath
+- uid: TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples*
+  commentId: Overload:TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples
+  isExternal: true
+  href: TDMaker.Editor.SampleContentGenerator.html#TDMaker_Editor_SampleContentGenerator_GenerateExtendingSamples
+  name: GenerateExtendingSamples
+  nameWithType: SampleContentGenerator.GenerateExtendingSamples
+  fullName: TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples
 - uid: TDMaker.Editor.SampleContentGenerator.GenerateReleaseMechanicSamples*
   commentId: Overload:TDMaker.Editor.SampleContentGenerator.GenerateReleaseMechanicSamples
   isExternal: true

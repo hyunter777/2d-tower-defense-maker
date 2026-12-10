@@ -37,6 +37,7 @@ items:
   - TDMaker.Core.SimEventKind.EffectAttached
   - TDMaker.Core.SimEventKind.EffectRefreshed
   - TDMaker.Core.SimEventKind.EffectRemoved
+  - TDMaker.Core.SimEventKind.ExtensionFaulted
   - TDMaker.Core.SimEventKind.GoldChanged
   - TDMaker.Core.SimEventKind.Healed
   - TDMaker.Core.SimEventKind.HeroLevelChanged
@@ -1259,6 +1260,26 @@ items:
   example: []
   syntax:
     content: LifeStolen = 57
+    return:
+      type: TDMaker.Core.SimEventKind
+- uid: TDMaker.Core.SimEventKind.ExtensionFaulted
+  commentId: F:TDMaker.Core.SimEventKind.ExtensionFaulted
+  id: ExtensionFaulted
+  parent: TDMaker.Core.SimEventKind
+  langs:
+  - csharp
+  - vb
+  name: ExtensionFaulted
+  nameWithType: SimEventKind.ExtensionFaulted
+  fullName: TDMaker.Core.SimEventKind.ExtensionFaulted
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: An extension threw and was disabled for the rest of the run; Key is the owner label and IntValue the ExtensionStage.
+  example: []
+  syntax:
+    content: ExtensionFaulted = 58
     return:
       type: TDMaker.Core.SimEventKind
 - uid: TDMaker.Core.SimEventKind.CustomStart

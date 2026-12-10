@@ -1,0 +1,148 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.Defs.IUpgradeEffect
+  commentId: T:TDMaker.Core.Defs.IUpgradeEffect
+  id: IUpgradeEffect
+  parent: TDMaker.Core.Defs
+  children:
+  - TDMaker.Core.Defs.IUpgradeEffect.ApplySpell(TDMaker.Core.Defs.SpellDef)
+  - TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate(TDMaker.Core.Defs.EntityTemplate)
+  langs:
+  - csharp
+  - vb
+  name: IUpgradeEffect
+  nameWithType: IUpgradeEffect
+  fullName: TDMaker.Core.Defs.IUpgradeEffect
+  type: Interface
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Custom permanent-upgrade transformation of one template or spell, applied while the world is constructed.
+  remarks: "The effect instance is immutable configuration shared by every run; it is called once per matching recipient in
+    authored\n            order and must keep the recipient identifier. Return the input to skip a recipient. An exception
+    leaves that recipient unchanged,\n            skips every later recipient of the same effect type in this snapshot and
+    is recorded as an <xref href=\"TDMaker.Core.ExtensionStage.UpgradeEffect\" data-throw-if-not-resolved=\"false\"></xref>\n
+    \           fault at tick zero."
+  example:
+  - <pre><code class="lang-csharp">new UpgradeStageDef(2, UpgradeEffectDef.Custom(target, new VeteranBonus()));</code></pre>
+  syntax:
+    content: public interface IUpgradeEffect
+    content.vb: Public Interface IUpgradeEffect
+- uid: TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate(TDMaker.Core.Defs.EntityTemplate)
+  commentId: M:TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate(TDMaker.Core.Defs.EntityTemplate)
+  id: ApplyTemplate(TDMaker.Core.Defs.EntityTemplate)
+  parent: TDMaker.Core.Defs.IUpgradeEffect
+  langs:
+  - csharp
+  - vb
+  name: ApplyTemplate(EntityTemplate)
+  nameWithType: IUpgradeEffect.ApplyTemplate(EntityTemplate)
+  fullName: TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate(TDMaker.Core.Defs.EntityTemplate)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Returns the rewritten template; must keep its identifier and may share immutable nested data.
+  example: []
+  syntax:
+    content: EntityTemplate ApplyTemplate(EntityTemplate template)
+    parameters:
+    - id: template
+      type: TDMaker.Core.Defs.EntityTemplate
+    return:
+      type: TDMaker.Core.Defs.EntityTemplate
+    content.vb: Function ApplyTemplate(template As EntityTemplate) As EntityTemplate
+  overload: TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate*
+- uid: TDMaker.Core.Defs.IUpgradeEffect.ApplySpell(TDMaker.Core.Defs.SpellDef)
+  commentId: M:TDMaker.Core.Defs.IUpgradeEffect.ApplySpell(TDMaker.Core.Defs.SpellDef)
+  id: ApplySpell(TDMaker.Core.Defs.SpellDef)
+  parent: TDMaker.Core.Defs.IUpgradeEffect
+  langs:
+  - csharp
+  - vb
+  name: ApplySpell(SpellDef)
+  nameWithType: IUpgradeEffect.ApplySpell(SpellDef)
+  fullName: TDMaker.Core.Defs.IUpgradeEffect.ApplySpell(TDMaker.Core.Defs.SpellDef)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Returns the rewritten spell; must keep its identifier.
+  example: []
+  syntax:
+    content: SpellDef ApplySpell(SpellDef spell)
+    parameters:
+    - id: spell
+      type: TDMaker.Core.Defs.SpellDef
+    return:
+      type: TDMaker.Core.Defs.SpellDef
+    content.vb: Function ApplySpell(spell As SpellDef) As SpellDef
+  overload: TDMaker.Core.Defs.IUpgradeEffect.ApplySpell*
+references:
+- uid: TDMaker.Core.ExtensionStage.UpgradeEffect
+  commentId: F:TDMaker.Core.ExtensionStage.UpgradeEffect
+  isExternal: true
+  href: TDMaker.Core.ExtensionStage.html#TDMaker_Core_ExtensionStage_UpgradeEffect
+  name: UpgradeEffect
+  nameWithType: ExtensionStage.UpgradeEffect
+  fullName: TDMaker.Core.ExtensionStage.UpgradeEffect
+- uid: TDMaker.Core.Defs
+  commentId: N:TDMaker.Core.Defs
+  isExternal: true
+  name: TDMaker.Core.Defs
+  nameWithType: TDMaker.Core.Defs
+  fullName: TDMaker.Core.Defs
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+- uid: TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate*
+  commentId: Overload:TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate
+  isExternal: true
+  href: TDMaker.Core.Defs.IUpgradeEffect.html#TDMaker_Core_Defs_IUpgradeEffect_ApplyTemplate_TDMaker_Core_Defs_EntityTemplate_
+  name: ApplyTemplate
+  nameWithType: IUpgradeEffect.ApplyTemplate
+  fullName: TDMaker.Core.Defs.IUpgradeEffect.ApplyTemplate
+- uid: TDMaker.Core.Defs.EntityTemplate
+  commentId: T:TDMaker.Core.Defs.EntityTemplate
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.EntityTemplate.html
+  name: EntityTemplate
+  nameWithType: EntityTemplate
+  fullName: TDMaker.Core.Defs.EntityTemplate
+- uid: TDMaker.Core.Defs.IUpgradeEffect.ApplySpell*
+  commentId: Overload:TDMaker.Core.Defs.IUpgradeEffect.ApplySpell
+  isExternal: true
+  href: TDMaker.Core.Defs.IUpgradeEffect.html#TDMaker_Core_Defs_IUpgradeEffect_ApplySpell_TDMaker_Core_Defs_SpellDef_
+  name: ApplySpell
+  nameWithType: IUpgradeEffect.ApplySpell
+  fullName: TDMaker.Core.Defs.IUpgradeEffect.ApplySpell
+- uid: TDMaker.Core.Defs.SpellDef
+  commentId: T:TDMaker.Core.Defs.SpellDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.SpellDef.html
+  name: SpellDef
+  nameWithType: SpellDef
+  fullName: TDMaker.Core.Defs.SpellDef

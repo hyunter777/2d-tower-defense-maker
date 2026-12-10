@@ -1,0 +1,230 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.ReplayCheck
+  commentId: T:TDMaker.Core.ReplayCheck
+  id: ReplayCheck
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.ReplayCheck.Content
+  - TDMaker.Core.ReplayCheck.Modules
+  - TDMaker.Core.ReplayCheck.None
+  - TDMaker.Core.ReplayCheck.NotSealed
+  - TDMaker.Core.ReplayCheck.Rules
+  - TDMaker.Core.ReplayCheck.Seed
+  - TDMaker.Core.ReplayCheck.Upgrades
+  langs:
+  - csharp
+  - vb
+  name: ReplayCheck
+  nameWithType: ReplayCheck
+  fullName: TDMaker.Core.ReplayCheck
+  type: Enum
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Why a recorded command log cannot be replayed into a world; <xref href="TDMaker.Core.ReplayCheck.None" data-throw-if-not-resolved="false"></xref>
+    means it matches.
+  remarks: "A recorded fingerprint of zero means unknown and is skipped, so legacy logs still replay. A recorded nonzero value
+    must\n            match this world's value, including when this world reports zero (for example a log recorded with modules
+    opened in a world\n            without them). <xref href=\"TDMaker.Core.ReplayCheck.Seed\" data-throw-if-not-resolved=\"false\"></xref>
+    is always compared because every format stores it."
+  example: []
+  syntax:
+    content: '[Flags]
+
+      public enum ReplayCheck'
+    content.vb: '<Flags>
+
+      Public Enum ReplayCheck'
+  attributes:
+  - type: System.FlagsAttribute
+    ctor: System.FlagsAttribute.#ctor
+    arguments: []
+- uid: TDMaker.Core.ReplayCheck.None
+  commentId: F:TDMaker.Core.ReplayCheck.None
+  id: None
+  parent: TDMaker.Core.ReplayCheck
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: ReplayCheck.None
+  fullName: TDMaker.Core.ReplayCheck.None
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The log matches this world.
+  example: []
+  syntax:
+    content: None = 0
+    return:
+      type: TDMaker.Core.ReplayCheck
+- uid: TDMaker.Core.ReplayCheck.Seed
+  commentId: F:TDMaker.Core.ReplayCheck.Seed
+  id: Seed
+  parent: TDMaker.Core.ReplayCheck
+  langs:
+  - csharp
+  - vb
+  name: Seed
+  nameWithType: ReplayCheck.Seed
+  fullName: TDMaker.Core.ReplayCheck.Seed
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The recorded seed differs from this world's seed.
+  example: []
+  syntax:
+    content: Seed = 1
+    return:
+      type: TDMaker.Core.ReplayCheck
+- uid: TDMaker.Core.ReplayCheck.Upgrades
+  commentId: F:TDMaker.Core.ReplayCheck.Upgrades
+  id: Upgrades
+  parent: TDMaker.Core.ReplayCheck
+  langs:
+  - csharp
+  - vb
+  name: Upgrades
+  nameWithType: ReplayCheck.Upgrades
+  fullName: TDMaker.Core.ReplayCheck.Upgrades
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The recorded permanent-upgrade fingerprint differs; a recorded zero is unknown and skipped.
+  example: []
+  syntax:
+    content: Upgrades = 2
+    return:
+      type: TDMaker.Core.ReplayCheck
+- uid: TDMaker.Core.ReplayCheck.Modules
+  commentId: F:TDMaker.Core.ReplayCheck.Modules
+  id: Modules
+  parent: TDMaker.Core.ReplayCheck
+  langs:
+  - csharp
+  - vb
+  name: Modules
+  nameWithType: ReplayCheck.Modules
+  fullName: TDMaker.Core.ReplayCheck.Modules
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The recorded module fingerprint differs, including a recorded setup opened without modules; a recorded zero is
+    unknown and skipped.
+  example: []
+  syntax:
+    content: Modules = 4
+    return:
+      type: TDMaker.Core.ReplayCheck
+- uid: TDMaker.Core.ReplayCheck.Content
+  commentId: F:TDMaker.Core.ReplayCheck.Content
+  id: Content
+  parent: TDMaker.Core.ReplayCheck
+  langs:
+  - csharp
+  - vb
+  name: Content
+  nameWithType: ReplayCheck.Content
+  fullName: TDMaker.Core.ReplayCheck.Content
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The recorded content fingerprint differs (templates, spells, level geometry, waves, economy); a recorded zero is
+    unknown and skipped.
+  example: []
+  syntax:
+    content: Content = 8
+    return:
+      type: TDMaker.Core.ReplayCheck
+- uid: TDMaker.Core.ReplayCheck.Rules
+  commentId: F:TDMaker.Core.ReplayCheck.Rules
+  id: Rules
+  parent: TDMaker.Core.ReplayCheck
+  langs:
+  - csharp
+  - vb
+  name: Rules
+  nameWithType: ReplayCheck.Rules
+  fullName: TDMaker.Core.ReplayCheck.Rules
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The recorded rule fingerprint differs (core rules version, tick rate, overkill experience, range scale); a recorded
+    zero is unknown and skipped.
+  example: []
+  syntax:
+    content: Rules = 16
+    return:
+      type: TDMaker.Core.ReplayCheck
+- uid: TDMaker.Core.ReplayCheck.NotSealed
+  commentId: F:TDMaker.Core.ReplayCheck.NotSealed
+  id: NotSealed
+  parent: TDMaker.Core.ReplayCheck
+  langs:
+  - csharp
+  - vb
+  name: NotSealed
+  nameWithType: ReplayCheck.NotSealed
+  fullName: TDMaker.Core.ReplayCheck.NotSealed
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Recording has not been stopped, so the log is incomplete.
+  example: []
+  syntax:
+    content: NotSealed = 32
+    return:
+      type: TDMaker.Core.ReplayCheck
+references:
+- uid: TDMaker.Core.ReplayCheck.None
+  commentId: F:TDMaker.Core.ReplayCheck.None
+  isExternal: true
+  href: TDMaker.Core.ReplayCheck.html#TDMaker_Core_ReplayCheck_None
+  name: None
+  nameWithType: ReplayCheck.None
+  fullName: TDMaker.Core.ReplayCheck.None
+- uid: TDMaker.Core.ReplayCheck.Seed
+  commentId: F:TDMaker.Core.ReplayCheck.Seed
+  isExternal: true
+  href: TDMaker.Core.ReplayCheck.html#TDMaker_Core_ReplayCheck_Seed
+  name: Seed
+  nameWithType: ReplayCheck.Seed
+  fullName: TDMaker.Core.ReplayCheck.Seed
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: TDMaker.Core.ReplayCheck
+  commentId: T:TDMaker.Core.ReplayCheck
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.ReplayCheck.html
+  name: ReplayCheck
+  nameWithType: ReplayCheck
+  fullName: TDMaker.Core.ReplayCheck

@@ -1,0 +1,504 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.StatusApplyContext
+  commentId: T:TDMaker.Core.StatusApplyContext
+  id: StatusApplyContext
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.StatusApplyContext.Cancelled
+  - TDMaker.Core.StatusApplyContext.Definition
+  - TDMaker.Core.StatusApplyContext.Duration
+  - TDMaker.Core.StatusApplyContext.SourceId
+  - TDMaker.Core.StatusApplyContext.TargetId
+  langs:
+  - csharp
+  - vb
+  name: StatusApplyContext
+  nameWithType: StatusApplyContext
+  fullName: TDMaker.Core.StatusApplyContext
+  type: Struct
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: An attachment proposed by the simulation, handed to <xref href="TDMaker.Core.IStatusHook" data-throw-if-not-resolved="false"></xref>
+    after the conflict checks.
+  example: []
+  syntax:
+    content: public struct StatusApplyContext
+    content.vb: Public Structure StatusApplyContext
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.GetType
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: TDMaker.Core.StatusApplyContext.Definition
+  commentId: P:TDMaker.Core.StatusApplyContext.Definition
+  id: Definition
+  parent: TDMaker.Core.StatusApplyContext
+  langs:
+  - csharp
+  - vb
+  name: Definition
+  nameWithType: StatusApplyContext.Definition
+  fullName: TDMaker.Core.StatusApplyContext.Definition
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The effect about to be attached.
+  example: []
+  syntax:
+    content: public readonly StatusEffectDef Definition { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.Defs.StatusEffectDef
+    content.vb: Public ReadOnly Property Definition As StatusEffectDef
+  overload: TDMaker.Core.StatusApplyContext.Definition*
+- uid: TDMaker.Core.StatusApplyContext.SourceId
+  commentId: P:TDMaker.Core.StatusApplyContext.SourceId
+  id: SourceId
+  parent: TDMaker.Core.StatusApplyContext
+  langs:
+  - csharp
+  - vb
+  name: SourceId
+  nameWithType: StatusApplyContext.SourceId
+  fullName: TDMaker.Core.StatusApplyContext.SourceId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Originating entity, or zero.
+  example: []
+  syntax:
+    content: public readonly int SourceId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property SourceId As Integer
+  overload: TDMaker.Core.StatusApplyContext.SourceId*
+- uid: TDMaker.Core.StatusApplyContext.TargetId
+  commentId: P:TDMaker.Core.StatusApplyContext.TargetId
+  id: TargetId
+  parent: TDMaker.Core.StatusApplyContext
+  langs:
+  - csharp
+  - vb
+  name: TargetId
+  nameWithType: StatusApplyContext.TargetId
+  fullName: TDMaker.Core.StatusApplyContext.TargetId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Recipient entity.
+  example: []
+  syntax:
+    content: public readonly int TargetId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property TargetId As Integer
+  overload: TDMaker.Core.StatusApplyContext.TargetId*
+- uid: TDMaker.Core.StatusApplyContext.Duration
+  commentId: P:TDMaker.Core.StatusApplyContext.Duration
+  id: Duration
+  parent: TDMaker.Core.StatusApplyContext
+  langs:
+  - csharp
+  - vb
+  name: Duration
+  nameWithType: StatusApplyContext.Duration
+  fullName: TDMaker.Core.StatusApplyContext.Duration
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Lifetime in game seconds; hooks may change it to any nonnegative finite value (zero expires immediately).
+  example: []
+  syntax:
+    content: public double Duration { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property Duration As Double
+  overload: TDMaker.Core.StatusApplyContext.Duration*
+- uid: TDMaker.Core.StatusApplyContext.Cancelled
+  commentId: P:TDMaker.Core.StatusApplyContext.Cancelled
+  id: Cancelled
+  parent: TDMaker.Core.StatusApplyContext
+  langs:
+  - csharp
+  - vb
+  name: Cancelled
+  nameWithType: StatusApplyContext.Cancelled
+  fullName: TDMaker.Core.StatusApplyContext.Cancelled
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Cancels the attachment; nothing is applied or refreshed.
+  example: []
+  syntax:
+    content: public bool Cancelled { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Cancelled As Boolean
+  overload: TDMaker.Core.StatusApplyContext.Cancelled*
+references:
+- uid: TDMaker.Core.IStatusHook
+  commentId: T:TDMaker.Core.IStatusHook
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.IStatusHook.html
+  name: IStatusHook
+  nameWithType: IStatusHook
+  fullName: TDMaker.Core.IStatusHook
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Core.StatusApplyContext.Definition*
+  commentId: Overload:TDMaker.Core.StatusApplyContext.Definition
+  isExternal: true
+  href: TDMaker.Core.StatusApplyContext.html#TDMaker_Core_StatusApplyContext_Definition
+  name: Definition
+  nameWithType: StatusApplyContext.Definition
+  fullName: TDMaker.Core.StatusApplyContext.Definition
+- uid: TDMaker.Core.Defs.StatusEffectDef
+  commentId: T:TDMaker.Core.Defs.StatusEffectDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.StatusEffectDef.html
+  name: StatusEffectDef
+  nameWithType: StatusEffectDef
+  fullName: TDMaker.Core.Defs.StatusEffectDef
+- uid: TDMaker.Core.Defs
+  commentId: N:TDMaker.Core.Defs
+  isExternal: true
+  name: TDMaker.Core.Defs
+  nameWithType: TDMaker.Core.Defs
+  fullName: TDMaker.Core.Defs
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+- uid: TDMaker.Core.StatusApplyContext.SourceId*
+  commentId: Overload:TDMaker.Core.StatusApplyContext.SourceId
+  isExternal: true
+  href: TDMaker.Core.StatusApplyContext.html#TDMaker_Core_StatusApplyContext_SourceId
+  name: SourceId
+  nameWithType: StatusApplyContext.SourceId
+  fullName: TDMaker.Core.StatusApplyContext.SourceId
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Core.StatusApplyContext.TargetId*
+  commentId: Overload:TDMaker.Core.StatusApplyContext.TargetId
+  isExternal: true
+  href: TDMaker.Core.StatusApplyContext.html#TDMaker_Core_StatusApplyContext_TargetId
+  name: TargetId
+  nameWithType: StatusApplyContext.TargetId
+  fullName: TDMaker.Core.StatusApplyContext.TargetId
+- uid: TDMaker.Core.StatusApplyContext.Duration*
+  commentId: Overload:TDMaker.Core.StatusApplyContext.Duration
+  isExternal: true
+  href: TDMaker.Core.StatusApplyContext.html#TDMaker_Core_StatusApplyContext_Duration
+  name: Duration
+  nameWithType: StatusApplyContext.Duration
+  fullName: TDMaker.Core.StatusApplyContext.Duration
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: TDMaker.Core.StatusApplyContext.Cancelled*
+  commentId: Overload:TDMaker.Core.StatusApplyContext.Cancelled
+  isExternal: true
+  href: TDMaker.Core.StatusApplyContext.html#TDMaker_Core_StatusApplyContext_Cancelled
+  name: Cancelled
+  nameWithType: StatusApplyContext.Cancelled
+  fullName: TDMaker.Core.StatusApplyContext.Cancelled
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

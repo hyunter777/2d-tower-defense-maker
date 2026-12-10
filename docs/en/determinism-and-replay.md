@@ -19,7 +19,8 @@ What is **not** guaranteed: bit-identical floating-point results across differen
 - `SimulationRunner` with **Randomize Seed** enabled (by design).
 - Extension code that uses `UnityEngine.Random`, `System.Random`, wall clock time, frame time or `Dictionary`/`HashSet` iteration order in the tick.
 - Changing simulation state from outside `Step()` other than through `Enqueue`.
-- Registering extensions differently between the original run and the replay.
+- Registering extensions differently between the original run and the replay. A different **module** list is caught by the run fingerprint (`ReplayCheck.Modules`); extensions that only a scene component installs are not, so a replay needs the same scene or, better, a module.
+- An extension that threw during the recording: a faulted hook family is part of the state hash, so the replay cannot reproduce a run that lost an extension ([Scripting – Fault policy](scripting.md#fault-policy)).
 
 ## State hash
 
@@ -27,7 +28,7 @@ What is **not** guaranteed: bit-identical floating-point results across differen
 ulong hash = sim.ComputeStateHash();   // call between ticks, never inside Step
 ```
 
-The 64-bit FNV-1a hash covers the seed and random state, tick, phase, gold, lives, wave state, slot occupancy, every entity's authoritative state in Id order, pending spawns/removals, effects, scheduled summons, spells, queued commands and queued damage, upgrade snapshots, deployment reservations, companion slots, revival/body records, plus the state of extensions that implement `IStateHashContributor`. It excludes events and the render-frame accumulator.
+The 64-bit FNV-1a hash covers the seed and random state, tick, phase, gold, lives, wave state, slot occupancy, every entity's authoritative state in Id order, pending spawns/removals, effects, scheduled summons, spells, queued commands and queued damage, upgrade snapshots, deployment reservations, companion slots, revival/body records, plus the state of extensions that implement `IStateHashContributor`. When the run has installed modules, their `(id, version)` fingerprint is mixed in; once an extension faults, the fault's owner, stage and tick are mixed in too (a fault-free run hashes exactly as before). It excludes events and the render-frame accumulator.
 
 Typical uses: compare a live run with its replay, compare 1× vs 3× runs, or detect divergence in automated checks.
 
@@ -51,6 +52,25 @@ using (var file = File.Create(path))
 - The log has a fixed capacity; when full, further commands are rejected with `CapacityExceeded` (it never grows during play).
 - Custom commands need an `ICommandCodec` with type ids **≥ 1024** (see [Extending the Framework](extending.md#6-command-and-event)).
 
+### What the header records
+
+Format 3 – the one this version writes – starts with the magic, the format number, the seed and **four fingerprints** of the world
+the recording was made in, then the entries:
+
+| Fingerprint (`CommandLog`) | Covers |
+|---|---|
+| `UpgradeFingerprint` | The permanent-upgrade snapshot of the run (shop and purchased ranks, [Campaigns](campaign.md#battles)) |
+| `ModuleFingerprint` | The installed simulation modules as `(id, version)` in install order; 0 when the run had none ([Scripting](scripting.md#determinism-rules)) |
+| `ContentFingerprint` | The templates, spells, level geometry (paths, points, slots), waves, starting gold and lives, available towers/spells/heroes and the level's economy rules |
+| `RulesFingerprint` | `Simulation.CoreRulesVersion`, the tick rate, `HeroXpCountsOverkill` and the effective range Y scale |
+
+`ContentFingerprint` and `RulesFingerprint` are computed once, on first access, and cached; they are never touched inside a tick.
+
+`CommandLog.ReadFrom` also reads formats 1 and 2 (a missing fingerprint reads as 0, "unknown"). A file written by a newer format
+is refused with `CommandLogFormatException` (`IsNewer`) rather than misread. That exception derives from `IOException`, so a
+`catch (IOException)` around a load covers it; the other failures (wrong magic, too many entries, unknown command type) stay
+`InvalidDataException`.
+
 ## Replaying
 
 ```csharp
@@ -73,7 +93,34 @@ while (replay.State.Phase == GamePhase.Running)
 - With `SimulationRunner`, heroes are spawned by `SpawnHeroes` when `Spawn Heroes` is enabled; do the same before replaying (`SimulationRunner.SpawnHeroes(sim, baked)`).
 - Replay throws if the log skips an execution tick or if the input capacity differs from the recording.
 
-A replay must use the same permanent upgrade snapshot as the recording. The runner writes purchased ranks beside a command log in `<file>.upgrades.json`; changing the shop or ranks changes the fingerprint and replay is refused. See [Campaigns, Progress and Saves](campaign.md#battles).
+### Checking a replay before starting it
+
+A recording only replays into a world built the same way. `CheckReplay` compares the four fingerprints and the seed without
+touching the world; `TryStartReplay` starts a matching log and otherwise returns the differences:
+
+```csharp
+ReplayCheck differences = sim.CheckReplay(log);       // ReplayCheck.None when the log matches
+if (!sim.TryStartReplay(log, out differences))
+    Debug.LogWarning("Replay refused: " + differences);
+```
+
+| `ReplayCheck` flag | Meaning |
+|---|---|
+| `Seed` | The recorded seed differs (always compared, 0 included) |
+| `Upgrades` | A different permanent-upgrade snapshot than the recording |
+| `Modules` | A different simulation module list – including a recording made with modules played into a world without them |
+| `Content` | Templates, spells, level geometry, waves or economy rules changed |
+| `Rules` | `CoreRulesVersion`, tick rate, overkill experience or range scale changed |
+| `NotSealed` | The recording was never stopped, so the log is incomplete |
+
+**Only a recorded 0 is skipped.** A fingerprint of 0 in the file means "made by a version that did not record this", so a
+format 1 or 2 log still replays; a recorded, non-zero fingerprint must match this world's value exactly. `StartReplay` performs
+the same comparison and throws `InvalidOperationException` naming every difference (use `TryStartReplay` to avoid the exception).
+Calling either one after the first `Step()`, or during a recording or replay, is a usage error and throws – the rejection path
+only covers mismatches.
+
+A replay must use the same permanent upgrade snapshot as the recording. The runner writes purchased ranks beside a command log in
+`<file>.upgrades.json`; changing the shop or ranks changes the fingerprint and replay is refused. See [Campaigns, Progress and Saves](campaign.md#battles).
 
 ### Recording and replaying with SimulationRunner
 
@@ -83,10 +130,12 @@ The runner's **Recording & Replay** section does this for a Unity session:
 |---|---|
 | `Record Commands` | Record every run (started before the first step and before any input). |
 | `Recording Capacity` | Commands one recording can hold. |
-| `Recording File` | Where the log is written when the game ends, on restart and when the runner is disabled. Relative paths use `Application.persistentDataPath`. Empty = keep it in memory only (`runner.CommandLog`). |
+| `Recording File` | Where the log is written when the game ends, on restart and when the runner is disabled. Relative paths resolve under `SaveLocations.Root` ([Campaigns – Where saves live](campaign.md#where-saves-live)). Empty = keep it in memory only (`runner.CommandLog`). |
 | `Replay On Start` / `Replay File` | Start runs by replaying a saved log (its seed is used); live `runner.Enqueue` calls are ignored while `IsReplaying`. |
 
-From code: `RecordCommands`, `RecordingFile`, `ReplayOnStart`, `ReplayFile`, `CommandLog`, `IsReplaying`, `SaveRecording()`. Set `runner.CommandCodec` before the run if you use custom commands. Register the same extensions in the replaying scene (for example the same `SimulationStarted` handlers and template decorators).
+From code: `RecordCommands`, `RecordingFile`, `ReplayOnStart`, `ReplayFile`, `CommandLog`, `IsReplaying`, `SaveRecording()`. Set `runner.CommandCodec` before the run if you use custom commands. Register the same extensions in the replaying scene (for example the same `SimulationStarted` handlers and template decorators), and list the same modules on the level.
+
+The runner starts a replay with `TryStartReplay`. When the log does not match the build – other content, other modules, other upgrades, other rules or a different seed – it logs **one** readable error naming the differences, clears the pending run, raises `ReplayRejected(ReplayCheck)` for your own UI and does not start the level; nothing is thrown at the player. A replay **file** that cannot be read (damaged, or written by a newer format) is renamed to `<file>.bad` (`.bad2`, ... if one exists) beside its `<file>.upgrades.json`, one error is logged, and the level starts normally without the replay.
 
 ## Speed-independence check
 

@@ -14,6 +14,7 @@ items:
   - TDMaker.Unity.Campaign.SaveSlotScreen.ConfirmOpen
   - TDMaker.Unity.Campaign.SaveSlotScreen.Create(UnityEngine.Transform,TDMaker.Unity.Hud.HudTheme)
   - TDMaker.Unity.Campaign.SaveSlotScreen.FormatSavedTime(System.DateTime)
+  - TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked(System.Int32)
   - TDMaker.Unity.Campaign.SaveSlotScreen.PendingDelete
   - TDMaker.Unity.Campaign.SaveSlotScreen.Refresh
   - TDMaker.Unity.Campaign.SaveSlotScreen.RequestDelete(System.Int32)
@@ -40,8 +41,12 @@ items:
     Delete, Cancel). One click on a slot opens it (<xref href="TDMaker.Unity.Campaign.SaveSlotScreen.SlotChosen" data-throw-if-not-resolved="false"></xref>);
     a new slot needs no name or extra confirmation.
 
-    Keys: 1-9 choose a slot, Esc cancels the dialog and then goes back. Texts use <xref href="TDMaker.Unity.Localization.HudTexts"
-    data-throw-if-not-resolved="false"></xref> keys.'
+    A slot this version cannot open (saved by a newer version, or incompatible with the campaign) keeps its row with a note
+    and a
+
+    disabled Play button, so only Delete is offered there. Keys: 1-9 choose a slot, Esc cancels the dialog and then goes back.
+
+    Texts use <xref href="TDMaker.Unity.Localization.HudTexts" data-throw-if-not-resolved="false"></xref> keys.'
   example: []
   syntax:
     content: '[AddComponentMenu("2D Tower Defense Maker/Campaign/Save Slot Screen")]
@@ -271,12 +276,46 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Re-reads every slot summary.
+  summary: 'Re-reads every slot summary. A slot this version cannot open (saved by a newer version, or incompatible) keeps
+    its row but
+
+    its Play button is disabled and only Delete stays usable; the row''s note line says why.'
   example: []
   syntax:
     content: public void Refresh()
     content.vb: Public Sub Refresh()
   overload: TDMaker.Unity.Campaign.SaveSlotScreen.Refresh*
+- uid: TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked(System.Int32)
+  commentId: M:TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked(System.Int32)
+  id: IsLocked(System.Int32)
+  parent: TDMaker.Unity.Campaign.SaveSlotScreen
+  langs:
+  - csharp
+  - vb
+  name: IsLocked(int)
+  nameWithType: SaveSlotScreen.IsLocked(int)
+  fullName: TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked(int)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Whether slot <code class="paramref">slot</code> cannot be played by this version (saved by a newer one, or incompatible).
+  remarks: "Such a slot still shows its stars and can be deleted, but <xref href=\"TDMaker.Unity.Campaign.SaveSlotScreen.Choose(System.Int32)\"
+    data-throw-if-not-resolved=\"false\"></xref> and the Play button refuse it, so the\n            save is never overwritten
+    by a fresh campaign."
+  example: []
+  syntax:
+    content: public bool IsLocked(int slot)
+    parameters:
+    - id: slot
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsLocked(slot As Integer) As Boolean
+  overload: TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked*
+  nameWithType.vb: SaveSlotScreen.IsLocked(Integer)
+  fullName.vb: TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked(Integer)
+  name.vb: IsLocked(Integer)
 - uid: TDMaker.Unity.Campaign.SaveSlotScreen.FormatSavedTime(System.DateTime)
   commentId: M:TDMaker.Unity.Campaign.SaveSlotScreen.FormatSavedTime(System.DateTime)
   id: FormatSavedTime(System.DateTime)
@@ -320,7 +359,7 @@ items:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
   summary: Picks slot <code class="paramref">slot</code> (raises <xref href="TDMaker.Unity.Campaign.SaveSlotScreen.SlotChosen"
-    data-throw-if-not-resolved="false"></xref>).
+    data-throw-if-not-resolved="false"></xref>); does nothing for a locked slot.
   example: []
   syntax:
     content: public void Choose(int slot)
@@ -7969,6 +8008,67 @@ references:
   name: Refresh
   nameWithType: SaveSlotScreen.Refresh
   fullName: TDMaker.Unity.Campaign.SaveSlotScreen.Refresh
+- uid: TDMaker.Unity.Campaign.SaveSlotScreen.Choose(System.Int32)
+  commentId: M:TDMaker.Unity.Campaign.SaveSlotScreen.Choose(System.Int32)
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_Choose_System_Int32_
+  name: Choose(int)
+  nameWithType: SaveSlotScreen.Choose(int)
+  fullName: TDMaker.Unity.Campaign.SaveSlotScreen.Choose(int)
+  nameWithType.vb: SaveSlotScreen.Choose(Integer)
+  fullName.vb: TDMaker.Unity.Campaign.SaveSlotScreen.Choose(Integer)
+  name.vb: Choose(Integer)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.SaveSlotScreen.Choose(System.Int32)
+    name: Choose
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_Choose_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.SaveSlotScreen.Choose(System.Int32)
+    name: Choose
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_Choose_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked*
+  commentId: Overload:TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_IsLocked_System_Int32_
+  name: IsLocked
+  nameWithType: SaveSlotScreen.IsLocked
+  fullName: TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
 - uid: TDMaker.Unity.Campaign.SaveSlotScreen.FormatSavedTime*
   commentId: Overload:TDMaker.Unity.Campaign.SaveSlotScreen.FormatSavedTime
   isExternal: true
@@ -8005,17 +8105,6 @@ references:
   name: Choose
   nameWithType: SaveSlotScreen.Choose
   fullName: TDMaker.Unity.Campaign.SaveSlotScreen.Choose
-- uid: System.Int32
-  commentId: T:System.Int32
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.int32
-  name: int
-  nameWithType: int
-  fullName: int
-  nameWithType.vb: Integer
-  fullName.vb: Integer
-  name.vb: Integer
 - uid: TDMaker.Unity.Campaign.SaveSlotScreen.RequestDelete*
   commentId: Overload:TDMaker.Unity.Campaign.SaveSlotScreen.RequestDelete
   isExternal: true
@@ -8082,17 +8171,6 @@ references:
   name: ConfirmOpen
   nameWithType: SaveSlotScreen.ConfirmOpen
   fullName: TDMaker.Unity.Campaign.SaveSlotScreen.ConfirmOpen
-- uid: System.Boolean
-  commentId: T:System.Boolean
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.boolean
-  name: bool
-  nameWithType: bool
-  fullName: bool
-  nameWithType.vb: Boolean
-  fullName.vb: Boolean
-  name.vb: Boolean
 - uid: TDMaker.Unity.Campaign.SaveSlotScreen.PendingDelete*
   commentId: Overload:TDMaker.Unity.Campaign.SaveSlotScreen.PendingDelete
   isExternal: true

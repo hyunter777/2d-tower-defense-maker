@@ -1,0 +1,482 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Unity.Campaign.ProfileStamp
+  commentId: T:TDMaker.Unity.Campaign.ProfileStamp
+  id: ProfileStamp
+  parent: TDMaker.Unity.Campaign
+  children:
+  - TDMaker.Unity.Campaign.ProfileStamp.#ctor
+  - TDMaker.Unity.Campaign.ProfileStamp.campaign
+  - TDMaker.Unity.Campaign.ProfileStamp.compatibility
+  - TDMaker.Unity.Campaign.ProfileStamp.contentHash
+  - TDMaker.Unity.Campaign.ProfileStamp.modules
+  langs:
+  - csharp
+  - vb
+  name: ProfileStamp
+  nameWithType: ProfileStamp
+  fullName: TDMaker.Unity.Campaign.ProfileStamp
+  type: Class
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'What a <xref href="TDMaker.Unity.Campaign.ProfileData" data-throw-if-not-resolved="false"></xref> was saved from
+    (schema version 2): the campaign asset name, a hash of the campaign content and
+
+    of the project''s simulation modules, and the campaign''s compatibility level. Profiles of earlier versions have no stamp
+    and read
+
+    as <xref href="TDMaker.Unity.Campaign.SaveCompatibility.Same" data-throw-if-not-resolved="false"></xref>; they are stamped
+    on their next save.'
+  example: []
+  syntax:
+    content: public sealed class ProfileStamp
+    content.vb: Public NotInheritable Class ProfileStamp
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.GetType
+  - System.Object.ToString
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.GetHashCode
+- uid: TDMaker.Unity.Campaign.ProfileStamp.campaign
+  commentId: F:TDMaker.Unity.Campaign.ProfileStamp.campaign
+  id: campaign
+  parent: TDMaker.Unity.Campaign.ProfileStamp
+  langs:
+  - csharp
+  - vb
+  name: campaign
+  nameWithType: ProfileStamp.campaign
+  fullName: TDMaker.Unity.Campaign.ProfileStamp.campaign
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Name of the campaign asset the profile was saved with (empty in saves before 1.2).
+  example: []
+  syntax:
+    content: public string campaign
+    return:
+      type: System.String
+    content.vb: Public campaign As String
+- uid: TDMaker.Unity.Campaign.ProfileStamp.contentHash
+  commentId: F:TDMaker.Unity.Campaign.ProfileStamp.contentHash
+  id: contentHash
+  parent: TDMaker.Unity.Campaign.ProfileStamp
+  langs:
+  - csharp
+  - vb
+  name: contentHash
+  nameWithType: ProfileStamp.contentHash
+  fullName: TDMaker.Unity.Campaign.ProfileStamp.contentHash
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: '<xref href="TDMaker.Unity.Campaign.SaveStamp.ContentHash(TDMaker.Unity.Campaign.CampaignAsset)" data-throw-if-not-resolved="false"></xref>
+    of the campaign and project modules when the profile was saved, as 16 hexadecimal digits
+
+    (empty in saves before 1.2).'
+  example: []
+  syntax:
+    content: public string contentHash
+    return:
+      type: System.String
+    content.vb: Public contentHash As String
+- uid: TDMaker.Unity.Campaign.ProfileStamp.compatibility
+  commentId: F:TDMaker.Unity.Campaign.ProfileStamp.compatibility
+  id: compatibility
+  parent: TDMaker.Unity.Campaign.ProfileStamp
+  langs:
+  - csharp
+  - vb
+  name: compatibility
+  nameWithType: ProfileStamp.compatibility
+  fullName: TDMaker.Unity.Campaign.ProfileStamp.compatibility
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Compatibility level of the campaign when the profile was saved (<xref href="TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility"
+    data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public int compatibility
+    return:
+      type: System.Int32
+    content.vb: Public compatibility As Integer
+- uid: TDMaker.Unity.Campaign.ProfileStamp.modules
+  commentId: F:TDMaker.Unity.Campaign.ProfileStamp.modules
+  id: modules
+  parent: TDMaker.Unity.Campaign.ProfileStamp
+  langs:
+  - csharp
+  - vb
+  name: modules
+  nameWithType: ProfileStamp.modules
+  fullName: TDMaker.Unity.Campaign.ProfileStamp.modules
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Module ids and versions of the project when the profile was saved (<code>id@version</code>, separated by <code>;</code>):
+    diagnostics
+
+    for the developer, not used for the comparison (the content hash covers them).'
+  example: []
+  syntax:
+    content: public string modules
+    return:
+      type: System.String
+    content.vb: Public modules As String
+- uid: TDMaker.Unity.Campaign.ProfileStamp.#ctor
+  commentId: M:TDMaker.Unity.Campaign.ProfileStamp.#ctor
+  id: '#ctor'
+  parent: TDMaker.Unity.Campaign.ProfileStamp
+  langs:
+  - csharp
+  - vb
+  name: ProfileStamp()
+  nameWithType: ProfileStamp.ProfileStamp()
+  fullName: TDMaker.Unity.Campaign.ProfileStamp.ProfileStamp()
+  type: Constructor
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  syntax:
+    content: public ProfileStamp()
+    content.vb: Public Sub New()
+  overload: TDMaker.Unity.Campaign.ProfileStamp.#ctor*
+  nameWithType.vb: ProfileStamp.New()
+  fullName.vb: TDMaker.Unity.Campaign.ProfileStamp.New()
+  name.vb: New()
+references:
+- uid: TDMaker.Unity.Campaign.ProfileData
+  commentId: T:TDMaker.Unity.Campaign.ProfileData
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.ProfileData.html
+  name: ProfileData
+  nameWithType: ProfileData
+  fullName: TDMaker.Unity.Campaign.ProfileData
+- uid: TDMaker.Unity.Campaign.SaveCompatibility.Same
+  commentId: F:TDMaker.Unity.Campaign.SaveCompatibility.Same
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Same
+  name: Same
+  nameWithType: SaveCompatibility.Same
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility.Same
+- uid: TDMaker.Unity.Campaign
+  commentId: N:TDMaker.Unity.Campaign
+  isExternal: true
+  name: TDMaker.Unity.Campaign
+  nameWithType: TDMaker.Unity.Campaign
+  fullName: TDMaker.Unity.Campaign
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: TDMaker.Unity.Campaign.SaveStamp.ContentHash(TDMaker.Unity.Campaign.CampaignAsset)
+  commentId: M:TDMaker.Unity.Campaign.SaveStamp.ContentHash(TDMaker.Unity.Campaign.CampaignAsset)
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_ContentHash_TDMaker_Unity_Campaign_CampaignAsset_
+  name: ContentHash(CampaignAsset)
+  nameWithType: SaveStamp.ContentHash(CampaignAsset)
+  fullName: TDMaker.Unity.Campaign.SaveStamp.ContentHash(TDMaker.Unity.Campaign.CampaignAsset)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.SaveStamp.ContentHash(TDMaker.Unity.Campaign.CampaignAsset)
+    name: ContentHash
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_ContentHash_TDMaker_Unity_Campaign_CampaignAsset_
+  - name: (
+  - uid: TDMaker.Unity.Campaign.CampaignAsset
+    name: CampaignAsset
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignAsset.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.SaveStamp.ContentHash(TDMaker.Unity.Campaign.CampaignAsset)
+    name: ContentHash
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_ContentHash_TDMaker_Unity_Campaign_CampaignAsset_
+  - name: (
+  - uid: TDMaker.Unity.Campaign.CampaignAsset
+    name: CampaignAsset
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignAsset.html
+  - name: )
+- uid: TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
+  commentId: F:TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignAsset.html#TDMaker_Unity_Campaign_CampaignAsset_saveCompatibility
+  name: saveCompatibility
+  nameWithType: CampaignAsset.saveCompatibility
+  fullName: TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Unity.Campaign.ProfileStamp.#ctor*
+  commentId: Overload:TDMaker.Unity.Campaign.ProfileStamp.#ctor
+  isExternal: true
+  href: TDMaker.Unity.Campaign.ProfileStamp.html#TDMaker_Unity_Campaign_ProfileStamp__ctor
+  name: ProfileStamp
+  nameWithType: ProfileStamp.ProfileStamp
+  fullName: TDMaker.Unity.Campaign.ProfileStamp.ProfileStamp
+  nameWithType.vb: ProfileStamp.New
+  fullName.vb: TDMaker.Unity.Campaign.ProfileStamp.New
+  name.vb: New

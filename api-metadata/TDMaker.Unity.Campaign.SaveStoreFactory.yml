@@ -45,8 +45,15 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: <xref href="TDMaker.Unity.Campaign.PlayerPrefsSaveStore" data-throw-if-not-resolved="false"></xref> on platforms
+  summary: '<xref href="TDMaker.Unity.Campaign.PlayerPrefsSaveStore" data-throw-if-not-resolved="false"></xref> on platforms
     without a file system, otherwise <xref href="TDMaker.Unity.Campaign.JsonFileSaveStore" data-throw-if-not-resolved="false"></xref>.
+    The folder
+
+    comes from <xref href="TDMaker.Unity.Campaign.SaveLocations" data-throw-if-not-resolved="false"></xref>, so builds keep
+    <xref href="UnityEngine.Application.persistentDataPath" data-throw-if-not-resolved="false"></xref> and the editor keeps
+    one
+
+    folder per project (and a separate one for Play Level sessions).'
   example: []
   syntax:
     content: public static ISaveStore CreateDefault(int slots = 3, string name = "TDMaker")
@@ -344,6 +351,19 @@ references:
   name: JsonFileSaveStore
   nameWithType: JsonFileSaveStore
   fullName: TDMaker.Unity.Campaign.JsonFileSaveStore
+- uid: TDMaker.Unity.Campaign.SaveLocations
+  commentId: T:TDMaker.Unity.Campaign.SaveLocations
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveLocations.html
+  name: SaveLocations
+  nameWithType: SaveLocations
+  fullName: TDMaker.Unity.Campaign.SaveLocations
+- uid: UnityEngine.Application.persistentDataPath
+  commentId: P:UnityEngine.Application.persistentDataPath
+  isExternal: true
+  name: persistentDataPath
+  nameWithType: Application.persistentDataPath
+  fullName: UnityEngine.Application.persistentDataPath
 - uid: TDMaker.Unity.Campaign.SaveStoreFactory.CreateDefault*
   commentId: Overload:TDMaker.Unity.Campaign.SaveStoreFactory.CreateDefault
   isExternal: true

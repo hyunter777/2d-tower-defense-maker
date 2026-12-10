@@ -1,0 +1,459 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.GoldChangeResult
+  commentId: T:TDMaker.Core.GoldChangeResult
+  id: GoldChangeResult
+  parent: TDMaker.Core
+  children:
+  - TDMaker.Core.GoldChangeResult.Applied
+  - TDMaker.Core.GoldChangeResult.Gold
+  - TDMaker.Core.GoldChangeResult.PreviousGold
+  - TDMaker.Core.GoldChangeResult.Request
+  langs:
+  - csharp
+  - vb
+  name: GoldChangeResult
+  nameWithType: GoldChangeResult
+  fullName: TDMaker.Core.GoldChangeResult
+  type: Struct
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: An applied gold change, observed by <xref href="TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation%2cTDMaker.Core.GoldChangeResult%40)"
+    data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public readonly struct GoldChangeResult
+    content.vb: Public Structure GoldChangeResult
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.GetType
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: TDMaker.Core.GoldChangeResult.Request
+  commentId: P:TDMaker.Core.GoldChangeResult.Request
+  id: Request
+  parent: TDMaker.Core.GoldChangeResult
+  langs:
+  - csharp
+  - vb
+  name: Request
+  nameWithType: GoldChangeResult.Request
+  fullName: TDMaker.Core.GoldChangeResult.Request
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: The accepted delta after every pre-change hook.
+  example: []
+  syntax:
+    content: public GoldChangeContext Request { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.GoldChangeContext
+    content.vb: Public ReadOnly Property Request As GoldChangeContext
+  overload: TDMaker.Core.GoldChangeResult.Request*
+- uid: TDMaker.Core.GoldChangeResult.PreviousGold
+  commentId: P:TDMaker.Core.GoldChangeResult.PreviousGold
+  id: PreviousGold
+  parent: TDMaker.Core.GoldChangeResult
+  langs:
+  - csharp
+  - vb
+  name: PreviousGold
+  nameWithType: GoldChangeResult.PreviousGold
+  fullName: TDMaker.Core.GoldChangeResult.PreviousGold
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Wallet before the change.
+  example: []
+  syntax:
+    content: public int PreviousGold { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property PreviousGold As Integer
+  overload: TDMaker.Core.GoldChangeResult.PreviousGold*
+- uid: TDMaker.Core.GoldChangeResult.Gold
+  commentId: P:TDMaker.Core.GoldChangeResult.Gold
+  id: Gold
+  parent: TDMaker.Core.GoldChangeResult
+  langs:
+  - csharp
+  - vb
+  name: Gold
+  nameWithType: GoldChangeResult.Gold
+  fullName: TDMaker.Core.GoldChangeResult.Gold
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Wallet after the change, including the zero floor.
+  example: []
+  syntax:
+    content: public int Gold { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Gold As Integer
+  overload: TDMaker.Core.GoldChangeResult.Gold*
+- uid: TDMaker.Core.GoldChangeResult.Applied
+  commentId: P:TDMaker.Core.GoldChangeResult.Applied
+  id: Applied
+  parent: TDMaker.Core.GoldChangeResult
+  langs:
+  - csharp
+  - vb
+  name: Applied
+  nameWithType: GoldChangeResult.Applied
+  fullName: TDMaker.Core.GoldChangeResult.Applied
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Signed gold the wallet actually moved by.
+  example: []
+  syntax:
+    content: public int Applied { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Applied As Integer
+  overload: TDMaker.Core.GoldChangeResult.Applied*
+references:
+- uid: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+  commentId: M:TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+  isExternal: true
+  href: TDMaker.Core.IEconomyHook.html#TDMaker_Core_IEconomyHook_AfterGoldChange_TDMaker_Core_Simulation_TDMaker_Core_GoldChangeResult__
+  name: AfterGoldChange(Simulation, in GoldChangeResult)
+  nameWithType: IEconomyHook.AfterGoldChange(Simulation, in GoldChangeResult)
+  fullName: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation, in TDMaker.Core.GoldChangeResult)
+  nameWithType.vb: IEconomyHook.AfterGoldChange(Simulation, GoldChangeResult)
+  fullName.vb: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation, TDMaker.Core.GoldChangeResult)
+  name.vb: AfterGoldChange(Simulation, GoldChangeResult)
+  spec.csharp:
+  - uid: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+    name: AfterGoldChange
+    isExternal: true
+    href: TDMaker.Core.IEconomyHook.html#TDMaker_Core_IEconomyHook_AfterGoldChange_TDMaker_Core_Simulation_TDMaker_Core_GoldChangeResult__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - name: in
+  - name: ' '
+  - uid: TDMaker.Core.GoldChangeResult
+    name: GoldChangeResult
+    isExternal: true
+    href: TDMaker.Core.GoldChangeResult.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.IEconomyHook.AfterGoldChange(TDMaker.Core.Simulation,TDMaker.Core.GoldChangeResult@)
+    name: AfterGoldChange
+    isExternal: true
+    href: TDMaker.Core.IEconomyHook.html#TDMaker_Core_IEconomyHook_AfterGoldChange_TDMaker_Core_Simulation_TDMaker_Core_GoldChangeResult__
+  - name: (
+  - uid: TDMaker.Core.Simulation
+    name: Simulation
+    isExternal: true
+    href: TDMaker.Core.Simulation.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.GoldChangeResult
+    name: GoldChangeResult
+    isExternal: true
+    href: TDMaker.Core.GoldChangeResult.html
+  - name: )
+- uid: TDMaker.Core
+  commentId: N:TDMaker.Core
+  isExternal: true
+  name: TDMaker.Core
+  nameWithType: TDMaker.Core
+  fullName: TDMaker.Core
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Core.GoldChangeResult.Request*
+  commentId: Overload:TDMaker.Core.GoldChangeResult.Request
+  isExternal: true
+  href: TDMaker.Core.GoldChangeResult.html#TDMaker_Core_GoldChangeResult_Request
+  name: Request
+  nameWithType: GoldChangeResult.Request
+  fullName: TDMaker.Core.GoldChangeResult.Request
+- uid: TDMaker.Core.GoldChangeContext
+  commentId: T:TDMaker.Core.GoldChangeContext
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.GoldChangeContext.html
+  name: GoldChangeContext
+  nameWithType: GoldChangeContext
+  fullName: TDMaker.Core.GoldChangeContext
+- uid: TDMaker.Core.GoldChangeResult.PreviousGold*
+  commentId: Overload:TDMaker.Core.GoldChangeResult.PreviousGold
+  isExternal: true
+  href: TDMaker.Core.GoldChangeResult.html#TDMaker_Core_GoldChangeResult_PreviousGold
+  name: PreviousGold
+  nameWithType: GoldChangeResult.PreviousGold
+  fullName: TDMaker.Core.GoldChangeResult.PreviousGold
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Core.GoldChangeResult.Gold*
+  commentId: Overload:TDMaker.Core.GoldChangeResult.Gold
+  isExternal: true
+  href: TDMaker.Core.GoldChangeResult.html#TDMaker_Core_GoldChangeResult_Gold
+  name: Gold
+  nameWithType: GoldChangeResult.Gold
+  fullName: TDMaker.Core.GoldChangeResult.Gold
+- uid: TDMaker.Core.GoldChangeResult.Applied*
+  commentId: Overload:TDMaker.Core.GoldChangeResult.Applied
+  isExternal: true
+  href: TDMaker.Core.GoldChangeResult.html#TDMaker_Core_GoldChangeResult_Applied
+  name: Applied
+  nameWithType: GoldChangeResult.Applied
+  fullName: TDMaker.Core.GoldChangeResult.Applied

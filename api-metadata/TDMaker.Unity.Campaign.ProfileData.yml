@@ -25,6 +25,7 @@ items:
   - TDMaker.Unity.Campaign.ProfileData.levels
   - TDMaker.Unity.Campaign.ProfileData.pendingClears
   - TDMaker.Unity.Campaign.ProfileData.saved
+  - TDMaker.Unity.Campaign.ProfileData.stamp
   - TDMaker.Unity.Campaign.ProfileData.starsSpent
   - TDMaker.Unity.Campaign.ProfileData.upgradeRanks
   - TDMaker.Unity.Campaign.ProfileData.version
@@ -40,14 +41,15 @@ items:
   namespace: TDMaker.Unity.Campaign
   summary: 'Everything one save slot stores: opened levels with best stars, victories not yet merged into the map, purchased
 
-    permanent upgrade ranks per track, stars spent on them, and free game-specific entries. App settings (volumes,
+    permanent upgrade ranks per track, stars spent on them, free game-specific entries and the stamp of the campaign content
 
-    language) are not part of a slot; they stay in <xref href="TDMaker.Unity.View.TDGameSettings" data-throw-if-not-resolved="false"></xref>.
-    Serialized with
+    the slot was saved from. App settings (volumes, language) are not part of a slot; they stay in
 
-    <xref href="UnityEngine.JsonUtility" data-throw-if-not-resolved="false"></xref> by <xref href="TDMaker.Unity.Campaign.ProfileSerializer"
-    data-throw-if-not-resolved="false"></xref>; <xref href="TDMaker.Unity.Campaign.ProfileData.version" data-throw-if-not-resolved="false"></xref>
-    drives migrations.'
+    <xref href="TDMaker.Unity.View.TDGameSettings" data-throw-if-not-resolved="false"></xref>. Serialized with <xref href="UnityEngine.JsonUtility"
+    data-throw-if-not-resolved="false"></xref> by
+
+    <xref href="TDMaker.Unity.Campaign.ProfileSerializer" data-throw-if-not-resolved="false"></xref>; <xref href="TDMaker.Unity.Campaign.ProfileData.version"
+    data-throw-if-not-resolved="false"></xref> drives migrations.'
   example: []
   syntax:
     content: public sealed class ProfileData
@@ -75,13 +77,13 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Schema version written by this code.
+  summary: Schema version written by this code (2 adds <xref href="TDMaker.Unity.Campaign.ProfileData.stamp" data-throw-if-not-resolved="false"></xref>).
   example: []
   syntax:
-    content: public const int CurrentVersion = 1
+    content: public const int CurrentVersion = 2
     return:
       type: System.Int32
-    content.vb: Public Const CurrentVersion As Integer = 1
+    content.vb: Public Const CurrentVersion As Integer = 2
 - uid: TDMaker.Unity.Campaign.ProfileData.FormatName
   commentId: F:TDMaker.Unity.Campaign.ProfileData.FormatName
   id: FormatName
@@ -313,6 +315,31 @@ items:
     return:
       type: System.Collections.Generic.List{TDMaker.Unity.Campaign.ProfileEntry}
     content.vb: Public custom As List(Of ProfileEntry)
+- uid: TDMaker.Unity.Campaign.ProfileData.stamp
+  commentId: F:TDMaker.Unity.Campaign.ProfileData.stamp
+  id: stamp
+  parent: TDMaker.Unity.Campaign.ProfileData
+  langs:
+  - csharp
+  - vb
+  name: stamp
+  nameWithType: ProfileData.stamp
+  fullName: TDMaker.Unity.Campaign.ProfileData.stamp
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Campaign and content the slot was saved with (schema version 2), compared by <xref href="TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp%2cTDMaker.Unity.Campaign.CampaignAsset)"
+    data-throw-if-not-resolved="false"></xref>. Null in saves
+
+    of earlier versions, which read as <xref href="TDMaker.Unity.Campaign.SaveCompatibility.Same" data-throw-if-not-resolved="false"></xref>
+    and are stamped on their next save.'
+  example: []
+  syntax:
+    content: public ProfileStamp stamp
+    return:
+      type: TDMaker.Unity.Campaign.ProfileStamp
+    content.vb: Public stamp As ProfileStamp
 - uid: TDMaker.Unity.Campaign.ProfileData.CreateNew
   commentId: M:TDMaker.Unity.Campaign.ProfileData.CreateNew
   id: CreateNew
@@ -900,6 +927,13 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: TDMaker.Unity.Campaign.ProfileData.stamp
+  commentId: F:TDMaker.Unity.Campaign.ProfileData.stamp
+  isExternal: true
+  href: TDMaker.Unity.Campaign.ProfileData.html#TDMaker_Unity_Campaign_ProfileData_stamp
+  name: stamp
+  nameWithType: ProfileData.stamp
+  fullName: TDMaker.Unity.Campaign.ProfileData.stamp
 - uid: System.Int32
   commentId: T:System.Int32
   parent: System
@@ -1141,6 +1175,62 @@ references:
     isExternal: true
     href: TDMaker.Unity.Campaign.ProfileEntry.html
   - name: )
+- uid: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+  commentId: M:TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_
+  name: Compare(ProfileStamp, CampaignAsset)
+  nameWithType: SaveStamp.Compare(ProfileStamp, CampaignAsset)
+  fullName: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp, TDMaker.Unity.Campaign.CampaignAsset)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+    name: Compare
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_
+  - name: (
+  - uid: TDMaker.Unity.Campaign.ProfileStamp
+    name: ProfileStamp
+    isExternal: true
+    href: TDMaker.Unity.Campaign.ProfileStamp.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Unity.Campaign.CampaignAsset
+    name: CampaignAsset
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignAsset.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+    name: Compare
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_
+  - name: (
+  - uid: TDMaker.Unity.Campaign.ProfileStamp
+    name: ProfileStamp
+    isExternal: true
+    href: TDMaker.Unity.Campaign.ProfileStamp.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Unity.Campaign.CampaignAsset
+    name: CampaignAsset
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignAsset.html
+  - name: )
+- uid: TDMaker.Unity.Campaign.SaveCompatibility.Same
+  commentId: F:TDMaker.Unity.Campaign.SaveCompatibility.Same
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Same
+  name: Same
+  nameWithType: SaveCompatibility.Same
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility.Same
+- uid: TDMaker.Unity.Campaign.ProfileStamp
+  commentId: T:TDMaker.Unity.Campaign.ProfileStamp
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.ProfileStamp.html
+  name: ProfileStamp
+  nameWithType: ProfileStamp
+  fullName: TDMaker.Unity.Campaign.ProfileStamp
 - uid: TDMaker.Unity.Campaign.ProfileData.CreateNew*
   commentId: Overload:TDMaker.Unity.Campaign.ProfileData.CreateNew
   isExternal: true

@@ -5,6 +5,7 @@ items:
   id: CommandFailure
   parent: TDMaker.Core
   children:
+  - TDMaker.Core.CommandFailure.Blocked
   - TDMaker.Core.CommandFailure.CapacityExceeded
   - TDMaker.Core.CommandFailure.GameEnded
   - TDMaker.Core.CommandFailure.InsufficientGold
@@ -438,6 +439,26 @@ items:
   example: []
   syntax:
     content: CapacityExceeded = 19
+    return:
+      type: TDMaker.Core.CommandFailure
+- uid: TDMaker.Core.CommandFailure.Blocked
+  commentId: F:TDMaker.Core.CommandFailure.Blocked
+  id: Blocked
+  parent: TDMaker.Core.CommandFailure
+  langs:
+  - csharp
+  - vb
+  name: Blocked
+  nameWithType: CommandFailure.Blocked
+  fullName: TDMaker.Core.CommandFailure.Blocked
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: An extension hook cancelled the action.
+  example: []
+  syntax:
+    content: Blocked = 20
     return:
       type: TDMaker.Core.CommandFailure
 references:

@@ -23,11 +23,11 @@ Remove credentials and private project data from shared logs or reproduction pro
 
 The license supplied with your purchase governs use of **2D Tower Defense Maker**. Included third-party font software retains its own license. The package's complete third-party inventory is in `Assets/TDMaker/Documentation/ThirdPartyNotices.txt`; keep that file and the applicable font notices with redistributed font software.
 
-The included sample gameplay content, maps and sprites are original. Sample maps and sprites use SVG artwork and procedural map tooling rendered to PNG, with procedural shape fallbacks. The font software and generated sample audio are described below.
+The included sample gameplay content, maps and sprites are original. Sample maps and sprites use SVG artwork and procedural map tooling rendered to PNG, with procedural shape fallbacks. The font software and the CC0 sample audio are described below.
 
 ## AI-assisted development
 
-OpenAI Codex and Anthropic Claude assisted development of the C# framework, editor tools, SVG-based sample artwork and documentation. The results were integrated and adjusted for this toolkit and checked with automated tests and editor/sample QA. Stable Audio 3 generated the optional sample audio. Model weights are not included, and using the Maker does not require an AI account, API key or AI service.
+OpenAI Codex and Anthropic Claude assisted development of the C# framework, editor tools, SVG-based sample artwork and documentation. The results were integrated and adjusted for this toolkit and checked with automated tests and editor/sample QA. Using the Maker does not require an AI account, API key or AI service.
 
 ## Inter
 
@@ -51,9 +51,13 @@ If your game does not need Korean, remove the Noto Sans KR fallback entries befo
 
 ## Sample audio
 
-The publisher generated the sample sound effects and music with **Stable Audio 3**, a Stability AI model used under the [Stability AI Community License](https://stability.ai/community-license-agreement). The model is not included in the package.
+All 37 sample sound effects and music tracks are third-party recordings released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The publisher trimmed, loudness-balanced and converted them to Ogg Vorbis. No attribution is required; credit is given as a courtesy:
 
-**Powered by Stability AI**
+- JRPG Music Pack #2 [Towns] and #5 [Action] by Juhani Junkala (SubspaceAudio), on [OpenGameArt](https://opengameart.org/content/jrpg-pack-5-action)
+- [Kaino SFX](https://kaino.dev/library/sfx) and [Kaino Music](https://kaino.dev/library/music) by Kainotomic
+- [Chisper Magic Sound Effects](https://chisper.qvantor.org) by Qvantor
+
+Per-file sources are listed in `Samples/Audio/README.txt`.
 
 ## Unity packages and TextMesh Pro resources
 

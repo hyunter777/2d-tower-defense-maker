@@ -1,17 +1,30 @@
 # Extending 2D Tower Defense Maker
 
-The simulation core (`TDMaker.Core`) exposes extension points so you can add mechanics without editing package code. Before writing code, check the built-in [mechanic library](mechanics.md) (chains, multi-target attacks, knockback, pulses, healing, shields, combat modifiers, mines, companions and on-site revival) – it covers many common needs with data only.
+The simulation core (`TDMaker.Core`) exposes extension points so you can add mechanics without editing package code. Before writing code, check the built-in [mechanic library](mechanics.md) (chains, multi-target attacks, knockback, pulses, healing, shields, combat modifiers, mines, companions and on-site revival) – it covers many common needs with data only. [Scripting](scripting.md) is the short map of every point below, with the rules, the fault policy and the API promise; this page is the long version, one section per interface.
 
 | Extension point | API | Use it for |
 |---|---|---|
+| Simulation module | `SimulationModuleAsset`, `LevelAsset.modules`, project set (`Assets/Resources/TDMakerModules.asset`) | A set of extensions attached as data, installed by the runner, Dry Run, the workshop sandbox and Play Level alike |
 | Custom system | `ISimSystem`, `Simulation.RegisterSystem(system, SimStage, after)` | New per-tick rules (hazards, weather, objectives) |
 | Custom template data | `EntityTemplate.WithCustomData<T>(value)`, `template.CustomData.Get<T>()` | Immutable per-template configuration |
 | Custom runtime component | `ICustomComponent`, `Simulation.RegisterComponent<T>(factory)`, `entity.CustomData.Get<T>()` | Mutable per-entity state |
 | Target selector | `ITargetSelector`, `Simulation.RegisterTargetSelector` | Custom targeting for all ranged attacks |
+| Per-template target selector | `TargetSelectorAsset` → an entity asset's `Target Selector` | Custom targeting for one tower or unit, with the world selector as the fallback |
 | Damage hook | `IDamageHook`, `Simulation.RegisterDamageHook` | Damage caps, reactions, custom absorbs |
+| Economy hook | `IEconomyHook`, `Simulation.RegisterEconomyHook` | Adjust or veto gold changes: bounties, build and upgrade costs, refunds, early calls |
+| Spawn hook | `ISpawnHook`, `Simulation.RegisterSpawnHook` | Replace a spawned enemy, move it to another path or lane, cancel it |
+| Tower hook | `ITowerHook`, `Simulation.RegisterTowerHook` | Cost, refund and permission of build, upgrade and sell (previews included) |
+| Life hook | `ILifeHook`, `Simulation.RegisterLifeHook` | Lives lost when an enemy reaches the exit |
+| Status hook | `IStatusHook`, `Simulation.RegisterStatusHook` | Accept, refuse, shorten or observe a status effect and its removal |
+| Death hook | `IDeathHook`, `Simulation.RegisterDeathHook` | Bounty for a kill, or preventing the death |
+| Status effect behavior | `StatusEffectBehaviorAsset` → a status effect asset's `Behavior` | Work on attach, refresh, tick and removal of one effect |
+| Impact action | `ImpactActionAsset` → an impact payload's `Custom Action` | Custom work on every resolved hit (melee, projectile, spell, trap, pulse) |
+| Level rules | `CompletionRuleAsset`, `MovementPolicyAsset`, `PointRuleAsset` | Victory condition, friendly movement, accepted target points |
+| Permanent upgrade effect | `UpgradeEffectAsset` → an upgrade shop effect of kind `Custom` | Your own rewrite of templates and spells between battles |
 | Ability action | `IAbilityAction`, `new AbilityActionDef(action, cooldown)`, `AbilityActionAsset` | Custom timed actions on abilities, skills and behaviors |
 | Command | `ICommand`, `ICommandHandler<T>`, `Simulation.RegisterCommandHandler<T>` | New player inputs |
 | Event | `Simulation.PublishEvent(SimEvent)` with kinds ≥ `SimEventKind.CustomStart` | Notify the view |
+| Unity: game events | `TDGameEvents` ([Presentation](presentation.md#tdgameevents)) | Gameplay events as C# events and UnityEvents, for HUD work, achievements and analytics |
 | Spatial query | `Simulation.QueryEnemies(center, range, buffer)` | Find enemies in a range ellipse |
 | State hash | `IStateHashContributor` | Include your state in `ComputeStateHash()` |
 | Unity: template decorator | `SimulationRunner.AddTemplateDecorator`, `TemplateExtensionAsset` | Add custom data / rules to templates baked from assets |
@@ -30,6 +43,8 @@ Every code block on this page is taken from **`Assets/TDMaker/Samples/Extending/
 | `Scripts/BarrierData.cs` | `TemplateExtensionAsset` adding custom data from the Inspector |
 | `Scripts/Stance.cs` | Command, handler, custom event and replay codec |
 | `Scripts/ExtendingSample.cs` | A MonoBehaviour that registers all of the above with a `SimulationRunner` |
+| `Scripts/ExtendingModule.cs` | The same registrations as a `SimulationModuleAsset`, so Dry Run and Play Level install them too |
+| `Scripts/Recipes/*.cs` | Eight recipes, one extension point each ([Scripting recipes](recipes.md)) |
 | `Scripts/ExtendingSnippets.cs` | The short fragments of sections 5 and "Hosting the simulation" |
 | `Scripts/MechanicDefinitionsExample.cs` | The code example of [Mechanic Library](mechanics.md) |
 
@@ -45,8 +60,39 @@ To try it, open the Basic sample scene, add **2D Tower Defense Maker > Samples >
 - **Stay deterministic.** Use `sim.Random`, `sim.Time` / `sim.State.Tick`, and iterate in a stable order. Never use `UnityEngine.Random`, wall clock time or unordered dictionaries in the tick path.
 - **Change state through the simulation.** Health is changed through `RequestDamage`; positions through `SetEntityPosition`; effects through `sim.Effects.TryAttach` / `EmitArea`; gold, lives and builds through commands.
 - **Hash your state** by implementing `IStateHashContributor` on systems, components, commands, selectors and hooks (systems, command handlers, selectors and hooks that implement it are picked up automatically; others use `RegisterStateHashContributor`).
+- **A throw does not stop the game.** Each callback is called inside a guard: an extension that throws is recorded once (`Simulation.Faults`, `ExtensionFaulted`) and disabled for the rest of the run with a defined fallback, while everything else keeps running ([Scripting – Fault policy](scripting.md#fault-policy)). Do not rely on it – an exception in a `Before…` hook still loses that call's changes.
+
+## Simulation modules: install from data
+
+The preferred way to install a set of extensions is a **`SimulationModuleAsset`** – a ScriptableObject whose `Install(Simulation)` registers systems, components, hooks, a selector and command handlers, exactly as a scene component would:
+
+```csharp
+using TDMaker.Core;
+using TDMaker.Unity.Authoring;
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "My Game/Bounty Bonus", fileName = "BountyBonus")]
+public sealed class BountyBonus : SimulationModuleAsset
+{
+    [Min(0)] public int bonusPercent = 25;
+
+    public override void Install(Simulation simulation) => simulation.RegisterEconomyHook(new Bonus(bonusPercent));
+}
+```
+
+List it in a level's **Scripting > Modules** (`LevelAsset.modules`), or in the project-wide set at `Assets/Resources/TDMakerModules.asset` (**Create > 2D Tower Defense Maker > Simulation Module Set (Project Default)**), which every level with **Use Project Modules** on installs first. The runner, **Dry Run**, the Unit Workshop sandbox and the upgrade-shop preview all go through `SimulationModules.Install`, so a module runs the same way in every one of them – which a scene component cannot do.
+
+- **Install order** is the project set, then the level's list, each in list order, duplicates removed; `Install` runs once per simulation, before the first tick and before `SimulationStarted`.
+- **Ownership**: everything a module registers belongs to it. If `Install` or one of its callbacks throws, that module alone is disabled for the run and reported once ([Scripting – Fault policy](scripting.md#fault-policy)).
+- **`ModuleId` / `ModuleVersion`** identify the module in the run fingerprint and the command log, so a replay of a recording made with other modules is refused instead of silently diverging. Override `ModuleId` when renaming the type, raise `ModuleVersion` when the installed logic changes.
+- **No template changes**: `Install` runs after `LevelAsset.Bake`. Use a `TemplateExtensionAsset` in the entity's **Extensions** list (no scene needed) or a scene template decorator.
+- The project list can be edited in place: `SimulationModules.ClearProjectModulesCache()` is called by the editor after the set or a module asset changes.
+
+Every custom asset kind has a Create menu: **Create > 2D Tower Defense Maker > Scripting >** Simulation Module, Ability Action, Template Extension, Target Selector, Status Effect Behavior, Impact Action, Completion Rule, Movement Policy, Point Rule and Upgrade Effect. Each writes a commented skeleton with the right overrides, and once it compiles the class appears in the matching field's **New ▸ Custom** menu. The sample recipes ([Scripting recipes](recipes.md)) are all modules or asset kinds.
 
 ## Registering extensions in a Unity scene
+
+Scene wiring is still supported and unchanged: it is the only way to add view behaviour, and the only way to change a template when no asset can carry the data.
 
 `SimulationRunner` offers two hooks:
 
@@ -99,6 +145,8 @@ private void Configure(SimulationRunner source)
 `WithRules` replaces the whole rules bundle, so the sample's `AddBehavior` helper copies the template's existing recovery, evasion, death summon, traits and behavior actions before appending its own action.
 
 **Without code:** list a `TemplateExtensionAsset` (your subclass) in any entity asset's **Extensions** field and it decorates that template during the level bake. Custom ability actions can be picked in an action's **Custom Action** field through an `AbilityActionAsset` subclass (see sections 2 and 5).
+
+A scene component only exists in the scene that runs it: **Dry Run**, the Unit Workshop sandbox and the upgrade-shop preview never call it. When a mechanic has to behave the same in the game and in those tools, install it from a `SimulationModuleAsset` instead.
 
 ## 1. Custom system
 
@@ -228,7 +276,7 @@ namespace TDMaker.Samples.Extending
 
 ## 3. Target selector
 
-One selector replaces the default scoring for **every** ranged attack in the world (towers, soldiers, heroes, enemies). Candidates are an ephemeral, Id-ordered buffer from the spatial index; always filter with `IsEligibleTarget`. Return `null` to skip the attack.
+One selector replaces the default scoring for **every** ranged attack in the world (towers, soldiers, heroes, enemies). For one tower or unit instead, assign a `TargetSelectorAsset` subclass to that template's **Target Selector** field: the template selector runs first, the world selector is the next fallback, and the built-in scoring comes last. Candidates are an ephemeral, Id-ordered buffer from the spatial index; always filter with `IsEligibleTarget`. Return `null` to skip the attack.
 
 ```csharp
 using TDMaker.Core;

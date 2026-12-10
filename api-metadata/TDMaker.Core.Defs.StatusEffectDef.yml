@@ -6,6 +6,7 @@ items:
   parent: TDMaker.Core.Defs
   children:
   - TDMaker.Core.Defs.StatusEffectDef.#ctor(System.String,System.Single,System.Int32,System.String,TDMaker.Core.Defs.StatModifierDef,TDMaker.Core.Defs.PeriodicDamageDef,System.Boolean,System.Boolean,System.Boolean,System.UInt64,System.UInt64,System.String[],System.String[],System.Boolean)
+  - TDMaker.Core.Defs.StatusEffectDef.Behavior
   - TDMaker.Core.Defs.StatusEffectDef.Duration
   - TDMaker.Core.Defs.StatusEffectDef.Family
   - TDMaker.Core.Defs.StatusEffectDef.ForbiddenFamilies
@@ -22,6 +23,7 @@ items:
   - TDMaker.Core.Defs.StatusEffectDef.RequiredTags
   - TDMaker.Core.Defs.StatusEffectDef.Shield
   - TDMaker.Core.Defs.StatusEffectDef.StackEqualRank
+  - TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
   - TDMaker.Core.Defs.StatusEffectDef.WithHealing(TDMaker.Core.Defs.PeriodicHealingDef)
   - TDMaker.Core.Defs.StatusEffectDef.WithShield(TDMaker.Core.Defs.ShieldDef)
   langs:
@@ -98,6 +100,32 @@ items:
       type: TDMaker.Core.Defs.StatusEffectDef
     content.vb: Public Function WithShield(shield As ShieldDef) As StatusEffectDef
   overload: TDMaker.Core.Defs.StatusEffectDef.WithShield*
+- uid: TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+  commentId: M:TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+  id: WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+  parent: TDMaker.Core.Defs.StatusEffectDef
+  langs:
+  - csharp
+  - vb
+  name: WithBehavior(IStatusEffectBehavior)
+  nameWithType: StatusEffectDef.WithBehavior(IStatusEffectBehavior)
+  fullName: TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Copies all attachment rules and adds a custom behavior.
+  example:
+  - <pre><code class="lang-csharp">var bleed = new StatusEffectDef("bleed", 4).WithBehavior(new BleedBehavior());</code></pre>
+  syntax:
+    content: public StatusEffectDef WithBehavior(IStatusEffectBehavior behavior)
+    parameters:
+    - id: behavior
+      type: TDMaker.Core.Defs.IStatusEffectBehavior
+    return:
+      type: TDMaker.Core.Defs.StatusEffectDef
+    content.vb: Public Function WithBehavior(behavior As IStatusEffectBehavior) As StatusEffectDef
+  overload: TDMaker.Core.Defs.StatusEffectDef.WithBehavior*
 - uid: TDMaker.Core.Defs.StatusEffectDef.#ctor(System.String,System.Single,System.Int32,System.String,TDMaker.Core.Defs.StatModifierDef,TDMaker.Core.Defs.PeriodicDamageDef,System.Boolean,System.Boolean,System.Boolean,System.UInt64,System.UInt64,System.String[],System.String[],System.Boolean)
   commentId: M:TDMaker.Core.Defs.StatusEffectDef.#ctor(System.String,System.Single,System.Int32,System.String,TDMaker.Core.Defs.StatModifierDef,TDMaker.Core.Defs.PeriodicDamageDef,System.Boolean,System.Boolean,System.Boolean,System.UInt64,System.UInt64,System.String[],System.String[],System.Boolean)
   id: '#ctor(System.String,System.Single,System.Int32,System.String,TDMaker.Core.Defs.StatModifierDef,TDMaker.Core.Defs.PeriodicDamageDef,System.Boolean,System.Boolean,System.Boolean,System.UInt64,System.UInt64,System.String[],System.String[],System.Boolean)'
@@ -530,6 +558,29 @@ items:
       type: TDMaker.Core.Defs.PeriodicDamageDef
     content.vb: Public ReadOnly Property Periodic As PeriodicDamageDef
   overload: TDMaker.Core.Defs.StatusEffectDef.Periodic*
+- uid: TDMaker.Core.Defs.StatusEffectDef.Behavior
+  commentId: P:TDMaker.Core.Defs.StatusEffectDef.Behavior
+  id: Behavior
+  parent: TDMaker.Core.Defs.StatusEffectDef
+  langs:
+  - csharp
+  - vb
+  name: Behavior
+  nameWithType: StatusEffectDef.Behavior
+  fullName: TDMaker.Core.Defs.StatusEffectDef.Behavior
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Optional custom behavior invoked on attach, refresh, tick and removal.
+  example: []
+  syntax:
+    content: public IStatusEffectBehavior Behavior { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.Defs.IStatusEffectBehavior
+    content.vb: Public ReadOnly Property Behavior As IStatusEffectBehavior
+  overload: TDMaker.Core.Defs.StatusEffectDef.Behavior*
 references:
 - uid: TDMaker.Core.Defs
   commentId: N:TDMaker.Core.Defs
@@ -812,6 +863,21 @@ references:
   name: ShieldDef
   nameWithType: ShieldDef
   fullName: TDMaker.Core.Defs.ShieldDef
+- uid: TDMaker.Core.Defs.StatusEffectDef.WithBehavior*
+  commentId: Overload:TDMaker.Core.Defs.StatusEffectDef.WithBehavior
+  isExternal: true
+  href: TDMaker.Core.Defs.StatusEffectDef.html#TDMaker_Core_Defs_StatusEffectDef_WithBehavior_TDMaker_Core_Defs_IStatusEffectBehavior_
+  name: WithBehavior
+  nameWithType: StatusEffectDef.WithBehavior
+  fullName: TDMaker.Core.Defs.StatusEffectDef.WithBehavior
+- uid: TDMaker.Core.Defs.IStatusEffectBehavior
+  commentId: T:TDMaker.Core.Defs.IStatusEffectBehavior
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.IStatusEffectBehavior.html
+  name: IStatusEffectBehavior
+  nameWithType: IStatusEffectBehavior
+  fullName: TDMaker.Core.Defs.IStatusEffectBehavior
 - uid: TDMaker.Core.Defs.StatusEffectDef.#ctor*
   commentId: Overload:TDMaker.Core.Defs.StatusEffectDef.#ctor
   isExternal: true
@@ -1128,3 +1194,10 @@ references:
   name: Periodic
   nameWithType: StatusEffectDef.Periodic
   fullName: TDMaker.Core.Defs.StatusEffectDef.Periodic
+- uid: TDMaker.Core.Defs.StatusEffectDef.Behavior*
+  commentId: Overload:TDMaker.Core.Defs.StatusEffectDef.Behavior
+  isExternal: true
+  href: TDMaker.Core.Defs.StatusEffectDef.html#TDMaker_Core_Defs_StatusEffectDef_Behavior
+  name: Behavior
+  nameWithType: StatusEffectDef.Behavior
+  fullName: TDMaker.Core.Defs.StatusEffectDef.Behavior

@@ -6,6 +6,8 @@ items:
   parent: TDMaker.Unity.Campaign
   children:
   - TDMaker.Unity.Campaign.SaveSlotSummary.#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus)
+  - TDMaker.Unity.Campaign.SaveSlotSummary.#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus,TDMaker.Unity.Campaign.SaveCompatibility)
+  - TDMaker.Unity.Campaign.SaveSlotSummary.Compatibility
   - TDMaker.Unity.Campaign.SaveSlotSummary.Completed
   - TDMaker.Unity.Campaign.SaveSlotSummary.Exists
   - TDMaker.Unity.Campaign.SaveSlotSummary.MaxStars
@@ -175,13 +177,38 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: How the slot read (Corrupt / NewerVersion slots were backed up and show as empty).
+  summary: How the slot read (Corrupt slots were moved aside and show as empty; NewerVersion slots stay in place and show
+    as empty).
   example: []
   syntax:
     content: public readonly SaveLoadStatus Status
     return:
       type: TDMaker.Unity.Campaign.SaveLoadStatus
     content.vb: Public ReadOnly Status As SaveLoadStatus
+- uid: TDMaker.Unity.Campaign.SaveSlotSummary.Compatibility
+  commentId: F:TDMaker.Unity.Campaign.SaveSlotSummary.Compatibility
+  id: Compatibility
+  parent: TDMaker.Unity.Campaign.SaveSlotSummary
+  langs:
+  - csharp
+  - vb
+  name: Compatibility
+  nameWithType: SaveSlotSummary.Compatibility
+  fullName: TDMaker.Unity.Campaign.SaveSlotSummary.Compatibility
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'How the saved content compares with the campaign of this build (see <xref href="TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp%2cTDMaker.Unity.Campaign.CampaignAsset)"
+    data-throw-if-not-resolved="false"></xref>). NewerVersion slots
+
+    hold no readable data and report <xref href="TDMaker.Unity.Campaign.SaveCompatibility.Same" data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: public readonly SaveCompatibility Compatibility
+    return:
+      type: TDMaker.Unity.Campaign.SaveCompatibility
+    content.vb: Public ReadOnly Compatibility As SaveCompatibility
 - uid: TDMaker.Unity.Campaign.SaveSlotSummary.#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus)
   commentId: M:TDMaker.Unity.Campaign.SaveSlotSummary.#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus)
   id: '#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus)'
@@ -196,7 +223,8 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Campaign
-  summary: Creates a summary.
+  summary: Creates a summary of a slot whose content matches the campaign (<xref href="TDMaker.Unity.Campaign.SaveCompatibility.Same"
+    data-throw-if-not-resolved="false"></xref>).
   example: []
   syntax:
     content: public SaveSlotSummary(int slot, bool exists, int stars, int maxStars, int completed, DateTime? saved, SaveLoadStatus
@@ -222,6 +250,50 @@ items:
   nameWithType.vb: SaveSlotSummary.New(Integer, Boolean, Integer, Integer, Integer, Date?, SaveLoadStatus)
   fullName.vb: TDMaker.Unity.Campaign.SaveSlotSummary.New(Integer, Boolean, Integer, Integer, Integer, Date?, TDMaker.Unity.Campaign.SaveLoadStatus)
   name.vb: New(Integer, Boolean, Integer, Integer, Integer, Date?, SaveLoadStatus)
+- uid: TDMaker.Unity.Campaign.SaveSlotSummary.#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus,TDMaker.Unity.Campaign.SaveCompatibility)
+  commentId: M:TDMaker.Unity.Campaign.SaveSlotSummary.#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus,TDMaker.Unity.Campaign.SaveCompatibility)
+  id: '#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus,TDMaker.Unity.Campaign.SaveCompatibility)'
+  parent: TDMaker.Unity.Campaign.SaveSlotSummary
+  langs:
+  - csharp
+  - vb
+  name: SaveSlotSummary(int, bool, int, int, int, DateTime?, SaveLoadStatus, SaveCompatibility)
+  nameWithType: SaveSlotSummary.SaveSlotSummary(int, bool, int, int, int, DateTime?, SaveLoadStatus, SaveCompatibility)
+  fullName: TDMaker.Unity.Campaign.SaveSlotSummary.SaveSlotSummary(int, bool, int, int, int, System.DateTime?, TDMaker.Unity.Campaign.SaveLoadStatus,
+    TDMaker.Unity.Campaign.SaveCompatibility)
+  type: Constructor
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Creates a summary with the compatibility of the saved content.
+  example: []
+  syntax:
+    content: public SaveSlotSummary(int slot, bool exists, int stars, int maxStars, int completed, DateTime? saved, SaveLoadStatus
+      status, SaveCompatibility compatibility)
+    parameters:
+    - id: slot
+      type: System.Int32
+    - id: exists
+      type: System.Boolean
+    - id: stars
+      type: System.Int32
+    - id: maxStars
+      type: System.Int32
+    - id: completed
+      type: System.Int32
+    - id: saved
+      type: System.Nullable{System.DateTime}
+    - id: status
+      type: TDMaker.Unity.Campaign.SaveLoadStatus
+    - id: compatibility
+      type: TDMaker.Unity.Campaign.SaveCompatibility
+    content.vb: Public Sub New(slot As Integer, exists As Boolean, stars As Integer, maxStars As Integer, completed As Integer,
+      saved As Date?, status As SaveLoadStatus, compatibility As SaveCompatibility)
+  overload: TDMaker.Unity.Campaign.SaveSlotSummary.#ctor*
+  nameWithType.vb: SaveSlotSummary.New(Integer, Boolean, Integer, Integer, Integer, Date?, SaveLoadStatus, SaveCompatibility)
+  fullName.vb: TDMaker.Unity.Campaign.SaveSlotSummary.New(Integer, Boolean, Integer, Integer, Integer, Date?, TDMaker.Unity.Campaign.SaveLoadStatus,
+    TDMaker.Unity.Campaign.SaveCompatibility)
+  name.vb: New(Integer, Boolean, Integer, Integer, Integer, Date?, SaveLoadStatus, SaveCompatibility)
 references:
 - uid: TDMaker.Unity.Campaign
   commentId: N:TDMaker.Unity.Campaign
@@ -551,6 +623,62 @@ references:
   name: SaveLoadStatus
   nameWithType: SaveLoadStatus
   fullName: TDMaker.Unity.Campaign.SaveLoadStatus
+- uid: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+  commentId: M:TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_
+  name: Compare(ProfileStamp, CampaignAsset)
+  nameWithType: SaveStamp.Compare(ProfileStamp, CampaignAsset)
+  fullName: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp, TDMaker.Unity.Campaign.CampaignAsset)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+    name: Compare
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_
+  - name: (
+  - uid: TDMaker.Unity.Campaign.ProfileStamp
+    name: ProfileStamp
+    isExternal: true
+    href: TDMaker.Unity.Campaign.ProfileStamp.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Unity.Campaign.CampaignAsset
+    name: CampaignAsset
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignAsset.html
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.SaveStamp.Compare(TDMaker.Unity.Campaign.ProfileStamp,TDMaker.Unity.Campaign.CampaignAsset)
+    name: Compare
+    isExternal: true
+    href: TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_
+  - name: (
+  - uid: TDMaker.Unity.Campaign.ProfileStamp
+    name: ProfileStamp
+    isExternal: true
+    href: TDMaker.Unity.Campaign.ProfileStamp.html
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Unity.Campaign.CampaignAsset
+    name: CampaignAsset
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignAsset.html
+  - name: )
+- uid: TDMaker.Unity.Campaign.SaveCompatibility.Same
+  commentId: F:TDMaker.Unity.Campaign.SaveCompatibility.Same
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Same
+  name: Same
+  nameWithType: SaveCompatibility.Same
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility.Same
+- uid: TDMaker.Unity.Campaign.SaveCompatibility
+  commentId: T:TDMaker.Unity.Campaign.SaveCompatibility
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.SaveCompatibility.html
+  name: SaveCompatibility
+  nameWithType: SaveCompatibility
+  fullName: TDMaker.Unity.Campaign.SaveCompatibility
 - uid: TDMaker.Unity.Campaign.SaveSlotSummary.#ctor*
   commentId: Overload:TDMaker.Unity.Campaign.SaveSlotSummary.#ctor
   isExternal: true

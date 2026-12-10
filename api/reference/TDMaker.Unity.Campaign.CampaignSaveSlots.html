@@ -443,7 +443,9 @@ profile for an empty or unreadable one), saving the active slot and deleting slo
   </h3>
 
   <div class="markdown level1 summary"><p>Opens a slot: loads it (a fresh profile when it is empty or unreadable), opens the levels whose rules hold and saves when
-that changed anything or the slot was new. Pending victories stay pending until the map applies them. Returns the progress.</p>
+that changed anything or the slot was new. Pending victories stay pending until the map applies them. Returns the progress.
+This is the 1.1 behaviour: a slot this version cannot use is played as a fresh profile and written over on the next save,
+so callers that must not lose a save use <a class="xref" href="TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_TryOpen_System_Int32_TDMaker_Unity_Campaign_CampaignProgress__System_String__">TryOpen(int, out CampaignProgress, out string)</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -480,7 +482,9 @@ that changed anything or the slot was new. Pending victories stay pending until 
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Reads a slot for the picker (does not open it). Unreadable slots are backed up by the store and show as empty.</p>
+  <div class="markdown level1 summary"><p>Reads a slot for the picker (does not open it). Unreadable slots are moved aside by the store and show as empty; slots saved
+by a newer version stay in place (the store keeps a copy as <code>.newer</code> next to them) and show as empty with
+<a class="xref" href="TDMaker.Unity.Campaign.SaveLoadStatus.html#TDMaker_Unity_Campaign_SaveLoadStatus_NewerVersion">NewerVersion</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -517,7 +521,7 @@ that changed anything or the slot was new. Pending victories stay pending until 
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Writes the open slot. Returns false when no slot is open or the write failed.</p>
+  <div class="markdown level1 summary"><p>Writes the open slot (stamping the campaign content it belongs to). Returns false when no slot is open or the write failed.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -525,6 +529,54 @@ that changed anything or the slot was new. Pending victories stay pending until 
     <pre><code class="lang-csharp hljs">public bool SaveActive()</code></pre>
   </div>
 
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Campaign_CampaignSaveSlots_TryOpen_" data-uid="TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen*"></a>
+
+  <h3 id="TDMaker_Unity_Campaign_CampaignSaveSlots_TryOpen_System_Int32_TDMaker_Unity_Campaign_CampaignProgress__System_String__" data-uid="TDMaker.Unity.Campaign.CampaignSaveSlots.TryOpen(System.Int32,TDMaker.Unity.Campaign.CampaignProgress@,System.String@)">
+  TryOpen(int, out CampaignProgress, out string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opens a slot only when this build can use it. Returns false, with <code class="paramref">reason</code> explaining it, for a slot saved by
+a newer version (<a class="xref" href="TDMaker.Unity.Campaign.SaveLoadStatus.html#TDMaker_Unity_Campaign_SaveLoadStatus_NewerVersion">NewerVersion</a>) or one whose campaign or
+<a class="xref" href="TDMaker.Unity.Campaign.CampaignAsset.html#TDMaker_Unity_Campaign_CampaignAsset_saveCompatibility">saveCompatibility</a> differs (<a class="xref" href="TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Incompatible">Incompatible</a>); the slot's own file is
+left untouched then, so such a save is never overwritten. Compatible and changed-content slots open exactly like
+<a class="xref" href="TDMaker.Unity.Campaign.CampaignSaveSlots.html#TDMaker_Unity_Campaign_CampaignSaveSlots_Open_System_Int32_">Open(int)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryOpen(int slot, out CampaignProgress progress, out string reason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Slot number.</p>
+</dd>
+    <dt><code>progress</code> <a class="xref" href="TDMaker.Unity.Campaign.CampaignProgress.html">CampaignProgress</a></dt>
+    <dd><p>The opened progress, or null when the slot was refused.</p>
+</dd>
+    <dt><code>reason</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Why the slot was refused (English, for logs and diagnostics), or null on success.</p>
+</dd>
+  </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">

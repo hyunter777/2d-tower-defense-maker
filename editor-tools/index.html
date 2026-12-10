@@ -763,6 +763,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#spell-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spell Editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content JSON
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unit-workshop" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1111,6 +1133,62 @@
     
   
     HUD, fonts and audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting recipes
   
 
     
@@ -1579,6 +1657,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#spell-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spell Editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content JSON
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unit-workshop" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1851,6 +1951,14 @@
 <td><strong>Tools &gt; 2D Tower Defense Maker &gt; Upgrade Shop</strong></td>
 </tr>
 <tr>
+<td>Spell Editor</td>
+<td><strong>Tools &gt; 2D Tower Defense Maker &gt; Spell Editor</strong></td>
+</tr>
+<tr>
+<td>Content JSON</td>
+<td><strong>Tools &gt; 2D Tower Defense Maker &gt; Content &gt; Export Selected to JSON…</strong> / <strong>Import JSON…</strong></td>
+</tr>
+<tr>
 <td>Project Validator</td>
 <td><strong>Tools &gt; 2D Tower Defense Maker &gt; Validate Project</strong> (opens the hub's <strong>Project Check</strong> page)</td>
 </tr>
@@ -1861,6 +1969,10 @@
 <tr>
 <td>Upgrade Asset Formats</td>
 <td><strong>Tools &gt; 2D Tower Defense Maker &gt; Upgrade Asset Formats</strong></td>
+</tr>
+<tr>
+<td>Save folders</td>
+<td><strong>Tools &gt; 2D Tower Defense Maker &gt; Open Save Folder</strong> / <strong>Clear Play Level Saves</strong></td>
 </tr>
 <tr>
 <td>Sample browser</td>
@@ -2256,6 +2368,29 @@
 </tr>
 </tbody>
 </table>
+<p>The side panel (inspector included) no longer scrolls sideways: its content shrinks and wraps to the panel width, so the horizontal scrollbar of earlier versions is gone. Select a tower, then a node, and resize the window to check it.</p>
+<hr />
+<h2 id="spell-editor">Spell Editor<a class="headerlink" href="#spell-editor" title="Permanent link">&para;</a></h2>
+<p><strong>Tools &gt; 2D Tower Defense Maker &gt; Spell Editor</strong> edits <code>SpellAsset</code>s in a maker window of its own (it opens beside the other maker windows) instead of the Inspector: a list on the left, one grouped form on the right and, in a wide enough window, a preview column.</p>
+<ul>
+<li><strong>List</strong> – every spell in the project by display name, with a colour dot, <code>kind · cooldown · id</code> and a red <strong>no payload</strong> tag for a spell that would bake nothing. The search field matches display name, asset name and spell id; <strong>Follow</strong> (on by default) keeps the Project selection in sync. <strong>New</strong> opens the same name-and-folder dialog as the Unit Workshop (it does not suggest the package folder), <strong>Duplicate</strong> gives the copy its own spell id, and <strong>Delete</strong> names the levels that use the spell before deleting it.</li>
+<li><strong>Form</strong> – Identity, Cast Rules, Targeting (including the custom <strong>Point Rule</strong>), Reinforcements, Strikes (damage per strike and the impact payload, with <strong>Custom Action (impact)</strong>), Area Effect (titled <strong>Residual Area (optional)</strong> for non-area kinds), Presentation (cast VFX and the cast cue with <strong>Play</strong> / <strong>Stop</strong>) and <strong>Other Fields</strong>, which shows any <code>SpellAsset</code> field the sections above did not claim, so a field added by a later version still appears. Sections remember whether they are collapsed. Every field is bound to the asset's <code>SerializedObject</code>, so Undo, the dirty flag and custom property drawers behave as in the Inspector.</li>
+<li><strong>Preview</strong> (window at least 980 px wide) – the accepted lane band, the area radius, and the formation or strike spread drawn around the aim point, a numbers summary (cooldown, unlock wave, point rule, payload, damage per cast) and the levels that list the spell; click a level to select and ping it. The example strike points are a golden-angle spiral for illustration, not the game's random placement.</li>
+<li><strong>Status line</strong> – the Validator's spell checks, a trial bake of the asset (which also catches a custom point rule or impact action that returns nothing) and window-only checks such as a reinforcement with no unit, an area with neither an effect nor a pulse, an impact payload that is disabled while it carries a custom action, a spell id used twice, or a spell no level uses. Errors first, eight lines at most; a green ✓ means nothing to report.</li>
+</ul>
+<p>Spells have no gold cost or charge count in the data model; a cast is limited by its cooldown and its unlock wave, which the form states.</p>
+<h2 id="content-json">Content JSON<a class="headerlink" href="#content-json" title="Permanent link">&para;</a></h2>
+<p>Content can leave and re-enter a project as JSON, for version control, review or moving content between projects. The format is <code>TDMakerContent</code> (<code>formatVersion</code> 1): one entry per asset with its guid, path, type, assembly, schema versions and serialized fields. Enums are written as names, references as <code>$ref</code> objects (guid, local id, path, type, name), and schema-version fields are lifted out of the field list. <code>[HideInInspector]</code> fields are kept so a migration can still read them, and the output is deterministic: assets sorted by path, declaration order inside an object, two-space indent, LF line endings, invariant numbers.</p>
+<ul>
+<li><strong>Export.</strong> Select maker assets and use <strong>Tools &gt; 2D Tower Defense Maker &gt; Content &gt; Export Selected to JSON…</strong> – it asks whether to include references (on by default: every maker asset the selection points at, while art and audio stay references) and whether to export only the selection, then writes a UTF-8 file. The Project window's <strong>2D Tower Defense Maker &gt; Export to JSON</strong> does the same from a right-click. Any asset with an asset schema can be a root; a selection with none disables the menu.</li>
+<li><strong>Import is two steps: a plan, then Apply.</strong> <strong>Tools &gt; 2D Tower Defense Maker &gt; Content &gt; Import JSON…</strong> opens the import window: choose the file, optionally set a <strong>Target folder</strong>, press <strong>Reload plan</strong> and read the plan. Nothing is written while planning, so the plan can sit there as long as you like.</li>
+<li><strong>The plan</strong> matches each entry to an existing asset (same guid, else the same path with the same type – a different type at that path is rejected) or marks it as a creation, builds a temporary copy, fills it field by field, resolves references (guid and local id, then path, then other entries of the same file), runs the asset schema upgrade on the copy, and lists every field change, every reference it could not resolve and every warning. A single rejected entry blocks the whole import.</li>
+<li><strong>Gates.</strong> A file from a newer <code>formatVersion</code> is refused (<em>made by a newer 2D Tower Defense Maker</em>), an unknown asset type is refused with the type, the asset name and its path, and an entry whose schema version is newer than this build is refused.</li>
+<li><strong>Unknown keys</strong> are looked up through <code>[FormerlySerializedAs]</code> on the target type and applied to the renamed field (array elements included); a key with nothing to match is dropped with a warning.</li>
+<li><strong>Apply</strong> refuses to run when a target asset changed after the plan was made, then imports in one undo group named <em>Import Content JSON</em>: new assets are created first, existing ones are updated in place (keeping their guid and name), and the project is saved. <strong>Ctrl+Z</strong> restores the previous field values; created files are not removed by Undo, which is why the window keeps a <strong>Delete created assets</strong> button (also <code>ContentJson.DeleteCreatedAssets</code>).</li>
+<li><strong>Missing references</strong> are reported. An update keeps the value the asset already had unless <strong>Clear references the file cannot resolve</strong> is on; a new asset gets an empty field.</li>
+<li><strong>Copy report</strong> puts the same text on the clipboard for a review or a bug report. From code, <code>ContentJson.Export</code>, <code>Plan</code> and <code>Apply</code> drive the same pipeline for batch tools.</li>
+</ul>
 <hr />
 <h2 id="unit-workshop">Unit Workshop<a class="headerlink" href="#unit-workshop" title="Permanent link">&para;</a></h2>
 <p>One window for enemies, heroes, soldiers, towers, projectiles, status effects and spells: find them, make them from presets, see them move, edit them on flat tabs, read what they are worth and try them against your towers.</p>
@@ -2277,7 +2412,7 @@
 </tr>
 <tr>
 <td><strong>Preview</strong> (middle)</td>
-<td>Walk / Idle / Attack / Hurt / Death from the art set entry (same frame rates, hop and death hold as the game), speed and zoom, a 1-unit grid with the pivot cross and the ground line, the health bar at its real height and width. <strong>Moving right / left</strong> flips the direction; <strong>Art faces LEFT</strong> is the entry's <code>Faces Left</code> – the unit must look where it walks in both directions. Units without art show their generated shape; prefabs with an Animator list their clips. Projectiles fly from a tower to a target with their speed or flight time, arc, trail and impact flash; status effects show their tint and pip; spells their target ellipse. Below: quick numbers and checks.</td>
+<td>Walk / Idle / Attack / Hurt / Death from the art set entry (same frame rates, hop and death hold as the game), speed and zoom, a 1-unit grid with the pivot cross and the ground line, the health bar at its real height and width. The action buttons and the Play / Pause, Restart and Grid controls are drawn in the maker's segment style, so the selected action is unambiguous in both editor skins. <strong>Moving right / left</strong> flips the direction; <strong>Art faces LEFT</strong> is the entry's <code>Faces Left</code> – the unit must look where it walks in both directions. Units without art show their generated shape; prefabs with an Animator list their clips. Projectiles fly from a tower to a target with their speed or flight time, arc, trail and impact flash; status effects show their tint and pip; spells their target ellipse. Below: quick numbers and checks.</td>
 </tr>
 <tr>
 <td><strong>Basics</strong></td>
@@ -2380,6 +2515,7 @@
 <li>Filter by Errors / Warnings / Notes; click to select the asset, double-click (or Enter) to open the right tool (Wave Timeline for waves, Upgrade Tree for upgrade issues).</li>
 <li><strong>Run check</strong> and <strong>F5</strong> re-run; arrow keys move the selection.</li>
 <li>Checks include: missing references; duplicate template ids and projectile view keys; enemies with zero speed or full immunity; towers that do nothing, list themselves, have empty or duplicate upgrade slots, upgrade cycles, or are not buildable in any level; soldiers that cannot block; zero rally radius; attacks with zero range or no target types; waves without groups or enemies; entries without an enemy; path/lane indices that do not exist; invalid paths (fewer than two points, entry not before exit, coincident points, overlapping lanes); levels without waves, towers, paths or slots; failed bakes; rally points outside the rally radius; mechanics: enabled auras or pulses without a payload, auras that do not follow their unit, chains that cannot jump, multi-target health budgets with area damage.</li>
+<li>The <strong>Scripting</strong> category covers custom code: a scripting field (target selector, behavior, impact action, completion rule, movement policy, point rule, upgrade effect, module, ability action, template extension) that points at an asset whose script no longer exists – in the field and, for an asset file, on its own – a subclass that keeps runtime state in a field Unity does not serialize without implementing <code>IStateHashContributor</code>, and an impact payload that is disabled while it still carries a custom action. Scripting-base references are reported here once, with a fuller message, instead of twice. See <a href="../scripting/#determinism-rules">Scripting</a>.</li>
 </ul>
 <p>Headless: <code>TDMaker.Editor.ValidatorWindow.RunBatch</code> logs every issue (for <code>-executeMethod</code>).</p>
 <hr />
@@ -2401,6 +2537,7 @@
 <li><strong>Budget</strong>: the level's real starting gold, spent by a simple greedy player – start the first wave after three seconds, let later waves arrive on their timers, build the next empty slot (slots in list order, buildable towers cycled per slot) until half the slots hold a tower, then buy the cheapest of the next build (counted double), upgrades and ability ranks; hero and spells assist as in the fortified pass. The line adds lives left, gold left and spent, final tiers and the lives at the start of every wave. A budget-pass victory provides one reproducible winning strategy; use playtesting to assess how clear and forgiving that strategy is for your players. Order your build slots from most to least important – the budget pass builds them in that order.</li>
 </ul>
 <p>The report lists the outcome and time, waves, enemies (killed, lives lost), towers built and upgraded, soldiers, shots, damage, abilities, spells, summons, effects, a mechanics line (chains and links, multi-target hits, region pulses, shields raised and damage absorbed, impact payloads, displacements and knockback payloads), an advanced line (traps placed/armed/triggered and how they ended, beams with pulses, budget and end reasons, path transfers, reflections, life steal), ballistic accuracy per source (fired, landed, damaging, target already gone before landing, landed beside a live target with the average miss distance), heroes, any remaining enemies, and rejected commands by type. Release-mechanic counters list thrown mines, companions, temporary falls/finished rises and reserved/raised bodies; a temporary fall is not a final kill. Rejected commands point to content problems (for example a barracks whose rally point cannot reach a lane).</p>
+<p>The report header lists the simulation modules the run installed (<code>Modules: &lt;id&gt; v&lt;version&gt;, …</code>, with <code>(faulted)</code> on any that failed) and one <code>fault: &lt;owner&gt; | &lt;stage&gt;/&lt;member&gt; | tick &lt;n&gt; | &lt;ExceptionType&gt;: &lt;message&gt;</code> line per distinct fault across all three passes. A module that throws while installing, or a hook that throws once, is therefore visible before you press Play (<a href="../scripting/#fault-policy">Scripting – Fault policy</a>).</p>
 <p>The range Y scale is the level's override when set, otherwise the open scene's <code>Simulation Runner</code> value (0.8 when there is none). Headless: <code>-executeMethod TDMaker.Editor.LevelDryRun.RunSample</code> runs every sample level (Basic, Crossroads, Winding Pass); add <code>-dryRunLevel &lt;asset path&gt;</code> for one level asset. From code: <code>LevelDryRun.Report(levelAsset, out PassResult[] results)</code> returns the report and each pass' phase, stars, lives, time and waves.</p>
 <hr />
 <h2 id="play-level">Play Level<a class="headerlink" href="#play-level" title="Permanent link">&para;</a></h2>
@@ -2411,6 +2548,7 @@
 <li>or, when no saved scene does, builds a temporary unsaved scene with the game rig from the level asset and enters Play mode. The temporary scene uses the paths saved in the level asset, so <strong>bake</strong> paths drawn in the Map Editor to the level first; a level with no saved scene and no paths cannot be played this way: clicking explains that you need to bake the paths or open the level's scene, and stops.</li>
 </ul>
 <p>Stopping Play mode opens the scenes that were open before, unless the level's own scene was already being edited (then nothing is restored). The button is disabled, with the reason in its tooltip, while playing, while scripts compile, and for a level that is not saved as an asset.</p>
+<p>Saves written while a Play Level session runs go to <code>&lt;project save folder&gt;/PlayLevel/</code> in the editor, so a test play never mixes with the campaign saves of the project (<a href="../campaign/#where-saves-live">Campaigns – Where saves live</a>). <strong>Tools &gt; 2D Tower Defense Maker &gt; Clear Play Level Saves</strong> deletes them after a confirmation that counts the files.</p>
 <hr />
 <h2 id="permanent-upgrade-shop">Permanent upgrade shop<a class="headerlink" href="#permanent-upgrade-shop" title="Permanent link">&para;</a></h2>
 <p><strong>Tools &gt; 2D Tower Defense Maker &gt; Upgrade Shop</strong> edits ordered track/rank columns, a back-loaded star-price curve and stat/mechanic/template-swap effects, with validation and before/after stat previews. Link the shop on the Campaign asset; the world map then offers <strong>Upgrades</strong>. See <a href="../campaign/#the-star-upgrade-shop">Campaigns, Progress and Saves</a> for purchases, Undo Changes, Reset All, save integration and battle snapshots.</p>
@@ -2419,6 +2557,9 @@
 <h2 id="creating-and-checking-content">Creating and checking content<a class="headerlink" href="#creating-and-checking-content" title="Permanent link">&para;</a></h2>
 <ul>
 <li>New Unit Workshop assets clear the active list filters and are selected and scrolled into view. When a user-created level is open, its Data folder is the first save-folder suggestion; packaged sample folders are not the default.</li>
+<li><strong>Create &gt; 2D Tower Defense Maker &gt; Scripting &gt; …</strong> writes one of the ten scripting skeletons (simulation module, ability action, template extension, target selector, status effect behavior, impact action, completion rule, movement policy, point rule, upgrade effect) into the current Project folder; once it compiles, the class appears in the matching field's <strong>New ▸ Custom</strong> menu. See <a href="../scripting/#getting-started">Scripting</a>.</li>
+<li><strong>Create &gt; 2D Tower Defense Maker &gt; Simulation Module Set (Project Default)</strong> creates or selects <code>Assets/Resources/TDMakerModules.asset</code>, the module list every level installs first; the menu always uses that path because it is the only one the loader reads.</li>
+<li>Every scripting field draws a <strong>New</strong> button next to the object field: <code>Custom ▸ &lt;your class&gt;</code> creates <code>&lt;Owner&gt;_&lt;Type&gt;.asset</code> next to the owning asset and assigns it (undoable), and <strong>New script…</strong> writes a skeleton. A reference whose script is gone shows as <em>Missing (Mono Script)</em> with a HelpBox in UI Toolkit inspectors.</li>
 <li>A Wave Timeline group's <strong>+</strong> opens an enemy picker before adding the entry. Count and Interval are copied from the previous entry, and the operation supports Undo. Double-clicking an empty group row uses the existing copy-entry workflow.</li>
 <li>Map Editor keeps Validate/Dry Run controls and their latest summaries at the top of the window. <strong>Open list</strong> beside the summary opens the full Validator list next to the Map Editor without covering it. The separate all-slot <strong>Auto Rally</strong> action asks for confirmation and supports a single Undo step.</li>
 <li><strong>Sample kit</strong> refers to existing sample units. Disabling <strong>Use Sample Sounds</strong> does not remove audio references already stored on those shared units. For content independent of Samples, choose <strong>Fresh starter assets</strong> and leave sample sounds off.</li>

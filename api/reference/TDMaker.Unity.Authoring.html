@@ -185,6 +185,13 @@ counted from its death. Child damage earns the owner experience.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.CompletionRuleAsset.html">CompletionRuleAsset</a></dt>
+      <dd><p>Base class for ScriptableObjects that add a victory condition beyond waves and enemy accounting (see
+<a class="xref" href="TDMaker.Unity.Authoring.LevelRulesData.html#TDMaker_Unity_Authoring_LevelRulesData_completionRule">completionRule</a>). The level is won only while the waves are finished, every enemy is gone and the rule
+reports complete; a level without one uses the built-in condition. <a class="xref" href="TDMaker.Unity.Authoring.CompletionRuleAsset.html#TDMaker_Unity_Authoring_CompletionRuleAsset_CreateRule">CreateRule()</a> is called when the level bakes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Authoring.CompositeAbilityAction.html">CompositeAbilityAction</a></dt>
       <dd><p>Runs several custom actions as one channel payload; succeeds when any of them succeeds.</p>
 </dd>
@@ -239,6 +246,13 @@ Add it to <a class="xref" href="TDMaker.Unity.Authoring.LevelAsset.html#TDMaker_
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Authoring.HeroLevelData.html">HeroLevelData</a></dt>
       <dd><p>One hero growth row. Values scale the hero's base stats to produce the absolute row the simulation uses.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.ImpactActionAsset.html">ImpactActionAsset</a></dt>
+      <dd><p>Base class for ScriptableObjects that add custom work to one impact payload after its built-in operations, for example extra
+damage around the victim (see <a class="xref" href="TDMaker.Unity.Authoring.ImpactPayloadData.html#TDMaker_Unity_Authoring_ImpactPayloadData_customAction">customAction</a>). It runs for melee, projectile, strike, trap and pulse
+hits under the payload's own chance and zero-damage rules. <a class="xref" href="TDMaker.Unity.Authoring.ImpactActionAsset.html#TDMaker_Unity_Authoring_ImpactActionAsset_CreateAction">CreateAction()</a> is called each time the payload bakes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -307,6 +321,13 @@ throw. Use it as an ability action (<a class="xref" href="TDMaker.Unity.Authorin
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.MovementPolicyAsset.html">MovementPolicyAsset</a></dt>
+      <dd><p>Base class for ScriptableObjects that supply the walked waypoints of friendly units (see
+<a class="xref" href="TDMaker.Unity.Authoring.LevelRulesData.html#TDMaker_Unity_Authoring_LevelRulesData_movementPolicy">movementPolicy</a>), for example to follow a hand-authored navmesh instead of walking straight.
+Soldiers and heroes use it; enemies keep their path movement. <a class="xref" href="TDMaker.Unity.Authoring.MovementPolicyAsset.html#TDMaker_Unity_Authoring_MovementPolicyAsset_CreatePolicy">CreatePolicy()</a> is called when the level bakes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Authoring.MultiTargetAttackData.html">MultiTargetAttackData</a></dt>
       <dd><p>One activation that hits several distinct targets at once, baked into <a class="xref" href="TDMaker.Core.Defs.MultiTargetAttackDef.html">MultiTargetAttackDef</a>.
 Towers pick targets by their current priority; other actors pick the nearest first.</p>
@@ -351,6 +372,13 @@ Use it as an ability action (<a class="xref" href="TDMaker.Unity.Authoring.Abili
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Authoring.PeriodicHealingData.html">PeriodicHealingData</a></dt>
       <dd><p>Periodic healing carried by a status effect, baked into <a class="xref" href="TDMaker.Core.Defs.PeriodicHealingDef.html">PeriodicHealingDef</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.PointRuleAsset.html">PointRuleAsset</a></dt>
+      <dd><p>Base class for ScriptableObjects that validate a target point on top of the built-in path and bounds checks (see
+<a class="xref" href="TDMaker.Unity.Authoring.PointRuleData.html#TDMaker_Unity_Authoring_PointRuleData_custom">custom</a>). The same rule answers the HUD preview and the command, so a rejected point cancels the cast or
+the move. <a class="xref" href="TDMaker.Unity.Authoring.PointRuleAsset.html#TDMaker_Unity_Authoring_PointRuleAsset_CreateRule">CreateRule()</a> is called when the owning asset bakes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -415,6 +443,26 @@ death. Pending returns hold victory.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.SimulationModuleAsset.html">SimulationModuleAsset</a></dt>
+      <dd><p>Base class for a ScriptableObject that adds custom logic to a <a class="xref" href="TDMaker.Core.Simulation.html">Simulation</a>: systems, components,
+hooks, a target selector, command handlers and hash contributors. List it on a level (<a class="xref" href="TDMaker.Unity.Authoring.LevelAsset.html#TDMaker_Unity_Authoring_LevelAsset_modules">modules</a>)
+or in the project-wide <a class="xref" href="TDMaker.Unity.Authoring.SimulationModuleSet.html">SimulationModuleSet</a>; every play path (runner, Dry Run, workshop sandbox) installs
+the same list through <a class="xref" href="TDMaker.Unity.Authoring.SimulationModules.html">SimulationModules</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.SimulationModuleSet.html">SimulationModuleSet</a></dt>
+      <dd><p>Project-wide module list. Place one at <code>Assets/Resources/TDMakerModules.asset</code>; every level whose
+<a class="xref" href="TDMaker.Unity.Authoring.LevelAsset.html#TDMaker_Unity_Authoring_LevelAsset_useProjectModules">useProjectModules</a> is on installs these modules before its own list.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.SimulationModules.html">SimulationModules</a></dt>
+      <dd><p>Installs the modules of a baked level into a new simulation. This is the one install path the simulation runner, Dry Run,
+the workshop sandbox and the upgrade-shop preview share, so data-driven custom logic runs the same way in all of them.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Authoring.SoldierAsset.html">SoldierAsset</a></dt>
       <dd><p>A friendly unit produced by a barracks tower to block enemies.</p>
 </dd>
@@ -448,6 +496,13 @@ Reference it from attack damage (<a class="xref" href="TDMaker.Unity.Authoring.B
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.StatusEffectBehaviorAsset.html">StatusEffectBehaviorAsset</a></dt>
+      <dd><p>Base class for ScriptableObjects that add per-attachment behavior to one status effect (see
+<a class="xref" href="TDMaker.Unity.Authoring.StatusEffectAsset.html#TDMaker_Unity_Authoring_StatusEffectAsset_behavior">behavior</a>): work on attach, refresh, every fixed tick and on removal, next to the built-in
+modifier, periodic, shield and healing payloads. <a class="xref" href="TDMaker.Unity.Authoring.StatusEffectBehaviorAsset.html#TDMaker_Unity_Authoring_StatusEffectBehaviorAsset_CreateBehavior">CreateBehavior()</a> is called when the effect asset bakes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Authoring.StrikeData.html">StrikeData</a></dt>
       <dd><p>Scattered, individually timed area strikes for one cast, baked into <a class="xref" href="TDMaker.Core.Defs.StrikeSequenceDef.html">StrikeSequenceDef</a>.</p>
 </dd>
@@ -460,6 +515,14 @@ Reference it from attack damage (<a class="xref" href="TDMaker.Unity.Authoring.B
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Authoring.TagMask.html">TagMask</a></dt>
       <dd><p>Converts the 32-bit tag masks shown in the Inspector to the core's 64-bit tag bits.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.TargetSelectorAsset.html">TargetSelectorAsset</a></dt>
+      <dd><p>Base class for ScriptableObjects that choose the targets of one entity template (see
+<a class="xref" href="TDMaker.Unity.Authoring.EntityAssetBase.html#TDMaker_Unity_Authoring_EntityAssetBase_targetSelector">targetSelector</a>). It is asked before the world selector for every attack of that template; a
+template without one falls back to the world selector and the built-in scoring. Return null to decline the attack.
+<a class="xref" href="TDMaker.Unity.Authoring.TargetSelectorAsset.html#TDMaker_Unity_Authoring_TargetSelectorAsset_CreateSelector">CreateSelector()</a> is called once per entity bake.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -479,6 +542,13 @@ List them in an entity asset's <a class="xref" href="TDMaker.Unity.Authoring.Ent
       <dd><p>A fixed-position deployment (mine, snare, glyph) placed by an ability action, baked into <a class="xref" href="TDMaker.Core.Defs.TrapDef.html">TrapDef</a>.
 It arms after a delay, then hits the nearest eligible unit inside its detection radius until its triggers or lifetime run out.
 Use it as an ability action (<a class="xref" href="TDMaker.Unity.Authoring.AbilityActionData.html#TDMaker_Unity_Authoring_AbilityActionData_useTrap">useTrap</a>).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Authoring.UpgradeEffectAsset.html">UpgradeEffectAsset</a></dt>
+      <dd><p>Base class for ScriptableObjects that rewrite the templates and spells a permanent star-shop upgrade selects, instead of applying a
+number or swapping one unit (<code>UpgradeEffectData.customEffect</code>). Use it for changes the built-in fields cannot express, for
+example raising armor and health together. <a class="xref" href="TDMaker.Unity.Authoring.UpgradeEffectAsset.html#TDMaker_Unity_Authoring_UpgradeEffectAsset_CreateEffect">CreateEffect()</a> is called when the shop bakes its snapshot.</p>
 </dd>
     </dl>
     <dl class="jumplist">

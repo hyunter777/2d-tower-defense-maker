@@ -91,6 +91,11 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.CommandLogFormatException.html">CommandLogFormatException</a></dt>
+      <dd><p>Thrown when a saved command log cannot be read by this build.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.CompanionSlot.html">CompanionSlot</a></dt>
       <dd><p>One preallocated owner slot, including its pending insertion.</p>
 </dd>
@@ -179,8 +184,48 @@ Structs
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.DeathContext.html">DeathContext</a></dt>
+      <dd><p>A death proposed by the simulation, handed to <a class="xref" href="TDMaker.Core.IDeathHook.html">IDeathHook</a> before it is resolved.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.DeathResult.html">DeathResult</a></dt>
+      <dd><p>A resolved death, observed by <a class="xref" href="TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_AfterDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathResult__">AfterDeath(Simulation, in DeathResult)</a> after the bounty.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.EarlyCallRewardPreview.html">EarlyCallRewardPreview</a></dt>
       <dd><p>Allocation-free snapshot of calling the next wave now; obtaining it does not mutate the simulation or emit events.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.ExtensionFault.html">ExtensionFault</a></dt>
+      <dd><p>One extension exception. The throwing owner is disabled for the rest of the run and the simulation continues.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.GoldChangeContext.html">GoldChangeContext</a></dt>
+      <dd><p>The gold delta proposed by the simulation, handed to <a class="xref" href="TDMaker.Core.IEconomyHook.html">IEconomyHook</a> before it is applied.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.GoldChangeResult.html">GoldChangeResult</a></dt>
+      <dd><p>An applied gold change, observed by <a class="xref" href="TDMaker.Core.IEconomyHook.html#TDMaker_Core_IEconomyHook_AfterGoldChange_TDMaker_Core_Simulation_TDMaker_Core_GoldChangeResult__">AfterGoldChange(Simulation, in GoldChangeResult)</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.InstalledModule.html">InstalledModule</a></dt>
+      <dd><p>One module installed into a simulation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.LifeLossContext.html">LifeLossContext</a></dt>
+      <dd><p>The life loss proposed by the simulation, handed to <a class="xref" href="TDMaker.Core.ILifeHook.html">ILifeHook</a> before it is applied.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.LifeLossResult.html">LifeLossResult</a></dt>
+      <dd><p>An applied life loss, observed by <a class="xref" href="TDMaker.Core.ILifeHook.html#TDMaker_Core_ILifeHook_AfterLifeLoss_TDMaker_Core_Simulation_TDMaker_Core_LifeLossResult__">AfterLifeLoss(Simulation, in LifeLossResult)</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -194,13 +239,43 @@ Structs
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.SpawnContext.html">SpawnContext</a></dt>
+      <dd><p>The enemy spawn proposed by the simulation, handed to <a class="xref" href="TDMaker.Core.ISpawnHook.html">ISpawnHook</a> before it is queued.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.SpawnResult.html">SpawnResult</a></dt>
+      <dd><p>The outcome of one accepted spawn request.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.StateHasher.html">StateHasher</a></dt>
       <dd><p>Stable FNV-1a value hashing with explicit byte order; never uses runtime object or string hashes.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.StatusApplyContext.html">StatusApplyContext</a></dt>
+      <dd><p>An attachment proposed by the simulation, handed to <a class="xref" href="TDMaker.Core.IStatusHook.html">IStatusHook</a> after the conflict checks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.StatusEvent.html">StatusEvent</a></dt>
+      <dd><p>One attachment, refresh or removal reported to <a class="xref" href="TDMaker.Core.IStatusHook.html">IStatusHook</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.TargetQuery.html">TargetQuery</a></dt>
       <dd><p>A target request using the shared elliptical distance metric.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.TowerActionContext.html">TowerActionContext</a></dt>
+      <dd><p>A tower operation proposed by the simulation, handed to <a class="xref" href="TDMaker.Core.ITowerHook.html">ITowerHook</a> before it is applied.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.TowerActionResult.html">TowerActionResult</a></dt>
+      <dd><p>An applied tower operation, observed by <a class="xref" href="TDMaker.Core.ITowerHook.html#TDMaker_Core_ITowerHook_AfterTowerAction_TDMaker_Core_Simulation_TDMaker_Core_TowerActionResult__">AfterTowerAction(Simulation, in TowerActionResult)</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -233,7 +308,22 @@ Interfaces
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.IDamageHook.html">IDamageHook</a></dt>
-      <dd><p>Damage hooks run in registration order. Implementations must not allocate or recursively request damage in BeforeDamage.</p>
+      <dd><p>Damage hooks run in registration order.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.IDeathHook.html">IDeathHook</a></dt>
+      <dd><p>Adjusts bounties, replaces the death handling or observes deaths, in registration order.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.IEconomyHook.html">IEconomyHook</a></dt>
+      <dd><p>Adjusts or vetoes gold changes and observes the applied result, in registration order.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.ILifeHook.html">ILifeHook</a></dt>
+      <dd><p>Adjusts or vetoes the lives lost when an enemy reaches an exit, in registration order.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -242,13 +332,28 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.ISpawnHook.html">ISpawnHook</a></dt>
+      <dd><p>Replaces or vetoes enemy spawns and observes what was queued, in registration order.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.IStateHashContributor.html">IStateHashContributor</a></dt>
       <dd><p>Optional deterministic state hashing for custom components, commands, systems, and other extension state.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.IStatusHook.html">IStatusHook</a></dt>
+      <dd><p>Adjusts or vetoes status effect attachments and observes attachments, refreshes and removals, in registration order.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.ITargetSelector.html">ITargetSelector</a></dt>
       <dd><p>Optional ranged target selection. Return null to decline an attack; use Simulation.FindDefaultTarget for fallback rather than recursively calling FindTarget.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.ITowerHook.html">ITowerHook</a></dt>
+      <dd><p>Allows, prices or vetoes build, upgrade and sell operations and observes the outcome, in registration order.</p>
 </dd>
     </dl>
     <h3 id="enums">
@@ -275,13 +380,28 @@ Enums
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.ExtensionStage.html">ExtensionStage</a></dt>
+      <dd><p>Extension point that threw, reported once per fault.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.GamePhase.html">GamePhase</a></dt>
       <dd><p>Terminal and running game states.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.GoldReason.html">GoldReason</a></dt>
+      <dd><p>Why a gold delta was requested.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.MechanicEndReason.html">MechanicEndReason</a></dt>
       <dd><p>Stable reason codes used by deployment and channel end events.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.ReplayCheck.html">ReplayCheck</a></dt>
+      <dd><p>Why a recorded command log cannot be replayed into a world; <a class="xref" href="TDMaker.Core.ReplayCheck.html#TDMaker_Core_ReplayCheck_None">None</a> means it matches.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -302,6 +422,16 @@ Enums
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.SimStage.html">SimStage</a></dt>
       <dd><p>Stable anchors for systems registered before the first tick.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.SpawnOrigin.html">SpawnOrigin</a></dt>
+      <dd><p>What asked for a spawn.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.TowerAction.html">TowerAction</a></dt>
+      <dd><p>Which build, upgrade or sell operation a <a class="xref" href="TDMaker.Core.ITowerHook.html">ITowerHook</a> sees.</p>
 </dd>
     </dl>
 

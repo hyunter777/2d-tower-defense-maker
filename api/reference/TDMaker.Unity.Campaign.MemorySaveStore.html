@@ -207,7 +207,7 @@ Class MemorySaveStore
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Contents moved away by unreadable loads.</p>
+  <div class="markdown level1 summary"><p>Contents moved or copied aside by unreadable loads (and by newer-version saves, which keep their original).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -368,6 +368,47 @@ Class MemorySaveStore
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Campaign_MemorySaveStore_KeepCopy_" data-uid="TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy*"></a>
+
+  <h3 id="TDMaker_Unity_Campaign_MemorySaveStore_KeepCopy_System_Int32_System_String_" data-uid="TDMaker.Unity.Campaign.MemorySaveStore.KeepCopy(System.Int32,System.String)">
+  KeepCopy(int, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Keeps a copy of slot content that must stay in place (a save written by a newer version) and leaves the original untouched.
+Returns where the copy went (for the warning). Stores that cannot copy fall back to moving the content away with
+<a class="xref" href="TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_Backup_System_Int32_System_String_">Backup(int, string)</a>, which keeps it too.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string KeepCopy(int slot, string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
 

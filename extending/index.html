@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://hyunter777.github.io/2d-tower-defense-maker/extending/">
       
       
-        <link rel="prev" href="../presentation/">
+        <link rel="prev" href="../recipes/">
       
       
         <link rel="next" href="../determinism-and-replay/">
@@ -705,6 +705,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -783,6 +839,17 @@
     <span class="md-ellipsis">
       
         Rules for extension code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation-modules-install-from-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation modules: install from data
       
     </span>
   </a>
@@ -1191,6 +1258,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#simulation-modules-install-from-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation modules: install from data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#registering-extensions-in-a-unity-scene" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1318,7 +1396,7 @@
 
 
 <h1 id="extending-2d-tower-defense-maker">Extending 2D Tower Defense Maker<a class="headerlink" href="#extending-2d-tower-defense-maker" title="Permanent link">&para;</a></h1>
-<p>The simulation core (<code>TDMaker.Core</code>) exposes extension points so you can add mechanics without editing package code. Before writing code, check the built-in <a href="../mechanics/">mechanic library</a> (chains, multi-target attacks, knockback, pulses, healing, shields, combat modifiers, mines, companions and on-site revival) – it covers many common needs with data only.</p>
+<p>The simulation core (<code>TDMaker.Core</code>) exposes extension points so you can add mechanics without editing package code. Before writing code, check the built-in <a href="../mechanics/">mechanic library</a> (chains, multi-target attacks, knockback, pulses, healing, shields, combat modifiers, mines, companions and on-site revival) – it covers many common needs with data only. <a href="../scripting/">Scripting</a> is the short map of every point below, with the rules, the fault policy and the API promise; this page is the long version, one section per interface.</p>
 <table>
 <thead>
 <tr>
@@ -1328,6 +1406,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Simulation module</td>
+<td><code>SimulationModuleAsset</code>, <code>LevelAsset.modules</code>, project set (<code>Assets/Resources/TDMakerModules.asset</code>)</td>
+<td>A set of extensions attached as data, installed by the runner, Dry Run, the workshop sandbox and Play Level alike</td>
+</tr>
 <tr>
 <td>Custom system</td>
 <td><code>ISimSystem</code>, <code>Simulation.RegisterSystem(system, SimStage, after)</code></td>
@@ -1349,9 +1432,64 @@
 <td>Custom targeting for all ranged attacks</td>
 </tr>
 <tr>
+<td>Per-template target selector</td>
+<td><code>TargetSelectorAsset</code> → an entity asset's <code>Target Selector</code></td>
+<td>Custom targeting for one tower or unit, with the world selector as the fallback</td>
+</tr>
+<tr>
 <td>Damage hook</td>
 <td><code>IDamageHook</code>, <code>Simulation.RegisterDamageHook</code></td>
 <td>Damage caps, reactions, custom absorbs</td>
+</tr>
+<tr>
+<td>Economy hook</td>
+<td><code>IEconomyHook</code>, <code>Simulation.RegisterEconomyHook</code></td>
+<td>Adjust or veto gold changes: bounties, build and upgrade costs, refunds, early calls</td>
+</tr>
+<tr>
+<td>Spawn hook</td>
+<td><code>ISpawnHook</code>, <code>Simulation.RegisterSpawnHook</code></td>
+<td>Replace a spawned enemy, move it to another path or lane, cancel it</td>
+</tr>
+<tr>
+<td>Tower hook</td>
+<td><code>ITowerHook</code>, <code>Simulation.RegisterTowerHook</code></td>
+<td>Cost, refund and permission of build, upgrade and sell (previews included)</td>
+</tr>
+<tr>
+<td>Life hook</td>
+<td><code>ILifeHook</code>, <code>Simulation.RegisterLifeHook</code></td>
+<td>Lives lost when an enemy reaches the exit</td>
+</tr>
+<tr>
+<td>Status hook</td>
+<td><code>IStatusHook</code>, <code>Simulation.RegisterStatusHook</code></td>
+<td>Accept, refuse, shorten or observe a status effect and its removal</td>
+</tr>
+<tr>
+<td>Death hook</td>
+<td><code>IDeathHook</code>, <code>Simulation.RegisterDeathHook</code></td>
+<td>Bounty for a kill, or preventing the death</td>
+</tr>
+<tr>
+<td>Status effect behavior</td>
+<td><code>StatusEffectBehaviorAsset</code> → a status effect asset's <code>Behavior</code></td>
+<td>Work on attach, refresh, tick and removal of one effect</td>
+</tr>
+<tr>
+<td>Impact action</td>
+<td><code>ImpactActionAsset</code> → an impact payload's <code>Custom Action</code></td>
+<td>Custom work on every resolved hit (melee, projectile, spell, trap, pulse)</td>
+</tr>
+<tr>
+<td>Level rules</td>
+<td><code>CompletionRuleAsset</code>, <code>MovementPolicyAsset</code>, <code>PointRuleAsset</code></td>
+<td>Victory condition, friendly movement, accepted target points</td>
+</tr>
+<tr>
+<td>Permanent upgrade effect</td>
+<td><code>UpgradeEffectAsset</code> → an upgrade shop effect of kind <code>Custom</code></td>
+<td>Your own rewrite of templates and spells between battles</td>
 </tr>
 <tr>
 <td>Ability action</td>
@@ -1367,6 +1505,11 @@
 <td>Event</td>
 <td><code>Simulation.PublishEvent(SimEvent)</code> with kinds ≥ <code>SimEventKind.CustomStart</code></td>
 <td>Notify the view</td>
+</tr>
+<tr>
+<td>Unity: game events</td>
+<td><code>TDGameEvents</code> (<a href="../presentation/#tdgameevents">Presentation</a>)</td>
+<td>Gameplay events as C# events and UnityEvents, for HUD work, achievements and analytics</td>
 </tr>
 <tr>
 <td>Spatial query</td>
@@ -1428,6 +1571,14 @@
 <td>A MonoBehaviour that registers all of the above with a <code>SimulationRunner</code></td>
 </tr>
 <tr>
+<td><code>Scripts/ExtendingModule.cs</code></td>
+<td>The same registrations as a <code>SimulationModuleAsset</code>, so Dry Run and Play Level install them too</td>
+</tr>
+<tr>
+<td><code>Scripts/Recipes/*.cs</code></td>
+<td>Eight recipes, one extension point each (<a href="../recipes/">Scripting recipes</a>)</td>
+</tr>
+<tr>
 <td><code>Scripts/ExtendingSnippets.cs</code></td>
 <td>The short fragments of sections 5 and "Hosting the simulation"</td>
 </tr>
@@ -1449,8 +1600,33 @@
 <li><strong>Stay deterministic.</strong> Use <code>sim.Random</code>, <code>sim.Time</code> / <code>sim.State.Tick</code>, and iterate in a stable order. Never use <code>UnityEngine.Random</code>, wall clock time or unordered dictionaries in the tick path.</li>
 <li><strong>Change state through the simulation.</strong> Health is changed through <code>RequestDamage</code>; positions through <code>SetEntityPosition</code>; effects through <code>sim.Effects.TryAttach</code> / <code>EmitArea</code>; gold, lives and builds through commands.</li>
 <li><strong>Hash your state</strong> by implementing <code>IStateHashContributor</code> on systems, components, commands, selectors and hooks (systems, command handlers, selectors and hooks that implement it are picked up automatically; others use <code>RegisterStateHashContributor</code>).</li>
+<li><strong>A throw does not stop the game.</strong> Each callback is called inside a guard: an extension that throws is recorded once (<code>Simulation.Faults</code>, <code>ExtensionFaulted</code>) and disabled for the rest of the run with a defined fallback, while everything else keeps running (<a href="../scripting/#fault-policy">Scripting – Fault policy</a>). Do not rely on it – an exception in a <code>Before…</code> hook still loses that call's changes.</li>
 </ul>
+<h2 id="simulation-modules-install-from-data">Simulation modules: install from data<a class="headerlink" href="#simulation-modules-install-from-data" title="Permanent link">&para;</a></h2>
+<p>The preferred way to install a set of extensions is a <strong><code>SimulationModuleAsset</code></strong> – a ScriptableObject whose <code>Install(Simulation)</code> registers systems, components, hooks, a selector and command handlers, exactly as a scene component would:</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">TDMaker.Core</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">TDMaker.Unity.Authoring</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="na">[CreateAssetMenu(menuName = "My Game/Bounty Bonus", fileName = "BountyBonus")]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">BountyBonus</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">SimulationModuleAsset</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[Min(0)]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">bonusPercent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Install</span><span class="p">(</span><span class="n">Simulation</span><span class="w"> </span><span class="n">simulation</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">simulation</span><span class="p">.</span><span class="n">RegisterEconomyHook</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Bonus</span><span class="p">(</span><span class="n">bonusPercent</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>List it in a level's <strong>Scripting &gt; Modules</strong> (<code>LevelAsset.modules</code>), or in the project-wide set at <code>Assets/Resources/TDMakerModules.asset</code> (<strong>Create &gt; 2D Tower Defense Maker &gt; Simulation Module Set (Project Default)</strong>), which every level with <strong>Use Project Modules</strong> on installs first. The runner, <strong>Dry Run</strong>, the Unit Workshop sandbox and the upgrade-shop preview all go through <code>SimulationModules.Install</code>, so a module runs the same way in every one of them – which a scene component cannot do.</p>
+<ul>
+<li><strong>Install order</strong> is the project set, then the level's list, each in list order, duplicates removed; <code>Install</code> runs once per simulation, before the first tick and before <code>SimulationStarted</code>.</li>
+<li><strong>Ownership</strong>: everything a module registers belongs to it. If <code>Install</code> or one of its callbacks throws, that module alone is disabled for the run and reported once (<a href="../scripting/#fault-policy">Scripting – Fault policy</a>).</li>
+<li><strong><code>ModuleId</code> / <code>ModuleVersion</code></strong> identify the module in the run fingerprint and the command log, so a replay of a recording made with other modules is refused instead of silently diverging. Override <code>ModuleId</code> when renaming the type, raise <code>ModuleVersion</code> when the installed logic changes.</li>
+<li><strong>No template changes</strong>: <code>Install</code> runs after <code>LevelAsset.Bake</code>. Use a <code>TemplateExtensionAsset</code> in the entity's <strong>Extensions</strong> list (no scene needed) or a scene template decorator.</li>
+<li>The project list can be edited in place: <code>SimulationModules.ClearProjectModulesCache()</code> is called by the editor after the set or a module asset changes.</li>
+</ul>
+<p>Every custom asset kind has a Create menu: <strong>Create &gt; 2D Tower Defense Maker &gt; Scripting &gt;</strong> Simulation Module, Ability Action, Template Extension, Target Selector, Status Effect Behavior, Impact Action, Completion Rule, Movement Policy, Point Rule and Upgrade Effect. Each writes a commented skeleton with the right overrides, and once it compiles the class appears in the matching field's <strong>New ▸ Custom</strong> menu. The sample recipes (<a href="../recipes/">Scripting recipes</a>) are all modules or asset kinds.</p>
 <h2 id="registering-extensions-in-a-unity-scene">Registering extensions in a Unity scene<a class="headerlink" href="#registering-extensions-in-a-unity-scene" title="Permanent link">&para;</a></h2>
+<p>Scene wiring is still supported and unchanged: it is the only way to add view behaviour, and the only way to change a template when no asset can carry the data.</p>
 <p><code>SimulationRunner</code> offers two hooks:</p>
 <ul>
 <li><strong><code>AddTemplateDecorator(decorator)</code></strong> – called for every baked template on each (re)start, <em>before</em> the simulation is created. Return a changed template (for example with <code>WithCustomData</code> or <code>WithRules</code>); the id must stay the same. Register it in <code>Awake</code>/<code>OnEnable</code>.</li>
@@ -1498,6 +1674,7 @@
 </code></pre></div>
 <p><code>WithRules</code> replaces the whole rules bundle, so the sample's <code>AddBehavior</code> helper copies the template's existing recovery, evasion, death summon, traits and behavior actions before appending its own action.</p>
 <p><strong>Without code:</strong> list a <code>TemplateExtensionAsset</code> (your subclass) in any entity asset's <strong>Extensions</strong> field and it decorates that template during the level bake. Custom ability actions can be picked in an action's <strong>Custom Action</strong> field through an <code>AbilityActionAsset</code> subclass (see sections 2 and 5).</p>
+<p>A scene component only exists in the scene that runs it: <strong>Dry Run</strong>, the Unit Workshop sandbox and the upgrade-shop preview never call it. When a mechanic has to behave the same in the game and in those tools, install it from a <code>SimulationModuleAsset</code> instead.</p>
 <h2 id="1-custom-system">1. Custom system<a class="headerlink" href="#1-custom-system" title="Permanent link">&para;</a></h2>
 <p>A system receives the simulation and the fixed <code>dt</code> once per tick at its position in the stage order. Systems registered at the same anchor run in registration order; <code>after: false</code> inserts before the built-in stage.</p>
 <div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">TDMaker.Core</span><span class="p">;</span>
@@ -1606,7 +1783,7 @@
 </code></pre></div>
 <p><code>CustomData</code> slots are inherited through <code>BaseId</code>; a child template's value of the same type replaces the parent's.</p>
 <h2 id="3-target-selector">3. Target selector<a class="headerlink" href="#3-target-selector" title="Permanent link">&para;</a></h2>
-<p>One selector replaces the default scoring for <strong>every</strong> ranged attack in the world (towers, soldiers, heroes, enemies). Candidates are an ephemeral, Id-ordered buffer from the spatial index; always filter with <code>IsEligibleTarget</code>. Return <code>null</code> to skip the attack.</p>
+<p>One selector replaces the default scoring for <strong>every</strong> ranged attack in the world (towers, soldiers, heroes, enemies). For one tower or unit instead, assign a <code>TargetSelectorAsset</code> subclass to that template's <strong>Target Selector</strong> field: the template selector runs first, the world selector is the next fallback, and the built-in scoring comes last. Candidates are an ephemeral, Id-ordered buffer from the spatial index; always filter with <code>IsEligibleTarget</code>. Return <code>null</code> to skip the attack.</p>
 <div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">TDMaker.Core</span><span class="p">;</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">TDMaker.Samples.Extending</span>
@@ -1903,7 +2080,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../presentation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: HUD, fonts and audio">
+          <a href="../recipes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Scripting recipes">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1913,7 +2090,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                HUD, fonts and audio
+                Scripting recipes
               </div>
             </div>
           </a>

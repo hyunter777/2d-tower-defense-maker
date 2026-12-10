@@ -460,6 +460,68 @@ Demo scene (title, level select, pause and result flow over all three levels), p
 
 
 
+  <h3 id="TDMaker_Editor_SampleContentGenerator_ExtendingDataFolder" data-uid="TDMaker.Editor.SampleContentGenerator.ExtendingDataFolder">
+  ExtendingDataFolder
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Folder that receives the generated recipe and module assets.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string ExtendingDataFolder = &quot;Assets/TDMaker/Samples/Extending/Data&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Editor_SampleContentGenerator_ExtendingRoot" data-uid="TDMaker.Editor.SampleContentGenerator.ExtendingRoot">
+  ExtendingRoot
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Folder of the Extending sample (its scripts live in <code>Scripts</code>, generated data in <code>Data</code>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string ExtendingRoot = &quot;Assets/TDMaker/Samples/Extending&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Editor_SampleContentGenerator_FontRoot" data-uid="TDMaker.Editor.SampleContentGenerator.FontRoot">
   FontRoot
   
@@ -625,6 +687,37 @@ Demo scene (title, level select, pause and result flow over all three levels), p
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public const string KoreanTablePath = &quot;Assets/TDMaker/Samples/Text/Text_Korean.asset&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Editor_SampleContentGenerator_RecipesLevelPath" data-uid="TDMaker.Editor.SampleContentGenerator.RecipesLevelPath">
+  RecipesLevelPath
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Playable variant of the Basic level that lists the recipes; generated only when the Basic sample exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string RecipesLevelPath = &quot;Assets/TDMaker/Samples/Extending/Data/RecipesLevel.asset&quot;</code></pre>
   </div>
 
 
@@ -1003,6 +1096,36 @@ Demo scene (title, level select, pause and result flow over all three levels), p
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public static void Generate()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Editor_SampleContentGenerator_GenerateExtendingSamples_" data-uid="TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples*"></a>
+
+  <h3 id="TDMaker_Editor_SampleContentGenerator_GenerateExtendingSamples" data-uid="TDMaker.Editor.SampleContentGenerator.GenerateExtendingSamples">
+  GenerateExtendingSamples()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Generates one asset per scripting recipe under <a class="xref" href="TDMaker.Editor.SampleContentGenerator.html#TDMaker_Editor_SampleContentGenerator_ExtendingDataFolder">ExtendingDataFolder</a>, a spreading-burn effect built from
+the Basic sample's venom, and <a class="xref" href="TDMaker.Editor.SampleContentGenerator.html#TDMaker_Editor_SampleContentGenerator_RecipesLevelPath">RecipesLevelPath</a> - a copy of the Basic level that lists the module
+recipes, needs the survival completion rule and puts the lowest-health selector on its archer. Safe to call from
+<code>-executeMethod</code> and from a menu-less editor script; re-running overwrites the existing assets in place.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void GenerateExtendingSamples()</code></pre>
   </div>
 
 

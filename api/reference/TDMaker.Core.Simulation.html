@@ -174,6 +174,47 @@ Class Simulation
 
 
 
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="TDMaker_Core_Simulation_CoreRulesVersion" data-uid="TDMaker.Core.Simulation.CoreRulesVersion">
+  CoreRulesVersion
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Version of the built-in rule behaviour recorded by <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_RulesFingerprint">RulesFingerprint</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int CoreRulesVersion = 1</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_CoreRulesVersion_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Bump this constant whenever a change to built-in step order, formulas, caps or defaults can make an earlier recording
+replay differently. A recording made by an older build then reports <a class="xref" href="TDMaker.Core.ReplayCheck.html#TDMaker_Core_ReplayCheck_Rules">Rules</a> instead of diverging silently.
+Do not bump it for naming, authoring, tooling or pricing-only changes, and do not bump it for definition changes: the content
+fingerprint already covers templates, spells and level data.</p>
+</div>
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
 
@@ -334,6 +375,48 @@ Class Simulation
 
 
 
+
+
+
+
+  <a id="TDMaker_Core_Simulation_ContentFingerprint_" data-uid="TDMaker.Core.Simulation.ContentFingerprint*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_ContentFingerprint" data-uid="TDMaker.Core.Simulation.ContentFingerprint">
+  ContentFingerprint
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stable hash of the definitions this world runs: templates in registry order, spells in level order, plus level geometry,
+waves, build slots, starting gold and lives, and economy rules. Computed once on first use, never inside a fixed tick.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong ContentFingerprint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_ContentFingerprint_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (sim.ContentFingerprint != log.ContentFingerprint) ShowContentChanged();</code></pre>
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_ContentFingerprint_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Application-defined data that does not implement <a class="xref" href="TDMaker.Core.IStateHashContributor.html">IStateHashContributor</a> is represented by its type name instead of
+throwing, so custom definitions can still be recorded; two different values of such a type share that contribution.
+Unlike <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_UpgradeFingerprint">UpgradeFingerprint</a> this covers all custom template data, so a definition change that alters gameplay also
+changes the content fingerprint. A format 1 or 2 command log stores zero, which skips the content comparison.</p>
+</div>
 
 
 
@@ -530,6 +613,38 @@ Class Simulation
 
 
 
+  <a id="TDMaker_Core_Simulation_Faults_" data-uid="TDMaker.Core.Simulation.Faults*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_Faults" data-uid="TDMaker.Core.Simulation.Faults">
+  Faults
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Extension exceptions recorded so far, in the order they happened. Never cleared.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ExtensionFault&gt; Faults { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="TDMaker.Core.ExtensionFault.html">ExtensionFault</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="TDMaker_Core_Simulation_Level_" data-uid="TDMaker.Core.Simulation.Level*"></a>
 
   <h3 id="TDMaker_Core_Simulation_Level" data-uid="TDMaker.Core.Simulation.Level">
@@ -552,6 +667,73 @@ Class Simulation
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="TDMaker.Core.Defs.LevelDef.html">LevelDef</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Core_Simulation_ModuleFingerprint_" data-uid="TDMaker.Core.Simulation.ModuleFingerprint*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_ModuleFingerprint" data-uid="TDMaker.Core.Simulation.ModuleFingerprint">
+  ModuleFingerprint
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stable hash of the installed module identifiers and versions in install order; zero when none is installed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong ModuleFingerprint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_ModuleFingerprint_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A faulty module stays in the list and in the fingerprint, so a recording made with it still identifies the run.</p>
+</div>
+
+
+
+
+  <a id="TDMaker_Core_Simulation_Modules_" data-uid="TDMaker.Core.Simulation.Modules*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_Modules" data-uid="TDMaker.Core.Simulation.Modules">
+  Modules
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Modules installed in this world, in install order, with their current fault state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;InstalledModule&gt; Modules { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="TDMaker.Core.InstalledModule.html">InstalledModule</a>&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -718,6 +900,45 @@ Class Simulation
 
 
 
+
+
+
+
+  <a id="TDMaker_Core_Simulation_RulesFingerprint_" data-uid="TDMaker.Core.Simulation.RulesFingerprint*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RulesFingerprint" data-uid="TDMaker.Core.Simulation.RulesFingerprint">
+  RulesFingerprint
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stable hash of the built-in rule set: <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_CoreRulesVersion">CoreRulesVersion</a>, tick rate, overkill experience and the resolved
+range scale. Computed once on first use, never inside a fixed tick.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong RulesFingerprint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RulesFingerprint_examples">Examples</h4>
+  <pre><code class="lang-csharp">if (sim.RulesFingerprint != log.RulesFingerprint) ShowDifferentBuild();</code></pre>
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RulesFingerprint_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This identifies the engine build's rules, not the content. A format 1 or 2 command log stores zero, which skips the check.</p>
+</div>
 
 
 
@@ -1046,6 +1267,52 @@ Class Simulation
 </h2>
 
 
+  <a id="TDMaker_Core_Simulation_AddGold_" data-uid="TDMaker.Core.Simulation.AddGold*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_AddGold_System_Int32_System_Int32_" data-uid="TDMaker.Core.Simulation.AddGold(System.Int32,System.Int32)">
+  AddGold(int, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies a custom gold delta through the economy hooks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AddGold(int amount, int entityId = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>entityId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>False when a hook cancelled the delta or the wallet did not change.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_AddGold_System_Int32_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.AddGold(25, tower.Id);</code></pre>
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_AddGold_System_Int32_System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The delta uses <a class="xref" href="TDMaker.Core.GoldReason.html#TDMaker_Core_GoldReason_Custom">Custom</a>; hooks may change or cancel it.</p>
+</div>
+
+
+
+
   <a id="TDMaker_Core_Simulation_AddHeroExperience_" data-uid="TDMaker.Core.Simulation.AddHeroExperience*"></a>
 
   <h3 id="TDMaker_Core_Simulation_AddHeroExperience_System_Int32_System_Double_" data-uid="TDMaker.Core.Simulation.AddHeroExperience(System.Int32,System.Double)">
@@ -1122,6 +1389,52 @@ Class Simulation
 
 
 
+  <a id="TDMaker_Core_Simulation_CheckReplay_" data-uid="TDMaker.Core.Simulation.CheckReplay*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_CheckReplay_TDMaker_Core_CommandLog_" data-uid="TDMaker.Core.Simulation.CheckReplay(TDMaker.Core.CommandLog)">
+  CheckReplay(CommandLog)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Compares a recorded log's setup with this world without starting a replay.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ReplayCheck CheckReplay(CommandLog log)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>log</code> <a class="xref" href="TDMaker.Core.CommandLog.html">CommandLog</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.ReplayCheck.html">ReplayCheck</a></dt>
+    <dd><p>Zero when the log matches; otherwise the differing parts.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_CheckReplay_TDMaker_Core_CommandLog__examples">Examples</h4>
+  <pre><code class="lang-csharp">var differences = sim.CheckReplay(log); if (differences != ReplayCheck.None) Report(differences);</code></pre>
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_CheckReplay_TDMaker_Core_CommandLog__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Safe to call before the first Step and outside fixed ticks; it hashes definitions at most once per world.
+A recorded fingerprint of zero is unknown and skipped; a recorded nonzero value must match this world's value, so a log
+recorded with extra upgrades, modules or content is refused by a world that lacks them.</p>
+</div>
+
+
+
+
   <a id="TDMaker_Core_Simulation_ClearEvents_" data-uid="TDMaker.Core.Simulation.ClearEvents*"></a>
 
   <h3 id="TDMaker_Core_Simulation_ClearEvents" data-uid="TDMaker.Core.Simulation.ClearEvents">
@@ -1182,6 +1495,7 @@ Class Simulation
 
   <h4 class="section" id="TDMaker_Core_Simulation_ComputeStateHash_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Use identical definitions, extension registration and seed. Extensions must contribute their mutable state via IStateHashContributor.
+Recorded extension faults are part of the hash; a run without faults hashes exactly as before they were recorded.
 Exact floating-point bits diagnose same-runtime divergence; this is not a cross-platform numeric determinism guarantee.</p>
 </div>
 
@@ -1346,7 +1660,7 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Finds a ranged target using the registered selector or the original scoring and Id tie-breaks.</p>
+  <div class="markdown level1 summary"><p>Finds a ranged target: the template's own selector, then the registered world selector, then the built-in scoring.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1371,7 +1685,14 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_FindTarget_TDMaker_Core_TargetQuery___examples">Examples</h4>
+  <pre><code class="lang-csharp">Entity target = sim.FindTarget(new TargetQuery(tower, range));</code></pre>
 
+
+  <h4 class="section" id="TDMaker_Core_Simulation_FindTarget_TDMaker_Core_TargetQuery___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A selector that throws is disabled for the rest of the run; the call then continues with the next step in the
+same tick, ending at <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_FindDefaultTarget_TDMaker_Core_TargetQuery__">FindDefaultTarget(in TargetQuery)</a>. A selector returning null declines the attack.</p>
+</div>
 
 
 
@@ -1407,6 +1728,55 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+
+
+
+
+
+
+  <a id="TDMaker_Core_Simulation_InstallModule_" data-uid="TDMaker.Core.Simulation.InstallModule*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_InstallModule_System_String_System_Int32_System_Action_TDMaker_Core_Simulation__" data-uid="TDMaker.Core.Simulation.InstallModule(System.String,System.Int32,System.Action{TDMaker.Core.Simulation})">
+  InstallModule(string, int, Action&lt;Simulation&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs one module's registrations as a single extension unit. Everything it registers while <code class="paramref">install</code> runs
+belongs to the module: when any of them throws, the whole module is disabled for the rest of the run. Setup only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool InstallModule(string id, int version, Action&lt;Simulation&gt; install)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Stable identifier; installing the same identifier twice throws.</p>
+</dd>
+    <dt><code>version</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Behaviour version of the module, stored in <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_ModuleFingerprint">ModuleFingerprint</a>.</p>
+</dd>
+    <dt><code>install</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="TDMaker.Core.Simulation.html">Simulation</a>&gt;</dt>
+    <dd><p>Registers systems, components, hooks, a target selector, command handlers and hash contributors.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True when the module installed without throwing; false when it threw and was disabled.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_InstallModule_System_String_System_Int32_System_Action_TDMaker_Core_Simulation___examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.InstallModule("elite-waves", 2, module =&gt; module.RegisterSpawnHook(new EliteWaves(module)));</code></pre>
 
 
 
@@ -1643,6 +2013,11 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   <pre><code class="lang-csharp">int refund = sim.PreviewSellRefund(tower.Id);</code></pre>
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_PreviewSellRefund_System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Runs the same tower and economy pre-action hooks as selling, so an adjusted refund matches the actual one, but never
+runs the after-action hooks. Because a preview is outside the command log, a throwing hook is skipped here without being
+recorded as an extension fault.</p>
+</div>
 
 
 
@@ -1835,6 +2210,9 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   <pre><code class="lang-csharp">sim.RegisterCommandHandler&lt;SetStance&gt;(new SetStanceHandler());</code></pre>
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterCommandHandler__1_TDMaker_Core_ICommandHandler___0___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A handler that throws is disabled; its commands are then rejected with <a class="xref" href="TDMaker.Core.CommandFailure.html#TDMaker_Core_CommandFailure_InvalidCommand">InvalidCommand</a>.</p>
+</div>
 
 
 
@@ -1910,6 +2288,150 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   <pre><code class="lang-csharp">sim.RegisterDamageHook(new ShieldDamageHook());</code></pre>
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterDamageHook_TDMaker_Core_IDamageHook__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A hook that throws in either callback is disabled for the rest of the run and the fault is recorded in
+<a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_Faults">Faults</a>; the remaining hooks and the request itself continue.</p>
+</div>
+
+
+
+
+  <a id="TDMaker_Core_Simulation_RegisterDeathHook_" data-uid="TDMaker.Core.Simulation.RegisterDeathHook*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RegisterDeathHook_TDMaker_Core_IDeathHook_" data-uid="TDMaker.Core.Simulation.RegisterDeathHook(TDMaker.Core.IDeathHook)">
+  RegisterDeathHook(IDeathHook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a death hook in deterministic registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterDeathHook(IDeathHook hook)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>hook</code> <a class="xref" href="TDMaker.Core.IDeathHook.html">IDeathHook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterDeathHook_TDMaker_Core_IDeathHook__examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.RegisterDeathHook(new BonusBountyHook());</code></pre>
+
+
+
+
+
+
+  <a id="TDMaker_Core_Simulation_RegisterEconomyHook_" data-uid="TDMaker.Core.Simulation.RegisterEconomyHook*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RegisterEconomyHook_TDMaker_Core_IEconomyHook_" data-uid="TDMaker.Core.Simulation.RegisterEconomyHook(TDMaker.Core.IEconomyHook)">
+  RegisterEconomyHook(IEconomyHook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an economy hook in deterministic registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterEconomyHook(IEconomyHook hook)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>hook</code> <a class="xref" href="TDMaker.Core.IEconomyHook.html">IEconomyHook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterEconomyHook_TDMaker_Core_IEconomyHook__examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.RegisterEconomyHook(new HalfBountyHook());</code></pre>
+
+
+
+
+
+
+  <a id="TDMaker_Core_Simulation_RegisterLifeHook_" data-uid="TDMaker.Core.Simulation.RegisterLifeHook*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RegisterLifeHook_TDMaker_Core_ILifeHook_" data-uid="TDMaker.Core.Simulation.RegisterLifeHook(TDMaker.Core.ILifeHook)">
+  RegisterLifeHook(ILifeHook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a life hook in deterministic registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterLifeHook(ILifeHook hook)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>hook</code> <a class="xref" href="TDMaker.Core.ILifeHook.html">ILifeHook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterLifeHook_TDMaker_Core_ILifeHook__examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.RegisterLifeHook(new ShieldLifeHook());</code></pre>
+
+
+
+
+
+
+  <a id="TDMaker_Core_Simulation_RegisterSpawnHook_" data-uid="TDMaker.Core.Simulation.RegisterSpawnHook*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RegisterSpawnHook_TDMaker_Core_ISpawnHook_" data-uid="TDMaker.Core.Simulation.RegisterSpawnHook(TDMaker.Core.ISpawnHook)">
+  RegisterSpawnHook(ISpawnHook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a spawn hook in deterministic registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterSpawnHook(ISpawnHook hook)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>hook</code> <a class="xref" href="TDMaker.Core.ISpawnHook.html">ISpawnHook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterSpawnHook_TDMaker_Core_ISpawnHook__examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.RegisterSpawnHook(new EliteSpawnHook());</code></pre>
+
+
 
 
 
@@ -1943,6 +2465,41 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
   <h4 class="section" id="TDMaker_Core_Simulation_RegisterStateHashContributor_TDMaker_Core_IStateHashContributor__examples">Examples</h4>
   <pre><code class="lang-csharp">sim.RegisterStateHashContributor(weatherState);</code></pre>
+
+
+
+
+
+
+  <a id="TDMaker_Core_Simulation_RegisterStatusHook_" data-uid="TDMaker.Core.Simulation.RegisterStatusHook*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RegisterStatusHook_TDMaker_Core_IStatusHook_" data-uid="TDMaker.Core.Simulation.RegisterStatusHook(TDMaker.Core.IStatusHook)">
+  RegisterStatusHook(IStatusHook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a status effect hook in deterministic registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterStatusHook(IStatusHook hook)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>hook</code> <a class="xref" href="TDMaker.Core.IStatusHook.html">IStatusHook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterStatusHook_TDMaker_Core_IStatusHook__examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.RegisterStatusHook(new PurgeHook());</code></pre>
 
 
 
@@ -1984,6 +2541,10 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   <pre><code class="lang-csharp">sim.RegisterSystem(new WeatherSystem(), SimStage.Damage, after: false);</code></pre>
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterSystem_TDMaker_Core_Systems_ISimSystem_TDMaker_Core_SimStage_System_Boolean__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A custom system belongs to the extension unit that registered it: when its tick throws, that unit is disabled
+for the rest of the run and the fault is recorded in <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_Faults">Faults</a>.</p>
+</div>
 
 
 
@@ -2017,6 +2578,44 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
   <h4 class="section" id="TDMaker_Core_Simulation_RegisterTargetSelector_TDMaker_Core_ITargetSelector__examples">Examples</h4>
   <pre><code class="lang-csharp">sim.RegisterTargetSelector(new LowestShieldSelector());</code></pre>
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterTargetSelector_TDMaker_Core_ITargetSelector__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A selector that throws is disabled; selection then falls back to <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_FindDefaultTarget_TDMaker_Core_TargetQuery__">FindDefaultTarget(in TargetQuery)</a>.</p>
+</div>
+
+
+
+
+  <a id="TDMaker_Core_Simulation_RegisterTowerHook_" data-uid="TDMaker.Core.Simulation.RegisterTowerHook*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RegisterTowerHook_TDMaker_Core_ITowerHook_" data-uid="TDMaker.Core.Simulation.RegisterTowerHook(TDMaker.Core.ITowerHook)">
+  RegisterTowerHook(ITowerHook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a tower hook in deterministic registration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterTowerHook(ITowerHook hook)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>hook</code> <a class="xref" href="TDMaker.Core.ITowerHook.html">ITowerHook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RegisterTowerHook_TDMaker_Core_ITowerHook__examples">Examples</h4>
+  <pre><code class="lang-csharp">sim.RegisterTowerHook(new NoSellHook());</code></pre>
 
 
 
@@ -2134,6 +2733,53 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+  <a id="TDMaker_Core_Simulation_RestoreHealth_" data-uid="TDMaker.Core.Simulation.RestoreHealth*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_RestoreHealth_System_Int32_System_Single_System_Int32_" data-uid="TDMaker.Core.Simulation.RestoreHealth(System.Int32,System.Single,System.Int32)">
+  RestoreHealth(int, float, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restores health to a committed entity, clamped to its maximum, and publishes <a class="xref" href="TDMaker.Core.SimEventKind.html#TDMaker_Core_SimEventKind_Healed">Healed</a>.
+Unlike the internal healing paths it also accepts an entity whose health already reached zero but whose death has not
+been resolved yet, which is how <a class="xref" href="TDMaker.Core.IDeathHook.html#TDMaker_Core_IDeathHook_BeforeDeath_TDMaker_Core_Simulation_TDMaker_Core_DeathContext__">BeforeDeath(Simulation, ref DeathContext)</a> prevents a death.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RestoreHealth(int entityId, float amount, int sourceId = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>entityId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>sourceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>False when the entity cannot be healed or nothing was restored.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_RestoreHealth_System_Int32_System_Single_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (death.EntityId == bossId) { death.Prevented = sim.RestoreHealth(bossId, 200); }</code></pre>
+
+
+
+
+
+
   <a id="TDMaker_Core_Simulation_SetEntityPosition_" data-uid="TDMaker.Core.Simulation.SetEntityPosition*"></a>
 
   <h3 id="TDMaker_Core_Simulation_SetEntityPosition_System_Int32_TDMaker_Core_Vec2_System_Boolean_" data-uid="TDMaker.Core.Simulation.SetEntityPosition(System.Int32,TDMaker.Core.Vec2,System.Boolean)">
@@ -2217,7 +2863,7 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Queues an enemy at a validated path entry. Its first action is after the next Flush.</p>
+  <div class="markdown level1 summary"><p>Queues an enemy at a validated path entry through the spawn hooks. Its first action is after the next Flush.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2247,6 +2893,10 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_SpawnEnemy_System_String_System_Int32_System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p><a class="xref" href="TDMaker.Core.SpawnContext.html#TDMaker_Core_SpawnContext_Origin">Origin</a> is <a class="xref" href="TDMaker.Core.SpawnOrigin.html#TDMaker_Core_SpawnOrigin_Summon">Summon</a> for this call; wave emission reports
+<a class="xref" href="TDMaker.Core.SpawnOrigin.html#TDMaker_Core_SpawnOrigin_Wave">Wave</a>.</p>
+</div>
 
 
 
@@ -2318,6 +2968,9 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_StartRecording_TDMaker_Core_CommandLog__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The log binds this world's upgrade, module, content and rule fingerprints, so a replay can be checked before it starts.</p>
+</div>
 
 
 
@@ -2353,7 +3006,17 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   <pre><code class="lang-csharp">var replay = new Simulation(templates, level, config, log.Seed); replay.StartReplay(log);</code></pre>
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_StartReplay_TDMaker_Core_CommandLog__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Refuses a log whose seed, upgrade, module, content or rule fingerprint differs from this world and names every difference
+in the message. Use <a class="xref" href="TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_TryStartReplay_TDMaker_Core_CommandLog_TDMaker_Core_ReplayCheck__">TryStartReplay(CommandLog, out ReplayCheck)</a> to reject a replay without an exception.</p>
+</div>
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The log does not match this world, or it is not sealed, or input is already queued.</p>
+</dd>
+  </dl>
 
 
 
@@ -2418,7 +3081,7 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Uses the shared point policy for previews, hero destinations, and spell approvals.</p>
+  <div class="markdown level1 summary"><p>Uses the shared point policy for UI previews, hero destinations, and spell approvals.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2447,7 +3110,14 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+  <h4 class="section" id="TDMaker_Core_Simulation_TryResolvePoint_TDMaker_Core_Defs_PointRuleDef_TDMaker_Core_Vec2_TDMaker_Core_Vec2___examples">Examples</h4>
+  <pre><code class="lang-csharp">if (sim.TryResolvePoint(rule, aim, out Vec2 accepted)) PlaceAt(accepted);</code></pre>
 
+
+  <h4 class="section" id="TDMaker_Core_Simulation_TryResolvePoint_TDMaker_Core_Defs_PointRuleDef_TDMaker_Core_Vec2_TDMaker_Core_Vec2___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This is the preview surface: a throwing custom rule records no fault, so a preview cannot change the state hash;
+the call keeps the built-in result. Command and system paths call the recording overload instead.</p>
+</div>
 
 
 
@@ -2493,6 +3163,61 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+
+
+
+  <a id="TDMaker_Core_Simulation_TryStartReplay_" data-uid="TDMaker.Core.Simulation.TryStartReplay*"></a>
+
+  <h3 id="TDMaker_Core_Simulation_TryStartReplay_TDMaker_Core_CommandLog_TDMaker_Core_ReplayCheck__" data-uid="TDMaker.Core.Simulation.TryStartReplay(TDMaker.Core.CommandLog,TDMaker.Core.ReplayCheck@)">
+  TryStartReplay(CommandLog, out ReplayCheck)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a replay only when the log matches this world, so a rejected replay leaves the simulation unchanged.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryStartReplay(CommandLog log, out ReplayCheck differences)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>log</code> <a class="xref" href="TDMaker.Core.CommandLog.html">CommandLog</a></dt>
+    <dd><p>A sealed recording made from an identical world.</p>
+</dd>
+    <dt><code>differences</code> <a class="xref" href="TDMaker.Core.ReplayCheck.html">ReplayCheck</a></dt>
+    <dd><p>Zero on success; otherwise why the log was refused.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True when the replay started.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_TryStartReplay_TDMaker_Core_CommandLog_TDMaker_Core_ReplayCheck___examples">Examples</h4>
+  <pre><code class="lang-csharp">if (!sim.TryStartReplay(log, out ReplayCheck differences)) Show(differences);</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">log</code> is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The world already started, or a recording or replay is active, or input is queued.
+This is a usage error rather than a mismatch, so it is not reported through <code class="paramref">differences</code>.</p>
+</dd>
+  </dl>
 
 
 
@@ -2614,6 +3339,45 @@ Exact floating-point bits diagnose same-runtime divergence; this is not a cross-
 
 
 
+
+
+
+  <h4 class="section" id="TDMaker_Core_Simulation_TryValidateSpellPoint_System_Int32_TDMaker_Core_Vec2_TDMaker_Core_Vec2___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A throwing custom rule keeps the built-in result without recording a fault; casting records it.</p>
+</div>
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="TDMaker_Core_Simulation_ExtensionFaulted" data-uid="TDMaker.Core.Simulation.ExtensionFaulted">
+  ExtensionFaulted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised for every extension exception, immediately after it is recorded and published as
+<a class="xref" href="TDMaker.Core.SimEventKind.html#TDMaker_Core_SimEventKind_ExtensionFaulted">ExtensionFaulted</a>. Keep the handler allocation-free; it runs inside the fixed tick.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;Simulation, ExtensionFault&gt; ExtensionFaulted</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;<a class="xref" href="TDMaker.Core.Simulation.html">Simulation</a>, <a class="xref" href="TDMaker.Core.ExtensionFault.html">ExtensionFault</a>&gt;</dt>
+    <dd></dd>
+  </dl>
 
 
 

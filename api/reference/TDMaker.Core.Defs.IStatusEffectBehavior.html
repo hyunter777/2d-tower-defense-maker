@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interface IStatusEffectBehavior | 2D Tower Defense Maker API </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface IStatusEffectBehavior | 2D Tower Defense Maker API ">
+      
+      <meta name="description" content="Custom per-attachment behavior of one status effect definition.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="2D Tower Defense Maker API">
+            2D Tower Defense Maker API
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="TDMaker.Core.Defs.IStatusEffectBehavior">
+
+
+
+  <h1 id="TDMaker_Core_Defs_IStatusEffectBehavior" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior" class="text-break">
+Interface IStatusEffectBehavior  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">TDMaker</span>.<a class="xref" href="TDMaker.Core.html">Core</a>.<a class="xref" href="TDMaker.Core.Defs.html">Defs</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>TDMaker.Core.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Custom per-attachment behavior of one status effect definition.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IStatusEffectBehavior</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <h2 id="TDMaker_Core_Defs_IStatusEffectBehavior_examples">Examples</h2>
+  <pre><code class="lang-csharp">var bleed = new StatusEffectDef("bleed", 4).WithBehavior(new BleedBehavior());</code></pre>
+
+
+  <h2 id="TDMaker_Core_Defs_IStatusEffectBehavior_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Add it with <a class="xref" href="TDMaker.Core.Defs.StatusEffectDef.html#TDMaker_Core_Defs_StatusEffectDef_WithBehavior_TDMaker_Core_Defs_IStatusEffectBehavior_">WithBehavior(IStatusEffectBehavior)</a>. The behavior instance is immutable configuration shared by every
+run and every recipient; keep per-binding state in <a class="xref" href="TDMaker.Core.Effects.EffectBinding.html#TDMaker_Core_Effects_EffectBinding_BehaviorState">BehaviorState</a> or in a custom component, and
+keep per-recipient state in custom components registered by a <code>SimulationModuleAsset</code>. Callbacks run inside the fixed tick:
+do not allocate and do not remove or attach effects recursively. A callback that throws disables every behavior of that type for
+the rest of the run while the built-in periodic, shield and healing payloads keep working.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="TDMaker_Core_Defs_IStatusEffectBehavior_OnAttached_" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached*"></a>
+
+  <h3 id="TDMaker_Core_Defs_IStatusEffectBehavior_OnAttached_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnAttached(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)">
+  OnAttached(Simulation, in StatusEffectContext)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs once when a new binding becomes active, after <a class="xref" href="TDMaker.Core.SimEventKind.html#TDMaker_Core_SimEventKind_EffectAttached">EffectAttached</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void OnAttached(Simulation simulation, in StatusEffectContext effect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>simulation</code> <a class="xref" href="TDMaker.Core.Simulation.html">Simulation</a></dt>
+    <dd></dd>
+    <dt><code>effect</code> <a class="xref" href="TDMaker.Core.Defs.StatusEffectContext.html">StatusEffectContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Core_Defs_IStatusEffectBehavior_OnRefreshed_" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed*"></a>
+
+  <h3 id="TDMaker_Core_Defs_IStatusEffectBehavior_OnRefreshed_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnRefreshed(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)">
+  OnRefreshed(Simulation, in StatusEffectContext)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs when an equal-rank binding is refreshed instead of being attached again.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void OnRefreshed(Simulation simulation, in StatusEffectContext effect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>simulation</code> <a class="xref" href="TDMaker.Core.Simulation.html">Simulation</a></dt>
+    <dd></dd>
+    <dt><code>effect</code> <a class="xref" href="TDMaker.Core.Defs.StatusEffectContext.html">StatusEffectContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Core_Defs_IStatusEffectBehavior_OnRemoved_" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved*"></a>
+
+  <h3 id="TDMaker_Core_Defs_IStatusEffectBehavior_OnRemoved_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnRemoved(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)">
+  OnRemoved(Simulation, in StatusEffectContext)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs after the binding left the active list, so attaching or removing effects here cannot corrupt the pass.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void OnRemoved(Simulation simulation, in StatusEffectContext effect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>simulation</code> <a class="xref" href="TDMaker.Core.Simulation.html">Simulation</a></dt>
+    <dd></dd>
+    <dt><code>effect</code> <a class="xref" href="TDMaker.Core.Defs.StatusEffectContext.html">StatusEffectContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Core_Defs_IStatusEffectBehavior_OnTick_" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnTick*"></a>
+
+  <h3 id="TDMaker_Core_Defs_IStatusEffectBehavior_OnTick_TDMaker_Core_Simulation_TDMaker_Core_Defs_StatusEffectContext__" data-uid="TDMaker.Core.Defs.IStatusEffectBehavior.OnTick(TDMaker.Core.Simulation,TDMaker.Core.Defs.StatusEffectContext@)">
+  OnTick(Simulation, in StatusEffectContext)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs once per fixed tick for every live binding, after periodic damage and healing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void OnTick(Simulation simulation, in StatusEffectContext effect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>simulation</code> <a class="xref" href="TDMaker.Core.Simulation.html">Simulation</a></dt>
+    <dd></dd>
+    <dt><code>effect</code> <a class="xref" href="TDMaker.Core.Defs.StatusEffectContext.html">StatusEffectContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          2D Tower Defense Maker
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

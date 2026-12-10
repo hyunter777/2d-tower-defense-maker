@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class SaveSlotScreen | 2D Tower Defense Maker API ">
       
-      <meta name="description" content="Save slot picker built from code (styled by a ): one row per slot of a  with its stars, levels won and last play time, a Continue / New Campaign button and Delete (with a confirmation dialog: Delete, Cancel). One click on a slot opens it (); a new slot needs no name or extra confirmation. Keys: 1-9 choose a slot, Esc cancels the dialog and then goes back. Texts use  keys.">
+      <meta name="description" content="Save slot picker built from code (styled by a ): one row per slot of a  with its stars, levels won and last play time, a Continue / New Campaign button and Delete (with a confirmation dialog: Delete, Cancel). One click on a slot opens it (); a new slot needs no name or extra confirmation. A slot this version cannot open (saved by a newer version, or incompatible with the campaign) keeps its row with a note and a disabled Play button, so only Delete is offered there. Keys: 1-9 choose a slot, Esc cancels the dialog and then goes back. Texts use  keys.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,7 +86,9 @@ Class SaveSlotScreen
   <div class="markdown summary"><p>Save slot picker built from code (styled by a <a class="xref" href="TDMaker.Unity.Hud.HudTheme.html">HudTheme</a>): one row per slot of a <a class="xref" href="TDMaker.Unity.Campaign.CampaignSaveSlots.html">CampaignSaveSlots</a>
 with its stars, levels won and last play time, a Continue / New Campaign button and Delete (with a confirmation dialog:
 Delete, Cancel). One click on a slot opens it (<a class="xref" href="TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_SlotChosen">SlotChosen</a>); a new slot needs no name or extra confirmation.
-Keys: 1-9 choose a slot, Esc cancels the dialog and then goes back. Texts use <a class="xref" href="TDMaker.Unity.Localization.HudTexts.html">HudTexts</a> keys.</p>
+A slot this version cannot open (saved by a newer version, or incompatible with the campaign) keeps its row with a note and a
+disabled Play button, so only Delete is offered there. Keys: 1-9 choose a slot, Esc cancels the dialog and then goes back.
+Texts use <a class="xref" href="TDMaker.Unity.Localization.HudTexts.html">HudTexts</a> keys.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -778,7 +780,7 @@ public sealed class SaveSlotScreen : MonoBehaviour</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Picks slot <code class="paramref">slot</code> (raises <a class="xref" href="TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_SlotChosen">SlotChosen</a>).</p>
+  <div class="markdown level1 summary"><p>Picks slot <code class="paramref">slot</code> (raises <a class="xref" href="TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_SlotChosen">SlotChosen</a>); does nothing for a locked slot.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -906,6 +908,47 @@ public sealed class SaveSlotScreen : MonoBehaviour</code></pre>
 
 
 
+  <a id="TDMaker_Unity_Campaign_SaveSlotScreen_IsLocked_" data-uid="TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked*"></a>
+
+  <h3 id="TDMaker_Unity_Campaign_SaveSlotScreen_IsLocked_System_Int32_" data-uid="TDMaker.Unity.Campaign.SaveSlotScreen.IsLocked(System.Int32)">
+  IsLocked(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether slot <code class="paramref">slot</code> cannot be played by this version (saved by a newer one, or incompatible).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsLocked(int slot)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Unity_Campaign_SaveSlotScreen_IsLocked_System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Such a slot still shows its stars and can be deleted, but <a class="xref" href="TDMaker.Unity.Campaign.SaveSlotScreen.html#TDMaker_Unity_Campaign_SaveSlotScreen_Choose_System_Int32_">Choose(int)</a> and the Play button refuse it, so the
+save is never overwritten by a fresh campaign.</p>
+</div>
+
+
+
+
   <a id="TDMaker_Unity_Campaign_SaveSlotScreen_Refresh_" data-uid="TDMaker.Unity.Campaign.SaveSlotScreen.Refresh*"></a>
 
   <h3 id="TDMaker_Unity_Campaign_SaveSlotScreen_Refresh" data-uid="TDMaker.Unity.Campaign.SaveSlotScreen.Refresh">
@@ -913,7 +956,8 @@ public sealed class SaveSlotScreen : MonoBehaviour</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Re-reads every slot summary.</p>
+  <div class="markdown level1 summary"><p>Re-reads every slot summary. A slot this version cannot open (saved by a newer version, or incompatible) keeps its row but
+its Play button is disabled and only Delete stays usable; the row's note line says why.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

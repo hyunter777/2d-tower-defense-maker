@@ -136,7 +136,7 @@ Struct SaveSlotSummary
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates a summary.</p>
+  <div class="markdown level1 summary"><p>Creates a summary of a slot whose content matches the campaign (<a class="xref" href="TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Same">Same</a>).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -173,8 +173,86 @@ Struct SaveSlotSummary
 
 
 
+  <a id="TDMaker_Unity_Campaign_SaveSlotSummary__ctor_" data-uid="TDMaker.Unity.Campaign.SaveSlotSummary.#ctor*"></a>
+
+  <h3 id="TDMaker_Unity_Campaign_SaveSlotSummary__ctor_System_Int32_System_Boolean_System_Int32_System_Int32_System_Int32_System_Nullable_System_DateTime__TDMaker_Unity_Campaign_SaveLoadStatus_TDMaker_Unity_Campaign_SaveCompatibility_" data-uid="TDMaker.Unity.Campaign.SaveSlotSummary.#ctor(System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Nullable{System.DateTime},TDMaker.Unity.Campaign.SaveLoadStatus,TDMaker.Unity.Campaign.SaveCompatibility)">
+  SaveSlotSummary(int, bool, int, int, int, DateTime?, SaveLoadStatus, SaveCompatibility)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a summary with the compatibility of the saved content.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SaveSlotSummary(int slot, bool exists, int stars, int maxStars, int completed, DateTime? saved, SaveLoadStatus status, SaveCompatibility compatibility)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>exists</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>stars</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>maxStars</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>completed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>saved</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</dt>
+    <dd></dd>
+    <dt><code>status</code> <a class="xref" href="TDMaker.Unity.Campaign.SaveLoadStatus.html">SaveLoadStatus</a></dt>
+    <dd></dd>
+    <dt><code>compatibility</code> <a class="xref" href="TDMaker.Unity.Campaign.SaveCompatibility.html">SaveCompatibility</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="fields">Fields
 </h2>
+
+
+
+  <h3 id="TDMaker_Unity_Campaign_SaveSlotSummary_Compatibility" data-uid="TDMaker.Unity.Campaign.SaveSlotSummary.Compatibility">
+  Compatibility
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How the saved content compares with the campaign of this build (see <a class="xref" href="TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_">Compare(ProfileStamp, CampaignAsset)</a>). NewerVersion slots
+hold no readable data and report <a class="xref" href="TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Same">Same</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly SaveCompatibility Compatibility</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.Campaign.SaveCompatibility.html">SaveCompatibility</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
 
 
 
@@ -369,7 +447,7 @@ Struct SaveSlotSummary
   
   </h3>
 
-  <div class="markdown level1 summary"><p>How the slot read (Corrupt / NewerVersion slots were backed up and show as empty).</p>
+  <div class="markdown level1 summary"><p>How the slot read (Corrupt slots were moved aside and show as empty; NewerVersion slots stay in place and show as empty).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

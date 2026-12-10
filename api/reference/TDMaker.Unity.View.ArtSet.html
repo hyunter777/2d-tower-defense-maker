@@ -92,8 +92,7 @@ Create one with <code>Assets/Create/2D Tower Defense Maker/Art Set</code>.</p>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[CreateAssetMenu(menuName = &quot;2D Tower Defense Maker/Art Set&quot;, fileName = &quot;ArtSet&quot;, order = 41)]
-public sealed class ArtSet : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class ArtSet : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver</code></pre>
   </div>
 
 
@@ -397,6 +396,101 @@ public sealed class ArtSet : ScriptableObject, IVersionedAsset, ISerializationCa
 
 
 
+  <h3 id="TDMaker_Unity_View_ArtSet_buildFrames" data-uid="TDMaker.Unity.View.ArtSet.buildFrames">
+  buildFrames
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Optional animation played once on a tower when it is built, upgraded or sold (sprites authored one world unit wide at size 1, pivot at the tower base). Empty keeps the soft flash on build and upgrade and nothing on sale.&quot;)]
+public Sprite[] buildFrames</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Sprite</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_View_ArtSet_buildFramesPerSecond" data-uid="TDMaker.Unity.View.ArtSet.buildFramesPerSecond">
+  buildFramesPerSecond
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Frame rate of the build animation.&quot;)]
+[Min(0.1)]
+public float buildFramesPerSecond</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_View_ArtSet_buildFxSize" data-uid="TDMaker.Unity.View.ArtSet.buildFxSize">
+  buildFxSize
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;World size of the build animation.&quot;)]
+[Min(0.01)]
+public float buildFxSize</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_View_ArtSet_buildSlot" data-uid="TDMaker.Unity.View.ArtSet.buildSlot">
   buildSlot
   
@@ -638,6 +732,42 @@ public Sprite healthBarLow</code></pre>
     <dd></dd>
   </dl>
 
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="TDMaker_Unity_View_ArtSet_HasBuildFrames_" data-uid="TDMaker.Unity.View.ArtSet.HasBuildFrames*"></a>
+
+  <h3 id="TDMaker_Unity_View_ArtSet_HasBuildFrames" data-uid="TDMaker.Unity.View.ArtSet.HasBuildFrames">
+  HasBuildFrames
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a build animation is set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasBuildFrames { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
 
 
 

@@ -122,9 +122,24 @@ pool never grows past <code>Voices</code> (the oldest voice is reused), so dense
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.DefeatUnityEvent.html">DefeatUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_Defeat">Defeat</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.EllipseRenderer.html">EllipseRenderer</a></dt>
       <dd><p>A smooth range ellipse: a filled mesh plus an outline line. Its shape always comes from <a class="xref" href="TDMaker.Unity.Authoring.RangeShape.html">RangeShape</a>,
 the same ellipse the simulation uses for range checks, so what is drawn is what is hit.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.EnemyKilledUnityEvent.html">EnemyKilledUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_EnemyKilled">EnemyKilled</a>: entity id, template id, position x, position y.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.EnemyLeakedUnityEvent.html">EnemyLeakedUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_EnemyLeaked">EnemyLeaked</a>: entity id, template id, lives lost.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -155,9 +170,29 @@ Also routes per-template presentation hooks (VFX prefabs through <a class="xref"
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.ExtensionFaultedUnityEvent.html">ExtensionFaultedUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_ExtensionFaulted">ExtensionFaulted</a>: owner label, stage.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.GoldChangedUnityEvent.html">GoldChangedUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_GoldChanged">GoldChanged</a>: gold, signed delta.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.HeroLevelChangedUnityEvent.html">HeroLevelChangedUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_HeroLevelChanged">HeroLevelChanged</a>: hero id, level.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.LevelView.html">LevelView</a></dt>
       <dd><p>Draws level geometry for samples and prototypes: a generated ground texture (grass, roads that follow the lanes,
 rocks, tufts and trees), path entry/exit markers and stone build pads. Everything is procedural and deterministic.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.LivesChangedUnityEvent.html">LivesChangedUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_LivesChanged">LivesChanged</a>: lives, signed delta.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -200,11 +235,25 @@ with <a class="xref" href="TDMaker.Core.CommandFailure.html#TDMaker_Core_Command
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.SpellCastUnityEvent.html">SpellCastUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_SpellCast">SpellCast</a>: spell id, slot, position x, position y.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.TDCameraController.html">TDCameraController</a></dt>
       <dd><p>Orthographic 2D camera for a level: frames the level on start using the level's <a class="xref" href="TDMaker.Unity.Authoring.CameraFramingData.html">CameraFramingData</a> (fit the
 whole map, fit its height or width and scroll, or a fixed view size; start focus and optional intro pan) at any aspect
 ratio, and optionally pans (screen edge, middle-mouse drag, WASD/arrows, left drag from empty ground) and zooms (mouse
 wheel, +/-), always clamped to the bounds. Toggles live in <a class="xref" href="TDMaker.Unity.View.TDGameSettings.html">TDGameSettings</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.TDGameEvents.html">TDGameEvents</a></dt>
+      <dd><p>Re-publishes the raw <a class="xref" href="TDMaker.Core.SimEvent.html">SimEvent</a> stream of a <a class="xref" href="TDMaker.Unity.View.SimulationRunner.html">SimulationRunner</a> as friendly gameplay events, so
+presentation, achievements and analytics can hook gameplay without decoding <a class="xref" href="TDMaker.Core.SimEvent.html">SimEvent</a>.
+Every gameplay event is raised twice: as a C# event with a small readonly payload struct (no allocation per event) and
+as a serialized <span class="xref">UnityEngine.Events.UnityEvent</span> field for the Inspector. The component only reads the simulation; it never
+queues commands, never mutates entities and never changes the outcome of a run.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -222,6 +271,21 @@ Every range, aim and pick ellipse uses <a class="xref" href="TDMaker.Unity.Autho
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.TowerBuiltUnityEvent.html">TowerBuiltUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_TowerBuilt">TowerBuilt</a>: slot, tower id, template id, gold paid.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.TowerSoldUnityEvent.html">TowerSoldUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_TowerSold">TowerSold</a>: slot, tower id, template id, refund.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.TowerUpgradedUnityEvent.html">TowerUpgradedUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_TowerUpgraded">TowerUpgraded</a>: slot, tower id, template id, gold paid.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.UpgradeRunRecord.html">UpgradeRunRecord</a></dt>
       <dd><p>The permanent upgrades of one run: the shop's name, the purchased rank of every track and the forced rank (-1 = none).
 Saved next to a recorded command log (<code>&lt;file&gt;.upgrades.json</code>) so a replay rebuilds the same snapshot.</p>
@@ -231,6 +295,79 @@ Saved next to a recorded command log (<code>&lt;file&gt;.upgrades.json</code>) s
       <dt><a class="xref" href="TDMaker.Unity.View.VfxPool.html">VfxPool</a></dt>
       <dd><p>Pools VFX prefab instances. Particle systems on an instance are restarted on reuse and the instance returns to the
 pool after its lifetime (particle duration + start lifetime, or <span class="xref">TDMaker.Unity.View.VfxPool.defaultLifetime</span>).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.VictoryUnityEvent.html">VictoryUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_Victory">Victory</a>: star rating.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.WaveStartedUnityEvent.html">WaveStartedUnityEvent</a></dt>
+      <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_WaveStarted">WaveStarted</a>: wave number, total waves.</p>
+</dd>
+    </dl>
+    <h3 id="structs">
+Structs
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.EnemyKilledInfo.html">EnemyKilledInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_EnemyKilled">EnemyKilled</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.EnemyLeakedInfo.html">EnemyLeakedInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_EnemyLeaked">EnemyLeaked</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.ExtensionFaultInfo.html">ExtensionFaultInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_ExtensionFaulted">ExtensionFaulted</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.GoldChangedInfo.html">GoldChangedInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_GoldChanged">GoldChanged</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.HeroLevelChangedInfo.html">HeroLevelChangedInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_HeroLevelChanged">HeroLevelChanged</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.LivesChangedInfo.html">LivesChangedInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_LivesChanged">LivesChanged</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.SpellCastInfo.html">SpellCastInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_SpellCast">SpellCast</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.TowerBuiltInfo.html">TowerBuiltInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_TowerBuilt">TowerBuilt</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.TowerSoldInfo.html">TowerSoldInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_TowerSold">TowerSold</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.TowerUpgradedInfo.html">TowerUpgradedInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_TowerUpgraded">TowerUpgraded</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.VictoryInfo.html">VictoryInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_Victory">Victory</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.WaveStartedInfo.html">WaveStartedInfo</a></dt>
+      <dd><p>Payload of <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_WaveStarted">WaveStarted</a>.</p>
 </dd>
     </dl>
     <h3 id="interfaces">

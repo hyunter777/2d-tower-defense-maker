@@ -396,6 +396,11 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.Defs.TargetSelectorDef.html">TargetSelectorDef</a></dt>
+      <dd><p>Per-template ranged target selection, stored with <a class="xref" href="TDMaker.Core.Defs.EntityTemplate.html#TDMaker_Core_Defs_EntityTemplate_WithCustomData__1___0_">WithCustomData&lt;T&gt;(T)</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.Defs.TargetTraitsDef.html">TargetTraitsDef</a></dt>
       <dd><p>Target and immunity traits, distinct from damage mitigation.</p>
 </dd>
@@ -422,7 +427,7 @@ Classes
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.Defs.UpgradeEffectDef.html">UpgradeEffectDef</a></dt>
-      <dd><p>An immutable numeric patch, behavior attachment, or nested template-reference substitution.</p>
+      <dd><p>An immutable numeric patch, behavior attachment, nested template-reference substitution, or custom rewrite.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -464,6 +469,16 @@ Classes
 Structs
 </h3>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.Defs.ImpactContext.html">ImpactContext</a></dt>
+      <dd><p>One resolved hit with the damage that already reached the victim.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.Defs.StatusEffectContext.html">StatusEffectContext</a></dt>
+      <dd><p>One attachment handed to <a class="xref" href="TDMaker.Core.Defs.IStatusEffectBehavior.html">IStatusEffectBehavior</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.Defs.UpgradeRank.html">UpgradeRank</a></dt>
       <dd><p>A track key and its highest contiguous purchased or applied rank.</p>
 </dd>
@@ -471,6 +486,11 @@ Structs
     <h3 id="interfaces">
 Interfaces
 </h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.Defs.IImpactAction.html">IImpactAction</a></dt>
+      <dd><p>Custom work performed after an eligible impact payload's built-in operations.</p>
+</dd>
+    </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.Defs.ILevelCompletionRule.html">ILevelCompletionRule</a></dt>
       <dd><p>Optional level action completion beyond waves and enemy accounting.</p>
@@ -484,6 +504,16 @@ Interfaces
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Core.Defs.IPointRule.html">IPointRule</a></dt>
       <dd><p>Author-supplied terrain validation; implementations must be deterministic and allocation-free.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.Defs.IStatusEffectBehavior.html">IStatusEffectBehavior</a></dt>
+      <dd><p>Custom per-attachment behavior of one status effect definition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Core.Defs.IUpgradeEffect.html">IUpgradeEffect</a></dt>
+      <dd><p>Custom permanent-upgrade transformation of one template or spell, applied while the world is constructed.</p>
 </dd>
     </dl>
     <h3 id="enums">

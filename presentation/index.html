@@ -16,7 +16,7 @@
         <link rel="prev" href="../campaign/">
       
       
-        <link rel="next" href="../extending/">
+        <link rel="next" href="../scripting/">
       
       
         
@@ -751,6 +751,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tdgameevents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TDGameEvents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gamehud" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1014,6 +1025,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1312,6 +1379,17 @@
     <span class="md-ellipsis">
       
         SimulationRunner (scripting)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tdgameevents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TDGameEvents
       
     </span>
   </a>
@@ -1657,6 +1735,11 @@
 <td>Player-facing toggles read by the camera, HUD and feedback</td>
 </tr>
 <tr>
+<td>TD Game Events</td>
+<td><code>TDGameEvents</code></td>
+<td>Re-publishes the simulation's events as friendly C# events and UnityEvents (<a href="#tdgameevents">below</a>)</td>
+</tr>
+<tr>
 <td>Ellipse Renderer</td>
 <td><code>EllipseRenderer</code></td>
 <td>Draws a range ellipse (fill + outline) with the simulation's shape</td>
@@ -1725,8 +1808,116 @@
 <td><code>SimulationStarted</code>, <code>EventRaised</code></td>
 <td>Events: new world created (register extensions); every simulation event, once per frame in emission order (the frame's events must fit <code>Event Capacity</code>; a warning is logged once per run if any are dropped).</td>
 </tr>
+<tr>
+<td><code>ReplayRejected</code></td>
+<td>The replay file did not match this build; the level starts without it (<a href="../determinism-and-replay/#recording-and-replaying-with-simulationrunner">Determinism and Replay</a>).</td>
+</tr>
 </tbody>
 </table>
+<h2 id="tdgameevents">TDGameEvents<a class="headerlink" href="#tdgameevents" title="Permanent link">&para;</a></h2>
+<p><strong>Add Component &gt; 2D Tower Defense Maker &gt; TD Game Events</strong> (<code>TDMaker.Unity.View.TDGameEvents</code>). It listens to a <code>SimulationRunner</code> and re-publishes the raw event stream as gameplay events, so a HUD, a camera effect, a tutorial, an achievement or an analytics call does not have to decode <code>SimEvent</code>. It only reads the simulation: it never queues commands and never changes the outcome of a run.</p>
+<p>Leave <strong>Runner</strong> empty to use the runner on the same GameObject and then the first runner in the scene. Every event is raised twice – as a C# event with a small readonly payload struct (no allocation per event) and as an <code>UnityEvent</code> field for the Inspector:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Payload struct / UnityEvent arguments</th>
+<th>Raised when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EnemyKilled</code></td>
+<td><code>EnemyKilledInfo</code>: entity id, template id, position, bounty</td>
+<td>An enemy's health was exhausted by damage</td>
+</tr>
+<tr>
+<td><code>EnemyLeaked</code></td>
+<td><code>EnemyLeakedInfo</code>: entity id, template id, lives lost</td>
+<td>An enemy reached its exit</td>
+</tr>
+<tr>
+<td><code>GoldChanged</code></td>
+<td><code>GoldChangedInfo</code>: gold, signed delta</td>
+<td>Spendable gold changed for any reason</td>
+</tr>
+<tr>
+<td><code>LivesChanged</code></td>
+<td><code>LivesChangedInfo</code>: lives, signed delta</td>
+<td>Lives changed (leaks and everything else)</td>
+</tr>
+<tr>
+<td><code>WaveStarted</code></td>
+<td><code>WaveStartedInfo</code>: one-based wave number, authored total</td>
+<td>A wave started</td>
+</tr>
+<tr>
+<td><code>TowerBuilt</code></td>
+<td><code>TowerBuiltInfo</code>: slot, tower id, template id, gold paid</td>
+<td>A tower was built</td>
+</tr>
+<tr>
+<td><code>TowerUpgraded</code></td>
+<td><code>TowerUpgradedInfo</code>: slot, tower id, new template id, gold paid for this upgrade</td>
+<td>A tower changed tier</td>
+</tr>
+<tr>
+<td><code>TowerSold</code></td>
+<td><code>TowerSoldInfo</code>: slot, tower id, previous template id, gold refunded</td>
+<td>A tower was sold</td>
+</tr>
+<tr>
+<td><code>HeroLevelChanged</code></td>
+<td><code>HeroLevelChangedInfo</code>: hero id, one-based level</td>
+<td>A hero gained a level</td>
+</tr>
+<tr>
+<td><code>SpellCast</code></td>
+<td><code>SpellCastInfo</code>: spell id, slot, position</td>
+<td>A spell cast was approved</td>
+</tr>
+<tr>
+<td><code>Victory</code></td>
+<td><code>VictoryInfo</code>: star rating</td>
+<td>The run ended in victory</td>
+</tr>
+<tr>
+<td><code>Defeat</code></td>
+<td>–</td>
+<td>The run ended in defeat</td>
+</tr>
+<tr>
+<td><code>ExtensionFaulted</code></td>
+<td><code>ExtensionFaultInfo</code>: owner label, <code>ExtensionStage</code></td>
+<td>A scripting extension threw and was disabled (<a href="../scripting/#fault-policy">Scripting</a>)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">TDMaker.Unity.View</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">KillStreak</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">TDGameEvents</span><span class="w"> </span><span class="n">events</span><span class="p">;</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">AudioSource</span><span class="w"> </span><span class="n">cue</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnEnable</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">events</span><span class="p">.</span><span class="n">EnemyKilled</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">OnEnemyKilled</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnDisable</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">events</span><span class="p">.</span><span class="n">EnemyKilled</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">OnEnemyKilled</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnEnemyKilled</span><span class="p">(</span><span class="n">EnemyKilledInfo</span><span class="w"> </span><span class="n">kill</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// kill.EntityId, kill.TemplateId, kill.Position, kill.Bounty</span>
+<span class="w">        </span><span class="n">cue</span><span class="p">.</span><span class="n">PlayOneShot</span><span class="p">(</span><span class="n">cue</span><span class="p">.</span><span class="n">clip</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Things worth knowing:</p>
+<ul>
+<li><strong>UnityEvent arguments are simple types</strong> (<code>int</code>, <code>float</code>, <code>string</code>, enums), because Unity can only store those in a persistent Inspector call; a position therefore arrives as two floats (x and y). Use the C# events when the whole struct is needed.</li>
+<li><strong>Template ids are remembered.</strong> A death or leak event carries an entity id, and the entity is usually removed before the event is dispatched, so the component remembers the template id, bounty and tower spend of every entity it sees spawn (and of those alive when it starts listening) and falls back to the live entity store. A kill whose entity was never seen – it spawned and died inside one dispatched frame, or it existed before the component was enabled and is already gone – cannot be classified and is not reported; a leak in the same situation is reported with an empty template id.</li>
+<li><strong>Bounty is the authored value</strong> read at spawn; suppression rules, lineage payments and death hooks can pay something else, and every actual payment is also reported by <code>GoldChanged</code>. The upgrade amount is the difference against the tower's previous spend.</li>
+<li><strong>No per-frame work without events</strong>: subscribing and unsubscribing are plain C# events; the UnityEvent fields are invoked whether or not anything is wired to them.</li>
+</ul>
 <h2 id="gamehud">GameHud<a class="headerlink" href="#gamehud" title="Permanent link">&para;</a></h2>
 <p><strong>Add Component &gt; 2D Tower Defense Maker &gt; Game HUD</strong> (<code>TDMaker.Unity.Hud.GameHud</code>). Built in uGUI from code at runtime – no prefabs to maintain – and styled by a <code>HudTheme</code> asset.</p>
 <p>Contents: top bar (gold, lives, wave, pause, 1×/2×/3×), wave-call indicators at path entrances (countdown ring, early-call bonus), radial build menu, tower panel (upgrade/branch choices, ability ranks, target priority, rally, sell), compact hero cards with portraits, names, levels, health and experience bars (manual skill buttons are an opt-in on Game HUD), spell bar with cooldowns and hotkeys, unit info, pause and victory/defeat screens with star rating, tooltips, toasts for rejected commands, and world feedback (range ellipses, slot highlight, placement ghost, rally/move markers, spell aim valid/invalid).</p>
@@ -2076,11 +2267,12 @@
 <p>Mixer routing is optional: assign <code>Music Group</code>, <code>Sfx Group</code>, <code>Ui Group</code> (<code>AudioMixerGroup</code>) to route each channel through your mixer for effects or snapshots. Volumes are applied on the AudioSources either way, so everything works without a mixer.</p>
 <p>Options menu API: <code>GetVolume(AudioChannel)</code>, <code>SetVolume(AudioChannel, value)</code>, <code>EffectiveVolume(channel)</code>, <code>MixerGroup(channel)</code>, <code>LoadVolumes()</code>, <code>SaveVolumes()</code> (flushes PlayerPrefs), event <code>VolumeChanged</code>. The sample pause menu shows Master / Music / Effects / Interface sliders bound to these (<code>GameHud &gt; Pause Volume Sliders</code>, on by default); closing the pause menu saves them.</p>
 <h3 id="sample-audio">Sample audio<a class="headerlink" href="#sample-audio" title="Permanent link">&para;</a></h3>
-<p>The samples use the sound effects and music in <code>Samples/Audio</code> (<code>Sfx/&lt;key&gt;.ogg</code>, <code>Music/&lt;key&gt;.ogg</code>, generated with Stable Audio, see <code>ThirdPartyNotices.txt</code>). The sample generator assigns them by key (<code>TDMaker.Editor.SampleAudio</code>): tower families get shot sounds (<code>tower_arrow_shot</code>, <code>tower_cannon_fire</code>, <code>tower_magic_cast</code>), projectiles impact sounds (<code>arrow_hit</code>, <code>cannon_explosion</code>, <code>magic_impact</code>), enemies <code>enemy_hit</code> and <code>enemy_death_small</code> / <code>enemy_death_big</code> by size, soldiers <code>sword_clash</code> / <code>soldier_death</code>, spells their cast sounds, the audio player the global and mechanic cues, levels <code>music_battle</code> / <code>music_battle_intense</code> / <code>music_victory</code> / <code>music_defeat</code>, and the Demo scene <code>music_menu</code>. A missing file leaves its cue empty, so generation works (and stays deterministic) without the folder.</p>
+<p>The samples use the sound effects and music in <code>Samples/Audio</code> (<code>Sfx/&lt;key&gt;.ogg</code>, <code>Music/&lt;key&gt;.ogg</code>, CC0 recordings, see <code>ThirdPartyNotices.txt</code>). The sample generator assigns them by key (<code>TDMaker.Editor.SampleAudio</code>): tower families get shot sounds (<code>tower_arrow_shot</code>, <code>tower_cannon_fire</code>, <code>tower_magic_cast</code>), projectiles impact sounds (<code>arrow_hit</code>, <code>cannon_explosion</code>, <code>magic_impact</code>), enemies <code>enemy_hit</code> and <code>enemy_death_small</code> / <code>enemy_death_big</code> by size, soldiers <code>sword_clash</code> / <code>soldier_death</code>, spells their cast sounds, the audio player the global and mechanic cues, levels <code>music_battle</code> / <code>music_battle_intense</code> / <code>music_victory</code> / <code>music_defeat</code>, and the Demo scene <code>music_menu</code>. A missing file leaves its cue empty, so generation works (and stays deterministic) without the folder.</p>
 <h3 id="editor-preview">Editor preview<a class="headerlink" href="#editor-preview" title="Permanent link">&para;</a></h3>
 <p><code>TDMaker.Editor.AudioCuePreview</code> plays cues in the editor (edit or play mode): <code>Play(cue)</code>, <code>PlayClip(clip, volume, pitch)</code>, <code>Stop()</code>, <code>IsPlaying</code>, <code>FromProperty(serializedCue)</code>, <code>DrawCueRow(label, cue)</code> and <code>DrawSection(expanded, title, cues)</code> (an "Audio" foldout with each cue's field and Play/Stop buttons) for custom inspectors and windows.</p>
 <h2 id="art-sets">Art sets<a class="headerlink" href="#art-sets" title="Permanent link">&para;</a></h2>
 <p>An <code>ArtSet</code> (Create › 2D Tower Defense Maker › Art Set) maps template view keys to sprites so a whole look can be swapped without code. Assign it on the <code>EntityViewRegistry</code>; keys without an entry fall back to the asset's prefab or a generated primitive. All three samples use <code>BasicArtSet</code>: original vector units, towers and separate map images. The Hound, Revenant, Gravecaller and Husk have their own entries. Imported sprites remain available even when external authoring tools are absent.</p>
+<p>The sample characters are animated: each of the 16 sample units has <strong>idle, walk, attack and death</strong> frame loops in <code>Samples/Art/Units/Anim/&lt;unit&gt;/</code> (451 frames in all, 160 pixels per unit, pivot at the feet), filled into the art-set entries by the sample generator. Walk and attack use their own frame rates, and idle is repeated, so it plays at a slower cadence than its authored rate. There are no hurt frames – a hit shows the existing flash – and units without frames keep their single sprite. After changing the art, reimport with <strong>Tools &gt; 2D Tower Defense Maker (Dev) &gt; Reimport Sample Art</strong> and regenerate the sample content so the entries pick up the frames.</p>
 <p>Per entry: <code>View Key</code>, <code>Sprite</code>, optional frame loops (<code>Walk</code>, <code>Idle</code>, <code>Attack</code>, <code>Hurt</code>, <code>Death</code> frames with their frames-per-second), <code>Death Sprite</code> + <code>Death Hold</code> (e.g. a grave shown briefly), <code>Icon</code> (menus and portraits), <code>Scale</code>, health-bar height/width, <code>Walk Bob</code>, and for projectiles <code>Rotate To Flight</code>, <code>Impact Sprite</code> / <code>Impact Frames</code>, <code>Impact Size</code>. Set-wide: build-slot sprite and scale, <code>Draw Build Slots</code>, health-bar back/fill/low sprites.</p>
 <p><strong>Facing direction</strong> – draw or import unit art facing either way. Right-facing art needs nothing; for art drawn facing left, tick <strong><code>Faces Left</code></strong> on its entry. Units face their movement direction; in a melee engagement (and when an attack starts) they use the simulation's latched facing (<code>Entity.FacingX</code>), so a blocker and its enemy face each other. Left- and right-facing sheets can be mixed in one set. (Requires the template's <code>Facing</code> to be <code>FlipSprite</code> or <code>ScaleX</code>.)</p>
 <h2 id="entity-views">Entity views<a class="headerlink" href="#entity-views" title="Permanent link">&para;</a></h2>
@@ -2219,13 +2411,13 @@
         
         
           
-          <a href="../extending/" class="md-footer__link md-footer__link--next" aria-label="Next: Extending the framework">
+          <a href="../scripting/" class="md-footer__link md-footer__link--next" aria-label="Next: Scripting">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Extending the framework
+                Scripting
               </div>
             </div>
             <div class="md-footer__button md-icon">

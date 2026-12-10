@@ -708,6 +708,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../extending/" class="md-nav__link">
         
   
@@ -843,6 +899,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Recording commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-header-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the header records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -856,6 +929,17 @@
   
     <nav class="md-nav" aria-label="Replaying">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-a-replay-before-starting-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a replay before starting it
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#recording-and-replaying-with-simulationrunner" class="md-nav__link">
@@ -1173,6 +1257,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Recording commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-header-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the header records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1186,6 +1287,17 @@
   
     <nav class="md-nav" aria-label="Replaying">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-a-replay-before-starting-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a replay before starting it
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#recording-and-replaying-with-simulationrunner" class="md-nav__link">
@@ -1248,12 +1360,13 @@
 <li><code>SimulationRunner</code> with <strong>Randomize Seed</strong> enabled (by design).</li>
 <li>Extension code that uses <code>UnityEngine.Random</code>, <code>System.Random</code>, wall clock time, frame time or <code>Dictionary</code>/<code>HashSet</code> iteration order in the tick.</li>
 <li>Changing simulation state from outside <code>Step()</code> other than through <code>Enqueue</code>.</li>
-<li>Registering extensions differently between the original run and the replay.</li>
+<li>Registering extensions differently between the original run and the replay. A different <strong>module</strong> list is caught by the run fingerprint (<code>ReplayCheck.Modules</code>); extensions that only a scene component installs are not, so a replay needs the same scene or, better, a module.</li>
+<li>An extension that threw during the recording: a faulted hook family is part of the state hash, so the replay cannot reproduce a run that lost an extension (<a href="../scripting/#fault-policy">Scripting – Fault policy</a>).</li>
 </ul>
 <h2 id="state-hash">State hash<a class="headerlink" href="#state-hash" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kt">ulong</span><span class="w"> </span><span class="n">hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim</span><span class="p">.</span><span class="n">ComputeStateHash</span><span class="p">();</span><span class="w">   </span><span class="c1">// call between ticks, never inside Step</span>
 </code></pre></div>
-<p>The 64-bit FNV-1a hash covers the seed and random state, tick, phase, gold, lives, wave state, slot occupancy, every entity's authoritative state in Id order, pending spawns/removals, effects, scheduled summons, spells, queued commands and queued damage, upgrade snapshots, deployment reservations, companion slots, revival/body records, plus the state of extensions that implement <code>IStateHashContributor</code>. It excludes events and the render-frame accumulator.</p>
+<p>The 64-bit FNV-1a hash covers the seed and random state, tick, phase, gold, lives, wave state, slot occupancy, every entity's authoritative state in Id order, pending spawns/removals, effects, scheduled summons, spells, queued commands and queued damage, upgrade snapshots, deployment reservations, companion slots, revival/body records, plus the state of extensions that implement <code>IStateHashContributor</code>. When the run has installed modules, their <code>(id, version)</code> fingerprint is mixed in; once an extension faults, the fault's owner, stage and tick are mixed in too (a fault-free run hashes exactly as before). It excludes events and the render-frame accumulator.</p>
 <p>Typical uses: compare a live run with its replay, compare 1× vs 3× runs, or detect divergence in automated checks.</p>
 <h2 id="recording-commands">Recording commands<a class="headerlink" href="#recording-commands" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System.IO</span><span class="p">;</span>
@@ -1273,6 +1386,40 @@
 <li>The log has a fixed capacity; when full, further commands are rejected with <code>CapacityExceeded</code> (it never grows during play).</li>
 <li>Custom commands need an <code>ICommandCodec</code> with type ids <strong>≥ 1024</strong> (see <a href="../extending/#6-command-and-event">Extending the Framework</a>).</li>
 </ul>
+<h3 id="what-the-header-records">What the header records<a class="headerlink" href="#what-the-header-records" title="Permanent link">&para;</a></h3>
+<p>Format 3 – the one this version writes – starts with the magic, the format number, the seed and <strong>four fingerprints</strong> of the world
+the recording was made in, then the entries:</p>
+<table>
+<thead>
+<tr>
+<th>Fingerprint (<code>CommandLog</code>)</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UpgradeFingerprint</code></td>
+<td>The permanent-upgrade snapshot of the run (shop and purchased ranks, <a href="../campaign/#battles">Campaigns</a>)</td>
+</tr>
+<tr>
+<td><code>ModuleFingerprint</code></td>
+<td>The installed simulation modules as <code>(id, version)</code> in install order; 0 when the run had none (<a href="../scripting/#determinism-rules">Scripting</a>)</td>
+</tr>
+<tr>
+<td><code>ContentFingerprint</code></td>
+<td>The templates, spells, level geometry (paths, points, slots), waves, starting gold and lives, available towers/spells/heroes and the level's economy rules</td>
+</tr>
+<tr>
+<td><code>RulesFingerprint</code></td>
+<td><code>Simulation.CoreRulesVersion</code>, the tick rate, <code>HeroXpCountsOverkill</code> and the effective range Y scale</td>
+</tr>
+</tbody>
+</table>
+<p><code>ContentFingerprint</code> and <code>RulesFingerprint</code> are computed once, on first access, and cached; they are never touched inside a tick.</p>
+<p><code>CommandLog.ReadFrom</code> also reads formats 1 and 2 (a missing fingerprint reads as 0, "unknown"). A file written by a newer format
+is refused with <code>CommandLogFormatException</code> (<code>IsNewer</code>) rather than misread. That exception derives from <code>IOException</code>, so a
+<code>catch (IOException)</code> around a load covers it; the other failures (wrong magic, too many entries, unknown command type) stay
+<code>InvalidDataException</code>.</p>
 <h2 id="replaying">Replaying<a class="headerlink" href="#replaying" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">CommandLog</span><span class="w"> </span><span class="n">log</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">.</span><span class="n">OpenRead</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
@@ -1293,7 +1440,54 @@
 <li>With <code>SimulationRunner</code>, heroes are spawned by <code>SpawnHeroes</code> when <code>Spawn Heroes</code> is enabled; do the same before replaying (<code>SimulationRunner.SpawnHeroes(sim, baked)</code>).</li>
 <li>Replay throws if the log skips an execution tick or if the input capacity differs from the recording.</li>
 </ul>
-<p>A replay must use the same permanent upgrade snapshot as the recording. The runner writes purchased ranks beside a command log in <code>&lt;file&gt;.upgrades.json</code>; changing the shop or ranks changes the fingerprint and replay is refused. See <a href="../campaign/#battles">Campaigns, Progress and Saves</a>.</p>
+<h3 id="checking-a-replay-before-starting-it">Checking a replay before starting it<a class="headerlink" href="#checking-a-replay-before-starting-it" title="Permanent link">&para;</a></h3>
+<p>A recording only replays into a world built the same way. <code>CheckReplay</code> compares the four fingerprints and the seed without
+touching the world; <code>TryStartReplay</code> starts a matching log and otherwise returns the differences:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ReplayCheck</span><span class="w"> </span><span class="n">differences</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim</span><span class="p">.</span><span class="n">CheckReplay</span><span class="p">(</span><span class="n">log</span><span class="p">);</span><span class="w">       </span><span class="c1">// ReplayCheck.None when the log matches</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">sim</span><span class="p">.</span><span class="n">TryStartReplay</span><span class="p">(</span><span class="n">log</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">differences</span><span class="p">))</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogWarning</span><span class="p">(</span><span class="s">"Replay refused: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">differences</span><span class="p">);</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th><code>ReplayCheck</code> flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Seed</code></td>
+<td>The recorded seed differs (always compared, 0 included)</td>
+</tr>
+<tr>
+<td><code>Upgrades</code></td>
+<td>A different permanent-upgrade snapshot than the recording</td>
+</tr>
+<tr>
+<td><code>Modules</code></td>
+<td>A different simulation module list – including a recording made with modules played into a world without them</td>
+</tr>
+<tr>
+<td><code>Content</code></td>
+<td>Templates, spells, level geometry, waves or economy rules changed</td>
+</tr>
+<tr>
+<td><code>Rules</code></td>
+<td><code>CoreRulesVersion</code>, tick rate, overkill experience or range scale changed</td>
+</tr>
+<tr>
+<td><code>NotSealed</code></td>
+<td>The recording was never stopped, so the log is incomplete</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Only a recorded 0 is skipped.</strong> A fingerprint of 0 in the file means "made by a version that did not record this", so a
+format 1 or 2 log still replays; a recorded, non-zero fingerprint must match this world's value exactly. <code>StartReplay</code> performs
+the same comparison and throws <code>InvalidOperationException</code> naming every difference (use <code>TryStartReplay</code> to avoid the exception).
+Calling either one after the first <code>Step()</code>, or during a recording or replay, is a usage error and throws – the rejection path
+only covers mismatches.</p>
+<p>A replay must use the same permanent upgrade snapshot as the recording. The runner writes purchased ranks beside a command log in
+<code>&lt;file&gt;.upgrades.json</code>; changing the shop or ranks changes the fingerprint and replay is refused. See <a href="../campaign/#battles">Campaigns, Progress and Saves</a>.</p>
 <h3 id="recording-and-replaying-with-simulationrunner">Recording and replaying with SimulationRunner<a class="headerlink" href="#recording-and-replaying-with-simulationrunner" title="Permanent link">&para;</a></h3>
 <p>The runner's <strong>Recording &amp; Replay</strong> section does this for a Unity session:</p>
 <table>
@@ -1314,7 +1508,7 @@
 </tr>
 <tr>
 <td><code>Recording File</code></td>
-<td>Where the log is written when the game ends, on restart and when the runner is disabled. Relative paths use <code>Application.persistentDataPath</code>. Empty = keep it in memory only (<code>runner.CommandLog</code>).</td>
+<td>Where the log is written when the game ends, on restart and when the runner is disabled. Relative paths resolve under <code>SaveLocations.Root</code> (<a href="../campaign/#where-saves-live">Campaigns – Where saves live</a>). Empty = keep it in memory only (<code>runner.CommandLog</code>).</td>
 </tr>
 <tr>
 <td><code>Replay On Start</code> / <code>Replay File</code></td>
@@ -1322,7 +1516,8 @@
 </tr>
 </tbody>
 </table>
-<p>From code: <code>RecordCommands</code>, <code>RecordingFile</code>, <code>ReplayOnStart</code>, <code>ReplayFile</code>, <code>CommandLog</code>, <code>IsReplaying</code>, <code>SaveRecording()</code>. Set <code>runner.CommandCodec</code> before the run if you use custom commands. Register the same extensions in the replaying scene (for example the same <code>SimulationStarted</code> handlers and template decorators).</p>
+<p>From code: <code>RecordCommands</code>, <code>RecordingFile</code>, <code>ReplayOnStart</code>, <code>ReplayFile</code>, <code>CommandLog</code>, <code>IsReplaying</code>, <code>SaveRecording()</code>. Set <code>runner.CommandCodec</code> before the run if you use custom commands. Register the same extensions in the replaying scene (for example the same <code>SimulationStarted</code> handlers and template decorators), and list the same modules on the level.</p>
+<p>The runner starts a replay with <code>TryStartReplay</code>. When the log does not match the build – other content, other modules, other upgrades, other rules or a different seed – it logs <strong>one</strong> readable error naming the differences, clears the pending run, raises <code>ReplayRejected(ReplayCheck)</code> for your own UI and does not start the level; nothing is thrown at the player. A replay <strong>file</strong> that cannot be read (damaged, or written by a newer format) is renamed to <code>&lt;file&gt;.bad</code> (<code>.bad2</code>, ... if one exists) beside its <code>&lt;file&gt;.upgrades.json</code>, one error is logged, and the level starts normally without the replay.</p>
 <h2 id="speed-independence-check">Speed-independence check<a class="headerlink" href="#speed-independence-check" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kt">ulong</span><span class="w"> </span><span class="nf">RunAt</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* create sim, start replay, advance with SimulationClock at 'speed' until done */</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">sim</span><span class="p">.</span><span class="n">ComputeStateHash</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
 <span class="c1">// RunAt(1) == RunAt(2) == RunAt(3)</span>

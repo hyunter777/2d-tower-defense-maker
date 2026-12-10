@@ -1992,6 +1992,40 @@ the game ends, on restart and when the runner is disabled. Returns the written p
 
 
 
+  <h3 id="TDMaker_Unity_View_SimulationRunner_ReplayRejected" data-uid="TDMaker.Unity.View.SimulationRunner.ReplayRejected">
+  ReplayRejected
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised when a replay was refused because the recorded log does not match this build's world (content, rules, modules,
+permanent upgrades, seed, or an unfinished recording). The simulation is not started, so the level stays unplayed until the
+scene decides what to do (start live, show a message, restart). Not raised when the replay file itself cannot be read: that
+file is kept as <code>&lt;file&gt;.bad</code> and the run starts without a replay.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;ReplayCheck&gt; ReplayRejected</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="TDMaker.Core.ReplayCheck.html">ReplayCheck</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_View_SimulationRunner_SimulationStarted" data-uid="TDMaker.Unity.View.SimulationRunner.SimulationStarted">
   SimulationStarted
   

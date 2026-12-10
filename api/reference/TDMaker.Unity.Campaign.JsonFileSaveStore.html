@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class JsonFileSaveStore | 2D Tower Defense Maker API ">
       
-      <meta name="description" content="Default store: one JSON file per slot under  (folder TDMakerSaves, files slot1.json, slot2.json, ...). Writes go to a temporary file that then replaces the slot file, so a crash mid-write leaves the previous save intact. An unreadable file is renamed to slotN.json.bak (or .bak2, ...) and kept. Needs a writable file system; otherwise use  (or , which picks one).">
+      <meta name="description" content="Default store: one JSON file per slot under  (folder TDMakerSaves, files slot1.json, slot2.json, ... -  in builds, a folder per project in the editor). Writes go to a temporary file that then replaces the slot file, so a crash mid-write leaves the previous save intact. An unreadable file is renamed to slotN.json.bad (or .bad2, ...) and kept; a file of a newer version stays in place with a copy next to it as slotN.json.newer. Needs a writable file system; otherwise use  (or , which picks one).">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -83,10 +83,12 @@ Class JsonFileSaveStore
   <dl><dt>Assembly</dt><dd>TDMaker.Unity.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Default store: one JSON file per slot under <span class="xref">UnityEngine.Application.persistentDataPath</span> (folder <code>TDMakerSaves</code>, files
-<code>slot1.json</code>, <code>slot2.json</code>, ...). Writes go to a temporary file that then replaces the slot file, so a crash
-mid-write leaves the previous save intact. An unreadable file is renamed to <code>slotN.json.bak</code> (or <code>.bak2</code>, ...)
-and kept. Needs a writable file system; otherwise use <a class="xref" href="TDMaker.Unity.Campaign.PlayerPrefsSaveStore.html">PlayerPrefsSaveStore</a> (or <a class="xref" href="TDMaker.Unity.Campaign.SaveStoreFactory.html#TDMaker_Unity_Campaign_SaveStoreFactory_CreateDefault_System_Int32_System_String_">CreateDefault(int, string)</a>, which picks one).</p>
+  <div class="markdown summary"><p>Default store: one JSON file per slot under <a class="xref" href="TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_Root">Root</a> (folder <code>TDMakerSaves</code>, files
+<code>slot1.json</code>, <code>slot2.json</code>, ... - <span class="xref">UnityEngine.Application.persistentDataPath</span> in builds, a folder per project in the
+editor). Writes go to a temporary file that then replaces the slot file, so a crash mid-write leaves the previous save intact.
+An unreadable file is renamed to <code>slotN.json.bad</code> (or <code>.bad2</code>, ...) and kept; a file of a newer version stays in place
+with a copy next to it as <code>slotN.json.newer</code>. Needs a writable file system; otherwise use <a class="xref" href="TDMaker.Unity.Campaign.PlayerPrefsSaveStore.html">PlayerPrefsSaveStore</a>
+(or <a class="xref" href="TDMaker.Unity.Campaign.SaveStoreFactory.html#TDMaker_Unity_Campaign_SaveStoreFactory_CreateDefault_System_Int32_System_String_">CreateDefault(int, string)</a>, which picks one).</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -174,7 +176,7 @@ and kept. Needs a writable file system; otherwise use <a class="xref" href="TDMa
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates a store. <code class="paramref">folder</code> null uses <code>persistentDataPath/TDMakerSaves</code>.</p>
+  <div class="markdown level1 summary"><p>Creates a store. <code class="paramref">folder</code> null uses <code>SaveLocations.Root/TDMakerSaves</code>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -213,7 +215,7 @@ and kept. Needs a writable file system; otherwise use <a class="xref" href="TDMa
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Default folder name under <span class="xref">UnityEngine.Application.persistentDataPath</span>.</p>
+  <div class="markdown level1 summary"><p>Default folder name under <a class="xref" href="TDMaker.Unity.Campaign.SaveLocations.html#TDMaker_Unity_Campaign_SaveLocations_Root">Root</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -388,7 +390,8 @@ and kept. Needs a writable file system; otherwise use <a class="xref" href="TDMa
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Backup files of <code class="paramref">slot</code> kept after unreadable loads (oldest first).</p>
+  <div class="markdown level1 summary"><p>Backups of <code class="paramref">slot</code> kept after unreadable loads, in a stable order: the <code>.bad</code>, <code>.bad2</code>, ... files of
+this version first, then the <code>.bak</code>, <code>.bak2</code>, ... files earlier versions wrote.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -442,6 +445,47 @@ and kept. Needs a writable file system; otherwise use <a class="xref" href="TDMa
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Campaign_JsonFileSaveStore_KeepCopy_" data-uid="TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy*"></a>
+
+  <h3 id="TDMaker_Unity_Campaign_JsonFileSaveStore_KeepCopy_System_Int32_System_String_" data-uid="TDMaker.Unity.Campaign.JsonFileSaveStore.KeepCopy(System.Int32,System.String)">
+  KeepCopy(int, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Keeps a copy of slot content that must stay in place (a save written by a newer version) and leaves the original untouched.
+Returns where the copy went (for the warning). Stores that cannot copy fall back to moving the content away with
+<a class="xref" href="TDMaker.Unity.Campaign.TextSaveStore.html#TDMaker_Unity_Campaign_TextSaveStore_Backup_System_Int32_System_String_">Backup(int, string)</a>, which keeps it too.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string KeepCopy(int slot, string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
 

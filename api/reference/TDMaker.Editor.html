@@ -81,6 +81,11 @@
 Classes
 </h3>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.AbilityActionAssetDrawer.html">AbilityActionAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.AbilityActionAsset.html">AbilityActionAsset</a> fields with the scripting <b>New</b> dropdown.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Editor.AssetFormatUpgrade.html">AssetFormatUpgrade</a></dt>
       <dd><p>Finds maker assets (<a class="xref" href="TDMaker.Unity.Authoring.IVersionedAsset.html">IVersionedAsset</a>) written in an older data format and re-saves them in the current one,
 using the steps registered with <a class="xref" href="TDMaker.Unity.Authoring.AssetSchema.html">AssetSchema</a>. Assets saved by a newer package are never touched.
@@ -121,10 +126,42 @@ status effects and incoming-damage multipliers, so values are approximate (&quot
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.CompletionRuleAssetDrawer.html">CompletionRuleAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.CompletionRuleAsset.html">CompletionRuleAsset</a> fields with the scripting <b>New</b> dropdown.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Editor.ContentEditorWindow-1.html">ContentEditorWindow&lt;TAsset&gt;</a></dt>
       <dd><p>Shared frame of the per-type content editors: header, toolbar (search, New, Duplicate, Delete, Ping), a list of every
 <code class="typeparamref">TAsset</code> in the project, a form bound to the selected asset (so Undo and saving are Unity's own),
 an optional preview column (hidden below 980 px) and a live check line.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ContentFieldChange.html">ContentFieldChange</a></dt>
+      <dd><p>One changed serialized field of an update.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ContentImportEntry.html">ContentImportEntry</a></dt>
+      <dd><p>What an import plan would do with one asset, with the field diff and the problems found.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ContentImportPlan.html">ContentImportPlan</a></dt>
+      <dd><p>The dry run of <a class="xref" href="TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Plan_System_String_TDMaker_Editor_ImportOptions_">Plan(string, ImportOptions)</a>: one row per asset of the file, every field change,
+missing references, warnings and the target hashes that <a class="xref" href="TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Apply_TDMaker_Editor_ContentImportPlan_">Apply(ContentImportPlan)</a> verifies. Nothing is written.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ContentImportResult.html">ContentImportResult</a></dt>
+      <dd><p>Outcome of <a class="xref" href="TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Apply_TDMaker_Editor_ContentImportPlan_">Apply(ContentImportPlan)</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ContentJson.html">ContentJson</a></dt>
+      <dd><p>Content JSON, format 1: exports maker assets to a readable file and imports such a file back through a dry run
+(<a class="xref" href="TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Plan_System_String_TDMaker_Editor_ImportOptions_">Plan(string, ImportOptions)</a>) and <a class="xref" href="TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Apply_TDMaker_Editor_ContentImportPlan_">Apply(ContentImportPlan)</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -142,6 +179,21 @@ and buttons to open it in its editor, select it in the Project window or play it
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Editor.EnemyAssetEditor.html">EnemyAssetEditor</a></dt>
       <dd><p>Grouped inspector for <a class="xref" href="TDMaker.Unity.Authoring.EnemyAsset.html">EnemyAsset</a> with effective HP and damage estimates.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ExportOptions.html">ExportOptions</a></dt>
+      <dd><p>Options of <a class="xref" href="TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Export_System_Collections_Generic_IEnumerable_UnityEngine_Object__TDMaker_Editor_ExportOptions_">Export(IEnumerable&lt;Object&gt;, ExportOptions)</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ImpactActionAssetDrawer.html">ImpactActionAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.ImpactActionAsset.html">ImpactActionAsset</a> fields with the scripting <b>New</b> dropdown.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ImportOptions.html">ImportOptions</a></dt>
+      <dd><p>Options of <a class="xref" href="TDMaker.Editor.ContentJson.html#TDMaker_Editor_ContentJson_Plan_System_String_TDMaker_Editor_ImportOptions_">Plan(string, ImportOptions)</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -176,7 +228,7 @@ cheapest upgrade, branch or ability rank), with the same hero and spell assistan
       <dt><a class="xref" href="TDMaker.Editor.LevelPlay.html">LevelPlay</a></dt>
       <dd><p>&quot;Play this level&quot;: saves, opens the saved scene that plays the level (or a temporary unsaved scene with the game rig when no
 scene does) and enters Play mode. When Play mode stops, the scenes that were open before are opened again. Modelled on
-<a class="xref" href="TDMaker.Editor.UnitSandboxPlay.html">UnitSandboxPlay</a> (same scene capture and restore); nothing is written to disk except the saves the user agrees to.</p>
+the Unit Workshop sandbox (same scene capture and restore, <span class="xref">TDMaker.Editor.OpenSceneSnapshot</span>); nothing is written to disk except the saves the user agrees to.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -211,6 +263,11 @@ Scene view (2D).</p>
       <dd><p>Scene-view drawing and handles shared by the Map Editor and the Path Authoring inspector: road band (lanes plus the
 painted-road padding), every sub-lane, direction arrows, entry/exit markers, wave-call buttons and edit-point handles
 for curve and polyline paths.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.MovementPolicyAssetDrawer.html">MovementPolicyAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.MovementPolicyAsset.html">MovementPolicyAsset</a> fields with the scripting <b>New</b> dropdown.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -261,6 +318,11 @@ arrows, entry/exit markers, per-point lane width handles and build-slot range co
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Editor.PathEditing.html">PathEditing</a></dt>
       <dd><p>Undoable point operations that keep per-point lane widths and entry/exit indices in sync.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.PointRuleAssetDrawer.html">PointRuleAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.PointRuleAsset.html">PointRuleAsset</a> fields with the scripting <b>New</b> dropdown.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -356,8 +418,44 @@ ellipses (same shape the simulation tests). Toggles persist in editor preference
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ScriptingAssetDrawer.html">ScriptingAssetDrawer</a></dt>
+      <dd><p>Draws a field that holds a scripting asset (a customer subclass of one of the maker's abstract bases): the normal object field plus a
+small <b>New</b> dropdown that lists every concrete subclass found by <span class="xref">TDMaker.Editor.ScriptingTypes</span> as <code>Custom &gt; Name</code> and, at the
+end, <code>New script...</code> which writes the skeleton of <span class="xref">TDMaker.Editor.ScriptTemplates</span>. Picking a type creates an instance asset next to
+the asset being edited, names it <code>&lt;Owner&gt;_&lt;Type&gt;</code>, assigns it with Undo and pings it. With no subclasses the dropdown
+holds only <code>New script...</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.SimulationModuleAssetDrawer.html">SimulationModuleAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.SimulationModuleAsset.html">SimulationModuleAsset</a> fields with the scripting <b>New</b> dropdown.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.SpellEditorWindow.html">SpellEditorWindow</a></dt>
+      <dd><p><b>Tools &gt; 2D Tower Defense Maker &gt; Spell Editor</b>: every <a class="xref" href="TDMaker.Unity.Authoring.SpellAsset.html">SpellAsset</a> of the project in a searchable list
+(New, Duplicate, Delete to the trash, Ping, Follow selection), the selected spell as a sectioned form bound to the asset
+(identity, cast rules, targeting, the payload of its kind, the residual area, presentation), a live check line and a
+targeting preview. Fields are <span class="xref">UnityEditor.UIElements.PropertyField</span>s bound to a <span class="xref">UnityEditor.SerializedObject</span>, so Undo, prefab-style
+dirtying and custom property drawers work as in the Inspector.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.StatusEffectBehaviorAssetDrawer.html">StatusEffectBehaviorAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.StatusEffectBehaviorAsset.html">StatusEffectBehaviorAsset</a> fields with the scripting <b>New</b> dropdown.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Editor.TDEditorGUI.html">TDEditorGUI</a></dt>
       <dd><p>Shared colors, styles and small IMGUI helpers for the 2D Tower Defense Maker editor tools.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.TDMakerEditors.html">TDMakerEditors</a></dt>
+      <dd><p>The maker's dedicated editors, found by id instead of by type. Each editor window registers its opener from an
+<code>[InitializeOnLoadMethod]</code>; shared code (the hub, the Content page, the Validator, the Inspectors) asks
+<a class="xref" href="TDMaker.Editor.TDMakerEditors.html#TDMaker_Editor_TDMakerEditors_Has_System_String_">Has(string)</a> before it shows a button and calls <a class="xref" href="TDMaker.Editor.TDMakerEditors.html#TDMaker_Editor_TDMakerEditors_Open_System_String_UnityEngine_Object_">Open(string, Object)</a> to open one. A project without an editor's
+files therefore still compiles, and the buttons that would open it simply do not appear.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -377,6 +475,16 @@ headings, notes, rows, sections, cards, badges, buttons and list rows. Class nam
       <dd><p>Opens maker windows as tabs of one dock: a new window docks next to whichever maker window is already open (the
 Project Overview first), so the maker does not scatter floating windows. Windows are found by type, so removing a
 window never breaks this list.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.TargetSelectorAssetDrawer.html">TargetSelectorAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.TargetSelectorAsset.html">TargetSelectorAsset</a> fields with the scripting <b>New</b> dropdown.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.TemplateExtensionAssetDrawer.html">TemplateExtensionAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.TemplateExtensionAsset.html">TemplateExtensionAsset</a> fields with the scripting <b>New</b> dropdown.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -468,6 +576,11 @@ animation preview (art set frames, Faces Left check, health bar, pivot, projecti
 attacks, mechanic cards, effects and tags, look with bulk frame registration, hero growth, audio, engagement places),
 computed values that follow the simulation's damage rules, and a sandbox that plays the unit against chosen towers.
 Edits use Undo; several selected assets of one type are edited together.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.UpgradeEffectAssetDrawer.html">UpgradeEffectAssetDrawer</a></dt>
+      <dd><p>Draws <a class="xref" href="TDMaker.Unity.Authoring.UpgradeEffectAsset.html">UpgradeEffectAsset</a> fields with the scripting <b>New</b> dropdown.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -615,6 +728,11 @@ Structs
     <h3 id="enums">
 Enums
 </h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Editor.ContentImportAction.html">ContentImportAction</a></dt>
+      <dd><p>What an import plan would do with one asset of a content JSON file.</p>
+</dd>
+    </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Editor.FrameAction.html">FrameAction</a></dt>
       <dd><p>Animation a sprite file belongs to, guessed from its name by <a class="xref" href="TDMaker.Editor.UnitFrames.html#TDMaker_Editor_UnitFrames_Classify_System_String_">Classify(string)</a>.</p>

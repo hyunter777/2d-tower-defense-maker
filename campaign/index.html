@@ -700,6 +700,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Save slots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#save-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-saves-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where saves live
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -868,6 +896,62 @@
     
   
     HUD, fonts and audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting recipes
   
 
     
@@ -1217,6 +1301,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Save slots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#save-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-saves-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where saves live
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1349,7 +1461,15 @@ its best star rating, and the player's progress lives in save slots. Everything 
 </tr>
 <tr>
 <td><code>CampaignSaveSlots</code></td>
-<td>Slot picker logic: summaries, open (or create), save, delete.</td>
+<td>Slot picker logic: summaries, open (or create), save, delete, compatibility.</td>
+</tr>
+<tr>
+<td><code>SaveStamp</code>, <code>SaveCompatibility</code></td>
+<td>What a save was made from and how it compares with this build (<a href="#save-compatibility">Save compatibility</a>).</td>
+</tr>
+<tr>
+<td><code>SaveLocations</code></td>
+<td>Which folder saves, recordings and replays use: the player folder in a build, a per-project folder in the editor (<a href="#where-saves-live">Where saves live</a>).</td>
 </tr>
 <tr>
 <td><code>CampaignMapScreen</code>, <code>SaveSlotScreen</code></td>
@@ -1411,6 +1531,10 @@ its best star rating, and the player's progress lives in save slots. Everything 
 </table>
 <p>Also: <strong>Map Image</strong> (any size; the points use 0..1 coordinates), <strong>Max Stars Per Level</strong> (normally 3) and the <strong>Map drawing</strong>
 group (road colours for open/locked levels, width, dash length, point size).</p>
+<p><strong>Save Compatibility</strong> (<code>saveCompatibility</code>, default 1) is the author's own version number for the campaign's saved progress:
+raise it when an update changes what a saved value <em>means</em> (a level key now belongs to another level, a shop track now buys
+something else). Saves stamped with another value are refused instead of loaded – the content hash catches additions and
+renames, not meaning. See <a href="#save-compatibility">Save compatibility</a>.</p>
 <h3 id="editing-in-the-inspector">Editing in the inspector<a class="headerlink" href="#editing-in-the-inspector" title="Permanent link">&para;</a></h3>
 <p>The Campaign inspector shows the map picture with every level point and the unlock roads (arrows from the prerequisite; dotted
 for branches; red when something is wrong; green points open at the start).</p>
@@ -1457,17 +1581,123 @@ key/value entries for your own data (tutorial flags, selected hero, ...). App se
 <code>TDGameSettings</code> keeps them in PlayerPrefs (<code>persistVolumes</code>, <code>persistLanguage</code>).</p>
 <p>Stores never throw; they return results and log warnings.</p>
 <ul>
-<li><strong><code>JsonFileSaveStore</code></strong> (default): <code>persistentDataPath/TDMakerSaves/slot1.json</code>, <code>slot2.json</code>, ... Writes go to <code>slotN.json.tmp</code>
-  and then replace the slot file, so a crash mid-write keeps the previous save (a leftover complete <code>.tmp</code> is recovered on load).</li>
+<li><strong><code>JsonFileSaveStore</code></strong> (default): <code>slot1.json</code>, <code>slot2.json</code>, ... in the save folder (<a href="#where-saves-live">Where saves live</a>). Writes go to
+  <code>slotN.json.tmp</code> and then replace the slot file, so a crash mid-write keeps the previous save (a leftover complete <code>.tmp</code> is
+  recovered on load).</li>
 <li><strong><code>PlayerPrefsSaveStore</code></strong>: one PlayerPrefs string per slot. <code>SaveStoreFactory.CreateDefault</code> chooses the platform default; you can also supply a store explicitly.</li>
-<li><strong>Unreadable data is never deleted silently.</strong> A file that is not valid JSON, not a profile, or written by a newer version is
-  renamed to <code>slotN.json.bak</code> (<code>.bak2</code>, ... if one exists; <code>key.bak</code> in PlayerPrefs), a warning is logged, and the slot starts
-  empty. <code>SaveSlotScreen</code> shows a note on such a slot.</li>
+<li><strong>Unreadable data is never deleted silently.</strong> A file that is not valid JSON, or not a profile, is moved aside as
+  <code>slotN.json.bad</code> (<code>.bad2</code>, <code>.bad3</code>, ... if that exists; <code>key.bad</code> in PlayerPrefs), a warning is logged, and the slot starts
+  empty. <code>SaveSlotScreen</code> shows a note on such a slot, and <code>TextSaveStore.GetBackups</code> lists the <code>.bad</code> files together with the
+  <code>.bak</code> files earlier versions wrote.</li>
+<li><strong>A file from a newer version is left alone.</strong> It stays in place, a copy is written next to it as <code>slotN.json.newer</code>
+  (<code>key.newer</code> in PlayerPrefs), the slot is shown as <strong>Saved by a newer version</strong> and cannot be played or overwritten – only
+  deleted, so it can never be destroyed by an older build.</li>
 <li><strong>Versions.</strong> Every file carries <code>version</code>. Reading an older one runs the built-in steps and then your own
   <code>ProfileSerializer.Migrate += (data, fromVersion) =&gt; ...</code> hooks, once per version step; the slot is written back in the
   current version. Fields a file lacks keep their defaults (JsonUtility), so new fields need no migration step – only changed
-  meanings do.</li>
+  meanings do. Version 2 added the save stamp below; a version 1 file opens as before and is stamped on its next save.</li>
 <li>Deleting a slot (<code>CampaignSaveSlots.Delete</code>) removes only that slot. <code>SaveSlotScreen</code> asks first (Delete / Cancel).</li>
+</ul>
+<h3 id="save-compatibility">Save compatibility<a class="headerlink" href="#save-compatibility" title="Permanent link">&para;</a></h3>
+<p>Every save now records what it was made from, so a build can tell "a save of this campaign" from "a save of a different
+campaign or of content that no longer exists":</p>
+<table>
+<thead>
+<tr>
+<th>Stamp part</th>
+<th>What it records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>campaign</code></td>
+<td>Name of the campaign asset the slot was saved with.</td>
+</tr>
+<tr>
+<td><code>contentHash</code></td>
+<td>FNV-1a of the campaign in authoring order – level keys, <code>Max Stars Per Level</code>, the shop's track keys and rank counts – plus the project's module ids and versions.</td>
+</tr>
+<tr>
+<td><code>compatibility</code></td>
+<td>The campaign's <strong>Save Compatibility</strong> value at the time.</td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td><code>id@version</code> of the project modules, for reading a bug report.</td>
+</tr>
+</tbody>
+</table>
+<p><code>SaveStamp.Compare(save.stamp, campaign)</code> returns a <code>SaveCompatibility</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>When</th>
+<th>What the player sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Same</code></td>
+<td>Same campaign, same content – or a save made before 1.2, which has no stamp</td>
+<td>The slot plays normally</td>
+</tr>
+<tr>
+<td><code>ContentChanged</code></td>
+<td>A level key, the star maximum, the shop's tracks or ranks, or the project's modules changed</td>
+<td><strong>Content changed since this save</strong>; the slot still plays, and is restamped on its next save</td>
+</tr>
+<tr>
+<td><code>Incompatible</code></td>
+<td>Another campaign name, or a different <strong>Save Compatibility</strong></td>
+<td><strong>Not compatible with this version of the game</strong>; <strong>Play</strong> is disabled, only <strong>Delete</strong> works</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>saveCompatibility</code></strong> on the Campaign asset (default 1) is the author's own switch: raise it when an update changes what a
+  saved value <em>means</em> (a level key reused for another level, a shop reworked so old ranks would buy something else). A slot
+  stamped with another value is refused instead of opened; the content hash only notices additions and renames, not meaning.</li>
+<li><code>SaveSlotSummary.Compatibility</code> reports the result to your own UI, and <code>CampaignSaveSlots.TryOpen(slot, out progress, out reason)</code>
+  refuses <code>Incompatible</code> and newer-version slots without touching the file (the <code>reason</code> string is for logs and diagnostics;
+  the screen uses <code>HudTexts</code>). <code>Open</code> keeps its 1.1 behavior – it opens any readable slot and overwrites it on the next save.</li>
+<li><strong>Nothing is ever overwritten to make room.</strong> A refused slot keeps its file and its <code>.newer</code> copy until the player deletes it.</li>
+</ul>
+<h3 id="where-saves-live">Where saves live<a class="headerlink" href="#where-saves-live" title="Permanent link">&para;</a></h3>
+<p><code>SaveLocations</code> decides the folder, so a game found in one place in a build is never lost in the editor:</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A build</td>
+<td><code>Application.persistentDataPath</code> (unchanged, so players of a shipped game keep their saves)</td>
+</tr>
+<tr>
+<td>The editor</td>
+<td><code>persistentDataPath/TDMakerEditor/&lt;productName&gt;-&lt;8 hex digits of the project path&gt;/</code> – one folder per checkout, so two copies of the project do not share saves</td>
+</tr>
+<tr>
+<td><strong>Play Level</strong> in the editor</td>
+<td><code>&lt;editor folder&gt;/PlayLevel/</code>, with PlayerPrefs keys suffixed <code>.PlayLevel</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The first time the editor folder is used and it is still empty, the old editor saves (<code>TDMakerSaves</code>, <code>TDMakerDemoSaves</code>
+  and the other <code>*Saves</code> folders) are <strong>copied</strong> into it, so existing progress shows up in the editor once; the originals stay,
+  and a <code>.legacy-saves-copied</code> marker keeps it from happening twice.</li>
+<li><code>SaveLocations.Root</code> is the folder for the current session, <code>SaveLocations.SessionKind</code> (<code>Campaign</code> / <code>PlayLevel</code>) says which
+  one, and <code>SaveLocations.ResolvePath(file)</code> turns a relative recording or replay path into an absolute one under that root.
+  Editor tools set the session; a build ignores it.</li>
+<li><strong>Tools &gt; 2D Tower Defense Maker &gt; Open Save Folder</strong> opens the folder of the open project (the parent of <code>PlayLevel/</code>, so
+  both are visible). <strong>Clear Play Level Saves</strong> deletes the contents of <code>PlayLevel/</code> after a confirmation that counts the files
+  and never touches campaign saves. It cannot clear the Play Level <strong>PlayerPrefs</strong> keys: Unity has no API to enumerate keys, and
+  the desktop default store writes files. The two menus are customer menus, because a customer plays levels in the editor too.</li>
 </ul>
 <p><code>ProfileSerializer.Migrate</code> is a static extension event. Register a named callback when its owner is enabled and remove the same callback when that owner is disabled or disposed. Avoid repeatedly adding anonymous callbacks when entering Play mode with domain reload disabled.</p>
 <h2 id="the-screens">The screens<a class="headerlink" href="#the-screens" title="Permanent link">&para;</a></h2>
@@ -1480,7 +1710,10 @@ key/value entries for your own data (tutorial flags, selected hero, ...). App se
   locked level, <strong>Play</strong>). Events: <code>PlayRequested(levelIndex)</code>, <code>BackRequested</code>. Keys: 1-9 select a level, Enter plays, Esc
   closes the panel and then goes back.</li>
 <li><strong><code>SaveSlotScreen.Show(slots)</code></strong>: one row per slot (stars, levels won, last played), <strong>Continue</strong> / <strong>New Campaign</strong> and
-  <strong>Delete</strong> with confirmation. Events: <code>SlotChosen(slot)</code>, <code>SlotDeleted(slot)</code>, <code>BackRequested</code>.</li>
+  <strong>Delete</strong> with confirmation. Events: <code>SlotChosen(slot)</code>, <code>SlotDeleted(slot)</code>, <code>BackRequested</code>. The third line carries a
+  compatibility note when the slot is not plain <code>Same</code> (<strong>Saved by a newer version</strong>, <strong>Not compatible with this version of the
+  game</strong>, <strong>Content changed since this save</strong>), and a slot that is newer or incompatible has <strong>Play</strong> disabled; <code>IsLocked(slot)</code>
+  answers the same question for your own UI. Deleting such a slot is the only way to reuse it.</li>
 </ul>
 <p>Their texts are <code>HudTexts</code> keys (<code>campaign.map.*</code>, <code>campaign.level.*</code>, <code>campaign.slots.*</code>, <code>campaign.nav.worldMap</code>), translated
 through your <code>TextTable</code>s like the HUD; they relabel themselves when the language changes. For the in-battle buttons, the Demo
@@ -1538,6 +1771,10 @@ open applies the slot's purchased ranks.</p>
   tooltip (<code>Mechanic Name</code>, translated through <code>shop.mechanic.&lt;Mechanic Key&gt;</code>).</li>
 <li><strong>Swap Template</strong>: replaces a unit reference (the soldier a barracks or a reinforcement spell calls, a summon) inside the
   selected templates or spells. The replacement is registered for the battle automatically.</li>
+<li><strong>Custom</strong>: runs an <code>UpgradeEffectAsset</code> (your subclass) on every matching template and spell, so the edit is code instead of
+  a field (<a href="../scripting/#custom-asset-kinds">Scripting</a>). The shop window shows the asset's <code>Describe()</code> text as the effect
+  summary; it is not translated. An <code>UpgradeEffectAsset</code> may also list the units it applies to (<code>CollectUnits</code>), which keeps
+  the "selects nothing" check quiet.</li>
 </ul>
 <h3 id="rules-fixed">Rules (fixed)<a class="headerlink" href="#rules-fixed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1586,9 +1823,11 @@ snapshot in the state hash and the command log. Where the shop and ranks come fr
 </table>
 <p>No shop, or nothing bought, means no snapshot: the run is exactly the run without upgrades (same hash, same log format).
 <code>runner.Upgrades</code> is the snapshot of the current run, <code>runner.UpgradeRecord</code> the shop name and ranks it used.</p>
-<p><strong>Replays.</strong> A command log stores only a fingerprint of the upgrades. When the runner saves a recording it writes the ranks next
-to it (<code>&lt;file&gt;.upgrades.json</code>), and a replay of that file reads them back (or set <code>runner.ReplayUpgrades</code>). Different ranks or a
-changed shop give a different fingerprint, and the replay is refused.</p>
+<p><strong>Replays.</strong> A command log stores only a fingerprint of the upgrades, next to the fingerprints of the modules, the content and
+the rules (<a href="../determinism-and-replay/#replaying">Determinism and Replay</a>). When the runner saves a recording it writes the ranks
+next to it (<code>&lt;file&gt;.upgrades.json</code>), and a replay of that file reads them back (or set <code>runner.ReplayUpgrades</code>). Different ranks
+or a changed shop give a different fingerprint; the runner then logs one error line, raises <code>ReplayRejected</code> and does not start
+the run instead of throwing.</p>
 <h3 id="the-editor">The editor<a class="headerlink" href="#the-editor" title="Permanent link">&para;</a></h3>
 <p><strong>Tools &gt; 2D Tower Defense Maker &gt; Upgrade Shop</strong> shows the tracks as columns and the ranks as cells (price and effect summary):</p>
 <ul>

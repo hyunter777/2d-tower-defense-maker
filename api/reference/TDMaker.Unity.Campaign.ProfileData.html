@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ProfileData | 2D Tower Defense Maker API ">
       
-      <meta name="description" content="Everything one save slot stores: opened levels with best stars, victories not yet merged into the map, purchased permanent upgrade ranks per track, stars spent on them, and free game-specific entries. App settings (volumes, language) are not part of a slot; they stay in . Serialized with  by ;  drives migrations.">
+      <meta name="description" content="Everything one save slot stores: opened levels with best stars, victories not yet merged into the map, purchased permanent upgrade ranks per track, stars spent on them, free game-specific entries and the stamp of the campaign content the slot was saved from. App settings (volumes, language) are not part of a slot; they stay in . Serialized with  by ;  drives migrations.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -84,9 +84,10 @@ Class ProfileData
   </div>
 
   <div class="markdown summary"><p>Everything one save slot stores: opened levels with best stars, victories not yet merged into the map, purchased
-permanent upgrade ranks per track, stars spent on them, and free game-specific entries. App settings (volumes,
-language) are not part of a slot; they stay in <a class="xref" href="TDMaker.Unity.View.TDGameSettings.html">TDGameSettings</a>. Serialized with
-<span class="xref">UnityEngine.JsonUtility</span> by <a class="xref" href="TDMaker.Unity.Campaign.ProfileSerializer.html">ProfileSerializer</a>; <a class="xref" href="TDMaker.Unity.Campaign.ProfileData.html#TDMaker_Unity_Campaign_ProfileData_version">version</a> drives migrations.</p>
+permanent upgrade ranks per track, stars spent on them, free game-specific entries and the stamp of the campaign content
+the slot was saved from. App settings (volumes, language) are not part of a slot; they stay in
+<a class="xref" href="TDMaker.Unity.View.TDGameSettings.html">TDGameSettings</a>. Serialized with <span class="xref">UnityEngine.JsonUtility</span> by
+<a class="xref" href="TDMaker.Unity.Campaign.ProfileSerializer.html">ProfileSerializer</a>; <a class="xref" href="TDMaker.Unity.Campaign.ProfileData.html#TDMaker_Unity_Campaign_ProfileData_version">version</a> drives migrations.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -175,12 +176,12 @@ language) are not part of a slot; they stay in <a class="xref" href="TDMaker.Uni
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Schema version written by this code.</p>
+  <div class="markdown level1 summary"><p>Schema version written by this code (2 adds <a class="xref" href="TDMaker.Unity.Campaign.ProfileData.html#TDMaker_Unity_Campaign_ProfileData_stamp">stamp</a>).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public const int CurrentVersion = 1</code></pre>
+    <pre><code class="lang-csharp hljs">public const int CurrentVersion = 2</code></pre>
   </div>
 
 
@@ -437,6 +438,38 @@ language) are not part of a slot; they stay in <a class="xref" href="TDMaker.Uni
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_Campaign_ProfileData_stamp" data-uid="TDMaker.Unity.Campaign.ProfileData.stamp">
+  stamp
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Campaign and content the slot was saved with (schema version 2), compared by <a class="xref" href="TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_Compare_TDMaker_Unity_Campaign_ProfileStamp_TDMaker_Unity_Campaign_CampaignAsset_">Compare(ProfileStamp, CampaignAsset)</a>. Null in saves
+of earlier versions, which read as <a class="xref" href="TDMaker.Unity.Campaign.SaveCompatibility.html#TDMaker_Unity_Campaign_SaveCompatibility_Same">Same</a> and are stamped on their next save.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProfileStamp stamp</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.Campaign.ProfileStamp.html">ProfileStamp</a></dt>
     <dd></dd>
   </dl>
 

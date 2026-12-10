@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class UpgradeEffectDef | 2D Tower Defense Maker API ">
       
-      <meta name="description" content="An immutable numeric patch, behavior attachment, or nested template-reference substitution.">
+      <meta name="description" content="An immutable numeric patch, behavior attachment, nested template-reference substitution, or custom rewrite.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -83,7 +83,7 @@ Class UpgradeEffectDef
   <dl><dt>Assembly</dt><dd>TDMaker.Core.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>An immutable numeric patch, behavior attachment, or nested template-reference substitution.</p>
+  <div class="markdown summary"><p>An immutable numeric patch, behavior attachment, nested template-reference substitution, or custom rewrite.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -176,6 +176,38 @@ Class UpgradeEffectDef
 
   <h2 class="section" id="properties">Properties
 </h2>
+
+
+  <a id="TDMaker_Core_Defs_UpgradeEffectDef_CustomEffect_" data-uid="TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect*"></a>
+
+  <h3 id="TDMaker_Core_Defs_UpgradeEffectDef_CustomEffect" data-uid="TDMaker.Core.Defs.UpgradeEffectDef.CustomEffect">
+  CustomEffect
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional custom transformation, null for numeric, mechanic and template-swap effects.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IUpgradeEffect CustomEffect { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.Defs.IUpgradeEffect.html">IUpgradeEffect</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
 
 
   <a id="TDMaker_Core_Defs_UpgradeEffectDef_Field_" data-uid="TDMaker.Core.Defs.UpgradeEffectDef.Field*"></a>
@@ -439,6 +471,48 @@ Class UpgradeEffectDef
 
 
 
+
+
+
+
+
+
+  <a id="TDMaker_Core_Defs_UpgradeEffectDef_Custom_" data-uid="TDMaker.Core.Defs.UpgradeEffectDef.Custom*"></a>
+
+  <h3 id="TDMaker_Core_Defs_UpgradeEffectDef_Custom_TDMaker_Core_Defs_UpgradeTargetDef_TDMaker_Core_Defs_IUpgradeEffect_" data-uid="TDMaker.Core.Defs.UpgradeEffectDef.Custom(TDMaker.Core.Defs.UpgradeTargetDef,TDMaker.Core.Defs.IUpgradeEffect)">
+  Custom(UpgradeTargetDef, IUpgradeEffect)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an effect that rewrites matching templates and spells with custom code instead of a numeric patch.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static UpgradeEffectDef Custom(UpgradeTargetDef target, IUpgradeEffect effect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>target</code> <a class="xref" href="TDMaker.Core.Defs.UpgradeTargetDef.html">UpgradeTargetDef</a></dt>
+    <dd></dd>
+    <dt><code>effect</code> <a class="xref" href="TDMaker.Core.Defs.IUpgradeEffect.html">IUpgradeEffect</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.Defs.UpgradeEffectDef.html">UpgradeEffectDef</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Defs_UpgradeEffectDef_Custom_TDMaker_Core_Defs_UpgradeTargetDef_TDMaker_Core_Defs_IUpgradeEffect__examples">Examples</h4>
+  <pre><code class="lang-csharp">UpgradeEffectDef.Custom(new UpgradeTargetDef(kinds: UpgradeTargetKind.Tower), new VeteranBonus());</code></pre>
 
 
 

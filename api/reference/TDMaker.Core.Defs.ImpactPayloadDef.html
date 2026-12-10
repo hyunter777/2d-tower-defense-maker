@@ -246,6 +246,38 @@ Class ImpactPayloadDef
 
 
 
+  <a id="TDMaker_Core_Defs_ImpactPayloadDef_Custom_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.Custom*"></a>
+
+  <h3 id="TDMaker_Core_Defs_ImpactPayloadDef_Custom" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.Custom">
+  Custom
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional custom action executed after the built-in operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IImpactAction Custom { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.Defs.IImpactAction.html">IImpactAction</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="TDMaker_Core_Defs_ImpactPayloadDef_Displacement_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.Displacement*"></a>
 
   <h3 id="TDMaker_Core_Defs_ImpactPayloadDef_Displacement" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.Displacement">
@@ -442,6 +474,52 @@ Class ImpactPayloadDef
 </h2>
 
 
+  <a id="TDMaker_Core_Defs_ImpactPayloadDef_CreateCustom_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom*"></a>
+
+  <h3 id="TDMaker_Core_Defs_ImpactPayloadDef_CreateCustom_TDMaker_Core_Defs_IImpactAction_System_Single_System_Boolean_TDMaker_Core_Defs_MechanicTargetDef_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.CreateCustom(TDMaker.Core.Defs.IImpactAction,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)">
+  CreateCustom(IImpactAction, float, bool, MechanicTargetDef)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a payload whose only operation is a custom action; the standard constructor requires a built-in operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ImpactPayloadDef CreateCustom(IImpactAction action, float chance = 1, bool triggerOnZeroDamage = false, MechanicTargetDef targets = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <a class="xref" href="TDMaker.Core.Defs.IImpactAction.html">IImpactAction</a></dt>
+    <dd></dd>
+    <dt><code>chance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>triggerOnZeroDamage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>targets</code> <a class="xref" href="TDMaker.Core.Defs.MechanicTargetDef.html">MechanicTargetDef</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.Defs.ImpactPayloadDef.html">ImpactPayloadDef</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Defs_ImpactPayloadDef_CreateCustom_TDMaker_Core_Defs_IImpactAction_System_Single_System_Boolean_TDMaker_Core_Defs_MechanicTargetDef__examples">Examples</h4>
+  <pre><code class="lang-csharp">var payload = ImpactPayloadDef.CreateCustom(new BloodSplash());</code></pre>
+
+
+
+
+
+
   <a id="TDMaker_Core_Defs_ImpactPayloadDef_CreateTransfer_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.CreateTransfer*"></a>
 
   <h3 id="TDMaker_Core_Defs_ImpactPayloadDef_CreateTransfer_TDMaker_Core_Defs_PathDestinationDef_System_Single_System_Boolean_TDMaker_Core_Defs_MechanicTargetDef_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.CreateTransfer(TDMaker.Core.Defs.PathDestinationDef,System.Single,System.Boolean,TDMaker.Core.Defs.MechanicTargetDef)">
@@ -479,6 +557,46 @@ Class ImpactPayloadDef
 
 
 
+
+
+
+
+
+
+  <a id="TDMaker_Core_Defs_ImpactPayloadDef_WithCustom_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.WithCustom*"></a>
+
+  <h3 id="TDMaker_Core_Defs_ImpactPayloadDef_WithCustom_TDMaker_Core_Defs_IImpactAction_" data-uid="TDMaker.Core.Defs.ImpactPayloadDef.WithCustom(TDMaker.Core.Defs.IImpactAction)">
+  WithCustom(IImpactAction)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copies this payload with a custom action appended after its built-in operations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImpactPayloadDef WithCustom(IImpactAction custom)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>custom</code> <a class="xref" href="TDMaker.Core.Defs.IImpactAction.html">IImpactAction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.Defs.ImpactPayloadDef.html">ImpactPayloadDef</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Defs_ImpactPayloadDef_WithCustom_TDMaker_Core_Defs_IImpactAction__examples">Examples</h4>
+  <pre><code class="lang-csharp">var payload = builtIn.WithCustom(new BloodSplash());</code></pre>
 
 
 

@@ -1098,6 +1098,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../extending/" class="md-nav__link">
         
   
@@ -1740,7 +1796,7 @@
 
 
 <h1 id="authoring-reference">Authoring Reference<a class="headerlink" href="#authoring-reference" title="Permanent link">&para;</a></h1>
-<p>All gameplay content is authored as ScriptableObjects (<strong>Create &gt; 2D Tower Defense Maker &gt; …</strong>) plus a few scene components (<strong>Add Component &gt; 2D Tower Defense Maker &gt; …</strong>). At Play, <code>LevelAsset.Bake()</code> turns them into immutable core definitions.</p>
+<p>All gameplay content is authored as ScriptableObjects (<strong>Create &gt; 2D Tower Defense Maker &gt; …</strong>) plus a few scene components (<strong>Add Component &gt; 2D Tower Defense Maker &gt; …</strong>). At Play, <code>LevelAsset.Bake()</code> turns them into immutable core definitions. Campaigns and star-upgrade shop assets – including a <strong>Custom</strong> upgrade effect that runs your own <code>UpgradeEffectAsset</code> – are described in <a href="../campaign/#the-star-upgrade-shop">Campaigns and upgrades</a>.</p>
 <p>Units: distances in world units, times in game seconds, armor/resist values as fractions (0–1).</p>
 <p>Contents: <a href="#common-data">Common data</a> · <a href="#enemy">Enemy</a> · <a href="#tower">Tower</a> · <a href="#soldier">Soldier</a> · <a href="#hero">Hero</a> · <a href="#projectile">Projectile</a> · <a href="#status-effect">Status Effect</a> · <a href="#spell">Spell</a> · <a href="#wave-set">Wave Set</a> · <a href="#level">Level</a> · <a href="#scene-components">Scene components</a></p>
 <p>The built-in mechanic blocks (chains, multi-target attacks, impact payloads and knockback, pulses, healing, shields, combat modifiers, traps, beams, reflection, life steal, path transfers, permanent auras, mine fields, companions and on-site revival) are described in <a href="../mechanics/">Mechanic Library</a>; HUD, feedback, camera and audio components in <a href="../presentation/">Presentation</a>.</p>
@@ -1799,6 +1855,10 @@
 <td><code>Extensions</code></td>
 <td>Optional <code>TemplateExtensionAsset</code>s (your subclasses) that decorate the baked template, for example with custom data (<a href="../extending/#2-custom-data-template-definition-runtime-component">Extending the Framework</a>).</td>
 </tr>
+<tr>
+<td><code>Target Selector</code></td>
+<td>Optional <code>TargetSelectorAsset</code> (your subclass) that chooses targets for this template only; the world selector and then the built-in scoring are the fallbacks (<a href="../scripting/#custom-asset-kinds">Scripting</a>). The field belongs to one template, so every tier that should keep it needs it.</td>
+</tr>
 </tbody>
 </table>
 <blockquote>
@@ -1855,7 +1915,7 @@
 </tr>
 </tbody>
 </table>
-<p>Secondary blasts and region pulses use the same fields without <code>Impact</code> and <code>Life Steal</code> (<code>BasicDamageData</code>), so payloads cannot nest.</p>
+<p>Secondary blasts and region pulses use the same fields without <code>Impact</code> and <code>Life Steal</code> (<code>BasicDamageData</code>), so payloads cannot nest. An impact payload's <strong>Custom Action</strong> takes an <code>ImpactActionAsset</code> and runs after the payload's own operations on the same hit (<a href="../scripting/#custom-asset-kinds">Scripting</a>).</p>
 <h3 id="melee">Melee<a class="headerlink" href="#melee" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2595,6 +2655,11 @@
 <td>Damage-absorbing shield per attachment: <code>Amount</code>, <code>Maximum Health Share</code>, <code>Channels</code>, <code>Refill On Refresh</code> (<a href="../mechanics/#shields">Mechanic Library</a>).</td>
 </tr>
 <tr>
+<td></td>
+<td><code>Behavior</code></td>
+<td>Optional <code>StatusEffectBehaviorAsset</code> (your subclass): code that runs on attach, refresh, every tick and removal of this effect, next to its own payload (<a href="../scripting/#custom-asset-kinds">Scripting</a>).</td>
+</tr>
+<tr>
 <td>View</td>
 <td><code>Tint</code>, <code>Tint Strength</code>, <code>Icon</code></td>
 <td>Body tint and icon above affected units (shields also use the tint for their bubble).</td>
@@ -2676,6 +2741,10 @@
 <tr>
 <td><code>Use Bounds</code> / <code>Minimum</code> / <code>Maximum</code></td>
 <td>Restrict to a rectangle.</td>
+</tr>
+<tr>
+<td><code>Custom Rule</code></td>
+<td>Optional <code>PointRuleAsset</code> (your subclass): your own accepted-point test, used by the HUD preview and by the command alike (<a href="../scripting/#custom-asset-kinds">Scripting</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -2914,6 +2983,16 @@
 <td><code>Two Star Life Ratio</code> (default 0.5) and <code>Three Star Life Ratio</code> (default 1): share of starting lives (0..1) still left needed for two / three stars (inclusive). Rated by the simulation (<code>State.VictoryStars</code>).</td>
 </tr>
 <tr>
+<td></td>
+<td><code>Completion Rule</code></td>
+<td>Optional <code>CompletionRuleAsset</code>: victory also needs this rule, besides every wave and enemy being cleared (for example "survive N seconds") (<a href="../scripting/#custom-asset-kinds">Scripting</a>).</td>
+</tr>
+<tr>
+<td></td>
+<td><code>Movement Policy</code></td>
+<td>Optional <code>MovementPolicyAsset</code>: your own waypoint logic for friendly actors; leave it empty for direct movement (<a href="../scripting/#custom-asset-kinds">Scripting</a>).</td>
+</tr>
+<tr>
 <td>Player</td>
 <td><code>Spells</code></td>
 <td>Spells in button order.</td>
@@ -2927,6 +3006,16 @@
 <td></td>
 <td><code>Hero Spawn</code></td>
 <td>Spawn point (additional heroes are offset sideways).</td>
+</tr>
+<tr>
+<td>Scripting</td>
+<td><code>Modules</code></td>
+<td><code>SimulationModuleAsset</code>s installed with this level, after the project set (<a href="../extending/#simulation-modules-install-from-data">Extending the Framework</a>).</td>
+</tr>
+<tr>
+<td></td>
+<td><code>Use Project Modules</code></td>
+<td>Install <code>Assets/Resources/TDMakerModules.asset</code> first when the project has one (on by default).</td>
 </tr>
 </tbody>
 </table>

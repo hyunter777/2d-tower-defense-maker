@@ -91,8 +91,7 @@ Edit it in the inspector: click in the map view to place level points, and the i
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[CreateAssetMenu(menuName = &quot;2D Tower Defense Maker/Campaign&quot;, fileName = &quot;Campaign&quot;, order = 2)]
-public sealed class CampaignAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class CampaignAsset : ScriptableObject, IVersionedAsset, ISerializationCallbackReceiver</code></pre>
   </div>
 
 
@@ -669,6 +668,42 @@ public float pointSize</code></pre>
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_Campaign_CampaignAsset_saveCompatibility" data-uid="TDMaker.Unity.Campaign.CampaignAsset.saveCompatibility">
+  saveCompatibility
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Compatibility level of saved progress. A slot is opened only when the save was written with the same value; raise it after
+a change that makes old progress unusable (renamed or removed level keys, a rebuilt shop) so those slots say &quot;Not compatible
+with this version of the game&quot; and are never overwritten. Purely additive content needs no bump: a changed campaign is then
+reported as content changed and still opens. See <a class="xref" href="TDMaker.Unity.Campaign.SaveStamp.html">SaveStamp</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Bump to declare a breaking change: saves written with another value are shown as not compatible and are never overwritten. Added levels, towers or numbers need no bump (they only report &#39;Content changed since this save&#39;).&quot;)]
+[Min(1)]
+public int saveCompatibility</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
     <dd></dd>
   </dl>
 

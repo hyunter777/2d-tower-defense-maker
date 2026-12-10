@@ -198,6 +198,38 @@ Class StatusEffectDef
 </h2>
 
 
+  <a id="TDMaker_Core_Defs_StatusEffectDef_Behavior_" data-uid="TDMaker.Core.Defs.StatusEffectDef.Behavior*"></a>
+
+  <h3 id="TDMaker_Core_Defs_StatusEffectDef_Behavior" data-uid="TDMaker.Core.Defs.StatusEffectDef.Behavior">
+  Behavior
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional custom behavior invoked on attach, refresh, tick and removal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IStatusEffectBehavior Behavior { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.Defs.IStatusEffectBehavior.html">IStatusEffectBehavior</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="TDMaker_Core_Defs_StatusEffectDef_Duration_" data-uid="TDMaker.Core.Defs.StatusEffectDef.Duration*"></a>
 
   <h3 id="TDMaker_Core_Defs_StatusEffectDef_Duration" data-uid="TDMaker.Core.Defs.StatusEffectDef.Duration">
@@ -712,6 +744,46 @@ Class StatusEffectDef
 
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="TDMaker_Core_Defs_StatusEffectDef_WithBehavior_" data-uid="TDMaker.Core.Defs.StatusEffectDef.WithBehavior*"></a>
+
+  <h3 id="TDMaker_Core_Defs_StatusEffectDef_WithBehavior_TDMaker_Core_Defs_IStatusEffectBehavior_" data-uid="TDMaker.Core.Defs.StatusEffectDef.WithBehavior(TDMaker.Core.Defs.IStatusEffectBehavior)">
+  WithBehavior(IStatusEffectBehavior)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copies all attachment rules and adds a custom behavior.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StatusEffectDef WithBehavior(IStatusEffectBehavior behavior)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>behavior</code> <a class="xref" href="TDMaker.Core.Defs.IStatusEffectBehavior.html">IStatusEffectBehavior</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Core.Defs.StatusEffectDef.html">StatusEffectDef</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="TDMaker_Core_Defs_StatusEffectDef_WithBehavior_TDMaker_Core_Defs_IStatusEffectBehavior__examples">Examples</h4>
+  <pre><code class="lang-csharp">var bleed = new StatusEffectDef("bleed", 4).WithBehavior(new BleedBehavior());</code></pre>
+
+
+
+
 
 
   <a id="TDMaker_Core_Defs_StatusEffectDef_WithHealing_" data-uid="TDMaker.Core.Defs.StatusEffectDef.WithHealing*"></a>

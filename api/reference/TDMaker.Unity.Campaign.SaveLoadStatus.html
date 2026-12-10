@@ -105,7 +105,7 @@ Enum SaveLoadStatus
   <dl class="parameters">
     <dt id="TDMaker_Unity_Campaign_SaveLoadStatus_Corrupt"><code>Corrupt = 3</code></dt>
   
-  <dd><p>The content could not be read. It was kept as a backup and the slot starts empty.</p>
+  <dd><p>The content could not be read. It was kept as a backup (<code>.bad</code>) and the slot starts empty.</p>
 </dd>
     <dt id="TDMaker_Unity_Campaign_SaveLoadStatus_Empty"><code>Empty = 0</code></dt>
   
@@ -125,7 +125,8 @@ Enum SaveLoadStatus
 </dd>
     <dt id="TDMaker_Unity_Campaign_SaveLoadStatus_NewerVersion"><code>NewerVersion = 4</code></dt>
   
-  <dd><p>The content was written by a newer schema version. It was kept as a backup and the slot starts empty.</p>
+  <dd><p>The content was written by a newer schema version. It stays in place (a copy is kept as <code>.newer</code>) and this code does
+not open it, so a save of a later version is never lost.</p>
 </dd>
   </dl>
 

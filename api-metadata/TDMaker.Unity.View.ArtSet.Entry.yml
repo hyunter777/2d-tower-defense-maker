@@ -8,7 +8,10 @@ items:
   - TDMaker.Unity.View.ArtSet.Entry.#ctor
   - TDMaker.Unity.View.ArtSet.Entry.HasActionFrames
   - TDMaker.Unity.View.ArtSet.Entry.HasDeathArt
+  - TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
   - TDMaker.Unity.View.ArtSet.Entry.IconSprite
+  - TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond
+  - TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize
   - TDMaker.Unity.View.ArtSet.Entry.actionFramesPerSecond
   - TDMaker.Unity.View.ArtSet.Entry.attackFrames
   - TDMaker.Unity.View.ArtSet.Entry.deathFrames
@@ -24,6 +27,9 @@ items:
   - TDMaker.Unity.View.ArtSet.Entry.impactFrames
   - TDMaker.Unity.View.ArtSet.Entry.impactSize
   - TDMaker.Unity.View.ArtSet.Entry.impactSprite
+  - TDMaker.Unity.View.ArtSet.Entry.meleeHitFrames
+  - TDMaker.Unity.View.ArtSet.Entry.meleeHitFramesPerSecond
+  - TDMaker.Unity.View.ArtSet.Entry.meleeHitSize
   - TDMaker.Unity.View.ArtSet.Entry.rotateToFlight
   - TDMaker.Unity.View.ArtSet.Entry.scale
   - TDMaker.Unity.View.ArtSet.Entry.sprite
@@ -715,6 +721,123 @@ items:
     arguments:
     - type: System.Single
       value: 0
+- uid: TDMaker.Unity.View.ArtSet.Entry.meleeHitFrames
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.meleeHitFrames
+  id: meleeHitFrames
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: meleeHitFrames
+  nameWithType: ArtSet.Entry.meleeHitFrames
+  fullName: TDMaker.Unity.View.ArtSet.Entry.meleeHitFrames
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Header("Melee hits (optional)")]
+
+      [Tooltip("Units: hit spark played on the target when this unit lands a melee strike (sprites authored one world unit
+      wide at size 1, pivot at the spark centre; mirrored when the attacker stands to the right). Empty plays nothing extra.")]
+
+      public Sprite[] meleeHitFrames'
+    return:
+      type: UnityEngine.Sprite[]
+    content.vb: '<Header("Melee hits (optional)")>
+
+      <Tooltip("Units: hit spark played on the target when this unit lands a melee strike (sprites authored one world unit
+      wide at size 1, pivot at the spark centre; mirrored when the attacker stands to the right). Empty plays nothing extra.")>
+
+      Public meleeHitFrames As Sprite()'
+  attributes:
+  - type: UnityEngine.HeaderAttribute
+    ctor: UnityEngine.HeaderAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Melee hits (optional)
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Units: hit spark played on the target when this unit lands a melee strike (sprites authored one world unit wide
+        at size 1, pivot at the spark centre; mirrored when the attacker stands to the right). Empty plays nothing extra.'
+- uid: TDMaker.Unity.View.ArtSet.Entry.meleeHitSize
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.meleeHitSize
+  id: meleeHitSize
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: meleeHitSize
+  nameWithType: ArtSet.Entry.meleeHitSize
+  fullName: TDMaker.Unity.View.ArtSet.Entry.meleeHitSize
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("World size of the melee hit spark (0 = 0.9).")]
+
+      [Min(0)]
+
+      public float meleeHitSize'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("World size of the melee hit spark (0 = 0.9).")>
+
+      <Min(0)>
+
+      Public meleeHitSize As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: World size of the melee hit spark (0 = 0.9).
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
+- uid: TDMaker.Unity.View.ArtSet.Entry.meleeHitFramesPerSecond
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.meleeHitFramesPerSecond
+  id: meleeHitFramesPerSecond
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: meleeHitFramesPerSecond
+  nameWithType: ArtSet.Entry.meleeHitFramesPerSecond
+  fullName: TDMaker.Unity.View.ArtSet.Entry.meleeHitFramesPerSecond
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Frame rate of the melee hit spark (0 = 24).")]
+
+      [Min(0)]
+
+      public float meleeHitFramesPerSecond'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Frame rate of the melee hit spark (0 = 24).")>
+
+      <Min(0)>
+
+      Public meleeHitFramesPerSecond As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Frame rate of the melee hit spark (0 = 24).
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
 - uid: TDMaker.Unity.View.ArtSet.Entry.#ctor
   commentId: M:TDMaker.Unity.View.ArtSet.Entry.#ctor
   id: '#ctor'
@@ -736,6 +859,75 @@ items:
   nameWithType.vb: ArtSet.Entry.New()
   fullName.vb: TDMaker.Unity.View.ArtSet.Entry.New()
   name.vb: New()
+- uid: TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
+  commentId: P:TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
+  id: HasMeleeHitFrames
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: HasMeleeHitFrames
+  nameWithType: ArtSet.Entry.HasMeleeHitFrames
+  fullName: TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Whether a melee hit spark is set.
+  example: []
+  syntax:
+    content: public bool HasMeleeHitFrames { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasMeleeHitFrames As Boolean
+  overload: TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames*
+- uid: TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize
+  commentId: P:TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize
+  id: MeleeHitSize
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: MeleeHitSize
+  nameWithType: ArtSet.Entry.MeleeHitSize
+  fullName: TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Melee hit spark size with the zero default applied.
+  example: []
+  syntax:
+    content: public float MeleeHitSize { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property MeleeHitSize As Single
+  overload: TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize*
+- uid: TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond
+  commentId: P:TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond
+  id: MeleeHitFramesPerSecond
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: MeleeHitFramesPerSecond
+  nameWithType: ArtSet.Entry.MeleeHitFramesPerSecond
+  fullName: TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Melee hit spark frame rate with the zero default applied.
+  example: []
+  syntax:
+    content: public float MeleeHitFramesPerSecond { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property MeleeHitFramesPerSecond As Single
+  overload: TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond*
 - uid: TDMaker.Unity.View.ArtSet.Entry.HasActionFrames
   commentId: P:TDMaker.Unity.View.ArtSet.Entry.HasActionFrames
   id: HasActionFrames
@@ -1125,6 +1317,27 @@ references:
   nameWithType.vb: ArtSet.Entry.New
   fullName.vb: TDMaker.Unity.View.ArtSet.Entry.New
   name.vb: New
+- uid: TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_HasMeleeHitFrames
+  name: HasMeleeHitFrames
+  nameWithType: ArtSet.Entry.HasMeleeHitFrames
+  fullName: TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
+- uid: TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_MeleeHitSize
+  name: MeleeHitSize
+  nameWithType: ArtSet.Entry.MeleeHitSize
+  fullName: TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize
+- uid: TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_MeleeHitFramesPerSecond
+  name: MeleeHitFramesPerSecond
+  nameWithType: ArtSet.Entry.MeleeHitFramesPerSecond
+  fullName: TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond
 - uid: TDMaker.Unity.View.ArtSet.Entry.HasActionFrames*
   commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.HasActionFrames
   isExternal: true

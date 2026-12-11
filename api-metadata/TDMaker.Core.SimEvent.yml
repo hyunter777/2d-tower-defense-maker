@@ -6,6 +6,7 @@ items:
   parent: TDMaker.Core
   children:
   - TDMaker.Core.SimEvent.#ctor(TDMaker.Core.SimEventKind,System.Int32,System.Int32,System.Single,System.Int32,TDMaker.Core.Vec2,TDMaker.Core.CommandFailure,System.String)
+  - TDMaker.Core.SimEvent.DamagedMeleeHit
   - TDMaker.Core.SimEvent.EntityId
   - TDMaker.Core.SimEvent.Failure
   - TDMaker.Core.SimEvent.IntValue
@@ -36,6 +37,28 @@ items:
   - System.Object.GetType
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: TDMaker.Core.SimEvent.DamagedMeleeHit
+  commentId: F:TDMaker.Core.SimEvent.DamagedMeleeHit
+  id: DamagedMeleeHit
+  parent: TDMaker.Core.SimEvent
+  langs:
+  - csharp
+  - vb
+  name: DamagedMeleeHit
+  nameWithType: SimEvent.DamagedMeleeHit
+  fullName: TDMaker.Core.SimEvent.DamagedMeleeHit
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Damaged.IntValue of a melee contact strike (MeleeSystem); projectile, area, effect, trap, channel and reflected
+    damage report zero. View-only.
+  example: []
+  syntax:
+    content: public const int DamagedMeleeHit = 1
+    return:
+      type: System.Int32
+    content.vb: Public Const DamagedMeleeHit As Integer = 1
 - uid: TDMaker.Core.SimEvent.#ctor(TDMaker.Core.SimEventKind,System.Int32,System.Int32,System.Single,System.Int32,TDMaker.Core.Vec2,TDMaker.Core.CommandFailure,System.String)
   commentId: M:TDMaker.Core.SimEvent.#ctor(TDMaker.Core.SimEventKind,System.Int32,System.Int32,System.Single,System.Int32,TDMaker.Core.Vec2,TDMaker.Core.CommandFailure,System.String)
   id: '#ctor(TDMaker.Core.SimEventKind,System.Int32,System.Int32,System.Single,System.Int32,TDMaker.Core.Vec2,TDMaker.Core.CommandFailure,System.String)'
@@ -505,6 +528,17 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
 - uid: TDMaker.Core.SimEvent.#ctor*
   commentId: Overload:TDMaker.Core.SimEvent.#ctor
   isExternal: true
@@ -523,17 +557,6 @@ references:
   name: SimEventKind
   nameWithType: SimEventKind
   fullName: TDMaker.Core.SimEventKind
-- uid: System.Int32
-  commentId: T:System.Int32
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.int32
-  name: int
-  nameWithType: int
-  fullName: int
-  nameWithType.vb: Integer
-  fullName.vb: Integer
-  name.vb: Integer
 - uid: System.Single
   commentId: T:System.Single
   parent: System

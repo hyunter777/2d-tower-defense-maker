@@ -42,6 +42,7 @@ test runs alike. Nothing you authored for 1.0 or 1.1 has to change – old asset
 - **TD Game Events** (**Add Component > 2D Tower Defense Maker > TD Game Events**) re-publishes gameplay as friendly events – enemy killed and leaked, gold and lives changed, wave started, tower built / upgraded / sold, hero level, spell cast, victory, defeat and an extension fault – as C# events with payload structs and as UnityEvents for the Inspector. It only reads the simulation.
 - The sample characters are **animated**: idle, walk, attack and death frame loops for all 16 sample units (451 frames), replacing the single walking sprite.
 - **Animated effects**: an art set can now play a build animation when a tower is built, upgraded or sold (**Build Frames**; empty keeps the old flash). The samples use new animated pixel-art impacts (the existing **Impact Frames** of an art set entry) for cannon, mortar, arcane, storm, void and shield-bash hits, and a dust puff for building and selling.
+- **Melee hit effects**: melee hits between units now play a hit animation on the target, chosen by the attacker's art set entry (**Melee Hit Frames**, size and frame rate; empty keeps the old behaviour), and units without hurt frames flinch briefly when hit. The samples use a gold slash for blades and a dusty thump for blunt weapons.
 - **New sample sounds**: the 32 sample effects and 5 music tracks were replaced with CC0 recordings (file names and GUIDs unchanged, credits in `ThirdPartyNotices.txt`).
 
 ### Documentation

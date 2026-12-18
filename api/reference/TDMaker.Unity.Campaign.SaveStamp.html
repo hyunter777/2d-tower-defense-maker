@@ -192,7 +192,9 @@ instead of breaking the slot.</p>
 
   <div class="markdown level1 summary"><p>FNV-1a hash of the campaign in authoring order - level keys, <a class="xref" href="TDMaker.Unity.Campaign.CampaignAsset.html#TDMaker_Unity_Campaign_CampaignAsset_maxStarsPerLevel">maxStarsPerLevel</a>, the shop's track
 keys and stage counts - plus the project's simulation modules (<a class="xref" href="TDMaker.Unity.Campaign.SaveStamp.html#TDMaker_Unity_Campaign_SaveStamp_ModuleSummary">ModuleSummary()</a>), as 16 hexadecimal digits.
-Stable across sessions and machines; only a changed input changes the hash.</p>
+Stable across sessions and machines; only a changed input changes the hash.
+Levels with endless rules additionally mix their endless settings into the hash (endless levels are new content, so no
+save from an earlier version can be affected); levels without endless rules hash byte-identically to layout 1.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

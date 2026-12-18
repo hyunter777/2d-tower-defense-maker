@@ -977,6 +977,38 @@ public UnityEvent onContinue</code></pre>
 
 
 
+  <a id="TDMaker_Unity_Hud_GameHud_EndlessBest_" data-uid="TDMaker.Unity.Hud.GameHud.EndlessBest*"></a>
+
+  <h3 id="TDMaker_Unity_Hud_GameHud_EndlessBest" data-uid="TDMaker.Unity.Hud.GameHud.EndlessBest">
+  EndlessBest
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The best wave the result screen compares against (see <a class="xref" href="TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_SetEndlessBest_System_Int32_">SetEndlessBest(int)</a>), or -1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int EndlessBest { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="TDMaker_Unity_Hud_GameHud_HasSelection_" data-uid="TDMaker.Unity.Hud.GameHud.HasSelection*"></a>
 
   <h3 id="TDMaker_Unity_Hud_GameHud_HasSelection" data-uid="TDMaker.Unity.Hud.GameHud.HasSelection">
@@ -1054,6 +1086,71 @@ public UnityEvent onContinue</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public bool IsPauseMenuOpen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Hud_GameHud_LocalRecords_" data-uid="TDMaker.Unity.Hud.GameHud.LocalRecords*"></a>
+
+  <h3 id="TDMaker_Unity_Hud_GameHud_LocalRecords" data-uid="TDMaker.Unity.Hud.GameHud.LocalRecords">
+  LocalRecords
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The local record store of this HUD. Null (the default) uses <a class="xref" href="TDMaker.Unity.Campaign.LocalLevelRecords.html#TDMaker_Unity_Campaign_LocalLevelRecords_Default">Default</a>; tests assign an
+isolated store so they never write into the real save folder.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalLevelRecords LocalRecords { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.Campaign.LocalLevelRecords.html">LocalLevelRecords</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Hud_GameHud_RecordLocalBestWave_" data-uid="TDMaker.Unity.Hud.GameHud.RecordLocalBestWave*"></a>
+
+  <h3 id="TDMaker_Unity_Hud_GameHud_RecordLocalBestWave" data-uid="TDMaker.Unity.Hud.GameHud.RecordLocalBestWave">
+  RecordLocalBestWave
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether endless levels played outside a campaign keep a local best-wave record (see <a class="xref" href="TDMaker.Unity.Campaign.LocalLevelRecords.html">LocalLevelRecords</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RecordLocalBestWave { get; set; }</code></pre>
   </div>
 
 
@@ -2097,6 +2194,41 @@ running or the index is out of range.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>entityId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Hud_GameHud_SetEndlessBest_" data-uid="TDMaker.Unity.Hud.GameHud.SetEndlessBest*"></a>
+
+  <h3 id="TDMaker_Unity_Hud_GameHud_SetEndlessBest_System_Int32_" data-uid="TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)">
+  SetEndlessBest(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>For endless levels: the best wave the player reached before this run (from the save), shown on the result screen as
+&quot;Best: wave N&quot; with a &quot;New best!&quot; accent when the run beats it. Negative (the default) hides the best line. Flow scripts set
+it when they start a level; after each result the HUD keeps the higher of the two, so a restart compares against the last run.
+A flow that calls this owns the best wave: the local record (see <a class="xref" href="TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_RecordLocalBestWave">RecordLocalBestWave</a>) stays off.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetEndlessBest(int bestWave)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bestWave</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
     <dd></dd>
   </dl>
 

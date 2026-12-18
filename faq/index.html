@@ -612,6 +612,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../endless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endless mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1127,6 +1155,14 @@ Saves record the operating system's UTC time in ISO 8601 format. The slot screen
 It became the <strong>Project Overview</strong> hub in 1.1 (<strong>Tools &gt; 2D Tower Defense Maker &gt; Project Overview</strong>). The startup preference carries over, and existing code that calls <code>WelcomeWindow.Open()</code> still opens the hub.</p>
 <p><strong>The Project Overview opens every time I open the project. How do I stop it?</strong>
 Turn off <strong>Show on startup</strong> at the bottom of the Project Overview. The choice is stored per project. The window never opens in batch mode, so tests and builds are unaffected.</p>
+<p><strong>My endless level never gives stars.</strong>
+An endless level without a wave cap (<code>Max Waves</code> 0 on its Endless Rules) can only end in defeat, so it is never won and earns no stars. Give the rules a cap to make it winnable – it is then won after the authored plus <code>Max Waves</code> generated waves and rated like any level – or turn off <strong>Counts Toward Stars</strong> for it in the campaign. Project Check warns about this case. See <a href="../endless/#wave-cap-and-stars">Endless mode</a>.</p>
+<p><strong>The generated waves in the game differ from the Wave Timeline preview.</strong>
+Generation depends on the seed. The preview uses the open scene's Simulation Runner seed by default; if you changed the <strong>Seed</strong> field, press <strong>Use Scene Seed</strong>. A runner with <strong>Randomize Seed</strong> on plays different waves every run, and replays use the seed of the recording.</p>
+<p><strong>Where is the best wave of an endless level saved?</strong>
+In a campaign, in the save slot (<code>CampaignProgress.GetBestWave</code>). Outside a campaign, <code>GameHud</code> keeps it in <code>TDMakerRecords/level-records.json</code> in the save folder (in the editor, Play Level uses its own <code>PlayLevel/</code> folder). See <a href="../endless/#best-wave">Endless mode – Best wave</a>.</p>
+<p><strong>My turret tower does not turn.</strong>
+The tower needs a view prefab whose <code>EntityView</code> has <strong>Aim Pivot</strong> assigned and an <strong>Aim Turn Speed</strong> above 0, and a ranged attack – the weapon follows the target of its ranged attacks (including ranged ability actions) only. If it turns but points the wrong way, adjust <strong>Aim Angle Offset</strong> (0 for art pointing right, −90 for art pointing up). See <a href="../presentation/#turret-towers">Turret towers</a>.</p>
 <p><strong>My question is not answered here. Where can I ask?</strong>
 Post it in <a href="https://github.com/hyunter777/2d-tower-defense-maker/discussions/categories/q-a">Q&amp;A discussions</a>. Report bugs as an <a href="https://github.com/hyunter777/2d-tower-defense-maker/issues">issue</a>, and use <strong>hyunter@flycat.co.kr</strong> for private matters. <a href="../support-license/#getting-help">Support and licenses</a> lists what to include.</p>
 

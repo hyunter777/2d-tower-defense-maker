@@ -1,0 +1,1974 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="English guides and API reference for building 2D tower defense games in Unity 6.">
+      
+      
+      
+        <link rel="canonical" href="https://hyunter777.github.io/2d-tower-defense-maker/endless/">
+      
+      
+        <link rel="prev" href="../campaign/">
+      
+      
+        <link rel="next" href="../presentation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Endless mode - 2D Tower Defense Maker</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/styles.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#endless-mode" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="2D Tower Defense Maker" class="md-header__button md-logo" aria-label="2D Tower Defense Maker" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2D Tower Defense Maker
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Endless mode
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hyunter777/2d-tower-defense-maker" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="2D Tower Defense Maker" class="md-nav__button md-logo" aria-label="2D Tower Defense Maker" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    2D Tower Defense Maker
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hyunter777/2d-tower-defense-maker" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../package-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maker and Samples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../samples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample gallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your game
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build your game
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content authoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mechanics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gameplay mechanics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../campaign/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Campaigns and upgrades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endless mode
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endless mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-an-endless-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up an endless level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endless-rules-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endless Rules fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-waves-are-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How waves are generated
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How waves are generated">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wave-cap-and-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave cap and stars
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-wave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best wave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HUD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preview-in-the-wave-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preview in the Wave Timeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-with-dry-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test with Dry Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#determinism-and-replays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and replays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tips-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tips and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customize and extend
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Customize and extend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUD, fonts and audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending the framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../determinism-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Determinism and replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../support-license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support and licenses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-an-endless-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up an endless level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endless-rules-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endless Rules fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-waves-are-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How waves are generated
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How waves are generated">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wave-cap-and-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave cap and stars
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-wave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best wave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HUD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preview-in-the-wave-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preview in the Wave Timeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-with-dry-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test with Dry Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#determinism-and-replays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and replays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tips-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tips and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="endless-mode">Endless Mode<a class="headerlink" href="#endless-mode" title="Permanent link">&para;</a></h1>
+<p>An endless level plays its authored waves first and then keeps <strong>generating</strong> new waves – bigger, tougher and worth a little
+more gold – until the player loses or an optional wave cap is reached. The generated waves come from an <strong>Endless Rules</strong>
+asset (<code>EndlessRulesAsset</code>) linked to the level: an enemy pool with costs and weights, a budget that grows per wave, health
+and bounty growth, boss waves and timing. Everything else about the level (paths, slots, towers, heroes, spells, economy
+rules) is unchanged.</p>
+<p>Generation is part of the simulation: it is deterministic, runs the same way in <strong>Dry Run</strong>, <strong>Play Level</strong> and a build, and
+does not need any code.</p>
+<p><img alt="Defeat screen of an endless level: Reached wave 6, Best: wave 6, New best!" src="../assets/images/endless-defeat.png" /></p>
+<h2 id="set-up-an-endless-level">Set up an endless level<a class="headerlink" href="#set-up-an-endless-level" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Start from a playable level.</strong> Any level with paths, build slots and towers works. Authored waves are optional; a short
+   opening of one to three easy waves gives players time to build before the generated waves start.</li>
+<li><strong>Create the rules.</strong> Select the Level asset. At the bottom of its inspector, the <strong>Endless</strong> group has an <strong>Endless Rules</strong>
+   field and a <strong>Create Endless Rules</strong> button. The button creates <code>&lt;Level&gt;_Endless.asset</code> next to the level and assigns it
+   (one Undo step). Its pool is filled with every enemy your authored waves use (cost 1, weight 1), and the toughest of them
+   (highest health) becomes the boss; without authored enemies, boss waves start switched off (<code>Boss Every</code> 0).
+   You can also create the asset with <strong>Create &gt; 2D Tower Defense Maker &gt; Endless Rules</strong> and drag it into the field.</li>
+<li><strong>Tune the pool.</strong> Select the rules asset and give each enemy a <code>Cost</code> (roughly proportional to how hard it is), a
+   <code>First Wave</code> (the wave number from which it may appear) and a <code>Weight</code>. Add a boss or two under <code>Bosses</code>.</li>
+<li><strong>Preview.</strong> With rules assigned, the Level inspector shows <strong>Preview In Wave Timeline</strong>. The Wave Timeline lists an
+   <strong>Endless</strong> row under the authored waves; click it to see the next generated waves with their budget, unit count, health
+   and bounty multipliers and enemy mix (<a href="#preview-in-the-wave-timeline">Preview in the Wave Timeline</a>).</li>
+<li><strong>Check.</strong> <strong>Tools &gt; 2D Tower Defense Maker &gt; Validate Project</strong> reports problems in the <strong>Endless</strong> category, and
+   <strong>Tools &gt; 2D Tower Defense Maker &gt; Dry Run Level</strong> adds an endless block to its report (<a href="#test-with-dry-run">Test with Dry Run</a>).</li>
+<li><strong>Play.</strong> Press <strong>▶ Play Level</strong>. The HUD counts waves without a total, marks boss waves and shows the wave reached and the
+   best wave on the result screen.</li>
+</ol>
+<p><img alt="Level inspector with the Endless group and the Create Endless Rules button" src="../assets/images/level-inspector-endless.png" /></p>
+<p>Leave <strong>Endless Rules</strong> empty for a normal level. A level with endless rules is still a normal <code>LevelAsset</code>: it can be part of a
+campaign, played with <strong>Play Level</strong>, exported with <strong>Content JSON</strong> and replayed from a command log.</p>
+<h2 id="endless-rules-fields">Endless Rules fields<a class="headerlink" href="#endless-rules-fields" title="Permanent link">&para;</a></h2>
+<p><strong>Create &gt; 2D Tower Defense Maker &gt; Endless Rules</strong> (<code>EndlessRulesAsset</code>). Every field has a tooltip in the inspector.</p>
+<p><strong>Pool</strong> – a list of entries (<code>EndlessEnemyEntry</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enemy</code></td>
+<td>–</td>
+<td>Enemy asset spawned by this entry. Entries without an enemy are skipped.</td>
+</tr>
+<tr>
+<td><code>Cost</code></td>
+<td>1</td>
+<td>Threat points this enemy takes from the wave budget (at least 1).</td>
+</tr>
+<tr>
+<td><code>First Wave</code></td>
+<td>1</td>
+<td>Absolute wave number (authored waves included) from which the entry may be picked.</td>
+</tr>
+<tr>
+<td><code>Weight</code></td>
+<td>1</td>
+<td>Relative chance among the entries that are unlocked and still affordable (above 0).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Budget</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Base Budget</code></td>
+<td>10</td>
+<td>Budget of the first generated wave.</td>
+</tr>
+<tr>
+<td><code>Budget Step</code></td>
+<td>2</td>
+<td>Budget added per generated wave, before growth.</td>
+</tr>
+<tr>
+<td><code>Budget Growth</code></td>
+<td>1.08</td>
+<td>Budget multiplier per generated wave (at least 1).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scaling</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Health Growth</code></td>
+<td>0.06</td>
+<td>Health growth per generated wave, compounded (0.06 = +6 % per wave).</td>
+</tr>
+<tr>
+<td><code>Max Health Scale</code></td>
+<td>0</td>
+<td>Upper limit of the health multiplier; 0 = no limit.</td>
+</tr>
+<tr>
+<td><code>Bounty Growth</code></td>
+<td>0.02</td>
+<td>Bounty growth per generated wave, compounded (0.02 = +2 % per wave).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bosses</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Boss Every</code></td>
+<td>5</td>
+<td>Every Nth generated wave is a boss wave; 0 = no boss waves.</td>
+</tr>
+<tr>
+<td><code>Bosses</code></td>
+<td>empty</td>
+<td>Boss enemies, used in turn on boss waves. Required when <code>Boss Every</code> is above 0.</td>
+</tr>
+<tr>
+<td><code>Boss Count</code></td>
+<td>1</td>
+<td>Bosses added to a boss wave.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Timing</strong> (used for every generated wave)</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Spawn Interval</code></td>
+<td>0.8</td>
+<td>Seconds between units of one entry.</td>
+</tr>
+<tr>
+<td><code>Entry Gap</code></td>
+<td>1.5</td>
+<td>Delay after one entry before the next one on the same path.</td>
+</tr>
+<tr>
+<td><code>Auto Delay</code></td>
+<td>25</td>
+<td>Seconds after the previous wave finished emitting before the wave starts by itself.</td>
+</tr>
+<tr>
+<td><code>Call Delay</code></td>
+<td>5</td>
+<td>Seconds after the previous wave finished emitting before the player may call it early (clamped to <code>Auto Delay</code>).</td>
+</tr>
+<tr>
+<td><code>Early Gold Per Second</code></td>
+<td>1</td>
+<td>Early-call reward per remaining second. The level's <code>Override Early Call Rate</code> still wins when it is on.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cap</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Max Waves</code></td>
+<td>0</td>
+<td>Number of generated waves after which the level is <strong>won</strong> as usual. 0 = no cap: the level runs until the player loses.</td>
+</tr>
+</tbody>
+</table>
+<p>On the Level asset, the field is <strong>Endless Rules</strong> (<code>LevelAsset.endless</code>) in the <strong>Endless</strong> group. Enemies that appear only in
+the pool or the boss list are registered with the level automatically; you do not need to add them to <code>Extra Templates</code>.</p>
+<h2 id="how-waves-are-generated">How waves are generated<a class="headerlink" href="#how-waves-are-generated" title="Permanent link">&para;</a></h2>
+<p>Generated waves are numbered after the authored ones. With <code>A</code> authored waves, the generated wave with index <code>i</code> (0 for the
+first generated wave) is wave <code>A + i + 1</code>.</p>
+<p><strong>Budget</strong></p>
+<div class="highlight"><pre><span></span><code>budget(i) = floor( (Base Budget + Budget Step × i) × Budget Growth ^ i )
+</code></pre></div>
+<p><strong>Unlocking.</strong> An entry can be picked when its <code>First Wave</code> ≤ the wave number. <code>First Wave</code> counts authored waves too, so with
+two authored waves the first generated wave is wave 3. If no entry is unlocked yet, the cheapest entry of the pool is used.</p>
+<p><strong>Picking.</strong> The generator repeatedly picks one unit by <code>Weight</code> among the unlocked entries whose <code>Cost</code> still fits the
+remaining budget, and subtracts its cost, until nothing fits or the wave holds <strong>300 regular units</strong>. If even the first unit
+does not fit, the wave gets one unit of the cheapest unlocked entry, so a generated wave is never empty.</p>
+<p><strong>Bosses.</strong> When <code>Boss Every</code> &gt; 0, every generated wave whose number in the generated sequence (<code>i + 1</code>) is a multiple of
+<code>Boss Every</code> is a boss wave: <code>Boss Count</code> bosses of the next enemy in <code>Bosses</code> are added after the regular units. The bosses
+take turns – the first boss wave uses the first boss, the second boss wave the second, and so on, wrapping around. Bosses do
+not cost budget and do not count toward the 300-unit limit.</p>
+<p><strong>Entry paths.</strong> Generated units enter only on <strong>entry paths</strong> – paths that no other path continues into (a path that is only
+reached through a path transfer is never an entry). Each picked enemy type becomes one spawn entry with all its units, and the
+entries are spread over the entry paths in turn, starting at a different path every wave, so a map with several entrances
+sees pressure on all of them. Lanes are used round-robin. The boss entry goes to the path at index <code>i</code> modulo the number of
+entry paths.</p>
+<p><strong>Health and bounty.</strong> Every unit of a generated wave, bosses included, spawns with</p>
+<div class="highlight"><pre><span></span><code>health × min( (1 + Health Growth) ^ i , Max Health Scale )      (no limit when Max Health Scale is 0)
+bounty × (1 + Bounty Growth) ^ i
+</code></pre></div>
+<p>Both are rounded to whole numbers and never drop below the enemy's authored values. Authored waves are never scaled.</p>
+<p><strong>Example</strong> – the default values, counted from the first generated wave:</p>
+<table>
+<thead>
+<tr>
+<th>Generated wave</th>
+<th>Budget</th>
+<th>Health</th>
+<th>Bounty</th>
+<th>Boss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>×1.00</td>
+<td>×1.00</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>12</td>
+<td>×1.06</td>
+<td>×1.02</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>16</td>
+<td>×1.12</td>
+<td>×1.04</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>20</td>
+<td>×1.19</td>
+<td>×1.06</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>24</td>
+<td>×1.26</td>
+<td>×1.08</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>6</td>
+<td>29</td>
+<td>×1.34</td>
+<td>×1.10</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>34</td>
+<td>×1.42</td>
+<td>×1.13</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>41</td>
+<td>×1.50</td>
+<td>×1.15</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>48</td>
+<td>×1.59</td>
+<td>×1.17</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>55</td>
+<td>×1.69</td>
+<td>×1.20</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>With a pool of cost-1 enemies a budget of 24 means 24 units; with a mix of cost-1 and cost-3 enemies it is fewer, tougher
+units. Raise <code>Budget Growth</code> for a steeper curve, or set <code>Max Health Scale</code> (for example 4) so late waves grow in numbers
+rather than in health.</p>
+<p><strong>Timing.</strong> Every generated wave uses <code>Auto Delay</code>, <code>Call Delay</code> and <code>Early Gold Per Second</code> from the rules, so the player can
+call it early just like an authored wave. The simulation keeps only the next generated wave ready, so an endless run costs no
+more memory at wave 100 than at wave 5.</p>
+<h3 id="wave-cap-and-stars">Wave cap and stars<a class="headerlink" href="#wave-cap-and-stars" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><code>Max Waves</code></th>
+<th>Ends with</th>
+<th>Stars</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (no cap)</td>
+<td>Defeat only – the run continues until the player has no lives left</td>
+<td>Never: the level cannot be won</td>
+</tr>
+<tr>
+<td>N &gt; 0</td>
+<td>Victory after wave <code>A + N</code> (or defeat earlier)</td>
+<td>As for any level, from the level's <code>Victory Rating</code></td>
+</tr>
+</tbody>
+</table>
+<p>An uncapped endless level in a campaign therefore never earns stars. <strong>Project Check</strong> warns when a campaign entry with
+<code>Counts Toward Stars</code> points at one; turn that option off for the entry, or give the rules a cap.</p>
+<h2 id="best-wave">Best wave<a class="headerlink" href="#best-wave" title="Permanent link">&para;</a></h2>
+<p>The result screen of an endless level shows the wave the player reached and the best wave so far:</p>
+<ul>
+<li><strong>Defeat</strong> (any endless level): <strong>Reached wave N</strong> in place of the stars, <strong>Best: wave M</strong>, and <strong>New best!</strong> when this run
+  beat the record.</li>
+<li><strong>Victory</strong> of a capped level: the stars as usual, with <strong>Reached wave N · Best: wave M</strong> below them.</li>
+</ul>
+<p>Where the best wave is kept depends on how the level is played:</p>
+<table>
+<thead>
+<tr>
+<th>Played</th>
+<th>Stored in</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In a campaign (a flow such as the Demo sample's)</td>
+<td>The save slot: <code>bestWave</code> of the level's record (profile format version 3)</td>
+<td><code>CampaignProgress.GetBestWave(key)</code> and <code>RecordBestWave(key, wave)</code>. The record is kept on defeat as well as on victory and only grows. Saves from earlier versions open with a best wave of 0.</td>
+</tr>
+<tr>
+<td>Outside a campaign (a level scene, <strong>Play Level</strong>)</td>
+<td><code>TDMakerRecords/level-records.json</code> in the save folder</td>
+<td>Written by <code>GameHud</code> when <strong>Record Local Best Wave</strong> is on (default). The key is the Level asset's name.</td>
+</tr>
+</tbody>
+</table>
+<p>The local record file lives in the same folders as the saves (<a href="../campaign/#where-saves-live">Where saves live</a>): in a build
+under <code>Application.persistentDataPath</code>, in the editor under the project's editor save folder, and for <strong>Play Level</strong> in its
+<code>PlayLevel/</code> subfolder, so test plays never change the real record. An unreadable file is moved aside as <code>.bad</code> and a file
+from a newer version is left untouched, as with save slots.</p>
+<ul>
+<li><strong>A campaign flow wins.</strong> When your flow script calls <code>GameHud.SetEndlessBest(best)</code> (the Demo sample does this when a level
+  starts), the HUD shows that value and does not write the local file. The campaign flow records the result itself with
+  <code>progress.RecordBestWave(key, sim.State.WaveNumber)</code> and saves the slot.</li>
+<li>Renaming the Level asset starts a new local record; two level assets with the same name share one.</li>
+<li>Turn off <strong>Record Local Best Wave</strong> on the <code>GameHud</code> to keep your own records instead (<code>LocalLevelRecords</code> is the store the
+  HUD uses; <code>new LocalLevelRecords(path)</code> opens a file of your choice).</li>
+</ul>
+<h2 id="hud">HUD<a class="headerlink" href="#hud" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Wave counter:</strong> <code>Wave 3 / 12</code> for a capped endless level (authored plus capped generated waves), <code>Wave 23</code> without a cap.</li>
+<li><strong>Boss waves:</strong> while a generated boss wave runs, a red skull follows the wave number.</li>
+<li><strong>Wave call:</strong> the entrance buttons and their tooltip work for generated waves too. The tooltip title is
+  <strong>Call wave N</strong> (no total without a cap), lists the coming enemies and adds <strong>Boss wave!</strong> and <strong>Enemies have +N% health</strong>
+  when they apply.</li>
+<li><strong>Scripting:</strong> <code>Simulation.IsEndless</code>, <code>TotalWaves</code> (0 without a cap), <code>HasNextWave</code> (always true without a cap) and
+  <code>CurrentEndlessWave</code> (budget, multipliers and boss flag of the running generated wave). <code>TDGameEvents</code> reports
+  <code>TotalWaves</code> 0 in its wave-started event for an uncapped level, and with <code>Intense On Last Wave</code> (on by default) the music
+  player keeps the intense loop for every generated wave of an uncapped level.</li>
+</ul>
+<h2 id="preview-in-the-wave-timeline">Preview in the Wave Timeline<a class="headerlink" href="#preview-in-the-wave-timeline" title="Permanent link">&para;</a></h2>
+<p>Open <strong>Tools &gt; 2D Tower Defense Maker &gt; Wave Timeline</strong> on the level (or press <strong>Preview In Wave Timeline</strong> in the Level
+inspector). Under the authored waves, the list ends with an <strong>Endless</strong> row (<code>generated · until defeat</code>, or <code>generated · N
+more waves</code> with a cap). Clicking it shows <strong>Endless (generated)</strong>: one row per generated wave with the wave number, a
+<strong>BOSS</strong> tag, the budget, the unit count, the health and bounty multipliers and the number of each enemy.</p>
+<p><img alt="Wave Timeline showing the generated endless waves with budgets, multipliers, boss tags and enemy counts" src="../assets/images/wave-timeline-endless.png" /></p>
+<p>The <strong>Endless Preview</strong> panel on the right has:</p>
+<ul>
+<li><strong>Seed</strong> – the generation seed. It starts at the seed of the <strong>Simulation Runner</strong> in the open scene, so the preview shows
+  the waves the scene will play. <strong>Use Scene Seed</strong> sets it again.</li>
+<li><strong>Waves shown</strong> – <strong>−</strong> / <strong>+</strong> in steps of 5, from 1 to 50 (10 by default). With a cap, the preview stops at the last wave.</li>
+<li><strong>Refresh</strong>, a summary of the rules (budget, health and bounty growth, boss cadence) and <strong>Select Endless Rules</strong>.</li>
+</ul>
+<p>The preview is read-only: change the rules asset and the table follows. It uses the same generator as the game, so for the
+same seed it shows exactly the waves that will be played. A runner with <strong>Randomize Seed</strong> on plays different waves every run.</p>
+<h2 id="test-with-dry-run">Test with Dry Run<a class="headerlink" href="#test-with-dry-run" title="Permanent link">&para;</a></h2>
+<p><strong>Tools &gt; 2D Tower Defense Maker &gt; Dry Run Level</strong> plays endless levels too. A capped level runs to its cap (or defeat); an
+uncapped level stops after its authored waves plus 30 generated waves, or at defeat. Each pass adds an endless block:</p>
+<div class="highlight"><pre><span></span><code>    Endless: reached wave &lt;N&gt; (generated &lt;K&gt;), &lt;end reason&gt;
+      wave &lt;n&gt;: budget &lt;B&gt;, units &lt;U&gt;, health x&lt;H&gt;, bounty x&lt;G&gt;[, boss]
+</code></pre></div>
+<p>The end reason is <code>defeat</code>, <code>cap</code> (the level's own cap was won) or <code>cap of Dry Run</code>, and up to ten generated waves are listed.
+The fortified and budget passes tell you roughly how far a strong and a careful player get; compare them when you change the
+budget or growth values. Reports of non-endless levels are unchanged.</p>
+<h2 id="project-check">Project Check<a class="headerlink" href="#project-check" title="Permanent link">&para;</a></h2>
+<p>The <strong>Endless</strong> category of <strong>Project Check</strong> reports:</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>The pool is empty; a pool entry is empty, has no enemy, a cost below 1 or a weight that is not positive.</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Boss waves are on (<code>Boss Every</code> &gt; 0) but <code>Bosses</code> is empty.</td>
+</tr>
+<tr>
+<td>Error</td>
+<td><code>Call Delay</code> is greater than <code>Auto Delay</code>; <code>Spawn Interval</code> is not positive.</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>No pool entry unlocks at the first generated wave (every <code>First Wave</code> is later); the generator falls back to the cheapest entry.</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>A campaign counts an uncapped endless level toward stars; its stars can never be earned.</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>The level has no authored waves; every wave is generated.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="determinism-and-replays">Determinism and replays<a class="headerlink" href="#determinism-and-replays" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The generator uses its own random stream made from the simulation seed and the wave index. It never reads or advances the
+  game's random numbers, so the same seed and the same rules always give the same waves, whatever the player does.</li>
+<li>The endless rules are part of the level's content fingerprint, so a command log recorded with other rules is refused
+  instead of replaying differently (<a href="../determinism-and-replay/">Determinism and Replay</a>). Levels without endless rules keep
+  the fingerprint and save stamp they had in 1.2.</li>
+<li><strong>Content JSON</strong> exports and imports Endless Rules assets and the level's reference to them like any other maker asset.</li>
+</ul>
+<h2 id="tips-and-limits">Tips and limits<a class="headerlink" href="#tips-and-limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Same seed, same waves.</strong> Use a fixed runner seed for a "daily challenge" style level, or <strong>Randomize Seed</strong> for a new run
+  every time.</li>
+<li><strong>Uncapped endless gives no stars.</strong> Use a cap when the level should be winnable, or keep it outside the star count.</li>
+<li><strong>300 regular units per wave</strong> at most, plus the bosses. Very high budgets with cost-1 enemies reach the limit; raise the
+  costs of your enemies instead so late waves stay readable and fast. See also <a href="../performance/">Performance</a>.</li>
+<li>Stagger <code>First Wave</code> values (for example 1, 4, 7, 10) so new enemy types arrive over time; the sample does this.</li>
+<li>Bosses rotate in list order; list the same boss twice to make it come more often.</li>
+<li>The Crossroads Endless sample (<code>Samples/Endless</code>) is a complete example – see the <a href="../samples/#crossroads-endless">Sample gallery</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../campaign/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Campaigns and upgrades">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Campaigns and upgrades
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../presentation/" class="md-footer__link md-footer__link--next" aria-label="Next: HUD, fonts and audio">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                HUD, fonts and audio
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © FlyCat
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

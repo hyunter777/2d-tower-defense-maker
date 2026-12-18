@@ -154,6 +154,17 @@ with a copy next to it as <code>slotN.json.newer</code>. Needs a writable file s
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.Campaign.LocalLevelRecords.html">LocalLevelRecords</a></dt>
+      <dd><p>Best-wave records of endless levels played outside a campaign (a sample scene, Play Level, or a buyer level no flow
+script wraps). One small versioned JSON file per save location: <code>SaveLocations.Root/TDMakerRecords/level-records.json</code></p>
+<ul>
+<li><code>Application.persistentDataPath</code> in builds, the per-project folder in the editor, and the Play Level subfolder
+during a Play Level session, so trying a level never touches real records. Levels are keyed by their level asset name,
+the stable id a scene runner and Play Level share; renaming the asset starts a fresh record.</li>
+</ul>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.Campaign.MemorySaveStore.html">MemorySaveStore</a></dt>
       <dd><p>In-memory store (nothing persists): for tests, previews and tools.</p>
 </dd>

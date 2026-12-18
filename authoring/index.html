@@ -1004,6 +1004,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../endless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endless mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2993,6 +3021,11 @@
 <td>Optional <code>MovementPolicyAsset</code>: your own waypoint logic for friendly actors; leave it empty for direct movement (<a href="../scripting/#custom-asset-kinds">Scripting</a>).</td>
 </tr>
 <tr>
+<td>Endless</td>
+<td><code>Endless Rules</code></td>
+<td>Optional <code>EndlessRulesAsset</code>: after the authored waves, generate stronger waves until defeat or the rules' wave cap. Empty = a normal level (<a href="../endless/">Endless mode</a>).</td>
+</tr>
+<tr>
 <td>Player</td>
 <td><code>Spells</code></td>
 <td>Spells in button order.</td>
@@ -3019,7 +3052,8 @@
 </tr>
 </tbody>
 </table>
-<p>Inspector buttons: <strong>Validate Bake</strong>, <strong>Wave Timeline</strong>, <strong>Validate Project</strong>.</p>
+<p>Inspector buttons: <strong>Validate Bake</strong>, <strong>Wave Timeline</strong>, <strong>Validate Project</strong>; in the <strong>Endless</strong> group, <strong>Create Endless Rules</strong> or <strong>Preview In Wave Timeline</strong>.</p>
+<p><strong>Create &gt; 2D Tower Defense Maker &gt; Endless Rules</strong> creates the rules asset itself; its fields are listed in <a href="../endless/#endless-rules-fields">Endless mode</a>.</p>
 <blockquote>
 <p>Upgrading from an earlier build: the old level field <code>Star Rating</code> (fractions or absolute life counts, rated by the view) is migrated into <code>Rules &gt; Victory Rating</code> automatically when the asset loads; absolute counts become <code>count / Starting Lives</code>. Save the asset once to store the migrated values.</p>
 <p>Nesting depth: the deepest authoring chain (ability → rank → action → attack → damage → impact payload → region → pulse → damage) is 9 levels, inside Unity's serialization limit of 10. If you add your own nested <code>[Serializable]</code> data below that, reference a ScriptableObject instead of nesting another class.</p>

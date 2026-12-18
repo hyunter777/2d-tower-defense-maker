@@ -27,7 +27,7 @@ The included sample gameplay content, maps and sprites are original. Sample maps
 
 ## AI-assisted development
 
-OpenAI Codex and Anthropic Claude assisted development of the C# framework, editor tools, SVG-based sample artwork and documentation. The results were integrated and adjusted for this toolkit and checked with automated tests and editor/sample QA. Using the Maker does not require an AI account, API key or AI service.
+AI assistants, including Anthropic Claude, helped develop the C# framework, editor tools, SVG-based sample artwork and documentation. The results were integrated and adjusted for this toolkit and checked with automated tests and editor/sample QA. Using the Maker does not require an AI account, API key or AI service.
 
 ## Inter
 

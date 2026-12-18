@@ -1,6 +1,36 @@
 # Changelog
 
-## 1.2.0 (coming soon)
+## 1.3.0 (2026-12-19)
+
+1.3.0 adds turret towers and an endless mode. Both are data-only: turrets are set up on a view prefab, endless waves come
+from a rules asset linked to a level. Levels, saves and replays made with 1.2 keep working, and a level without endless rules
+keeps its content fingerprint and save stamp.
+
+### Turret towers
+
+- **Aiming weapons.** A tower view's `EntityView` has a new **Turret** group: **Aim Pivot** turns toward the tower's current target at **Aim Turn Speed** (degrees per second, default 540) with an **Aim Angle Offset** for the direction the art points, and **Aim Flip When Left** keeps side-view weapons upright. The simulation now keeps the aim target between shots (`Entity.AimTargetId`), so the weapon stays on its target during the cooldown. See [Turret towers](presentation.md#turret-towers).
+- **Muzzle point.** With a **Muzzle** assigned, projectiles, launch effects and sounds, instant-hit and channel beams, chain origins and mechanic lines start at the barrel tip. Hits and timing are unchanged.
+- **Recoil.** **Recoil Target**, **Recoil Distance** and **Recoil Return Time** push the barrel back when a shot is released and ease it back to rest.
+- **Scene gizmos** for the pivot direction, the muzzle and the recoil, and prefab views can take their **build-menu icon** from the art set entry's `Icon`.
+- **Unit Workshop turret preview**: a tower whose prefab has an aim pivot is previewed with its prefab sprites, a moving dummy target, turning, recoil, the muzzle flash and the flip ([Turret preview](editor-tools.md#turret-preview)).
+- **New sample tower: Ballista**, a one-tier turret that fires slow, armor-piercing bolts, with its view prefab as a reference setup.
+
+### Endless mode
+
+- **Endless Rules** (**Create > 2D Tower Defense Maker > Endless Rules**, or **Create Endless Rules** in the Level inspector's new **Endless** group): after the authored waves, the level generates waves from an enemy pool (cost, first wave, weight) with a growing budget, health and bounty growth, boss waves every N generated waves, its own timing and an optional wave cap. See [Endless mode](endless.md).
+- **Deterministic generation** from the simulation seed: the same seed and rules always give the same waves. Generated waves enter on every entry path in turn and hold at most 300 regular units plus bosses. The rules are part of the content fingerprint, so replays recorded with other rules are refused.
+- **Win or survive.** Without a cap the level runs until defeat (and never earns stars); with a cap it is won after the last generated wave and rated as usual.
+- **HUD**: `Wave 23` without a total for uncapped levels, a skull on generated boss waves, **Boss wave!** and **Enemies have +N% health** in the wave-call tooltip, and **Reached wave N**, **Best: wave M** and **New best!** on the result screen.
+- **Best wave**: campaign saves keep it per level (profile format version 3, `CampaignProgress.GetBestWave` / `RecordBestWave`); outside a campaign the HUD keeps it in a local record file (**Record Local Best Wave** on `GameHud`). See [Best wave](endless.md#best-wave).
+- **Scripting**: `Simulation.IsEndless`, `TotalWaves`, `HasNextWave` and `CurrentEndlessWave`; the HUD, `TDGameEvents` and the music player use them.
+- **Editor**: the Wave Timeline previews the generated waves (**Endless** row; seed and number of waves), **Dry Run** follows endless levels and lists the generated waves, **Project Check** has an **Endless** category, and **Content JSON** exports and imports Endless Rules.
+- **New sample: Crossroads Endless** (`Samples/Endless/EndlessSample.unity`): the Crossroads map with two opening waves, a six-enemy pool, a boss every fifth generated wave and the Ballista ([Sample gallery](samples.md#crossroads-endless)).
+
+### Documentation
+
+- New **Endless mode** chapter; new sections for turret towers (presentation), the Unit Workshop turret preview, the Wave Timeline endless preview, the Level inspector's Endless group, Dry Run and Project Check (editor tools), best wave saves (campaigns) and the new sample.
+
+## 1.2.0 (2026-12-11)
 
 1.2.0 is the update for your own logic: project data can now carry code, so a mechanic of yours runs in the game and in the editor's
 test runs alike. Nothing you authored for 1.0 or 1.1 has to change – old assets, saves and replays keep working.

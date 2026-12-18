@@ -120,7 +120,11 @@ items:
     keys and stage counts - plus the project''s simulation modules (<xref href="TDMaker.Unity.Campaign.SaveStamp.ModuleSummary"
     data-throw-if-not-resolved="false"></xref>), as 16 hexadecimal digits.
 
-    Stable across sessions and machines; only a changed input changes the hash.'
+    Stable across sessions and machines; only a changed input changes the hash.
+
+    Levels with endless rules additionally mix their endless settings into the hash (endless levels are new content, so no
+
+    save from an earlier version can be affected); levels without endless rules hash byte-identically to layout 1.'
   example: []
   syntax:
     content: public static string ContentHash(CampaignAsset campaign)

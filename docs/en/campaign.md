@@ -89,7 +89,7 @@ mapScreen.Show(progress, update);
 
 ## Save slots
 
-`ProfileData` holds the opened levels with best stars and win counts, pending clears, **purchased permanent upgrade ranks per
+`ProfileData` holds the opened levels with best stars, win counts and the best wave reached in endless levels (`CampaignProgress.GetBestWave` / `RecordBestWave`, kept on defeat too – see [Endless mode](endless.md#best-wave)), pending clears, **purchased permanent upgrade ranks per
 track key** (`GetUpgradeRank` / `SetUpgradeRank`), **stars spent**, the earned total at the last save, and free `custom`
 key/value entries for your own data (tutorial flags, selected hero, ...). App settings – volumes and language – are not in a slot;
 `TDGameSettings` keeps them in PlayerPrefs (`persistVolumes`, `persistLanguage`).
@@ -110,7 +110,8 @@ Stores never throw; they return results and log warnings.
 - **Versions.** Every file carries `version`. Reading an older one runs the built-in steps and then your own
   `ProfileSerializer.Migrate += (data, fromVersion) => ...` hooks, once per version step; the slot is written back in the
   current version. Fields a file lacks keep their defaults (JsonUtility), so new fields need no migration step – only changed
-  meanings do. Version 2 added the save stamp below; a version 1 file opens as before and is stamped on its next save.
+  meanings do. Version 2 added the save stamp below; a version 1 file opens as before and is stamped on its next save. Version 3 adds the
+  best wave per level (`bestWave`); older files read it as 0.
 - Deleting a slot (`CampaignSaveSlots.Delete`) removes only that slot. `SaveSlotScreen` asks first (Delete / Cancel).
 
 ### Save compatibility
@@ -121,7 +122,7 @@ campaign or of content that no longer exists":
 | Stamp part | What it records |
 |---|---|
 | `campaign` | Name of the campaign asset the slot was saved with. |
-| `contentHash` | FNV-1a of the campaign in authoring order – level keys, `Max Stars Per Level`, the shop's track keys and rank counts – plus the project's module ids and versions. |
+| `contentHash` | FNV-1a of the campaign in authoring order – level keys, `Max Stars Per Level`, the shop's track keys and rank counts – plus the project's module ids and versions. Levels with Endless Rules also add those rules; levels without them hash exactly as in 1.2. |
 | `compatibility` | The campaign's **Save Compatibility** value at the time. |
 | `modules` | `id@version` of the project modules, for reading a bug report. |
 
@@ -130,7 +131,7 @@ campaign or of content that no longer exists":
 | Result | When | What the player sees |
 |---|---|---|
 | `Same` | Same campaign, same content – or a save made before 1.2, which has no stamp | The slot plays normally |
-| `ContentChanged` | A level key, the star maximum, the shop's tracks or ranks, or the project's modules changed | **Content changed since this save**; the slot still plays, and is restamped on its next save |
+| `ContentChanged` | A level key, the star maximum, the shop's tracks or ranks, a level's Endless Rules, or the project's modules changed | **Content changed since this save**; the slot still plays, and is restamped on its next save |
 | `Incompatible` | Another campaign name, or a different **Save Compatibility** | **Not compatible with this version of the game**; **Play** is disabled, only **Delete** works |
 
 - **`saveCompatibility`** on the Campaign asset (default 1) is the author's own switch: raise it when an update changes what a

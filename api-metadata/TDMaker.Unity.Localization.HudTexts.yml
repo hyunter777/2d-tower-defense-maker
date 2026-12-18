@@ -56,8 +56,11 @@ items:
   - TDMaker.Unity.Localization.HudTexts.NavContinue
   - TDMaker.Unity.Localization.HudTexts.NavQuit
   - TDMaker.Unity.Localization.HudTexts.NavWorldMap
+  - TDMaker.Unity.Localization.HudTexts.OutcomeBestWave
   - TDMaker.Unity.Localization.HudTexts.OutcomeDefeatText
   - TDMaker.Unity.Localization.HudTexts.OutcomeLives
+  - TDMaker.Unity.Localization.HudTexts.OutcomeNewBest
+  - TDMaker.Unity.Localization.HudTexts.OutcomeReachedWave
   - TDMaker.Unity.Localization.HudTexts.PauseTitle
   - TDMaker.Unity.Localization.HudTexts.PauseTooltip
   - TDMaker.Unity.Localization.HudTexts.PriorityClosest
@@ -178,15 +181,19 @@ items:
   - TDMaker.Unity.Localization.HudTexts.VolumeMaster
   - TDMaker.Unity.Localization.HudTexts.VolumeMusic
   - TDMaker.Unity.Localization.HudTexts.WaveBonusGold
+  - TDMaker.Unity.Localization.HudTexts.WaveBoss
   - TDMaker.Unity.Localization.HudTexts.WaveCall
+  - TDMaker.Unity.Localization.HudTexts.WaveCallEndless
   - TDMaker.Unity.Localization.HudTexts.WaveComing
   - TDMaker.Unity.Localization.HudTexts.WaveCount
   - TDMaker.Unity.Localization.HudTexts.WaveCounter
+  - TDMaker.Unity.Localization.HudTexts.WaveCounterEndless
   - TDMaker.Unity.Localization.HudTexts.WaveFlying
   - TDMaker.Unity.Localization.HudTexts.WaveHint
   - TDMaker.Unity.Localization.HudTexts.WaveSome
   - TDMaker.Unity.Localization.HudTexts.WaveSpellCut
   - TDMaker.Unity.Localization.HudTexts.WaveStart
+  - TDMaker.Unity.Localization.HudTexts.WaveTougher
   langs:
   - csharp
   - vb
@@ -301,6 +308,27 @@ items:
     return:
       type: System.String
     content.vb: Public Const WaveCounter As String = "hud.topbar.wave"
+- uid: TDMaker.Unity.Localization.HudTexts.WaveCounterEndless
+  commentId: F:TDMaker.Unity.Localization.HudTexts.WaveCounterEndless
+  id: WaveCounterEndless
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: WaveCounterEndless
+  nameWithType: HudTexts.WaveCounterEndless
+  fullName: TDMaker.Unity.Localization.HudTexts.WaveCounterEndless
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: Wave counter of an endless level without a wave cap; {0} = current wave.
+  example: []
+  syntax:
+    content: public const string WaveCounterEndless = "hud.topbar.waveEndless"
+    return:
+      type: System.String
+    content.vb: Public Const WaveCounterEndless As String = "hud.topbar.waveEndless"
 - uid: TDMaker.Unity.Localization.HudTexts.SpellLockedWave
   commentId: F:TDMaker.Unity.Localization.HudTexts.SpellLockedWave
   id: SpellLockedWave
@@ -1708,6 +1736,69 @@ items:
     return:
       type: System.String
     content.vb: Public Const WaveHint As String = "hud.wave.hint"
+- uid: TDMaker.Unity.Localization.HudTexts.WaveCallEndless
+  commentId: F:TDMaker.Unity.Localization.HudTexts.WaveCallEndless
+  id: WaveCallEndless
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: WaveCallEndless
+  nameWithType: HudTexts.WaveCallEndless
+  fullName: TDMaker.Unity.Localization.HudTexts.WaveCallEndless
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: Wave tooltip title of an endless level without a wave cap; {0} = wave.
+  example: []
+  syntax:
+    content: public const string WaveCallEndless = "hud.wave.callEndless"
+    return:
+      type: System.String
+    content.vb: Public Const WaveCallEndless As String = "hud.wave.callEndless"
+- uid: TDMaker.Unity.Localization.HudTexts.WaveBoss
+  commentId: F:TDMaker.Unity.Localization.HudTexts.WaveBoss
+  id: WaveBoss
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: WaveBoss
+  nameWithType: HudTexts.WaveBoss
+  fullName: TDMaker.Unity.Localization.HudTexts.WaveBoss
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: 'Wave tooltip line: the next generated wave brings a boss.'
+  example: []
+  syntax:
+    content: public const string WaveBoss = "hud.wave.boss"
+    return:
+      type: System.String
+    content.vb: Public Const WaveBoss As String = "hud.wave.boss"
+- uid: TDMaker.Unity.Localization.HudTexts.WaveTougher
+  commentId: F:TDMaker.Unity.Localization.HudTexts.WaveTougher
+  id: WaveTougher
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: WaveTougher
+  nameWithType: HudTexts.WaveTougher
+  fullName: TDMaker.Unity.Localization.HudTexts.WaveTougher
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: 'Wave tooltip line: generated enemies are tougher; {0} = extra health in percent.'
+  example: []
+  syntax:
+    content: public const string WaveTougher = "hud.wave.tougher"
+    return:
+      type: System.String
+    content.vb: Public Const WaveTougher As String = "hud.wave.tougher"
 - uid: TDMaker.Unity.Localization.HudTexts.GradeNone
   commentId: F:TDMaker.Unity.Localization.HudTexts.GradeNone
   id: GradeNone
@@ -2737,6 +2828,69 @@ items:
     return:
       type: System.String
     content.vb: Public Const OutcomeDefeatText As String = "hud.outcome.defeatText"
+- uid: TDMaker.Unity.Localization.HudTexts.OutcomeReachedWave
+  commentId: F:TDMaker.Unity.Localization.HudTexts.OutcomeReachedWave
+  id: OutcomeReachedWave
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: OutcomeReachedWave
+  nameWithType: HudTexts.OutcomeReachedWave
+  fullName: TDMaker.Unity.Localization.HudTexts.OutcomeReachedWave
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: 'Endless result: wave reached; {0} = wave.'
+  example: []
+  syntax:
+    content: public const string OutcomeReachedWave = "hud.outcome.reachedWave"
+    return:
+      type: System.String
+    content.vb: Public Const OutcomeReachedWave As String = "hud.outcome.reachedWave"
+- uid: TDMaker.Unity.Localization.HudTexts.OutcomeBestWave
+  commentId: F:TDMaker.Unity.Localization.HudTexts.OutcomeBestWave
+  id: OutcomeBestWave
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: OutcomeBestWave
+  nameWithType: HudTexts.OutcomeBestWave
+  fullName: TDMaker.Unity.Localization.HudTexts.OutcomeBestWave
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: 'Endless result: best wave so far; {0} = wave.'
+  example: []
+  syntax:
+    content: public const string OutcomeBestWave = "hud.outcome.bestWave"
+    return:
+      type: System.String
+    content.vb: Public Const OutcomeBestWave As String = "hud.outcome.bestWave"
+- uid: TDMaker.Unity.Localization.HudTexts.OutcomeNewBest
+  commentId: F:TDMaker.Unity.Localization.HudTexts.OutcomeNewBest
+  id: OutcomeNewBest
+  parent: TDMaker.Unity.Localization.HudTexts
+  langs:
+  - csharp
+  - vb
+  name: OutcomeNewBest
+  nameWithType: HudTexts.OutcomeNewBest
+  fullName: TDMaker.Unity.Localization.HudTexts.OutcomeNewBest
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Localization
+  summary: 'Endless result: this run beat the best wave.'
+  example: []
+  syntax:
+    content: public const string OutcomeNewBest = "hud.outcome.newBest"
+    return:
+      type: System.String
+    content.vb: Public Const OutcomeNewBest As String = "hud.outcome.newBest"
 - uid: TDMaker.Unity.Localization.HudTexts.MapTitle
   commentId: F:TDMaker.Unity.Localization.HudTexts.MapTitle
   id: MapTitle

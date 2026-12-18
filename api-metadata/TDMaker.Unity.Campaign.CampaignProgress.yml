@@ -15,6 +15,7 @@ items:
   - TDMaker.Unity.Campaign.CampaignProgress.FirstCleared
   - TDMaker.Unity.Campaign.CampaignProgress.GetBestStars(System.Int32)
   - TDMaker.Unity.Campaign.CampaignProgress.GetBestStars(System.String)
+  - TDMaker.Unity.Campaign.CampaignProgress.GetBestWave(System.String)
   - TDMaker.Unity.Campaign.CampaignProgress.GetState(System.Int32)
   - TDMaker.Unity.Campaign.CampaignProgress.GetState(System.String)
   - TDMaker.Unity.Campaign.CampaignProgress.GetUpgradeRank(System.String)
@@ -23,6 +24,7 @@ items:
   - TDMaker.Unity.Campaign.CampaignProgress.IsUnlockSatisfied(System.Int32)
   - TDMaker.Unity.Campaign.CampaignProgress.LevelOpened
   - TDMaker.Unity.Campaign.CampaignProgress.ProjectedStars
+  - TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave(System.String,System.Int32)
   - TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
   - TDMaker.Unity.Campaign.CampaignProgress.RecordVictory(System.String,System.Int32)
   - TDMaker.Unity.Campaign.CampaignProgress.Refresh
@@ -208,6 +210,69 @@ items:
   nameWithType.vb: CampaignProgress.GetBestStars(Integer)
   fullName.vb: TDMaker.Unity.Campaign.CampaignProgress.GetBestStars(Integer)
   name.vb: GetBestStars(Integer)
+- uid: TDMaker.Unity.Campaign.CampaignProgress.GetBestWave(System.String)
+  commentId: M:TDMaker.Unity.Campaign.CampaignProgress.GetBestWave(System.String)
+  id: GetBestWave(System.String)
+  parent: TDMaker.Unity.Campaign.CampaignProgress
+  langs:
+  - csharp
+  - vb
+  name: GetBestWave(string)
+  nameWithType: CampaignProgress.GetBestWave(string)
+  fullName: TDMaker.Unity.Campaign.CampaignProgress.GetBestWave(string)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: Highest wave number reached in an endless level (0 for normal levels or never played).
+  example: []
+  syntax:
+    content: public int GetBestWave(string key)
+    parameters:
+    - id: key
+      type: System.String
+    return:
+      type: System.Int32
+    content.vb: Public Function GetBestWave(key As String) As Integer
+  overload: TDMaker.Unity.Campaign.CampaignProgress.GetBestWave*
+  nameWithType.vb: CampaignProgress.GetBestWave(String)
+  fullName.vb: TDMaker.Unity.Campaign.CampaignProgress.GetBestWave(String)
+  name.vb: GetBestWave(String)
+- uid: TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave(System.String,System.Int32)
+  commentId: M:TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave(System.String,System.Int32)
+  id: RecordBestWave(System.String,System.Int32)
+  parent: TDMaker.Unity.Campaign.CampaignProgress
+  langs:
+  - csharp
+  - vb
+  name: RecordBestWave(string, int)
+  nameWithType: CampaignProgress.RecordBestWave(string, int)
+  fullName: TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave(string, int)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Campaign
+  summary: 'Records the highest wave number reached in an endless level (at defeat or at victory with a cap).
+
+    Keeps the maximum; works for defeats as well as victories, unlike <xref href="TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String%2cSystem.Boolean%2cSystem.Int32)"
+    data-throw-if-not-resolved="false"></xref>.
+
+    Returns true when the record changed. Save the slot afterwards.'
+  example: []
+  syntax:
+    content: public bool RecordBestWave(string key, int wave)
+    parameters:
+    - id: key
+      type: System.String
+    - id: wave
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Function RecordBestWave(key As String, wave As Integer) As Boolean
+  overload: TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave*
+  nameWithType.vb: CampaignProgress.RecordBestWave(String, Integer)
+  fullName.vb: TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave(String, Integer)
+  name.vb: RecordBestWave(String, Integer)
 - uid: TDMaker.Unity.Campaign.CampaignProgress.IsPlayable(System.Int32)
   commentId: M:TDMaker.Unity.Campaign.CampaignProgress.IsPlayable(System.Int32)
   id: IsPlayable(System.Int32)
@@ -1090,13 +1155,76 @@ references:
   name: GetBestStars
   nameWithType: CampaignProgress.GetBestStars
   fullName: TDMaker.Unity.Campaign.CampaignProgress.GetBestStars
-- uid: TDMaker.Unity.Campaign.CampaignProgress.IsPlayable*
-  commentId: Overload:TDMaker.Unity.Campaign.CampaignProgress.IsPlayable
+- uid: TDMaker.Unity.Campaign.CampaignProgress.GetBestWave*
+  commentId: Overload:TDMaker.Unity.Campaign.CampaignProgress.GetBestWave
   isExternal: true
-  href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_IsPlayable_System_Int32_
-  name: IsPlayable
-  nameWithType: CampaignProgress.IsPlayable
-  fullName: TDMaker.Unity.Campaign.CampaignProgress.IsPlayable
+  href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_GetBestWave_System_String_
+  name: GetBestWave
+  nameWithType: CampaignProgress.GetBestWave
+  fullName: TDMaker.Unity.Campaign.CampaignProgress.GetBestWave
+- uid: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
+  commentId: M:TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_RecordResult_System_String_System_Boolean_System_Int32_
+  name: RecordResult(string, bool, int)
+  nameWithType: CampaignProgress.RecordResult(string, bool, int)
+  fullName: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(string, bool, int)
+  nameWithType.vb: CampaignProgress.RecordResult(String, Boolean, Integer)
+  fullName.vb: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(String, Boolean, Integer)
+  name.vb: RecordResult(String, Boolean, Integer)
+  spec.csharp:
+  - uid: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
+    name: RecordResult
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_RecordResult_System_String_System_Boolean_System_Int32_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: ' '
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
+    name: RecordResult
+    isExternal: true
+    href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_RecordResult_System_String_System_Boolean_System_Int32_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: ' '
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave*
+  commentId: Overload:TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_RecordBestWave_System_String_System_Int32_
+  name: RecordBestWave
+  nameWithType: CampaignProgress.RecordBestWave
+  fullName: TDMaker.Unity.Campaign.CampaignProgress.RecordBestWave
 - uid: System.Boolean
   commentId: T:System.Boolean
   parent: System
@@ -1108,6 +1236,13 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: TDMaker.Unity.Campaign.CampaignProgress.IsPlayable*
+  commentId: Overload:TDMaker.Unity.Campaign.CampaignProgress.IsPlayable
+  isExternal: true
+  href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_IsPlayable_System_Int32_
+  name: IsPlayable
+  nameWithType: CampaignProgress.IsPlayable
+  fullName: TDMaker.Unity.Campaign.CampaignProgress.IsPlayable
 - uid: TDMaker.Unity.Campaign.CampaignProgress.GetUpgradeRank*
   commentId: Overload:TDMaker.Unity.Campaign.CampaignProgress.GetUpgradeRank
   isExternal: true
@@ -1243,62 +1378,6 @@ references:
   name: RecordResult
   nameWithType: CampaignProgress.RecordResult
   fullName: TDMaker.Unity.Campaign.CampaignProgress.RecordResult
-- uid: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
-  commentId: M:TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
-  isExternal: true
-  href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_RecordResult_System_String_System_Boolean_System_Int32_
-  name: RecordResult(string, bool, int)
-  nameWithType: CampaignProgress.RecordResult(string, bool, int)
-  fullName: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(string, bool, int)
-  nameWithType.vb: CampaignProgress.RecordResult(String, Boolean, Integer)
-  fullName.vb: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(String, Boolean, Integer)
-  name.vb: RecordResult(String, Boolean, Integer)
-  spec.csharp:
-  - uid: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
-    name: RecordResult
-    isExternal: true
-    href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_RecordResult_System_String_System_Boolean_System_Int32_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: ' '
-  - uid: System.Boolean
-    name: bool
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
-  - name: ','
-  - name: ' '
-  - uid: System.Int32
-    name: int
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.int32
-  - name: )
-  spec.vb:
-  - uid: TDMaker.Unity.Campaign.CampaignProgress.RecordResult(System.String,System.Boolean,System.Int32)
-    name: RecordResult
-    isExternal: true
-    href: TDMaker.Unity.Campaign.CampaignProgress.html#TDMaker_Unity_Campaign_CampaignProgress_RecordResult_System_String_System_Boolean_System_Int32_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: ' '
-  - uid: System.Boolean
-    name: Boolean
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
-  - name: ','
-  - name: ' '
-  - uid: System.Int32
-    name: Integer
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.int32
-  - name: )
 - uid: TDMaker.Unity.Campaign.CampaignProgress.RecordVictory*
   commentId: Overload:TDMaker.Unity.Campaign.CampaignProgress.RecordVictory
   isExternal: true

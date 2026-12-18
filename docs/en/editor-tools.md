@@ -214,6 +214,12 @@ Toolbar: `Snap` with steps 0.1 s / 0.25 s / 0.5 s / 1 s, **Fit**, **Ping**. If a
 
 Timing shown on the timeline matches the simulation: the first unit of an entry appears one interval after the entry starts, and an interval of 0 means one unit per tick.
 
+### Endless preview
+
+When the level has **Endless Rules**, the wave list ends with an **Endless** row (`generated · until defeat`, or `generated · N more waves` with a wave cap). Click it to replace the timeline with **Endless (generated)**, a read-only table of the next generated waves: wave number, **BOSS** tag, budget, units, health and bounty multipliers and the count of each enemy. The right panel (**Endless Preview**) has the **Seed** (the open scene's Simulation Runner seed by default; **Use Scene Seed** resets it), **Waves shown** (**−** / **+** in steps of 5, 1–50), **Refresh**, a summary of the rules and **Select Endless Rules**. Editing shortcuts are off while the preview is shown. See [Endless mode](endless.md#preview-in-the-wave-timeline).
+
+![Wave Timeline: the Endless row and the generated waves table](assets/images/wave-timeline-endless.png)
+
 ---
 
 ## Upgrade Tree
@@ -304,6 +310,12 @@ The numbers follow the simulation's damage rules exactly for single-target hits 
 
 A straight lane, the towers you list beside it (any tier, unlimited gold) and a wave of the unit (`Count`, `Spawn interval`). Heroes and soldiers (a barracks of three) face an opponent enemy instead. **Run headless** plays it with a fixed seed and reports the outcome, spawned / killed / leaked, lives lost, kill time from spawn (average, fastest, slowest), damage taken by enemies and by soldiers or heroes, gold, damage / hits / kills per source and the final state hash – the same inputs always give the same table. **Buy tower abilities** buys every rank of the listed towers' abilities before the wave (mine fields only act once bought). When they happen, mines thrown and traps triggered, companions arrived (and refills), falls and finished rises, and bodies reserved and raised are listed too; a fall of a returning unit is not counted as a kill. **Play in temporary scene** opens an unsaved scene with the lane, the towers, views (with the Workshop's art set) and the debug HUD and enters Play mode; stop Play mode and discard the scene when done.
 
+### Turret preview
+
+A tower whose view prefab has an **Aim Pivot** ([Turret towers](presentation.md#turret-towers)) is previewed as it is drawn in play: the prefab's own sprites in sorting order (art set frames are not used for prefab views). A dummy target circles the tower on a pale ring and now and then jumps elsewhere; the weapon follows it with the prefab's `Aim Turn Speed` and `Aim Angle Offset`, fires once per cooldown of the first ranged attack with the recoil and a flash at the muzzle, and flips upright when aiming left if `Aim Flip When Left` is on. Hover the preview to aim at the mouse instead. With **Grid** on, a yellow cross marks the muzzle. A badge such as *Turret: turns 360°/s · muzzle set · recoil · flips left* sums up the setup, with the fire interval, recoil, offset and flip explained below it. The motion follows Play / Pause, Restart and the speed slider. The ring is not the tower's range to scale, and the short speed boost when a shot starts is not shown. Towers without an aim pivot keep the normal preview.
+
+![Unit Workshop previewing the sample Ballista turret aiming left and firing](assets/images/workshop-turret.png)
+
 ### Shortcuts
 
 Ctrl+N new · Ctrl+D duplicate · F2 rename · Delete delete · Ctrl+S save · Ctrl+F search · ↑ / ↓ move in the list (Shift extends) · Ctrl+1…9 tabs · Space play / pause the preview · M flip the walking direction · Numpad 1–5 preview action.
@@ -326,7 +338,7 @@ Enemy, Tower and other template inspectors group fields in foldouts and show any
 |---|---|
 | **Enemy** | Effective HP (hits needed) against each damage kind; warnings for zero speed and full physical+magical reduction. Mechanics fields (`Tags`, `Behavior`, `Aura`) have their own group |
 | **Tower** | Cumulative investment, sell value (after/before wave 1) and the refund share used (from the tower's level), range ellipse size at the scene's Y scale, garrison size and HP, DPS table for ranged attacks and for soldiers against several defense values; warnings for towers that do nothing and soldiers that cannot block |
-| **Level / Level Authoring** | **Validate Bake**, **Wave Timeline**, **Validate Project**, **Write Scene Geometry To Level Asset** |
+| **Level / Level Authoring** | **Validate Bake**, **Wave Timeline**, **Validate Project**, **Write Scene Geometry To Level Asset**. The Level asset has an **Endless** group: the **Endless Rules** field, **Create Endless Rules** when it is empty (creates `<Level>_Endless.asset` next to the level, with the authored waves' enemies in the pool and the toughest as boss) and **Preview In Wave Timeline** when it is set ([Endless mode](endless.md#set-up-an-endless-level)) |
 
 DPS and effective-HP values are approximations (averages; no rounding, status effects or incoming multipliers), marked with "≈".
 
@@ -342,6 +354,7 @@ The full issue list also opens as its own window: from the **Validate Project** 
 - **Run check** and **F5** re-run; arrow keys move the selection.
 - Checks include: missing references; duplicate template ids and projectile view keys; enemies with zero speed or full immunity; towers that do nothing, list themselves, have empty or duplicate upgrade slots, upgrade cycles, or are not buildable in any level; soldiers that cannot block; zero rally radius; attacks with zero range or no target types; waves without groups or enemies; entries without an enemy; path/lane indices that do not exist; invalid paths (fewer than two points, entry not before exit, coincident points, overlapping lanes); levels without waves, towers, paths or slots; failed bakes; rally points outside the rally radius; mechanics: enabled auras or pulses without a payload, auras that do not follow their unit, chains that cannot jump, multi-target health budgets with area damage.
 - The **Scripting** category covers custom code: a scripting field (target selector, behavior, impact action, completion rule, movement policy, point rule, upgrade effect, module, ability action, template extension) that points at an asset whose script no longer exists – in the field and, for an asset file, on its own – a subclass that keeps runtime state in a field Unity does not serialize without implementing `IStateHashContributor`, and an impact payload that is disabled while it still carries a custom action. Scripting-base references are reported here once, with a fuller message, instead of twice. See [Scripting](scripting.md#determinism-rules).
+- The **Endless** category checks Endless Rules: empty pools and entries, costs and weights, boss waves without a boss, call delay above auto delay, a first wave that unlocks nothing, and uncapped endless levels counted toward campaign stars. See [Endless mode](endless.md#project-check).
 
 Headless: `TDMaker.Editor.ValidatorWindow.RunBatch` logs every issue (for `-executeMethod`).
 
@@ -372,7 +385,9 @@ The report lists the outcome and time, waves, enemies (killed, lives lost), towe
 
 The report header lists the simulation modules the run installed (`Modules: <id> v<version>, …`, with ` (faulted)` on any that failed) and one `fault: <owner> | <stage>/<member> | tick <n> | <ExceptionType>: <message>` line per distinct fault across all three passes. A module that throws while installing, or a hook that throws once, is therefore visible before you press Play ([Scripting – Fault policy](scripting.md#fault-policy)).
 
-The range Y scale is the level's override when set, otherwise the open scene's `Simulation Runner` value (0.8 when there is none). Headless: `-executeMethod TDMaker.Editor.LevelDryRun.RunSample` runs every sample level (Basic, Crossroads, Winding Pass); add `-dryRunLevel <asset path>` for one level asset. From code: `LevelDryRun.Report(levelAsset, out PassResult[] results)` returns the report and each pass' phase, stars, lives, time and waves.
+**Endless levels** run past their authored waves: to the cap, or – without a cap – for 30 generated waves or until defeat. Each pass then adds `Endless: reached wave N (generated K), <reason>` and one line per generated wave (up to ten) with its budget, units, health and bounty multipliers and a boss mark ([Endless mode](endless.md#test-with-dry-run)).
+
+The range Y scale is the level's override when set, otherwise the open scene's `Simulation Runner` value (0.8 when there is none). Headless: `-executeMethod TDMaker.Editor.LevelDryRun.RunSample` runs every sample level (Basic, Crossroads, Winding Pass, Crossroads Endless); add `-dryRunLevel <asset path>` for one level asset. From code: `LevelDryRun.Report(levelAsset, out PassResult[] results)` returns the report and each pass' phase, stars, lives, time and waves.
 
 ---
 
@@ -397,7 +412,7 @@ Saves written while a Play Level session runs go to `<project save folder>/PlayL
 
 ## Sample generator
 
-**Tools > 2D Tower Defense Maker > Samples > Regenerate Sample Content** (re)creates every generated sample: `Samples/Basic` (data assets and `BasicSample.unity`), `Samples/Crossroads` and `Samples/WindingPass` (their own data plus references to the Basic towers, enemies, hero and spells) and `Samples/Demo/DemoSample.unity` (title, save slots, world map and result flow over the three levels, with the sample campaign `Samples/Demo/Data/SampleCampaign.asset` and its map image `Samples/Demo/Art/world_map.png`; the scripts in `Samples/Demo/Scripts` are not generated). Re-running updates generated assets in place, including customized sample data. Keep your own game content outside the package folder. Headless: `TDMaker.Editor.SampleContentGenerator.Generate()`.
+**Tools > 2D Tower Defense Maker > Samples > Regenerate Sample Content** (re)creates every generated sample: `Samples/Basic` (data assets and `BasicSample.unity`), `Samples/Crossroads` and `Samples/WindingPass` (their own data plus references to the Basic towers, enemies, hero and spells), the Ballista turret tower (`Samples/Basic/Data/Tower_Ballista.asset` and `BallistaView.prefab`), `Samples/Endless` (`EndlessLevel`, its `EndlessRules` and `EndlessSample.unity` on the Crossroads map) and `Samples/Demo/DemoSample.unity` (title, save slots, world map and result flow over the three levels, with the sample campaign `Samples/Demo/Data/SampleCampaign.asset` and its map image `Samples/Demo/Art/world_map.png`; the scripts in `Samples/Demo/Scripts` are not generated). Re-running updates generated assets in place, including customized sample data. Keep your own game content outside the package folder. Headless: `TDMaker.Editor.SampleContentGenerator.Generate()`.
 
 ## Creating and checking content
 

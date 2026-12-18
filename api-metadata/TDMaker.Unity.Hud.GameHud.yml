@@ -21,10 +21,12 @@ items:
   - TDMaker.Unity.Hud.GameHud.Connect
   - TDMaker.Unity.Hud.GameHud.CurrentMode
   - TDMaker.Unity.Hud.GameHud.Describe(TDMaker.Unity.Localization.TextResolver,TDMaker.Core.CommandFailure)
+  - TDMaker.Unity.Hud.GameHud.EndlessBest
   - TDMaker.Unity.Hud.GameHud.EnsureEventSystem
   - TDMaker.Unity.Hud.GameHud.HasSelection
   - TDMaker.Unity.Hud.GameHud.HeroSkillButtons
   - TDMaker.Unity.Hud.GameHud.IsPauseMenuOpen
+  - TDMaker.Unity.Hud.GameHud.LocalRecords
   - TDMaker.Unity.Hud.GameHud.PanelCornerCount
   - TDMaker.Unity.Hud.GameHud.PanelCornerPosition(System.Int32,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single)
   - TDMaker.Unity.Hud.GameHud.PanelCornerScore(System.Int32,System.Collections.Generic.IReadOnlyList{UnityEngine.Vector2},System.Collections.Generic.IReadOnlyList{UnityEngine.Vector2},System.Collections.Generic.IReadOnlyList{UnityEngine.Vector2},UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single)
@@ -36,6 +38,7 @@ items:
   - TDMaker.Unity.Hud.GameHud.PressEscape
   - TDMaker.Unity.Hud.GameHud.PressHeroKey
   - TDMaker.Unity.Hud.GameHud.PressSpellKey(System.Int32)
+  - TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
   - TDMaker.Unity.Hud.GameHud.Refresh
   - TDMaker.Unity.Hud.GameHud.Runner
   - TDMaker.Unity.Hud.GameHud.SampleSegment(UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Collections.Generic.List{UnityEngine.Vector2})
@@ -46,6 +49,7 @@ items:
   - TDMaker.Unity.Hud.GameHud.SelectedHero
   - TDMaker.Unity.Hud.GameHud.SelectedTower
   - TDMaker.Unity.Hud.GameHud.SelectedUnit
+  - TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)
   - TDMaker.Unity.Hud.GameHud.SetNavigation(System.Boolean,System.Boolean,System.String,System.String)
   - TDMaker.Unity.Hud.GameHud.SetPauseMenu(System.Boolean)
   - TDMaker.Unity.Hud.GameHud.ShowFirstBattleTip
@@ -1234,6 +1238,42 @@ items:
   nameWithType.vb: GameHud.SetPauseMenu(Boolean)
   fullName.vb: TDMaker.Unity.Hud.GameHud.SetPauseMenu(Boolean)
   name.vb: SetPauseMenu(Boolean)
+- uid: TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)
+  commentId: M:TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)
+  id: SetEndlessBest(System.Int32)
+  parent: TDMaker.Unity.Hud.GameHud
+  langs:
+  - csharp
+  - vb
+  name: SetEndlessBest(int)
+  nameWithType: GameHud.SetEndlessBest(int)
+  fullName: TDMaker.Unity.Hud.GameHud.SetEndlessBest(int)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Hud
+  summary: 'For endless levels: the best wave the player reached before this run (from the save), shown on the result screen
+    as
+
+    "Best: wave N" with a "New best!" accent when the run beats it. Negative (the default) hides the best line. Flow scripts
+    set
+
+    it when they start a level; after each result the HUD keeps the higher of the two, so a restart compares against the last
+    run.
+
+    A flow that calls this owns the best wave: the local record (see <xref href="TDMaker.Unity.Hud.GameHud.RecordLocalBestWave"
+    data-throw-if-not-resolved="false"></xref>) stays off.'
+  example: []
+  syntax:
+    content: public void SetEndlessBest(int bestWave)
+    parameters:
+    - id: bestWave
+      type: System.Int32
+    content.vb: Public Sub SetEndlessBest(bestWave As Integer)
+  overload: TDMaker.Unity.Hud.GameHud.SetEndlessBest*
+  nameWithType.vb: GameHud.SetEndlessBest(Integer)
+  fullName.vb: TDMaker.Unity.Hud.GameHud.SetEndlessBest(Integer)
+  name.vb: SetEndlessBest(Integer)
 - uid: TDMaker.Unity.Hud.GameHud.#ctor
   commentId: M:TDMaker.Unity.Hud.GameHud.#ctor
   id: '#ctor'
@@ -1602,6 +1642,80 @@ items:
       type: System.Boolean
     content.vb: Public ReadOnly Property IsPauseMenuOpen As Boolean
   overload: TDMaker.Unity.Hud.GameHud.IsPauseMenuOpen*
+- uid: TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+  commentId: P:TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+  id: RecordLocalBestWave
+  parent: TDMaker.Unity.Hud.GameHud
+  langs:
+  - csharp
+  - vb
+  name: RecordLocalBestWave
+  nameWithType: GameHud.RecordLocalBestWave
+  fullName: TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Hud
+  summary: Whether endless levels played outside a campaign keep a local best-wave record (see <xref href="TDMaker.Unity.Campaign.LocalLevelRecords"
+    data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public bool RecordLocalBestWave { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property RecordLocalBestWave As Boolean
+  overload: TDMaker.Unity.Hud.GameHud.RecordLocalBestWave*
+- uid: TDMaker.Unity.Hud.GameHud.LocalRecords
+  commentId: P:TDMaker.Unity.Hud.GameHud.LocalRecords
+  id: LocalRecords
+  parent: TDMaker.Unity.Hud.GameHud
+  langs:
+  - csharp
+  - vb
+  name: LocalRecords
+  nameWithType: GameHud.LocalRecords
+  fullName: TDMaker.Unity.Hud.GameHud.LocalRecords
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Hud
+  summary: 'The local record store of this HUD. Null (the default) uses <xref href="TDMaker.Unity.Campaign.LocalLevelRecords.Default"
+    data-throw-if-not-resolved="false"></xref>; tests assign an
+
+    isolated store so they never write into the real save folder.'
+  example: []
+  syntax:
+    content: public LocalLevelRecords LocalRecords { get; set; }
+    parameters: []
+    return:
+      type: TDMaker.Unity.Campaign.LocalLevelRecords
+    content.vb: Public Property LocalRecords As LocalLevelRecords
+  overload: TDMaker.Unity.Hud.GameHud.LocalRecords*
+- uid: TDMaker.Unity.Hud.GameHud.EndlessBest
+  commentId: P:TDMaker.Unity.Hud.GameHud.EndlessBest
+  id: EndlessBest
+  parent: TDMaker.Unity.Hud.GameHud
+  langs:
+  - csharp
+  - vb
+  name: EndlessBest
+  nameWithType: GameHud.EndlessBest
+  fullName: TDMaker.Unity.Hud.GameHud.EndlessBest
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Hud
+  summary: The best wave the result screen compares against (see <xref href="TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)"
+    data-throw-if-not-resolved="false"></xref>), or -1.
+  example: []
+  syntax:
+    content: public int EndlessBest { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property EndlessBest As Integer
+  overload: TDMaker.Unity.Hud.GameHud.EndlessBest*
 - uid: TDMaker.Unity.Hud.GameHud.WaveCalledEarly
   commentId: E:TDMaker.Unity.Hud.GameHud.WaveCalledEarly
   id: WaveCalledEarly
@@ -9536,6 +9650,20 @@ references:
   name: SetPauseMenu
   nameWithType: GameHud.SetPauseMenu
   fullName: TDMaker.Unity.Hud.GameHud.SetPauseMenu
+- uid: TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+  commentId: P:TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+  isExternal: true
+  href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_RecordLocalBestWave
+  name: RecordLocalBestWave
+  nameWithType: GameHud.RecordLocalBestWave
+  fullName: TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+- uid: TDMaker.Unity.Hud.GameHud.SetEndlessBest*
+  commentId: Overload:TDMaker.Unity.Hud.GameHud.SetEndlessBest
+  isExternal: true
+  href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_SetEndlessBest_System_Int32_
+  name: SetEndlessBest
+  nameWithType: GameHud.SetEndlessBest
+  fullName: TDMaker.Unity.Hud.GameHud.SetEndlessBest
 - uid: TDMaker.Unity.Hud.GameHud.#ctor*
   commentId: Overload:TDMaker.Unity.Hud.GameHud.#ctor
   isExternal: true
@@ -9708,6 +9836,104 @@ references:
   name: IsPauseMenuOpen
   nameWithType: GameHud.IsPauseMenuOpen
   fullName: TDMaker.Unity.Hud.GameHud.IsPauseMenuOpen
+- uid: TDMaker.Unity.Campaign.LocalLevelRecords
+  commentId: T:TDMaker.Unity.Campaign.LocalLevelRecords
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.LocalLevelRecords.html
+  name: LocalLevelRecords
+  nameWithType: LocalLevelRecords
+  fullName: TDMaker.Unity.Campaign.LocalLevelRecords
+- uid: TDMaker.Unity.Hud.GameHud.RecordLocalBestWave*
+  commentId: Overload:TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+  isExternal: true
+  href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_RecordLocalBestWave
+  name: RecordLocalBestWave
+  nameWithType: GameHud.RecordLocalBestWave
+  fullName: TDMaker.Unity.Hud.GameHud.RecordLocalBestWave
+- uid: TDMaker.Unity.Campaign
+  commentId: N:TDMaker.Unity.Campaign
+  isExternal: true
+  name: TDMaker.Unity.Campaign
+  nameWithType: TDMaker.Unity.Campaign
+  fullName: TDMaker.Unity.Campaign
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+- uid: TDMaker.Unity.Campaign.LocalLevelRecords.Default
+  commentId: P:TDMaker.Unity.Campaign.LocalLevelRecords.Default
+  isExternal: true
+  href: TDMaker.Unity.Campaign.LocalLevelRecords.html#TDMaker_Unity_Campaign_LocalLevelRecords_Default
+  name: Default
+  nameWithType: LocalLevelRecords.Default
+  fullName: TDMaker.Unity.Campaign.LocalLevelRecords.Default
+- uid: TDMaker.Unity.Hud.GameHud.LocalRecords*
+  commentId: Overload:TDMaker.Unity.Hud.GameHud.LocalRecords
+  isExternal: true
+  href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_LocalRecords
+  name: LocalRecords
+  nameWithType: GameHud.LocalRecords
+  fullName: TDMaker.Unity.Hud.GameHud.LocalRecords
+- uid: TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)
+  commentId: M:TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)
+  isExternal: true
+  href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_SetEndlessBest_System_Int32_
+  name: SetEndlessBest(int)
+  nameWithType: GameHud.SetEndlessBest(int)
+  fullName: TDMaker.Unity.Hud.GameHud.SetEndlessBest(int)
+  nameWithType.vb: GameHud.SetEndlessBest(Integer)
+  fullName.vb: TDMaker.Unity.Hud.GameHud.SetEndlessBest(Integer)
+  name.vb: SetEndlessBest(Integer)
+  spec.csharp:
+  - uid: TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)
+    name: SetEndlessBest
+    isExternal: true
+    href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_SetEndlessBest_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Unity.Hud.GameHud.SetEndlessBest(System.Int32)
+    name: SetEndlessBest
+    isExternal: true
+    href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_SetEndlessBest_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: TDMaker.Unity.Hud.GameHud.EndlessBest*
+  commentId: Overload:TDMaker.Unity.Hud.GameHud.EndlessBest
+  isExternal: true
+  href: TDMaker.Unity.Hud.GameHud.html#TDMaker_Unity_Hud_GameHud_EndlessBest
+  name: EndlessBest
+  nameWithType: GameHud.EndlessBest
+  fullName: TDMaker.Unity.Hud.GameHud.EndlessBest
 - uid: System.Action{System.Int32}
   commentId: T:System.Action{System.Int32}
   parent: System

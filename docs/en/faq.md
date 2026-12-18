@@ -93,5 +93,17 @@ It became the **Project Overview** hub in 1.1 (**Tools > 2D Tower Defense Maker 
 **The Project Overview opens every time I open the project. How do I stop it?**
 Turn off **Show on startup** at the bottom of the Project Overview. The choice is stored per project. The window never opens in batch mode, so tests and builds are unaffected.
 
+**My endless level never gives stars.**
+An endless level without a wave cap (`Max Waves` 0 on its Endless Rules) can only end in defeat, so it is never won and earns no stars. Give the rules a cap to make it winnable – it is then won after the authored plus `Max Waves` generated waves and rated like any level – or turn off **Counts Toward Stars** for it in the campaign. Project Check warns about this case. See [Endless mode](endless.md#wave-cap-and-stars).
+
+**The generated waves in the game differ from the Wave Timeline preview.**
+Generation depends on the seed. The preview uses the open scene's Simulation Runner seed by default; if you changed the **Seed** field, press **Use Scene Seed**. A runner with **Randomize Seed** on plays different waves every run, and replays use the seed of the recording.
+
+**Where is the best wave of an endless level saved?**
+In a campaign, in the save slot (`CampaignProgress.GetBestWave`). Outside a campaign, `GameHud` keeps it in `TDMakerRecords/level-records.json` in the save folder (in the editor, Play Level uses its own `PlayLevel/` folder). See [Endless mode – Best wave](endless.md#best-wave).
+
+**My turret tower does not turn.**
+The tower needs a view prefab whose `EntityView` has **Aim Pivot** assigned and an **Aim Turn Speed** above 0, and a ranged attack – the weapon follows the target of its ranged attacks (including ranged ability actions) only. If it turns but points the wrong way, adjust **Aim Angle Offset** (0 for art pointing right, −90 for art pointing up). See [Turret towers](presentation.md#turret-towers).
+
 **My question is not answered here. Where can I ask?**
 Post it in [Q&A discussions](https://github.com/hyunter777/2d-tower-defense-maker/discussions/categories/q-a). Report bugs as an [issue](https://github.com/hyunter777/2d-tower-defense-maker/issues), and use **hyunter@flycat.co.kr** for private matters. [Support and licenses](support-license.md#getting-help) lists what to include.

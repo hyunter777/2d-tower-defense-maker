@@ -1,0 +1,1090 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Core.Defs.EndlessDef
+  commentId: T:TDMaker.Core.Defs.EndlessDef
+  id: EndlessDef
+  parent: TDMaker.Core.Defs
+  children:
+  - TDMaker.Core.Defs.EndlessDef.#ctor(TDMaker.Core.Defs.EndlessEnemyDef[],System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Int32,System.String[],System.Int32,System.Single,System.Single,System.Single,System.Single,System.Int32,System.Int32)
+  - TDMaker.Core.Defs.EndlessDef.AutoDelay
+  - TDMaker.Core.Defs.EndlessDef.BaseBudget
+  - TDMaker.Core.Defs.EndlessDef.BossCount
+  - TDMaker.Core.Defs.EndlessDef.BossEvery
+  - TDMaker.Core.Defs.EndlessDef.BossTemplateIds
+  - TDMaker.Core.Defs.EndlessDef.BountyGrowth
+  - TDMaker.Core.Defs.EndlessDef.BudgetGrowth
+  - TDMaker.Core.Defs.EndlessDef.BudgetStep
+  - TDMaker.Core.Defs.EndlessDef.CallDelay
+  - TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond
+  - TDMaker.Core.Defs.EndlessDef.EntryGap
+  - TDMaker.Core.Defs.EndlessDef.HealthGrowth
+  - TDMaker.Core.Defs.EndlessDef.MaxHealthScale
+  - TDMaker.Core.Defs.EndlessDef.MaxUnitsPerWave
+  - TDMaker.Core.Defs.EndlessDef.MaxWaves
+  - TDMaker.Core.Defs.EndlessDef.Pool
+  - TDMaker.Core.Defs.EndlessDef.SpawnInterval
+  langs:
+  - csharp
+  - vb
+  name: EndlessDef
+  nameWithType: EndlessDef
+  fullName: TDMaker.Core.Defs.EndlessDef
+  type: Class
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Immutable settings for deterministic waves generated after the authored waves.
+  example: []
+  syntax:
+    content: public sealed class EndlessDef
+    content.vb: Public NotInheritable Class EndlessDef
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.GetType
+  - System.Object.ToString
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.GetHashCode
+- uid: TDMaker.Core.Defs.EndlessDef.MaxUnitsPerWave
+  commentId: F:TDMaker.Core.Defs.EndlessDef.MaxUnitsPerWave
+  id: MaxUnitsPerWave
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: MaxUnitsPerWave
+  nameWithType: EndlessDef.MaxUnitsPerWave
+  fullName: TDMaker.Core.Defs.EndlessDef.MaxUnitsPerWave
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Maximum number of budget-picked units in one generated wave; boss entries are additional.
+  example: []
+  syntax:
+    content: public const int MaxUnitsPerWave = 300
+    return:
+      type: System.Int32
+    content.vb: Public Const MaxUnitsPerWave As Integer = 300
+- uid: TDMaker.Core.Defs.EndlessDef.#ctor(TDMaker.Core.Defs.EndlessEnemyDef[],System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Int32,System.String[],System.Int32,System.Single,System.Single,System.Single,System.Single,System.Int32,System.Int32)
+  commentId: M:TDMaker.Core.Defs.EndlessDef.#ctor(TDMaker.Core.Defs.EndlessEnemyDef[],System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Int32,System.String[],System.Int32,System.Single,System.Single,System.Single,System.Single,System.Int32,System.Int32)
+  id: '#ctor(TDMaker.Core.Defs.EndlessEnemyDef[],System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Int32,System.String[],System.Int32,System.Single,System.Single,System.Single,System.Single,System.Int32,System.Int32)'
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: EndlessDef(EndlessEnemyDef[], float, float, float, float, float, float, int, string[], int, float, float, float, float,
+    int, int)
+  nameWithType: EndlessDef.EndlessDef(EndlessEnemyDef[], float, float, float, float, float, float, int, string[], int, float,
+    float, float, float, int, int)
+  fullName: TDMaker.Core.Defs.EndlessDef.EndlessDef(TDMaker.Core.Defs.EndlessEnemyDef[], float, float, float, float, float,
+    float, int, string[], int, float, float, float, float, int, int)
+  type: Constructor
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Creates endless generation settings with named optional growth, boss, timing, and cap values.
+  example: []
+  syntax:
+    content: public EndlessDef(EndlessEnemyDef[] pool, float baseBudget = 10, float budgetStep = 0, float budgetGrowth = 1,
+      float healthGrowth = 0, float maxHealthScale = 0, float bountyGrowth = 0, int bossEvery = 0, string[] bossTemplateIds
+      = null, int bossCount = 1, float spawnInterval = 1, float entryGap = 0, float autoDelay = 0, float callDelay = 0, int
+      earlyGoldPerSecond = 0, int maxWaves = 0)
+    parameters:
+    - id: pool
+      type: TDMaker.Core.Defs.EndlessEnemyDef[]
+    - id: baseBudget
+      type: System.Single
+    - id: budgetStep
+      type: System.Single
+    - id: budgetGrowth
+      type: System.Single
+    - id: healthGrowth
+      type: System.Single
+    - id: maxHealthScale
+      type: System.Single
+    - id: bountyGrowth
+      type: System.Single
+    - id: bossEvery
+      type: System.Int32
+    - id: bossTemplateIds
+      type: System.String[]
+    - id: bossCount
+      type: System.Int32
+    - id: spawnInterval
+      type: System.Single
+    - id: entryGap
+      type: System.Single
+    - id: autoDelay
+      type: System.Single
+    - id: callDelay
+      type: System.Single
+    - id: earlyGoldPerSecond
+      type: System.Int32
+    - id: maxWaves
+      type: System.Int32
+    content.vb: Public Sub New(pool As EndlessEnemyDef(), baseBudget As Single = 10, budgetStep As Single = 0, budgetGrowth
+      As Single = 1, healthGrowth As Single = 0, maxHealthScale As Single = 0, bountyGrowth As Single = 0, bossEvery As Integer
+      = 0, bossTemplateIds As String() = Nothing, bossCount As Integer = 1, spawnInterval As Single = 1, entryGap As Single
+      = 0, autoDelay As Single = 0, callDelay As Single = 0, earlyGoldPerSecond As Integer = 0, maxWaves As Integer = 0)
+  overload: TDMaker.Core.Defs.EndlessDef.#ctor*
+  nameWithType.vb: EndlessDef.New(EndlessEnemyDef(), Single, Single, Single, Single, Single, Single, Integer, String(), Integer,
+    Single, Single, Single, Single, Integer, Integer)
+  fullName.vb: TDMaker.Core.Defs.EndlessDef.New(TDMaker.Core.Defs.EndlessEnemyDef(), Single, Single, Single, Single, Single,
+    Single, Integer, String(), Integer, Single, Single, Single, Single, Integer, Integer)
+  name.vb: New(EndlessEnemyDef(), Single, Single, Single, Single, Single, Single, Integer, String(), Integer, Single, Single,
+    Single, Single, Integer, Integer)
+- uid: TDMaker.Core.Defs.EndlessDef.Pool
+  commentId: P:TDMaker.Core.Defs.EndlessDef.Pool
+  id: Pool
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: Pool
+  nameWithType: EndlessDef.Pool
+  fullName: TDMaker.Core.Defs.EndlessDef.Pool
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Enemy entries available to the generator; at least one is required.
+  example: []
+  syntax:
+    content: public IReadOnlyList<EndlessEnemyDef> Pool { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Core.Defs.EndlessEnemyDef}
+    content.vb: Public ReadOnly Property Pool As IReadOnlyList(Of EndlessEnemyDef)
+  overload: TDMaker.Core.Defs.EndlessDef.Pool*
+- uid: TDMaker.Core.Defs.EndlessDef.BaseBudget
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BaseBudget
+  id: BaseBudget
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: BaseBudget
+  nameWithType: EndlessDef.BaseBudget
+  fullName: TDMaker.Core.Defs.EndlessDef.BaseBudget
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Positive threat budget of the first generated wave.
+  example: []
+  syntax:
+    content: public float BaseBudget { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property BaseBudget As Single
+  overload: TDMaker.Core.Defs.EndlessDef.BaseBudget*
+- uid: TDMaker.Core.Defs.EndlessDef.BudgetStep
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BudgetStep
+  id: BudgetStep
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: BudgetStep
+  nameWithType: EndlessDef.BudgetStep
+  fullName: TDMaker.Core.Defs.EndlessDef.BudgetStep
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Nonnegative budget added per generated index before growth.
+  example: []
+  syntax:
+    content: public float BudgetStep { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property BudgetStep As Single
+  overload: TDMaker.Core.Defs.EndlessDef.BudgetStep*
+- uid: TDMaker.Core.Defs.EndlessDef.BudgetGrowth
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BudgetGrowth
+  id: BudgetGrowth
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: BudgetGrowth
+  nameWithType: EndlessDef.BudgetGrowth
+  fullName: TDMaker.Core.Defs.EndlessDef.BudgetGrowth
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Budget multiplier per generated index; at least one.
+  example: []
+  syntax:
+    content: public float BudgetGrowth { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property BudgetGrowth As Single
+  overload: TDMaker.Core.Defs.EndlessDef.BudgetGrowth*
+- uid: TDMaker.Core.Defs.EndlessDef.HealthGrowth
+  commentId: P:TDMaker.Core.Defs.EndlessDef.HealthGrowth
+  id: HealthGrowth
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: HealthGrowth
+  nameWithType: EndlessDef.HealthGrowth
+  fullName: TDMaker.Core.Defs.EndlessDef.HealthGrowth
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Nonnegative exponential health growth rate.
+  example: []
+  syntax:
+    content: public float HealthGrowth { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property HealthGrowth As Single
+  overload: TDMaker.Core.Defs.EndlessDef.HealthGrowth*
+- uid: TDMaker.Core.Defs.EndlessDef.MaxHealthScale
+  commentId: P:TDMaker.Core.Defs.EndlessDef.MaxHealthScale
+  id: MaxHealthScale
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: MaxHealthScale
+  nameWithType: EndlessDef.MaxHealthScale
+  fullName: TDMaker.Core.Defs.EndlessDef.MaxHealthScale
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Health scale cap; zero disables the cap and other values must be at least one.
+  example: []
+  syntax:
+    content: public float MaxHealthScale { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property MaxHealthScale As Single
+  overload: TDMaker.Core.Defs.EndlessDef.MaxHealthScale*
+- uid: TDMaker.Core.Defs.EndlessDef.BountyGrowth
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BountyGrowth
+  id: BountyGrowth
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: BountyGrowth
+  nameWithType: EndlessDef.BountyGrowth
+  fullName: TDMaker.Core.Defs.EndlessDef.BountyGrowth
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Nonnegative exponential bounty growth rate.
+  example: []
+  syntax:
+    content: public float BountyGrowth { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property BountyGrowth As Single
+  overload: TDMaker.Core.Defs.EndlessDef.BountyGrowth*
+- uid: TDMaker.Core.Defs.EndlessDef.BossEvery
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BossEvery
+  id: BossEvery
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: BossEvery
+  nameWithType: EndlessDef.BossEvery
+  fullName: TDMaker.Core.Defs.EndlessDef.BossEvery
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Boss cadence in generated waves; zero disables boss waves.
+  example: []
+  syntax:
+    content: public int BossEvery { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property BossEvery As Integer
+  overload: TDMaker.Core.Defs.EndlessDef.BossEvery*
+- uid: TDMaker.Core.Defs.EndlessDef.BossTemplateIds
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BossTemplateIds
+  id: BossTemplateIds
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: BossTemplateIds
+  nameWithType: EndlessDef.BossTemplateIds
+  fullName: TDMaker.Core.Defs.EndlessDef.BossTemplateIds
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Boss templates rotated on boss waves; required when <xref href="TDMaker.Core.Defs.EndlessDef.BossEvery" data-throw-if-not-resolved="false"></xref>
+    is positive.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> BossTemplateIds { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public ReadOnly Property BossTemplateIds As IReadOnlyList(Of String)
+  overload: TDMaker.Core.Defs.EndlessDef.BossTemplateIds*
+- uid: TDMaker.Core.Defs.EndlessDef.BossCount
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BossCount
+  id: BossCount
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: BossCount
+  nameWithType: EndlessDef.BossCount
+  fullName: TDMaker.Core.Defs.EndlessDef.BossCount
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Positive number of bosses appended to a boss wave.
+  example: []
+  syntax:
+    content: public int BossCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property BossCount As Integer
+  overload: TDMaker.Core.Defs.EndlessDef.BossCount*
+- uid: TDMaker.Core.Defs.EndlessDef.SpawnInterval
+  commentId: P:TDMaker.Core.Defs.EndlessDef.SpawnInterval
+  id: SpawnInterval
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: SpawnInterval
+  nameWithType: EndlessDef.SpawnInterval
+  fullName: TDMaker.Core.Defs.EndlessDef.SpawnInterval
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Positive seconds between units of one generated entry.
+  example: []
+  syntax:
+    content: public float SpawnInterval { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property SpawnInterval As Single
+  overload: TDMaker.Core.Defs.EndlessDef.SpawnInterval*
+- uid: TDMaker.Core.Defs.EndlessDef.EntryGap
+  commentId: P:TDMaker.Core.Defs.EndlessDef.EntryGap
+  id: EntryGap
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: EntryGap
+  nameWithType: EndlessDef.EntryGap
+  fullName: TDMaker.Core.Defs.EndlessDef.EntryGap
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Nonnegative delay following one generated entry before the next.
+  example: []
+  syntax:
+    content: public float EntryGap { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property EntryGap As Single
+  overload: TDMaker.Core.Defs.EndlessDef.EntryGap*
+- uid: TDMaker.Core.Defs.EndlessDef.AutoDelay
+  commentId: P:TDMaker.Core.Defs.EndlessDef.AutoDelay
+  id: AutoDelay
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: AutoDelay
+  nameWithType: EndlessDef.AutoDelay
+  fullName: TDMaker.Core.Defs.EndlessDef.AutoDelay
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Nonnegative automatic delay assigned to generated waves.
+  example: []
+  syntax:
+    content: public float AutoDelay { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property AutoDelay As Single
+  overload: TDMaker.Core.Defs.EndlessDef.AutoDelay*
+- uid: TDMaker.Core.Defs.EndlessDef.CallDelay
+  commentId: P:TDMaker.Core.Defs.EndlessDef.CallDelay
+  id: CallDelay
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: CallDelay
+  nameWithType: EndlessDef.CallDelay
+  fullName: TDMaker.Core.Defs.EndlessDef.CallDelay
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Nonnegative manual call delay, no greater than <xref href="TDMaker.Core.Defs.EndlessDef.AutoDelay" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public float CallDelay { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property CallDelay As Single
+  overload: TDMaker.Core.Defs.EndlessDef.CallDelay*
+- uid: TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond
+  commentId: P:TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond
+  id: EarlyGoldPerSecond
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: EarlyGoldPerSecond
+  nameWithType: EndlessDef.EarlyGoldPerSecond
+  fullName: TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Nonnegative early-call gold rate assigned to generated waves.
+  example: []
+  syntax:
+    content: public int EarlyGoldPerSecond { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property EarlyGoldPerSecond As Integer
+  overload: TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond*
+- uid: TDMaker.Core.Defs.EndlessDef.MaxWaves
+  commentId: P:TDMaker.Core.Defs.EndlessDef.MaxWaves
+  id: MaxWaves
+  parent: TDMaker.Core.Defs.EndlessDef
+  langs:
+  - csharp
+  - vb
+  name: MaxWaves
+  nameWithType: EndlessDef.MaxWaves
+  fullName: TDMaker.Core.Defs.EndlessDef.MaxWaves
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Number of generated waves after which normal victory occurs; zero means no cap.
+  example: []
+  syntax:
+    content: public int MaxWaves { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property MaxWaves As Integer
+  overload: TDMaker.Core.Defs.EndlessDef.MaxWaves*
+references:
+- uid: TDMaker.Core.Defs
+  commentId: N:TDMaker.Core.Defs
+  isExternal: true
+  name: TDMaker.Core.Defs
+  nameWithType: TDMaker.Core.Defs
+  fullName: TDMaker.Core.Defs
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core
+    name: Core
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Core.Defs
+    name: Defs
+    isExternal: true
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Core.Defs.EndlessDef.#ctor*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.#ctor
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef__ctor_TDMaker_Core_Defs_EndlessEnemyDef___System_Single_System_Single_System_Single_System_Single_System_Single_System_Single_System_Int32_System_String___System_Int32_System_Single_System_Single_System_Single_System_Single_System_Int32_System_Int32_
+  name: EndlessDef
+  nameWithType: EndlessDef.EndlessDef
+  fullName: TDMaker.Core.Defs.EndlessDef.EndlessDef
+  nameWithType.vb: EndlessDef.New
+  fullName.vb: TDMaker.Core.Defs.EndlessDef.New
+  name.vb: New
+- uid: TDMaker.Core.Defs.EndlessEnemyDef[]
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessEnemyDef.html
+  name: EndlessEnemyDef[]
+  nameWithType: EndlessEnemyDef[]
+  fullName: TDMaker.Core.Defs.EndlessEnemyDef[]
+  nameWithType.vb: EndlessEnemyDef()
+  fullName.vb: TDMaker.Core.Defs.EndlessEnemyDef()
+  name.vb: EndlessEnemyDef()
+  spec.csharp:
+  - uid: TDMaker.Core.Defs.EndlessEnemyDef
+    name: EndlessEnemyDef
+    isExternal: true
+    href: TDMaker.Core.Defs.EndlessEnemyDef.html
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: TDMaker.Core.Defs.EndlessEnemyDef
+    name: EndlessEnemyDef
+    isExternal: true
+    href: TDMaker.Core.Defs.EndlessEnemyDef.html
+  - name: (
+  - name: )
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.String[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string[]
+  nameWithType: string[]
+  fullName: string[]
+  nameWithType.vb: String()
+  fullName.vb: String()
+  name.vb: String()
+  spec.csharp:
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+- uid: TDMaker.Core.Defs.EndlessDef.Pool*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.Pool
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_Pool
+  name: Pool
+  nameWithType: EndlessDef.Pool
+  fullName: TDMaker.Core.Defs.EndlessDef.Pool
+- uid: System.Collections.Generic.IReadOnlyList{TDMaker.Core.Defs.EndlessEnemyDef}
+  commentId: T:System.Collections.Generic.IReadOnlyList{TDMaker.Core.Defs.EndlessEnemyDef}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<EndlessEnemyDef>
+  nameWithType: IReadOnlyList<EndlessEnemyDef>
+  fullName: System.Collections.Generic.IReadOnlyList<TDMaker.Core.Defs.EndlessEnemyDef>
+  nameWithType.vb: IReadOnlyList(Of EndlessEnemyDef)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of TDMaker.Core.Defs.EndlessEnemyDef)
+  name.vb: IReadOnlyList(Of EndlessEnemyDef)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Core.Defs.EndlessEnemyDef
+    name: EndlessEnemyDef
+    isExternal: true
+    href: TDMaker.Core.Defs.EndlessEnemyDef.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Core.Defs.EndlessEnemyDef
+    name: EndlessEnemyDef
+    isExternal: true
+    href: TDMaker.Core.Defs.EndlessEnemyDef.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: TDMaker.Core.Defs.EndlessDef.BaseBudget*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.BaseBudget
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BaseBudget
+  name: BaseBudget
+  nameWithType: EndlessDef.BaseBudget
+  fullName: TDMaker.Core.Defs.EndlessDef.BaseBudget
+- uid: TDMaker.Core.Defs.EndlessDef.BudgetStep*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.BudgetStep
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BudgetStep
+  name: BudgetStep
+  nameWithType: EndlessDef.BudgetStep
+  fullName: TDMaker.Core.Defs.EndlessDef.BudgetStep
+- uid: TDMaker.Core.Defs.EndlessDef.BudgetGrowth*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.BudgetGrowth
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BudgetGrowth
+  name: BudgetGrowth
+  nameWithType: EndlessDef.BudgetGrowth
+  fullName: TDMaker.Core.Defs.EndlessDef.BudgetGrowth
+- uid: TDMaker.Core.Defs.EndlessDef.HealthGrowth*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.HealthGrowth
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_HealthGrowth
+  name: HealthGrowth
+  nameWithType: EndlessDef.HealthGrowth
+  fullName: TDMaker.Core.Defs.EndlessDef.HealthGrowth
+- uid: TDMaker.Core.Defs.EndlessDef.MaxHealthScale*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.MaxHealthScale
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_MaxHealthScale
+  name: MaxHealthScale
+  nameWithType: EndlessDef.MaxHealthScale
+  fullName: TDMaker.Core.Defs.EndlessDef.MaxHealthScale
+- uid: TDMaker.Core.Defs.EndlessDef.BountyGrowth*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.BountyGrowth
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BountyGrowth
+  name: BountyGrowth
+  nameWithType: EndlessDef.BountyGrowth
+  fullName: TDMaker.Core.Defs.EndlessDef.BountyGrowth
+- uid: TDMaker.Core.Defs.EndlessDef.BossEvery*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.BossEvery
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BossEvery
+  name: BossEvery
+  nameWithType: EndlessDef.BossEvery
+  fullName: TDMaker.Core.Defs.EndlessDef.BossEvery
+- uid: TDMaker.Core.Defs.EndlessDef.BossEvery
+  commentId: P:TDMaker.Core.Defs.EndlessDef.BossEvery
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BossEvery
+  name: BossEvery
+  nameWithType: EndlessDef.BossEvery
+  fullName: TDMaker.Core.Defs.EndlessDef.BossEvery
+- uid: TDMaker.Core.Defs.EndlessDef.BossTemplateIds*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.BossTemplateIds
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BossTemplateIds
+  name: BossTemplateIds
+  nameWithType: EndlessDef.BossTemplateIds
+  fullName: TDMaker.Core.Defs.EndlessDef.BossTemplateIds
+- uid: System.Collections.Generic.IReadOnlyList{System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<string>
+  nameWithType: IReadOnlyList<string>
+  fullName: System.Collections.Generic.IReadOnlyList<string>
+  nameWithType.vb: IReadOnlyList(Of String)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of String)
+  name.vb: IReadOnlyList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: TDMaker.Core.Defs.EndlessDef.BossCount*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.BossCount
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_BossCount
+  name: BossCount
+  nameWithType: EndlessDef.BossCount
+  fullName: TDMaker.Core.Defs.EndlessDef.BossCount
+- uid: TDMaker.Core.Defs.EndlessDef.SpawnInterval*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.SpawnInterval
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_SpawnInterval
+  name: SpawnInterval
+  nameWithType: EndlessDef.SpawnInterval
+  fullName: TDMaker.Core.Defs.EndlessDef.SpawnInterval
+- uid: TDMaker.Core.Defs.EndlessDef.EntryGap*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.EntryGap
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_EntryGap
+  name: EntryGap
+  nameWithType: EndlessDef.EntryGap
+  fullName: TDMaker.Core.Defs.EndlessDef.EntryGap
+- uid: TDMaker.Core.Defs.EndlessDef.AutoDelay*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.AutoDelay
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_AutoDelay
+  name: AutoDelay
+  nameWithType: EndlessDef.AutoDelay
+  fullName: TDMaker.Core.Defs.EndlessDef.AutoDelay
+- uid: TDMaker.Core.Defs.EndlessDef.AutoDelay
+  commentId: P:TDMaker.Core.Defs.EndlessDef.AutoDelay
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_AutoDelay
+  name: AutoDelay
+  nameWithType: EndlessDef.AutoDelay
+  fullName: TDMaker.Core.Defs.EndlessDef.AutoDelay
+- uid: TDMaker.Core.Defs.EndlessDef.CallDelay*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.CallDelay
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_CallDelay
+  name: CallDelay
+  nameWithType: EndlessDef.CallDelay
+  fullName: TDMaker.Core.Defs.EndlessDef.CallDelay
+- uid: TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_EarlyGoldPerSecond
+  name: EarlyGoldPerSecond
+  nameWithType: EndlessDef.EarlyGoldPerSecond
+  fullName: TDMaker.Core.Defs.EndlessDef.EarlyGoldPerSecond
+- uid: TDMaker.Core.Defs.EndlessDef.MaxWaves*
+  commentId: Overload:TDMaker.Core.Defs.EndlessDef.MaxWaves
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html#TDMaker_Core_Defs_EndlessDef_MaxWaves
+  name: MaxWaves
+  nameWithType: EndlessDef.MaxWaves
+  fullName: TDMaker.Core.Defs.EndlessDef.MaxWaves

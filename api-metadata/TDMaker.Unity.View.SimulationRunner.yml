@@ -41,6 +41,7 @@ items:
   - TDMaker.Unity.View.SimulationRunner.SetSpeed(System.Single)
   - TDMaker.Unity.View.SimulationRunner.Simulation
   - TDMaker.Unity.View.SimulationRunner.SimulationStarted
+  - TDMaker.Unity.View.SimulationRunner.SourceLevel
   - TDMaker.Unity.View.SimulationRunner.SpawnHeroes(TDMaker.Core.Simulation,TDMaker.Unity.Authoring.BakedLevel)
   - TDMaker.Unity.View.SimulationRunner.StartOnPlay
   - TDMaker.Unity.View.SimulationRunner.StartSimulation
@@ -727,6 +728,36 @@ items:
       type: TDMaker.Unity.Authoring.BakedLevel
     content.vb: Public ReadOnly Property Baked As BakedLevel
   overload: TDMaker.Unity.View.SimulationRunner.Baked*
+- uid: TDMaker.Unity.View.SimulationRunner.SourceLevel
+  commentId: P:TDMaker.Unity.View.SimulationRunner.SourceLevel
+  id: SourceLevel
+  parent: TDMaker.Unity.View.SimulationRunner
+  langs:
+  - csharp
+  - vb
+  name: SourceLevel
+  nameWithType: SimulationRunner.SourceLevel
+  fullName: TDMaker.Unity.View.SimulationRunner.SourceLevel
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'The level asset the bake uses: the scene level''s asset when a scene level is assigned, otherwise the level field
+    -
+
+    the same choice <xref href="TDMaker.Unity.View.SimulationRunner.StartSimulation" data-throw-if-not-resolved="false"></xref>
+    makes. Null when no level is assigned. Its name is the stable key of
+
+    the local best-wave records (see <xref href="TDMaker.Unity.Campaign.LocalLevelRecords" data-throw-if-not-resolved="false"></xref>),
+    shared by a saved scene and Play Level.'
+  example: []
+  syntax:
+    content: public LevelAsset SourceLevel { get; }
+    parameters: []
+    return:
+      type: TDMaker.Unity.Authoring.LevelAsset
+    content.vb: Public ReadOnly Property SourceLevel As LevelAsset
+  overload: TDMaker.Unity.View.SimulationRunner.SourceLevel*
 - uid: TDMaker.Unity.View.SimulationRunner.InterpolationAlpha
   commentId: P:TDMaker.Unity.View.SimulationRunner.InterpolationAlpha
   id: InterpolationAlpha
@@ -9056,6 +9087,51 @@ references:
   name: Baked
   nameWithType: SimulationRunner.Baked
   fullName: TDMaker.Unity.View.SimulationRunner.Baked
+- uid: TDMaker.Unity.Campaign.LocalLevelRecords
+  commentId: T:TDMaker.Unity.Campaign.LocalLevelRecords
+  parent: TDMaker.Unity.Campaign
+  isExternal: true
+  href: TDMaker.Unity.Campaign.LocalLevelRecords.html
+  name: LocalLevelRecords
+  nameWithType: LocalLevelRecords
+  fullName: TDMaker.Unity.Campaign.LocalLevelRecords
+- uid: TDMaker.Unity.View.SimulationRunner.SourceLevel*
+  commentId: Overload:TDMaker.Unity.View.SimulationRunner.SourceLevel
+  isExternal: true
+  href: TDMaker.Unity.View.SimulationRunner.html#TDMaker_Unity_View_SimulationRunner_SourceLevel
+  name: SourceLevel
+  nameWithType: SimulationRunner.SourceLevel
+  fullName: TDMaker.Unity.View.SimulationRunner.SourceLevel
+- uid: TDMaker.Unity.Campaign
+  commentId: N:TDMaker.Unity.Campaign
+  isExternal: true
+  name: TDMaker.Unity.Campaign
+  nameWithType: TDMaker.Unity.Campaign
+  fullName: TDMaker.Unity.Campaign
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Campaign
+    name: Campaign
+    isExternal: true
 - uid: TDMaker.Unity.View.SimulationRunner.InterpolationAlpha*
   commentId: Overload:TDMaker.Unity.View.SimulationRunner.InterpolationAlpha
   isExternal: true
@@ -9193,36 +9269,6 @@ references:
   name: UpgradeShopAsset
   nameWithType: UpgradeShopAsset
   fullName: TDMaker.Unity.Campaign.UpgradeShopAsset
-- uid: TDMaker.Unity.Campaign
-  commentId: N:TDMaker.Unity.Campaign
-  isExternal: true
-  name: TDMaker.Unity.Campaign
-  nameWithType: TDMaker.Unity.Campaign
-  fullName: TDMaker.Unity.Campaign
-  spec.csharp:
-  - uid: TDMaker
-    name: TDMaker
-    isExternal: true
-  - name: .
-  - uid: TDMaker.Unity
-    name: Unity
-    isExternal: true
-  - name: .
-  - uid: TDMaker.Unity.Campaign
-    name: Campaign
-    isExternal: true
-  spec.vb:
-  - uid: TDMaker
-    name: TDMaker
-    isExternal: true
-  - name: .
-  - uid: TDMaker.Unity
-    name: Unity
-    isExternal: true
-  - name: .
-  - uid: TDMaker.Unity.Campaign
-    name: Campaign
-    isExternal: true
 - uid: TDMaker.Unity.Campaign.CampaignSession
   commentId: T:TDMaker.Unity.Campaign.CampaignSession
   isExternal: true

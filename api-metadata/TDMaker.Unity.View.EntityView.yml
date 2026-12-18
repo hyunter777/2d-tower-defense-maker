@@ -6,6 +6,10 @@ items:
   parent: TDMaker.Unity.View
   children:
   - TDMaker.Unity.View.EntityView.#ctor
+  - TDMaker.Unity.View.EntityView.AimAngleOffset
+  - TDMaker.Unity.View.EntityView.AimFlipWhenLeft
+  - TDMaker.Unity.View.EntityView.AimPivot
+  - TDMaker.Unity.View.EntityView.AimTurnSpeed
   - TDMaker.Unity.View.EntityView.BodyCentreHeight
   - TDMaker.Unity.View.EntityView.BodyColor
   - TDMaker.Unity.View.EntityView.BodySprite
@@ -21,11 +25,16 @@ items:
   - TDMaker.Unity.View.EntityView.IsWaitingForOwner
   - TDMaker.Unity.View.EntityView.Kind
   - TDMaker.Unity.View.EntityView.LyingAmount
+  - TDMaker.Unity.View.EntityView.Muzzle
   - TDMaker.Unity.View.EntityView.ProjectileAsset
+  - TDMaker.Unity.View.EntityView.RecoilDistance
+  - TDMaker.Unity.View.EntityView.RecoilReturnTime
+  - TDMaker.Unity.View.EntityView.RecoilTarget
   - TDMaker.Unity.View.EntityView.ShieldAmount
   - TDMaker.Unity.View.EntityView.SplashRadius
   - TDMaker.Unity.View.EntityView.TemplateId
   - TDMaker.Unity.View.EntityView.TryGetBodyBounds(UnityEngine.Bounds@)
+  - TDMaker.Unity.View.EntityView.TryGetMuzzlePoint(UnityEngine.Vector2@)
   langs:
   - csharp
   - vb
@@ -238,6 +247,34 @@ items:
   nameWithType.vb: EntityView.TryGetBodyBounds(Bounds)
   fullName.vb: TDMaker.Unity.View.EntityView.TryGetBodyBounds(UnityEngine.Bounds)
   name.vb: TryGetBodyBounds(Bounds)
+- uid: TDMaker.Unity.View.EntityView.TryGetMuzzlePoint(UnityEngine.Vector2@)
+  commentId: M:TDMaker.Unity.View.EntityView.TryGetMuzzlePoint(UnityEngine.Vector2@)
+  id: TryGetMuzzlePoint(UnityEngine.Vector2@)
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: TryGetMuzzlePoint(out Vector2)
+  nameWithType: EntityView.TryGetMuzzlePoint(out Vector2)
+  fullName: TDMaker.Unity.View.EntityView.TryGetMuzzlePoint(out UnityEngine.Vector2)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: World position of the muzzle when one is assigned and active; false otherwise.
+  example: []
+  syntax:
+    content: public bool TryGetMuzzlePoint(out Vector2 point)
+    parameters:
+    - id: point
+      type: UnityEngine.Vector2
+    return:
+      type: System.Boolean
+    content.vb: Public Function TryGetMuzzlePoint(point As Vector2) As Boolean
+  overload: TDMaker.Unity.View.EntityView.TryGetMuzzlePoint*
+  nameWithType.vb: EntityView.TryGetMuzzlePoint(Vector2)
+  fullName.vb: TDMaker.Unity.View.EntityView.TryGetMuzzlePoint(UnityEngine.Vector2)
+  name.vb: TryGetMuzzlePoint(Vector2)
 - uid: TDMaker.Unity.View.EntityView.GetEffect(System.Int32)
   commentId: M:TDMaker.Unity.View.EntityView.GetEffect(System.Int32)
   id: GetEffect(System.Int32)
@@ -449,6 +486,190 @@ items:
       type: System.Single
     content.vb: Public ReadOnly Property SplashRadius As Single
   overload: TDMaker.Unity.View.EntityView.SplashRadius*
+- uid: TDMaker.Unity.View.EntityView.AimPivot
+  commentId: P:TDMaker.Unity.View.EntityView.AimPivot
+  id: AimPivot
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: AimPivot
+  nameWithType: EntityView.AimPivot
+  fullName: TDMaker.Unity.View.EntityView.AimPivot
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Child rotated toward the current target (for example a tower barrel), or null.
+  example: []
+  syntax:
+    content: public Transform AimPivot { get; }
+    parameters: []
+    return:
+      type: UnityEngine.Transform
+    content.vb: Public ReadOnly Property AimPivot As Transform
+  overload: TDMaker.Unity.View.EntityView.AimPivot*
+- uid: TDMaker.Unity.View.EntityView.Muzzle
+  commentId: P:TDMaker.Unity.View.EntityView.Muzzle
+  id: Muzzle
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: Muzzle
+  nameWithType: EntityView.Muzzle
+  fullName: TDMaker.Unity.View.EntityView.Muzzle
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Point where shots, beams and launch effects start, or null (tower centre).
+  example: []
+  syntax:
+    content: public Transform Muzzle { get; }
+    parameters: []
+    return:
+      type: UnityEngine.Transform
+    content.vb: Public ReadOnly Property Muzzle As Transform
+  overload: TDMaker.Unity.View.EntityView.Muzzle*
+- uid: TDMaker.Unity.View.EntityView.AimTurnSpeed
+  commentId: P:TDMaker.Unity.View.EntityView.AimTurnSpeed
+  id: AimTurnSpeed
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: AimTurnSpeed
+  nameWithType: EntityView.AimTurnSpeed
+  fullName: TDMaker.Unity.View.EntityView.AimTurnSpeed
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Maximum turn speed of the aim pivot in degrees per second.
+  example: []
+  syntax:
+    content: public float AimTurnSpeed { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property AimTurnSpeed As Single
+  overload: TDMaker.Unity.View.EntityView.AimTurnSpeed*
+- uid: TDMaker.Unity.View.EntityView.AimAngleOffset
+  commentId: P:TDMaker.Unity.View.EntityView.AimAngleOffset
+  id: AimAngleOffset
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: AimAngleOffset
+  nameWithType: EntityView.AimAngleOffset
+  fullName: TDMaker.Unity.View.EntityView.AimAngleOffset
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Degrees added to the aim angle (0 when the pivot's art points right, -90 when it points up).
+  example: []
+  syntax:
+    content: public float AimAngleOffset { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property AimAngleOffset As Single
+  overload: TDMaker.Unity.View.EntityView.AimAngleOffset*
+- uid: TDMaker.Unity.View.EntityView.AimFlipWhenLeft
+  commentId: P:TDMaker.Unity.View.EntityView.AimFlipWhenLeft
+  id: AimFlipWhenLeft
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: AimFlipWhenLeft
+  nameWithType: EntityView.AimFlipWhenLeft
+  fullName: TDMaker.Unity.View.EntityView.AimFlipWhenLeft
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Whether the aim pivot is mirrored vertically while it points left.
+  example: []
+  syntax:
+    content: public bool AimFlipWhenLeft { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property AimFlipWhenLeft As Boolean
+  overload: TDMaker.Unity.View.EntityView.AimFlipWhenLeft*
+- uid: TDMaker.Unity.View.EntityView.RecoilTarget
+  commentId: P:TDMaker.Unity.View.EntityView.RecoilTarget
+  id: RecoilTarget
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: RecoilTarget
+  nameWithType: EntityView.RecoilTarget
+  fullName: TDMaker.Unity.View.EntityView.RecoilTarget
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Child pushed back along the barrel when the tower fires, or null (no recoil).
+  example: []
+  syntax:
+    content: public Transform RecoilTarget { get; }
+    parameters: []
+    return:
+      type: UnityEngine.Transform
+    content.vb: Public ReadOnly Property RecoilTarget As Transform
+  overload: TDMaker.Unity.View.EntityView.RecoilTarget*
+- uid: TDMaker.Unity.View.EntityView.RecoilDistance
+  commentId: P:TDMaker.Unity.View.EntityView.RecoilDistance
+  id: RecoilDistance
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: RecoilDistance
+  nameWithType: EntityView.RecoilDistance
+  fullName: TDMaker.Unity.View.EntityView.RecoilDistance
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: How far the recoil target moves back, in world units.
+  example: []
+  syntax:
+    content: public float RecoilDistance { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property RecoilDistance As Single
+  overload: TDMaker.Unity.View.EntityView.RecoilDistance*
+- uid: TDMaker.Unity.View.EntityView.RecoilReturnTime
+  commentId: P:TDMaker.Unity.View.EntityView.RecoilReturnTime
+  id: RecoilReturnTime
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: RecoilReturnTime
+  nameWithType: EntityView.RecoilReturnTime
+  fullName: TDMaker.Unity.View.EntityView.RecoilReturnTime
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Seconds to return to rest after a shot.
+  example: []
+  syntax:
+    content: public float RecoilReturnTime { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property RecoilReturnTime As Single
+  overload: TDMaker.Unity.View.EntityView.RecoilReturnTime*
 - uid: TDMaker.Unity.View.EntityView.BodySprite
   commentId: P:TDMaker.Unity.View.EntityView.BodySprite
   id: BodySprite
@@ -8007,6 +8228,20 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: TDMaker.Unity.View.EntityView.TryGetMuzzlePoint*
+  commentId: Overload:TDMaker.Unity.View.EntityView.TryGetMuzzlePoint
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_TryGetMuzzlePoint_UnityEngine_Vector2__
+  name: TryGetMuzzlePoint
+  nameWithType: EntityView.TryGetMuzzlePoint
+  fullName: TDMaker.Unity.View.EntityView.TryGetMuzzlePoint
+- uid: UnityEngine.Vector2
+  commentId: T:UnityEngine.Vector2
+  parent: UnityEngine
+  isExternal: true
+  name: Vector2
+  nameWithType: Vector2
+  fullName: UnityEngine.Vector2
 - uid: TDMaker.Unity.View.EntityView.EffectCount
   commentId: P:TDMaker.Unity.View.EntityView.EffectCount
   isExternal: true
@@ -8197,6 +8432,69 @@ references:
   nameWithType.vb: Single
   fullName.vb: Single
   name.vb: Single
+- uid: TDMaker.Unity.View.EntityView.AimPivot*
+  commentId: Overload:TDMaker.Unity.View.EntityView.AimPivot
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_AimPivot
+  name: AimPivot
+  nameWithType: EntityView.AimPivot
+  fullName: TDMaker.Unity.View.EntityView.AimPivot
+- uid: UnityEngine.Transform
+  commentId: T:UnityEngine.Transform
+  parent: UnityEngine
+  isExternal: true
+  name: Transform
+  nameWithType: Transform
+  fullName: UnityEngine.Transform
+- uid: TDMaker.Unity.View.EntityView.Muzzle*
+  commentId: Overload:TDMaker.Unity.View.EntityView.Muzzle
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_Muzzle
+  name: Muzzle
+  nameWithType: EntityView.Muzzle
+  fullName: TDMaker.Unity.View.EntityView.Muzzle
+- uid: TDMaker.Unity.View.EntityView.AimTurnSpeed*
+  commentId: Overload:TDMaker.Unity.View.EntityView.AimTurnSpeed
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_AimTurnSpeed
+  name: AimTurnSpeed
+  nameWithType: EntityView.AimTurnSpeed
+  fullName: TDMaker.Unity.View.EntityView.AimTurnSpeed
+- uid: TDMaker.Unity.View.EntityView.AimAngleOffset*
+  commentId: Overload:TDMaker.Unity.View.EntityView.AimAngleOffset
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_AimAngleOffset
+  name: AimAngleOffset
+  nameWithType: EntityView.AimAngleOffset
+  fullName: TDMaker.Unity.View.EntityView.AimAngleOffset
+- uid: TDMaker.Unity.View.EntityView.AimFlipWhenLeft*
+  commentId: Overload:TDMaker.Unity.View.EntityView.AimFlipWhenLeft
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_AimFlipWhenLeft
+  name: AimFlipWhenLeft
+  nameWithType: EntityView.AimFlipWhenLeft
+  fullName: TDMaker.Unity.View.EntityView.AimFlipWhenLeft
+- uid: TDMaker.Unity.View.EntityView.RecoilTarget*
+  commentId: Overload:TDMaker.Unity.View.EntityView.RecoilTarget
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_RecoilTarget
+  name: RecoilTarget
+  nameWithType: EntityView.RecoilTarget
+  fullName: TDMaker.Unity.View.EntityView.RecoilTarget
+- uid: TDMaker.Unity.View.EntityView.RecoilDistance*
+  commentId: Overload:TDMaker.Unity.View.EntityView.RecoilDistance
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_RecoilDistance
+  name: RecoilDistance
+  nameWithType: EntityView.RecoilDistance
+  fullName: TDMaker.Unity.View.EntityView.RecoilDistance
+- uid: TDMaker.Unity.View.EntityView.RecoilReturnTime*
+  commentId: Overload:TDMaker.Unity.View.EntityView.RecoilReturnTime
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_RecoilReturnTime
+  name: RecoilReturnTime
+  nameWithType: EntityView.RecoilReturnTime
+  fullName: TDMaker.Unity.View.EntityView.RecoilReturnTime
 - uid: TDMaker.Unity.View.EntityView.BodySprite*
   commentId: Overload:TDMaker.Unity.View.EntityView.BodySprite
   isExternal: true

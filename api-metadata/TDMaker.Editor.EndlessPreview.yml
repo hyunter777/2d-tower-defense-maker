@@ -1,0 +1,566 @@
+### YamlMime:ManagedReference
+items:
+- uid: TDMaker.Editor.EndlessPreview
+  commentId: T:TDMaker.Editor.EndlessPreview
+  id: EndlessPreview
+  parent: TDMaker.Editor
+  children:
+  - TDMaker.Editor.EndlessPreview.Preview(TDMaker.Unity.Authoring.LevelAsset,System.Int32,System.UInt64)
+  langs:
+  - csharp
+  - vb
+  name: EndlessPreview
+  nameWithType: EndlessPreview
+  fullName: TDMaker.Editor.EndlessPreview
+  type: Class
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Predicts the waves an endless level generates, for editor UI (Wave Timeline panel). Bakes the level the same
+
+    way Play Level and Dry Run do, then runs the deterministic <xref href="TDMaker.Core.EndlessWaves.Generate(TDMaker.Core.Defs.LevelDef%2cSystem.Int32%2cSystem.UInt64%2cTDMaker.Core.EndlessWaveInfo%40)"
+    data-throw-if-not-resolved="false"></xref> per wave.'
+  example: []
+  syntax:
+    content: public static class EndlessPreview
+    content.vb: Public Module EndlessPreview
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ToString
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.GetHashCode
+- uid: TDMaker.Editor.EndlessPreview.Preview(TDMaker.Unity.Authoring.LevelAsset,System.Int32,System.UInt64)
+  commentId: M:TDMaker.Editor.EndlessPreview.Preview(TDMaker.Unity.Authoring.LevelAsset,System.Int32,System.UInt64)
+  id: Preview(TDMaker.Unity.Authoring.LevelAsset,System.Int32,System.UInt64)
+  parent: TDMaker.Editor.EndlessPreview
+  langs:
+  - csharp
+  - vb
+  name: Preview(LevelAsset, int, ulong)
+  nameWithType: EndlessPreview.Preview(LevelAsset, int, ulong)
+  fullName: TDMaker.Editor.EndlessPreview.Preview(TDMaker.Unity.Authoring.LevelAsset, int, ulong)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Returns up to <code class="paramref">count</code> generated waves of <code class="paramref">level</code>, starting
+    at the first
+
+    generated wave. Empty when the level has no endless rules. Throws when the level cannot bake.'
+  example: []
+  syntax:
+    content: public static IReadOnlyList<EndlessWavePreview> Preview(LevelAsset level, int count, ulong seed = 0)
+    parameters:
+    - id: level
+      type: TDMaker.Unity.Authoring.LevelAsset
+      description: The level asset to preview.
+    - id: count
+      type: System.Int32
+      description: Maximum number of generated waves to return.
+    - id: seed
+      type: System.UInt64
+      description: Generation seed; zero uses the same default the simulation uses.
+    return:
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Editor.EndlessWavePreview}
+    content.vb: Public Shared Function Preview(level As LevelAsset, count As Integer, seed As ULong = 0) As IReadOnlyList(Of
+      EndlessWavePreview)
+  overload: TDMaker.Editor.EndlessPreview.Preview*
+  nameWithType.vb: EndlessPreview.Preview(LevelAsset, Integer, ULong)
+  fullName.vb: TDMaker.Editor.EndlessPreview.Preview(TDMaker.Unity.Authoring.LevelAsset, Integer, ULong)
+  name.vb: Preview(LevelAsset, Integer, ULong)
+references:
+- uid: TDMaker.Core.EndlessWaves.Generate(TDMaker.Core.Defs.LevelDef,System.Int32,System.UInt64,TDMaker.Core.EndlessWaveInfo@)
+  commentId: M:TDMaker.Core.EndlessWaves.Generate(TDMaker.Core.Defs.LevelDef,System.Int32,System.UInt64,TDMaker.Core.EndlessWaveInfo@)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: Generate(LevelDef, int, ulong, out EndlessWaveInfo)
+  nameWithType: EndlessWaves.Generate(LevelDef, int, ulong, out EndlessWaveInfo)
+  fullName: TDMaker.Core.EndlessWaves.Generate(TDMaker.Core.Defs.LevelDef, int, ulong, out TDMaker.Core.EndlessWaveInfo)
+  nameWithType.vb: EndlessWaves.Generate(LevelDef, Integer, ULong, EndlessWaveInfo)
+  fullName.vb: TDMaker.Core.EndlessWaves.Generate(TDMaker.Core.Defs.LevelDef, Integer, ULong, TDMaker.Core.EndlessWaveInfo)
+  name.vb: Generate(LevelDef, Integer, ULong, EndlessWaveInfo)
+  spec.csharp:
+  - uid: TDMaker.Core.EndlessWaves.Generate(TDMaker.Core.Defs.LevelDef,System.Int32,System.UInt64,TDMaker.Core.EndlessWaveInfo@)
+    name: Generate
+    isExternal: true
+  - name: (
+  - uid: TDMaker.Core.Defs.LevelDef
+    name: LevelDef
+    isExternal: true
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.UInt64
+    name: ulong
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.uint64
+  - name: ','
+  - name: ' '
+  - name: out
+  - name: ' '
+  - uid: TDMaker.Core.EndlessWaveInfo
+    name: EndlessWaveInfo
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Core.EndlessWaves.Generate(TDMaker.Core.Defs.LevelDef,System.Int32,System.UInt64,TDMaker.Core.EndlessWaveInfo@)
+    name: Generate
+    isExternal: true
+  - name: (
+  - uid: TDMaker.Core.Defs.LevelDef
+    name: LevelDef
+    isExternal: true
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.UInt64
+    name: ULong
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.uint64
+  - name: ','
+  - name: ' '
+  - uid: TDMaker.Core.EndlessWaveInfo
+    name: EndlessWaveInfo
+    isExternal: true
+  - name: )
+- uid: TDMaker.Editor
+  commentId: N:TDMaker.Editor
+  isExternal: true
+  name: TDMaker.Editor
+  nameWithType: TDMaker.Editor
+  fullName: TDMaker.Editor
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Editor
+    name: Editor
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Editor
+    name: Editor
+    isExternal: true
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: ' '
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TDMaker.Editor.EndlessPreview.Preview*
+  commentId: Overload:TDMaker.Editor.EndlessPreview.Preview
+  isExternal: true
+  href: TDMaker.Editor.EndlessPreview.html#TDMaker_Editor_EndlessPreview_Preview_TDMaker_Unity_Authoring_LevelAsset_System_Int32_System_UInt64_
+  name: Preview
+  nameWithType: EndlessPreview.Preview
+  fullName: TDMaker.Editor.EndlessPreview.Preview
+- uid: TDMaker.Unity.Authoring.LevelAsset
+  commentId: T:TDMaker.Unity.Authoring.LevelAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.LevelAsset.html
+  name: LevelAsset
+  nameWithType: LevelAsset
+  fullName: TDMaker.Unity.Authoring.LevelAsset
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.UInt64
+  commentId: T:System.UInt64
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.uint64
+  name: ulong
+  nameWithType: ulong
+  fullName: ulong
+  nameWithType.vb: ULong
+  fullName.vb: ULong
+  name.vb: ULong
+- uid: System.Collections.Generic.IReadOnlyList{TDMaker.Editor.EndlessWavePreview}
+  commentId: T:System.Collections.Generic.IReadOnlyList{TDMaker.Editor.EndlessWavePreview}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<EndlessWavePreview>
+  nameWithType: IReadOnlyList<EndlessWavePreview>
+  fullName: System.Collections.Generic.IReadOnlyList<TDMaker.Editor.EndlessWavePreview>
+  nameWithType.vb: IReadOnlyList(Of EndlessWavePreview)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of TDMaker.Editor.EndlessWavePreview)
+  name.vb: IReadOnlyList(Of EndlessWavePreview)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Editor.EndlessWavePreview
+    name: EndlessWavePreview
+    isExternal: true
+    href: TDMaker.Editor.EndlessWavePreview.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Editor.EndlessWavePreview
+    name: EndlessWavePreview
+    isExternal: true
+    href: TDMaker.Editor.EndlessWavePreview.html
+  - name: )
+- uid: TDMaker.Unity.Authoring
+  commentId: N:TDMaker.Unity.Authoring
+  isExternal: true
+  name: TDMaker.Unity.Authoring
+  nameWithType: TDMaker.Unity.Authoring
+  fullName: TDMaker.Unity.Authoring
+  spec.csharp:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Authoring
+    name: Authoring
+    isExternal: true
+  spec.vb:
+  - uid: TDMaker
+    name: TDMaker
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity
+    name: Unity
+    isExternal: true
+  - name: .
+  - uid: TDMaker.Unity.Authoring
+    name: Authoring
+    isExternal: true
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

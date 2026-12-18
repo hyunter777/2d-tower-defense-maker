@@ -388,13 +388,16 @@ The same rule is used for the HUD's valid/invalid preview and by the simulation 
 | | `Victory Rating` | `Two Star Life Ratio` (default 0.5) and `Three Star Life Ratio` (default 1): share of starting lives (0..1) still left needed for two / three stars (inclusive). Rated by the simulation (`State.VictoryStars`). |
 | | `Completion Rule` | Optional `CompletionRuleAsset`: victory also needs this rule, besides every wave and enemy being cleared (for example "survive N seconds") ([Scripting](scripting.md#custom-asset-kinds)). |
 | | `Movement Policy` | Optional `MovementPolicyAsset`: your own waypoint logic for friendly actors; leave it empty for direct movement ([Scripting](scripting.md#custom-asset-kinds)). |
+| Endless | `Endless Rules` | Optional `EndlessRulesAsset`: after the authored waves, generate stronger waves until defeat or the rules' wave cap. Empty = a normal level ([Endless mode](endless.md)). |
 | Player | `Spells` | Spells in button order. |
 | | `Heroes` | Heroes spawned at start. |
 | | `Hero Spawn` | Spawn point (additional heroes are offset sideways). |
 | Scripting | `Modules` | `SimulationModuleAsset`s installed with this level, after the project set ([Extending the Framework](extending.md#simulation-modules-install-from-data)). |
 | | `Use Project Modules` | Install `Assets/Resources/TDMakerModules.asset` first when the project has one (on by default). |
 
-Inspector buttons: **Validate Bake**, **Wave Timeline**, **Validate Project**.
+Inspector buttons: **Validate Bake**, **Wave Timeline**, **Validate Project**; in the **Endless** group, **Create Endless Rules** or **Preview In Wave Timeline**.
+
+**Create > 2D Tower Defense Maker > Endless Rules** creates the rules asset itself; its fields are listed in [Endless mode](endless.md#endless-rules-fields).
 
 > Upgrading from an earlier build: the old level field `Star Rating` (fractions or absolute life counts, rated by the view) is migrated into `Rules > Victory Rating` automatically when the asset loads; absolute counts become `count / Starting Lives`. Save the asset once to store the migrated values.
 

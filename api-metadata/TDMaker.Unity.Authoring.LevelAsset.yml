@@ -11,6 +11,7 @@ items:
   - TDMaker.Unity.Authoring.LevelAsset.availableTowers
   - TDMaker.Unity.Authoring.LevelAsset.buildSlots
   - TDMaker.Unity.Authoring.LevelAsset.cameraFraming
+  - TDMaker.Unity.Authoring.LevelAsset.endless
   - TDMaker.Unity.Authoring.LevelAsset.extraTemplates
   - TDMaker.Unity.Authoring.LevelAsset.heroSpawn
   - TDMaker.Unity.Authoring.LevelAsset.heroes
@@ -194,6 +195,38 @@ items:
     return:
       type: TDMaker.Unity.Authoring.WaveSetAsset
     content.vb: Public waves As WaveSetAsset
+- uid: TDMaker.Unity.Authoring.LevelAsset.endless
+  commentId: F:TDMaker.Unity.Authoring.LevelAsset.endless
+  id: endless
+  parent: TDMaker.Unity.Authoring.LevelAsset
+  langs:
+  - csharp
+  - vb
+  name: endless
+  nameWithType: LevelAsset.endless
+  fullName: TDMaker.Unity.Authoring.LevelAsset.endless
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Optional endless rules: after the authored waves, keep generating stronger waves until the player loses (or the
+    wave cap). Null = normal level.'
+  example: []
+  syntax:
+    content: '[Tooltip("After the authored waves, keep generating stronger waves until the player loses (or the wave cap).")]
+
+      public EndlessRulesAsset endless'
+    return:
+      type: TDMaker.Unity.Authoring.EndlessRulesAsset
+    content.vb: '<Tooltip("After the authored waves, keep generating stronger waves until the player loses (or the wave cap).")>
+
+      Public endless As EndlessRulesAsset'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: After the authored waves, keep generating stronger waves until the player loses (or the wave cap).
 - uid: TDMaker.Unity.Authoring.LevelAsset.startingGold
   commentId: F:TDMaker.Unity.Authoring.LevelAsset.startingGold
   id: startingGold
@@ -5899,6 +5932,14 @@ references:
   name: WaveSetAsset
   nameWithType: WaveSetAsset
   fullName: TDMaker.Unity.Authoring.WaveSetAsset
+- uid: TDMaker.Unity.Authoring.EndlessRulesAsset
+  commentId: T:TDMaker.Unity.Authoring.EndlessRulesAsset
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.EndlessRulesAsset.html
+  name: EndlessRulesAsset
+  nameWithType: EndlessRulesAsset
+  fullName: TDMaker.Unity.Authoring.EndlessRulesAsset
 - uid: System.Int32
   commentId: T:System.Int32
   parent: System

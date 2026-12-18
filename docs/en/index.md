@@ -16,6 +16,7 @@ The **Maker** is the reusable runtime and authoring tools. The **Samples** add-o
 - Paths with any number of parallel **sub-lanes**; entry/exit markers; lane selection per spawn (fixed, round-robin, random).
 - Wave timeline model: waves → groups (per path, start delay) → spawn entries (count, interval, delays, alternating enemy types).
 - Early wave calls with a gold reward and optional spell-cooldown credit.
+- **Endless mode**: after the authored waves, deterministic generated waves from an enemy pool and budget, with health and bounty growth, boss waves, an optional wave cap and a saved best wave ([Endless mode](endless.md)).
 - Tower families with **branching upgrades** (any tier can list several next tiers) and **purchasable ability ranks**.
 - **Barracks** that keep a squad of soldiers alive, respawn them and let the player move the rally point; soldiers block enemies.
 - **Heroes** with experience, levels, skills (auto-unlock or spend-points), respawn and click-to-move.
@@ -32,7 +33,7 @@ The **Maker** is the reusable runtime and authoring tools. The **Samples** add-o
 
 - ScriptableObject authoring for enemies, towers, soldiers, heroes, projectiles, status effects, spells, wave sets and levels.
 - Scene authoring components for paths and build slots.
-- `SimulationRunner` (fixed-step clock, capacities, built-in command recording and replay, template decorators), pooled entity views with interpolation, placeholder primitive sprites (no art required to start).
+- `SimulationRunner` (fixed-step clock, capacities, built-in command recording and replay, template decorators), pooled entity views with interpolation, placeholder primitive sprites (no art required to start); turret tower views that aim at their target, fire from a muzzle point and recoil ([Turret towers](presentation.md#turret-towers)).
 - Production TextMesh Pro/uGUI `GameHud` for PC mouse and keyboard, themeable with a `HudTheme` asset and replaceable English/Korean string tables; damage numbers, pooled VFX and audio hooks, camera controller, player settings, mechanic feedback (chain arcs, pulse rings, shield bubbles).
 - Works with the Input System package or the legacy Input Manager.
 
@@ -46,7 +47,7 @@ The **Maker** is the reusable runtime and authoring tools. The **Samples** add-o
 - Project Validator and headless Dry Run.
 - Campaign: a world map asset with level points and unlock rules (previous level, required levels, star gates, side branches), progress with best stars and a star total, three save slots (JSON files with versioned migration, atomic writes and kept backups; an optional PlayerPrefs-backed store), and ready-made world map and save slot screens with a map editor in the inspector.
 - Permanent star-upgrade shop: six sample tracks, ordered purchases, saved ranks, Undo/Reset and deterministic battle snapshots.
-- One-click sample content generator: three sample levels and a complete playable sample flow with title, save slots, world map, pause and result screens.
+- One-click sample content generator: four sample levels (one of them endless) and a complete playable sample flow with title, save slots, world map, pause and result screens.
 
 ## A workflow built around your game
 

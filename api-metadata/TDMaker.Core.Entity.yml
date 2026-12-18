@@ -6,6 +6,7 @@ items:
   parent: TDMaker.Core
   children:
   - TDMaker.Core.Entity.Abilities
+  - TDMaker.Core.Entity.AimTargetId
   - TDMaker.Core.Entity.Armor
   - TDMaker.Core.Entity.Aura
   - TDMaker.Core.Entity.Barracks
@@ -1230,6 +1231,30 @@ items:
       type: TDMaker.Core.Vec2
     content.vb: Public ReadOnly Property FacingPoint As Vec2
   overload: TDMaker.Core.Entity.FacingPoint*
+- uid: TDMaker.Core.Entity.AimTargetId
+  commentId: P:TDMaker.Core.Entity.AimTargetId
+  id: AimTargetId
+  parent: TDMaker.Core.Entity
+  langs:
+  - csharp
+  - vb
+  name: AimTargetId
+  nameWithType: Entity.AimTargetId
+  fullName: TDMaker.Core.Entity.AimTargetId
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: "Entity this ranged attacker is aiming at for presentation (turrets), or 0. Kept between shots while the\n            target
+    stays targetable and inside the range of the attack that chose it. Not part of the state hash."
+  example: []
+  syntax:
+    content: public int AimTargetId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property AimTargetId As Integer
+  overload: TDMaker.Core.Entity.AimTargetId*
 references:
 - uid: TDMaker.Core
   commentId: N:TDMaker.Core
@@ -2201,3 +2226,10 @@ references:
   name: FacingPoint
   nameWithType: Entity.FacingPoint
   fullName: TDMaker.Core.Entity.FacingPoint
+- uid: TDMaker.Core.Entity.AimTargetId*
+  commentId: Overload:TDMaker.Core.Entity.AimTargetId
+  isExternal: true
+  href: TDMaker.Core.Entity.html#TDMaker_Core_Entity_AimTargetId
+  name: AimTargetId
+  nameWithType: Entity.AimTargetId
+  fullName: TDMaker.Core.Entity.AimTargetId

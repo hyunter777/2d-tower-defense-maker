@@ -10,6 +10,7 @@ items:
   - TDMaker.Core.Defs.LevelDef.AvailableSpells
   - TDMaker.Core.Defs.LevelDef.AvailableTowers
   - TDMaker.Core.Defs.LevelDef.BuildSlots
+  - TDMaker.Core.Defs.LevelDef.Endless
   - TDMaker.Core.Defs.LevelDef.Paths
   - TDMaker.Core.Defs.LevelDef.RangeYScale
   - TDMaker.Core.Defs.LevelDef.Rules
@@ -17,6 +18,7 @@ items:
   - TDMaker.Core.Defs.LevelDef.StartingLives
   - TDMaker.Core.Defs.LevelDef.Upgrades
   - TDMaker.Core.Defs.LevelDef.Waves
+  - TDMaker.Core.Defs.LevelDef.WithEndless(TDMaker.Core.Defs.EndlessDef)
   - TDMaker.Core.Defs.LevelDef.WithRules(TDMaker.Core.Defs.LevelRulesDef)
   - TDMaker.Core.Defs.LevelDef.WithUpgrades(TDMaker.Core.Defs.UpgradeSnapshot)
   langs:
@@ -43,6 +45,31 @@ items:
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.GetHashCode
+- uid: TDMaker.Core.Defs.LevelDef.WithEndless(TDMaker.Core.Defs.EndlessDef)
+  commentId: M:TDMaker.Core.Defs.LevelDef.WithEndless(TDMaker.Core.Defs.EndlessDef)
+  id: WithEndless(TDMaker.Core.Defs.EndlessDef)
+  parent: TDMaker.Core.Defs.LevelDef
+  langs:
+  - csharp
+  - vb
+  name: WithEndless(EndlessDef)
+  nameWithType: LevelDef.WithEndless(EndlessDef)
+  fullName: TDMaker.Core.Defs.LevelDef.WithEndless(TDMaker.Core.Defs.EndlessDef)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Copies every level value and replaces the optional endless settings.
+  example: []
+  syntax:
+    content: public LevelDef WithEndless(EndlessDef endless)
+    parameters:
+    - id: endless
+      type: TDMaker.Core.Defs.EndlessDef
+    return:
+      type: TDMaker.Core.Defs.LevelDef
+    content.vb: Public Function WithEndless(endless As EndlessDef) As LevelDef
+  overload: TDMaker.Core.Defs.LevelDef.WithEndless*
 - uid: TDMaker.Core.Defs.LevelDef.#ctor(TDMaker.Core.Defs.PathDef[],TDMaker.Core.Defs.BuildSlotDef[],TDMaker.Core.Defs.WaveDef[],System.Int32,System.Int32,System.String[],System.Nullable{System.Single},System.String[],System.String[])
   commentId: M:TDMaker.Core.Defs.LevelDef.#ctor(TDMaker.Core.Defs.PathDef[],TDMaker.Core.Defs.BuildSlotDef[],TDMaker.Core.Defs.WaveDef[],System.Int32,System.Int32,System.String[],System.Nullable{System.Single},System.String[],System.String[])
   id: '#ctor(TDMaker.Core.Defs.PathDef[],TDMaker.Core.Defs.BuildSlotDef[],TDMaker.Core.Defs.WaveDef[],System.Int32,System.Int32,System.String[],System.Nullable{System.Single},System.String[],System.String[])'
@@ -141,6 +168,29 @@ items:
       type: TDMaker.Core.Defs.LevelDef
     content.vb: Public Function WithUpgrades(upgrades As UpgradeSnapshot) As LevelDef
   overload: TDMaker.Core.Defs.LevelDef.WithUpgrades*
+- uid: TDMaker.Core.Defs.LevelDef.Endless
+  commentId: P:TDMaker.Core.Defs.LevelDef.Endless
+  id: Endless
+  parent: TDMaker.Core.Defs.LevelDef
+  langs:
+  - csharp
+  - vb
+  name: Endless
+  nameWithType: LevelDef.Endless
+  fullName: TDMaker.Core.Defs.LevelDef.Endless
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Optional generated-wave settings; null preserves a finite authored level.
+  example: []
+  syntax:
+    content: public EndlessDef Endless { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.Defs.EndlessDef
+    content.vb: Public ReadOnly Property Endless As EndlessDef
+  overload: TDMaker.Core.Defs.LevelDef.Endless*
 - uid: TDMaker.Core.Defs.LevelDef.Paths
   commentId: P:TDMaker.Core.Defs.LevelDef.Paths
   id: Paths
@@ -638,6 +688,29 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: TDMaker.Core.Defs.LevelDef.WithEndless*
+  commentId: Overload:TDMaker.Core.Defs.LevelDef.WithEndless
+  isExternal: true
+  href: TDMaker.Core.Defs.LevelDef.html#TDMaker_Core_Defs_LevelDef_WithEndless_TDMaker_Core_Defs_EndlessDef_
+  name: WithEndless
+  nameWithType: LevelDef.WithEndless
+  fullName: TDMaker.Core.Defs.LevelDef.WithEndless
+- uid: TDMaker.Core.Defs.EndlessDef
+  commentId: T:TDMaker.Core.Defs.EndlessDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.EndlessDef.html
+  name: EndlessDef
+  nameWithType: EndlessDef
+  fullName: TDMaker.Core.Defs.EndlessDef
+- uid: TDMaker.Core.Defs.LevelDef
+  commentId: T:TDMaker.Core.Defs.LevelDef
+  parent: TDMaker.Core.Defs
+  isExternal: true
+  href: TDMaker.Core.Defs.LevelDef.html
+  name: LevelDef
+  nameWithType: LevelDef
+  fullName: TDMaker.Core.Defs.LevelDef
 - uid: TDMaker.Core.Defs.LevelDef.#ctor*
   commentId: Overload:TDMaker.Core.Defs.LevelDef.#ctor
   isExternal: true
@@ -817,14 +890,6 @@ references:
   name: LevelRulesDef
   nameWithType: LevelRulesDef
   fullName: TDMaker.Core.Defs.LevelRulesDef
-- uid: TDMaker.Core.Defs.LevelDef
-  commentId: T:TDMaker.Core.Defs.LevelDef
-  parent: TDMaker.Core.Defs
-  isExternal: true
-  href: TDMaker.Core.Defs.LevelDef.html
-  name: LevelDef
-  nameWithType: LevelDef
-  fullName: TDMaker.Core.Defs.LevelDef
 - uid: TDMaker.Core.Defs.LevelDef.WithUpgrades*
   commentId: Overload:TDMaker.Core.Defs.LevelDef.WithUpgrades
   isExternal: true
@@ -840,6 +905,13 @@ references:
   name: UpgradeSnapshot
   nameWithType: UpgradeSnapshot
   fullName: TDMaker.Core.Defs.UpgradeSnapshot
+- uid: TDMaker.Core.Defs.LevelDef.Endless*
+  commentId: Overload:TDMaker.Core.Defs.LevelDef.Endless
+  isExternal: true
+  href: TDMaker.Core.Defs.LevelDef.html#TDMaker_Core_Defs_LevelDef_Endless
+  name: Endless
+  nameWithType: LevelDef.Endless
+  fullName: TDMaker.Core.Defs.LevelDef.Endless
 - uid: TDMaker.Core.Defs.LevelDef.Paths*
   commentId: Overload:TDMaker.Core.Defs.LevelDef.Paths
   isExternal: true

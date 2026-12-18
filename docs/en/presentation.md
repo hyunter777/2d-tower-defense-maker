@@ -324,6 +324,67 @@ Animator speed follows the game speed. Built-in feedback: hit flash and flinch (
 
 **Mechanic feedback** (see [Mechanic Library](mechanics.md)): jagged arcs between chain victims, beams for multi-target attacks, rings for every region pulse (including pulse-only regions) and projectile impact areas, heal glows, a shield bubble that fades with the remaining capacity, dust rings on displacement, greyed disarmed units and translucent untargetable units, trap markers (dim while arming, detection ring once armed, trigger flash), pooled continuous beam lines that follow source and target, reflection and life-steal lines, and path-transfer trails. Colours come from each mechanic's `Color` (or the effect tint; transfers use the registry's `Transfer Color`); optional `Vfx` prefabs go through `VfxPool`. Registry toggles: `Mechanic Arcs`, `Pulse Rings`, `Heal Glows`, `Trap Markers`, `Channel Beams`, `Reaction Lines`.
 
+## Turret towers
+
+A tower view prefab can have a weapon that **turns toward its target**, shots that **leave from the barrel tip** and a short
+**recoil** when it fires. All of it is set on the prefab's `EntityView`, in the **Turret** group; nothing changes in the tower
+asset or in the simulation, so turrets need no code and do not affect replays. Towers whose prefab leaves these fields empty
+look exactly as before. The sample **Ballista** (`Samples/Basic/Data/BallistaView.prefab`) is a complete example.
+
+**Prefab layout**
+
+```
+BallistaView            SpriteRenderer (base), SortingGroup, EntityView
+└─ AimPivot             empty, placed on the weapon's turning axis      → Aim Pivot
+   └─ Weapon            SpriteRenderer (barrel or bow), drawn above the base → Recoil Target
+      └─ Muzzle         empty, at the tip of the barrel                 → Muzzle
+```
+
+1. Make the tower prefab with the base sprite on the root and assign it as the tower's `View > Prefab`.
+2. Add an empty child **AimPivot** where the weapon turns (its local rotation is the rest angle), and put the weapon sprite
+   under it with a higher sorting order than the base.
+3. Add an empty **Muzzle** under the weapon, at the tip. Because it is a child of the pivot, it turns with the weapon.
+4. On the root's `EntityView`, assign **Aim Pivot**, **Muzzle** and **Recoil Target** (usually the weapon sprite), and set
+   **Aim Angle Offset** to match the direction the weapon art points.
+5. Select the prefab in the Scene view to check the gizmos, then look at it in the [Unit Workshop](editor-tools.md#turret-preview).
+
+| Field | Default | Meaning |
+|---|---|---|
+| `Aim Pivot` | empty | Child rotated toward the current target (for example the barrel). Empty = the tower does not turn. |
+| `Aim Turn Speed` | 540 | Maximum turn speed in degrees per second. 0 = no turning. |
+| `Aim Angle Offset` | 0 | Degrees added to the aim angle: 0 when the weapon art points right (+X), −90 when it points up, 180 when it points left. |
+| `Aim Flip When Left` | off | Mirror the pivot vertically while it aims to the left, so side-view weapon art never turns upside down. |
+| `Muzzle` | empty | Point where shots, beams and launch effects start. Empty = the tower centre (the behaviour of earlier versions). |
+| `Recoil Target` | empty | Child pushed back along the barrel when the tower fires. Empty = no recoil. |
+| `Recoil Distance` | 0.08 | How far the recoil target moves back, in world units. |
+| `Recoil Return Time` | 0.18 | Seconds to return to rest after a shot. |
+
+**How it behaves**
+
+- **Aim.** The simulation keeps an aim target per tower (`Entity.AimTargetId`): set when a ranged attack starts, kept between
+  shots while the target stays valid, cleared when the target dies, becomes untargetable or leaves the maximum range. The view
+  turns the pivot toward the target's drawn body centre (its sprite bounds, not its feet) along the shortest way, never faster
+  than `Aim Turn Speed`. When a shot starts, the turn speed is tripled for 0.15 s so a barrel that is still turning catches
+  up – it never snaps. Without a target, the weapon keeps its last angle. Only the pivot's Z rotation is set: do not give the
+  pivot an X/Y rotation.
+- **Flip.** With `Aim Flip When Left` on, the pivot's Y scale is negated while the weapon points left; a small dead zone around
+  straight up and down keeps it from flickering.
+- **Muzzle.** Projectiles start drawn at the muzzle and blend into their simulated flight path, so hits and timing are
+  unchanged. Launch effects and sounds, instant-hit and channel beams, chain origins and mechanic lines also start at the
+  muzzle.
+- **Recoil.** At the moment the shot is released (not when the attack animation starts), the recoil target jumps back by
+  `Recoil Distance` along the barrel and eases back over `Recoil Return Time` (fast at first, then settling). A new shot
+  restarts it. Without an aim pivot the push is straight down.
+- Turning and recoil run on game time: they stop while paused and follow the game speed. Pooled views return to the prefab's
+  rest angle and position when they are reused.
+
+**Gizmos** (prefab selected in the Scene view): a cyan circle and line for the pivot and its aim direction (offset applied),
+a yellow cross at the muzzle, and a red line for the recoil direction and distance.
+
+**Build-menu icon.** A tower with a view prefab normally shows the first sprite of the prefab (for a turret, usually just the base). If the art set has an entry for the tower's
+view key with an `Icon`, that icon is used in the build menu instead, while the prefab still draws the tower in play. The
+Ballista uses this for its menu picture.
+
 ## Camera, settings and ellipses
 
 **`TDCameraController`** (on the orthographic camera) frames the level on start for any aspect ratio. Its bounds are the level geometry plus `Padding` and the HUD reserve (`Hud Reserve Top/Bottom`), or a fixed rectangle (`Use Fixed Bounds`, set by the Map Editor to the painted map). How the level is framed comes from the level's **Camera Framing** (`LevelAsset.cameraFraming`, or a scene override on Level Authoring):

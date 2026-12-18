@@ -20,6 +20,7 @@ items:
   - TDMaker.Core.Simulation.ConfigureSpatialIndex(System.Single,System.Boolean)
   - TDMaker.Core.Simulation.ContentFingerprint
   - TDMaker.Core.Simulation.CoreRulesVersion
+  - TDMaker.Core.Simulation.CurrentEndlessWave
   - TDMaker.Core.Simulation.DeltaTime
   - TDMaker.Core.Simulation.Deploy(TDMaker.Core.Defs.DeploymentPlanDef,System.Int32)
   - TDMaker.Core.Simulation.DroppedDamageCount
@@ -33,8 +34,10 @@ items:
   - TDMaker.Core.Simulation.FindDefaultTarget(TDMaker.Core.TargetQuery@)
   - TDMaker.Core.Simulation.FindTarget(TDMaker.Core.TargetQuery@)
   - TDMaker.Core.Simulation.GetTowerAtSlot(System.Int32)
+  - TDMaker.Core.Simulation.HasNextWave
   - TDMaker.Core.Simulation.InstallModule(System.String,System.Int32,System.Action{TDMaker.Core.Simulation})
   - TDMaker.Core.Simulation.IsEligibleTarget(TDMaker.Core.Entity,TDMaker.Core.TargetQuery@)
+  - TDMaker.Core.Simulation.IsEndless
   - TDMaker.Core.Simulation.Level
   - TDMaker.Core.Simulation.ModuleFingerprint
   - TDMaker.Core.Simulation.Modules
@@ -85,6 +88,7 @@ items:
   - TDMaker.Core.Simulation.SystemPipeline
   - TDMaker.Core.Simulation.Templates
   - TDMaker.Core.Simulation.Time
+  - TDMaker.Core.Simulation.TotalWaves
   - TDMaker.Core.Simulation.Traps
   - TDMaker.Core.Simulation.TryResolvePoint(TDMaker.Core.Defs.PointRuleDef,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
   - TDMaker.Core.Simulation.TryResolveRallyPoint(System.Int32,TDMaker.Core.Vec2,TDMaker.Core.Vec2@)
@@ -1722,6 +1726,98 @@ items:
       type: System.UInt64
     content.vb: Public Function ComputeStateHash() As ULong
   overload: TDMaker.Core.Simulation.ComputeStateHash*
+- uid: TDMaker.Core.Simulation.TotalWaves
+  commentId: P:TDMaker.Core.Simulation.TotalWaves
+  id: TotalWaves
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: TotalWaves
+  nameWithType: Simulation.TotalWaves
+  fullName: TDMaker.Core.Simulation.TotalWaves
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Authored plus capped generated wave count, or zero for an uncapped endless level.
+  example: []
+  syntax:
+    content: public int TotalWaves { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property TotalWaves As Integer
+  overload: TDMaker.Core.Simulation.TotalWaves*
+- uid: TDMaker.Core.Simulation.IsEndless
+  commentId: P:TDMaker.Core.Simulation.IsEndless
+  id: IsEndless
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: IsEndless
+  nameWithType: Simulation.IsEndless
+  fullName: TDMaker.Core.Simulation.IsEndless
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Whether this level generates waves beyond its authored content.
+  example: []
+  syntax:
+    content: public bool IsEndless { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsEndless As Boolean
+  overload: TDMaker.Core.Simulation.IsEndless*
+- uid: TDMaker.Core.Simulation.HasNextWave
+  commentId: P:TDMaker.Core.Simulation.HasNextWave
+  id: HasNextWave
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: HasNextWave
+  nameWithType: Simulation.HasNextWave
+  fullName: TDMaker.Core.Simulation.HasNextWave
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Whether another wave exists after the current one; always true for uncapped endless levels.
+  example: []
+  syntax:
+    content: public bool HasNextWave { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasNextWave As Boolean
+  overload: TDMaker.Core.Simulation.HasNextWave*
+- uid: TDMaker.Core.Simulation.CurrentEndlessWave
+  commentId: P:TDMaker.Core.Simulation.CurrentEndlessWave
+  id: CurrentEndlessWave
+  parent: TDMaker.Core.Simulation
+  langs:
+  - csharp
+  - vb
+  name: CurrentEndlessWave
+  nameWithType: Simulation.CurrentEndlessWave
+  fullName: TDMaker.Core.Simulation.CurrentEndlessWave
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: Metadata for the current generated wave, or default while the current wave is authored.
+  example: []
+  syntax:
+    content: public EndlessWaveInfo CurrentEndlessWave { get; }
+    parameters: []
+    return:
+      type: TDMaker.Core.EndlessWaveInfo
+    content.vb: Public ReadOnly Property CurrentEndlessWave As EndlessWaveInfo
+  overload: TDMaker.Core.Simulation.CurrentEndlessWave*
 - uid: TDMaker.Core.Simulation.Traps
   commentId: P:TDMaker.Core.Simulation.Traps
   id: Traps
@@ -3900,6 +3996,42 @@ references:
   nameWithType.vb: ULong
   fullName.vb: ULong
   name.vb: ULong
+- uid: TDMaker.Core.Simulation.TotalWaves*
+  commentId: Overload:TDMaker.Core.Simulation.TotalWaves
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_TotalWaves
+  name: TotalWaves
+  nameWithType: Simulation.TotalWaves
+  fullName: TDMaker.Core.Simulation.TotalWaves
+- uid: TDMaker.Core.Simulation.IsEndless*
+  commentId: Overload:TDMaker.Core.Simulation.IsEndless
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_IsEndless
+  name: IsEndless
+  nameWithType: Simulation.IsEndless
+  fullName: TDMaker.Core.Simulation.IsEndless
+- uid: TDMaker.Core.Simulation.HasNextWave*
+  commentId: Overload:TDMaker.Core.Simulation.HasNextWave
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_HasNextWave
+  name: HasNextWave
+  nameWithType: Simulation.HasNextWave
+  fullName: TDMaker.Core.Simulation.HasNextWave
+- uid: TDMaker.Core.Simulation.CurrentEndlessWave*
+  commentId: Overload:TDMaker.Core.Simulation.CurrentEndlessWave
+  isExternal: true
+  href: TDMaker.Core.Simulation.html#TDMaker_Core_Simulation_CurrentEndlessWave
+  name: CurrentEndlessWave
+  nameWithType: Simulation.CurrentEndlessWave
+  fullName: TDMaker.Core.Simulation.CurrentEndlessWave
+- uid: TDMaker.Core.EndlessWaveInfo
+  commentId: T:TDMaker.Core.EndlessWaveInfo
+  parent: TDMaker.Core
+  isExternal: true
+  href: TDMaker.Core.EndlessWaveInfo.html
+  name: EndlessWaveInfo
+  nameWithType: EndlessWaveInfo
+  fullName: TDMaker.Core.EndlessWaveInfo
 - uid: TDMaker.Core.Simulation.Traps*
   commentId: Overload:TDMaker.Core.Simulation.Traps
   isExternal: true

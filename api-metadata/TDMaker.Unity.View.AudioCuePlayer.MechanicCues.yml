@@ -21,6 +21,8 @@ items:
   - TDMaker.Unity.View.AudioCuePlayer.MechanicCues.shieldApplied
   - TDMaker.Unity.View.AudioCuePlayer.MechanicCues.trapPlaced
   - TDMaker.Unity.View.AudioCuePlayer.MechanicCues.trapTriggered
+  - TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelEntered
+  - TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelExited
   - TDMaker.Unity.View.AudioCuePlayer.MechanicCues.unitDowned
   - TDMaker.Unity.View.AudioCuePlayer.MechanicCues.unitRising
   langs:
@@ -405,6 +407,48 @@ items:
     return:
       type: TDMaker.Unity.Authoring.AudioCue
     content.vb: Public remainsRaised As AudioCue
+- uid: TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelEntered
+  commentId: F:TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelEntered
+  id: tunnelEntered
+  parent: TDMaker.Unity.View.AudioCuePlayer.MechanicCues
+  langs:
+  - csharp
+  - vb
+  name: tunnelEntered
+  nameWithType: AudioCuePlayer.MechanicCues.tunnelEntered
+  fullName: TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelEntered
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'An enemy went into a tunnel (key: its template id).'
+  example: []
+  syntax:
+    content: public AudioCue tunnelEntered
+    return:
+      type: TDMaker.Unity.Authoring.AudioCue
+    content.vb: Public tunnelEntered As AudioCue
+- uid: TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelExited
+  commentId: F:TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelExited
+  id: tunnelExited
+  parent: TDMaker.Unity.View.AudioCuePlayer.MechanicCues
+  langs:
+  - csharp
+  - vb
+  name: tunnelExited
+  nameWithType: AudioCuePlayer.MechanicCues.tunnelExited
+  fullName: TDMaker.Unity.View.AudioCuePlayer.MechanicCues.tunnelExited
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'An enemy came out of a tunnel (key: its template id).'
+  example: []
+  syntax:
+    content: public AudioCue tunnelExited
+    return:
+      type: TDMaker.Unity.Authoring.AudioCue
+    content.vb: Public tunnelExited As AudioCue
 - uid: TDMaker.Unity.View.AudioCuePlayer.MechanicCues.#ctor
   commentId: M:TDMaker.Unity.View.AudioCuePlayer.MechanicCues.#ctor
   id: '#ctor'

@@ -32,6 +32,7 @@ items:
   - TDMaker.Core.Entity.IsDisarmed
   - TDMaker.Core.Entity.IsExcludedWhileRising
   - TDMaker.Core.Entity.IsFollowingOwner
+  - TDMaker.Core.Entity.IsInTunnel
   - TDMaker.Core.Entity.IsRemoving
   - TDMaker.Core.Entity.IsStunned
   - TDMaker.Core.Entity.IsUntargetable
@@ -241,6 +242,31 @@ items:
       type: System.Boolean
     content.vb: Public ReadOnly Property IsActive As Boolean
   overload: TDMaker.Core.Entity.IsActive*
+- uid: TDMaker.Core.Entity.IsInTunnel
+  commentId: P:TDMaker.Core.Entity.IsInTunnel
+  id: IsInTunnel
+  parent: TDMaker.Core.Entity
+  langs:
+  - csharp
+  - vb
+  name: IsInTunnel
+  nameWithType: Entity.IsInTunnel
+  fullName: TDMaker.Core.Entity.IsInTunnel
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: "Whether this enemy is travelling through a tunnel between two connected paths. It is alive and counted, but off
+    the map:\n            it cannot be targeted, damaged, healed or moved and does not act. <xref href=\"TDMaker.Core.Components.PathFollowComponent.TunnelRemaining\"
+    data-throw-if-not-resolved=\"false\"></xref> holds the time left."
+  example: []
+  syntax:
+    content: public bool IsInTunnel { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsInTunnel As Boolean
+  overload: TDMaker.Core.Entity.IsInTunnel*
 - uid: TDMaker.Core.Entity.PendingRemoval
   commentId: P:TDMaker.Core.Entity.PendingRemoval
   id: PendingRemoval
@@ -1624,6 +1650,20 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
+  commentId: P:TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
+  isExternal: true
+  href: TDMaker.Core.Components.PathFollowComponent.html#TDMaker_Core_Components_PathFollowComponent_TunnelRemaining
+  name: TunnelRemaining
+  nameWithType: PathFollowComponent.TunnelRemaining
+  fullName: TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
+- uid: TDMaker.Core.Entity.IsInTunnel*
+  commentId: Overload:TDMaker.Core.Entity.IsInTunnel
+  isExternal: true
+  href: TDMaker.Core.Entity.html#TDMaker_Core_Entity_IsInTunnel
+  name: IsInTunnel
+  nameWithType: Entity.IsInTunnel
+  fullName: TDMaker.Core.Entity.IsInTunnel
 - uid: TDMaker.Core.Entity.PendingRemoval*
   commentId: Overload:TDMaker.Core.Entity.PendingRemoval
   isExternal: true

@@ -6,18 +6,25 @@ items:
   parent: TDMaker.Unity.View
   children:
   - TDMaker.Unity.View.ArtSet.Entry.#ctor
+  - TDMaker.Unity.View.ArtSet.Entry.AnimatesTower
+  - TDMaker.Unity.View.ArtSet.Entry.GetFrames(TDMaker.Unity.View.ViewDirection,TDMaker.Unity.View.ArtSequence,UnityEngine.Sprite@,TDMaker.Unity.View.ViewDirection@)
   - TDMaker.Unity.View.ArtSet.Entry.HasActionFrames
   - TDMaker.Unity.View.ArtSet.Entry.HasDeathArt
+  - TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt(TDMaker.Unity.View.ViewDirection)
   - TDMaker.Unity.View.ArtSet.Entry.HasIcon
   - TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
   - TDMaker.Unity.View.ArtSet.Entry.IconSprite
   - TDMaker.Unity.View.ArtSet.Entry.MeleeHitFramesPerSecond
   - TDMaker.Unity.View.ArtSet.Entry.MeleeHitSize
+  - TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint(TDMaker.Unity.View.ViewDirection,System.Boolean,UnityEngine.Vector2@)
+  - TDMaker.Unity.View.ArtSet.Entry.UsesDirections
   - TDMaker.Unity.View.ArtSet.Entry.actionFramesPerSecond
   - TDMaker.Unity.View.ArtSet.Entry.attackFrames
+  - TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame
   - TDMaker.Unity.View.ArtSet.Entry.deathFrames
   - TDMaker.Unity.View.ArtSet.Entry.deathHold
   - TDMaker.Unity.View.ArtSet.Entry.deathSprite
+  - TDMaker.Unity.View.ArtSet.Entry.down
   - TDMaker.Unity.View.ArtSet.Entry.facesLeft
   - TDMaker.Unity.View.ArtSet.Entry.framesPerSecond
   - TDMaker.Unity.View.ArtSet.Entry.healthBarHeight
@@ -31,9 +38,14 @@ items:
   - TDMaker.Unity.View.ArtSet.Entry.meleeHitFrames
   - TDMaker.Unity.View.ArtSet.Entry.meleeHitFramesPerSecond
   - TDMaker.Unity.View.ArtSet.Entry.meleeHitSize
+  - TDMaker.Unity.View.ArtSet.Entry.releasePoint
   - TDMaker.Unity.View.ArtSet.Entry.rotateToFlight
   - TDMaker.Unity.View.ArtSet.Entry.scale
   - TDMaker.Unity.View.ArtSet.Entry.sprite
+  - TDMaker.Unity.View.ArtSet.Entry.turnToTarget
+  - TDMaker.Unity.View.ArtSet.Entry.up
+  - TDMaker.Unity.View.ArtSet.Entry.useReleasePoint
+  - TDMaker.Unity.View.ArtSet.Entry.verticalAngle
   - TDMaker.Unity.View.ArtSet.Entry.viewKey
   - TDMaker.Unity.View.ArtSet.Entry.walkBob
   - TDMaker.Unity.View.ArtSet.Entry.walkFrames
@@ -722,6 +734,262 @@ items:
     arguments:
     - type: System.Single
       value: 0
+- uid: TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame
+  id: attackReleaseFrame
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: attackReleaseFrame
+  nameWithType: ArtSet.Entry.attackReleaseFrame
+  fullName: TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Index of the attack frame that shows the release (arrow leaves, blade lands). When the attack has
+      a release delay, the frames before it are spread over the delay and this frame appears at the release. -1 plays all
+      frames at the action frame rate from the attack start. Towers: 0 or higher also makes a tower without up or down pictures
+      play its idle and attack frames in place, without turning; at -1 such a tower keeps its still sprite.")]
+
+      [Min(-1)]
+
+      public int attackReleaseFrame'
+    return:
+      type: System.Int32
+    content.vb: '<Tooltip("Index of the attack frame that shows the release (arrow leaves, blade lands). When the attack has
+      a release delay, the frames before it are spread over the delay and this frame appears at the release. -1 plays all
+      frames at the action frame rate from the attack start. Towers: 0 or higher also makes a tower without up or down pictures
+      play its idle and attack frames in place, without turning; at -1 such a tower keeps its still sprite.")>
+
+      <Min(-1)>
+
+      Public attackReleaseFrame As Integer'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Index of the attack frame that shows the release (arrow leaves, blade lands). When the attack has a release
+        delay, the frames before it are spread over the delay and this frame appears at the release. -1 plays all frames at
+        the action frame rate from the attack start. Towers: 0 or higher also makes a tower without up or down pictures play
+        its idle and attack frames in place, without turning; at -1 such a tower keeps its still sprite.'
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: -1
+- uid: TDMaker.Unity.View.ArtSet.Entry.useReleasePoint
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.useReleasePoint
+  id: useReleasePoint
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: useReleasePoint
+  nameWithType: ArtSet.Entry.useReleasePoint
+  fullName: TDMaker.Unity.View.ArtSet.Entry.useReleasePoint
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Start shots, beams and launch effects at Release Point instead of the centre of the tower or unit.")]
+
+      public bool useReleasePoint'
+    return:
+      type: System.Boolean
+    content.vb: '<Tooltip("Start shots, beams and launch effects at Release Point instead of the centre of the tower or unit.")>
+
+      Public useReleasePoint As Boolean'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Start shots, beams and launch effects at Release Point instead of the centre of the tower or unit.
+- uid: TDMaker.Unity.View.ArtSet.Entry.releasePoint
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.releasePoint
+  id: releasePoint
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: releasePoint
+  nameWithType: ArtSet.Entry.releasePoint
+  fullName: TDMaker.Unity.View.ArtSet.Entry.releasePoint
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Where shots leave the picture (bow, staff tip): offset from the pivot in sprite units (before Scale).
+      Mirrored with the picture.")]
+
+      public Vector2 releasePoint'
+    return:
+      type: UnityEngine.Vector2
+    content.vb: '<Tooltip("Where shots leave the picture (bow, staff tip): offset from the pivot in sprite units (before Scale).
+      Mirrored with the picture.")>
+
+      Public releasePoint As Vector2'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Where shots leave the picture (bow, staff tip): offset from the pivot in sprite units (before Scale). Mirrored
+        with the picture.'
+- uid: TDMaker.Unity.View.ArtSet.Entry.up
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.up
+  id: up
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: up
+  nameWithType: ArtSet.Entry.up
+  fullName: TDMaker.Unity.View.ArtSet.Entry.up
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Header("Directions (optional)")]
+
+      [Tooltip("Pictures shown when the target (towers) or the movement (units) is up the screen: the back view. Empty uses
+      the side pictures.")]
+
+      public ArtSet.DirectionArt up'
+    return:
+      type: TDMaker.Unity.View.ArtSet.DirectionArt
+    content.vb: '<Header("Directions (optional)")>
+
+      <Tooltip("Pictures shown when the target (towers) or the movement (units) is up the screen: the back view. Empty uses
+      the side pictures.")>
+
+      Public up As ArtSet.DirectionArt'
+  attributes:
+  - type: UnityEngine.HeaderAttribute
+    ctor: UnityEngine.HeaderAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Directions (optional)
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Pictures shown when the target (towers) or the movement (units) is up the screen: the back view. Empty uses
+        the side pictures.'
+- uid: TDMaker.Unity.View.ArtSet.Entry.down
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.down
+  id: down
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: down
+  nameWithType: ArtSet.Entry.down
+  fullName: TDMaker.Unity.View.ArtSet.Entry.down
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Pictures shown when the target (towers) or the movement (units) is down the screen: the front view.
+      Empty uses the side pictures.")]
+
+      public ArtSet.DirectionArt down'
+    return:
+      type: TDMaker.Unity.View.ArtSet.DirectionArt
+    content.vb: '<Tooltip("Pictures shown when the target (towers) or the movement (units) is down the screen: the front view.
+      Empty uses the side pictures.")>
+
+      Public down As ArtSet.DirectionArt'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Pictures shown when the target (towers) or the movement (units) is down the screen: the front view. Empty uses
+        the side pictures.'
+- uid: TDMaker.Unity.View.ArtSet.Entry.turnToTarget
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.turnToTarget
+  id: turnToTarget
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: turnToTarget
+  nameWithType: ArtSet.Entry.turnToTarget
+  fullName: TDMaker.Unity.View.ArtSet.Entry.turnToTarget
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Towers: turn toward the target even without up or down pictures (the side pictures are mirrored left
+      and right). A tower with up or down pictures always turns. Towers that turn also play their idle and attack frames;
+      to play them without turning, leave this off and set Attack Release Frame.")]
+
+      public bool turnToTarget'
+    return:
+      type: System.Boolean
+    content.vb: '<Tooltip("Towers: turn toward the target even without up or down pictures (the side pictures are mirrored
+      left and right). A tower with up or down pictures always turns. Towers that turn also play their idle and attack frames;
+      to play them without turning, leave this off and set Attack Release Frame.")>
+
+      Public turnToTarget As Boolean'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Towers: turn toward the target even without up or down pictures (the side pictures are mirrored left and right).
+        A tower with up or down pictures always turns. Towers that turn also play their idle and attack frames; to play them
+        without turning, leave this off and set Attack Release Frame.'
+- uid: TDMaker.Unity.View.ArtSet.Entry.verticalAngle
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.verticalAngle
+  id: verticalAngle
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: verticalAngle
+  nameWithType: ArtSet.Entry.verticalAngle
+  fullName: TDMaker.Unity.View.ArtSet.Entry.verticalAngle
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Degrees above or below the horizontal at which the up and down pictures take over (0 = 45).")]
+
+      [Range(0, 85)]
+
+      public float verticalAngle'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Degrees above or below the horizontal at which the up and down pictures take over (0 = 45).")>
+
+      <Range(0, 85)>
+
+      Public verticalAngle As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Degrees above or below the horizontal at which the up and down pictures take over (0 = 45).
+  - type: UnityEngine.RangeAttribute
+    ctor: UnityEngine.RangeAttribute.#ctor(System.Single,System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
+    - type: System.Single
+      value: 85
 - uid: TDMaker.Unity.View.ArtSet.Entry.meleeHitFrames
   commentId: F:TDMaker.Unity.View.ArtSet.Entry.meleeHitFrames
   id: meleeHitFrames
@@ -839,6 +1107,118 @@ items:
     arguments:
     - type: System.Single
       value: 0
+- uid: TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt(TDMaker.Unity.View.ViewDirection)
+  commentId: M:TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt(TDMaker.Unity.View.ViewDirection)
+  id: HasDirectionArt(TDMaker.Unity.View.ViewDirection)
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: HasDirectionArt(ViewDirection)
+  nameWithType: ArtSet.Entry.HasDirectionArt(ViewDirection)
+  fullName: TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt(TDMaker.Unity.View.ViewDirection)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Whether own pictures exist for a direction (always false for the side view, which is the entry itself).
+  example: []
+  syntax:
+    content: public bool HasDirectionArt(ViewDirection direction)
+    parameters:
+    - id: direction
+      type: TDMaker.Unity.View.ViewDirection
+    return:
+      type: System.Boolean
+    content.vb: Public Function HasDirectionArt(direction As ViewDirection) As Boolean
+  overload: TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt*
+- uid: TDMaker.Unity.View.ArtSet.Entry.GetFrames(TDMaker.Unity.View.ViewDirection,TDMaker.Unity.View.ArtSequence,UnityEngine.Sprite@,TDMaker.Unity.View.ViewDirection@)
+  commentId: M:TDMaker.Unity.View.ArtSet.Entry.GetFrames(TDMaker.Unity.View.ViewDirection,TDMaker.Unity.View.ArtSequence,UnityEngine.Sprite@,TDMaker.Unity.View.ViewDirection@)
+  id: GetFrames(TDMaker.Unity.View.ViewDirection,TDMaker.Unity.View.ArtSequence,UnityEngine.Sprite@,TDMaker.Unity.View.ViewDirection@)
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: GetFrames(ViewDirection, ArtSequence, out Sprite, out ViewDirection)
+  nameWithType: ArtSet.Entry.GetFrames(ViewDirection, ArtSequence, out Sprite, out ViewDirection)
+  fullName: TDMaker.Unity.View.ArtSet.Entry.GetFrames(TDMaker.Unity.View.ViewDirection, TDMaker.Unity.View.ArtSequence, out
+    UnityEngine.Sprite, out TDMaker.Unity.View.ViewDirection)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'Finds the pictures of a sequence in a direction: the direction''s frames, else the direction''s still sprite,
+    else the
+
+    side frames, else the side sprite.'
+  example: []
+  syntax:
+    content: public Sprite[] GetFrames(ViewDirection direction, ArtSequence sequence, out Sprite still, out ViewDirection
+      shown)
+    parameters:
+    - id: direction
+      type: TDMaker.Unity.View.ViewDirection
+      description: Wanted view.
+    - id: sequence
+      type: TDMaker.Unity.View.ArtSequence
+      description: Wanted sequence.
+    - id: still
+      type: UnityEngine.Sprite
+      description: Sprite to show when there are no frames (or a frame is missing).
+    - id: shown
+      type: TDMaker.Unity.View.ViewDirection
+      description: 'The view the result belongs to: <xref href="TDMaker.Unity.View.ViewDirection.Side" data-throw-if-not-resolved="false"></xref>
+        after a fallback, which is mirrored for left and right.'
+    return:
+      type: UnityEngine.Sprite[]
+      description: The frames, or null when only the still sprite applies.
+    content.vb: Public Function GetFrames(direction As ViewDirection, sequence As ArtSequence, still As Sprite, shown As ViewDirection)
+      As Sprite()
+  overload: TDMaker.Unity.View.ArtSet.Entry.GetFrames*
+  nameWithType.vb: ArtSet.Entry.GetFrames(ViewDirection, ArtSequence, Sprite, ViewDirection)
+  fullName.vb: TDMaker.Unity.View.ArtSet.Entry.GetFrames(TDMaker.Unity.View.ViewDirection, TDMaker.Unity.View.ArtSequence,
+    UnityEngine.Sprite, TDMaker.Unity.View.ViewDirection)
+  name.vb: GetFrames(ViewDirection, ArtSequence, Sprite, ViewDirection)
+- uid: TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint(TDMaker.Unity.View.ViewDirection,System.Boolean,UnityEngine.Vector2@)
+  commentId: M:TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint(TDMaker.Unity.View.ViewDirection,System.Boolean,UnityEngine.Vector2@)
+  id: TryGetReleasePoint(TDMaker.Unity.View.ViewDirection,System.Boolean,UnityEngine.Vector2@)
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: TryGetReleasePoint(ViewDirection, bool, out Vector2)
+  nameWithType: ArtSet.Entry.TryGetReleasePoint(ViewDirection, bool, out Vector2)
+  fullName: TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint(TDMaker.Unity.View.ViewDirection, bool, out UnityEngine.Vector2)
+  type: Method
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'Offset from the view''s ground point to where shots start, in world units (scale applied). A direction with pictures
+    and
+
+    its own point uses that point as it is; everything else follows the side point.'
+  example: []
+  syntax:
+    content: public bool TryGetReleasePoint(ViewDirection direction, bool mirrored, out Vector2 offset)
+    parameters:
+    - id: direction
+      type: TDMaker.Unity.View.ViewDirection
+      description: Current view.
+    - id: mirrored
+      type: System.Boolean
+      description: Whether the side picture is mirrored, which mirrors the side point.
+    - id: offset
+      type: UnityEngine.Vector2
+      description: The offset, zero when none is set.
+    return:
+      type: System.Boolean
+      description: Whether a release point applies.
+    content.vb: Public Function TryGetReleasePoint(direction As ViewDirection, mirrored As Boolean, offset As Vector2) As
+      Boolean
+  overload: TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint*
+  nameWithType.vb: ArtSet.Entry.TryGetReleasePoint(ViewDirection, Boolean, Vector2)
+  fullName.vb: TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint(TDMaker.Unity.View.ViewDirection, Boolean, UnityEngine.Vector2)
+  name.vb: TryGetReleasePoint(ViewDirection, Boolean, Vector2)
 - uid: TDMaker.Unity.View.ArtSet.Entry.#ctor
   commentId: M:TDMaker.Unity.View.ArtSet.Entry.#ctor
   id: '#ctor'
@@ -860,6 +1240,57 @@ items:
   nameWithType.vb: ArtSet.Entry.New()
   fullName.vb: TDMaker.Unity.View.ArtSet.Entry.New()
   name.vb: New()
+- uid: TDMaker.Unity.View.ArtSet.Entry.UsesDirections
+  commentId: P:TDMaker.Unity.View.ArtSet.Entry.UsesDirections
+  id: UsesDirections
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: UsesDirections
+  nameWithType: ArtSet.Entry.UsesDirections
+  fullName: TDMaker.Unity.View.ArtSet.Entry.UsesDirections
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'Whether the pictures follow a direction: any up or down picture, or <xref href="TDMaker.Unity.View.ArtSet.Entry.turnToTarget"
+    data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: public bool UsesDirections { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property UsesDirections As Boolean
+  overload: TDMaker.Unity.View.ArtSet.Entry.UsesDirections*
+- uid: TDMaker.Unity.View.ArtSet.Entry.AnimatesTower
+  commentId: P:TDMaker.Unity.View.ArtSet.Entry.AnimatesTower
+  id: AnimatesTower
+  parent: TDMaker.Unity.View.ArtSet.Entry
+  langs:
+  - csharp
+  - vb
+  name: AnimatesTower
+  nameWithType: ArtSet.Entry.AnimatesTower
+  fullName: TDMaker.Unity.View.ArtSet.Entry.AnimatesTower
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'Whether a tower plays the idle and attack frames: it follows a direction, or <xref href="TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame"
+    data-throw-if-not-resolved="false"></xref> is set
+
+    (frames play in place, never turned or mirrored toward the target). Other towers keep the still sprite. Units always play
+    them.'
+  example: []
+  syntax:
+    content: public bool AnimatesTower { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property AnimatesTower As Boolean
+  overload: TDMaker.Unity.View.ArtSet.Entry.AnimatesTower*
 - uid: TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
   commentId: P:TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
   id: HasMeleeHitFrames
@@ -1331,6 +1762,96 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: UnityEngine.Vector2
+  commentId: T:UnityEngine.Vector2
+  parent: UnityEngine
+  isExternal: true
+  name: Vector2
+  nameWithType: Vector2
+  fullName: UnityEngine.Vector2
+- uid: TDMaker.Unity.View.ArtSet.DirectionArt
+  commentId: T:TDMaker.Unity.View.ArtSet.DirectionArt
+  parent: TDMaker.Unity.View
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.html
+  name: ArtSet.DirectionArt
+  nameWithType: ArtSet.DirectionArt
+  fullName: TDMaker.Unity.View.ArtSet.DirectionArt
+  spec.csharp:
+  - uid: TDMaker.Unity.View.ArtSet
+    name: ArtSet
+    isExternal: true
+    href: TDMaker.Unity.View.ArtSet.html
+  - name: .
+  - uid: TDMaker.Unity.View.ArtSet.DirectionArt
+    name: DirectionArt
+    isExternal: true
+    href: TDMaker.Unity.View.ArtSet.DirectionArt.html
+  spec.vb:
+  - uid: TDMaker.Unity.View.ArtSet
+    name: ArtSet
+    isExternal: true
+    href: TDMaker.Unity.View.ArtSet.html
+  - name: .
+  - uid: TDMaker.Unity.View.ArtSet.DirectionArt
+    name: DirectionArt
+    isExternal: true
+    href: TDMaker.Unity.View.ArtSet.DirectionArt.html
+- uid: TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_HasDirectionArt_TDMaker_Unity_View_ViewDirection_
+  name: HasDirectionArt
+  nameWithType: ArtSet.Entry.HasDirectionArt
+  fullName: TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt
+- uid: TDMaker.Unity.View.ViewDirection
+  commentId: T:TDMaker.Unity.View.ViewDirection
+  parent: TDMaker.Unity.View
+  isExternal: true
+  href: TDMaker.Unity.View.ViewDirection.html
+  name: ViewDirection
+  nameWithType: ViewDirection
+  fullName: TDMaker.Unity.View.ViewDirection
+- uid: TDMaker.Unity.View.ViewDirection.Side
+  commentId: F:TDMaker.Unity.View.ViewDirection.Side
+  isExternal: true
+  href: TDMaker.Unity.View.ViewDirection.html#TDMaker_Unity_View_ViewDirection_Side
+  name: Side
+  nameWithType: ViewDirection.Side
+  fullName: TDMaker.Unity.View.ViewDirection.Side
+- uid: TDMaker.Unity.View.ArtSet.Entry.GetFrames*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.GetFrames
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_GetFrames_TDMaker_Unity_View_ViewDirection_TDMaker_Unity_View_ArtSequence_UnityEngine_Sprite__TDMaker_Unity_View_ViewDirection__
+  name: GetFrames
+  nameWithType: ArtSet.Entry.GetFrames
+  fullName: TDMaker.Unity.View.ArtSet.Entry.GetFrames
+- uid: TDMaker.Unity.View.ArtSequence
+  commentId: T:TDMaker.Unity.View.ArtSequence
+  parent: TDMaker.Unity.View
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSequence.html
+  name: ArtSequence
+  nameWithType: ArtSequence
+  fullName: TDMaker.Unity.View.ArtSequence
+- uid: TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_TryGetReleasePoint_TDMaker_Unity_View_ViewDirection_System_Boolean_UnityEngine_Vector2__
+  name: TryGetReleasePoint
+  nameWithType: ArtSet.Entry.TryGetReleasePoint
+  fullName: TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint
 - uid: TDMaker.Unity.View.ArtSet.Entry.#ctor*
   commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.#ctor
   isExternal: true
@@ -1341,6 +1862,34 @@ references:
   nameWithType.vb: ArtSet.Entry.New
   fullName.vb: TDMaker.Unity.View.ArtSet.Entry.New
   name.vb: New
+- uid: TDMaker.Unity.View.ArtSet.Entry.turnToTarget
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.turnToTarget
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_turnToTarget
+  name: turnToTarget
+  nameWithType: ArtSet.Entry.turnToTarget
+  fullName: TDMaker.Unity.View.ArtSet.Entry.turnToTarget
+- uid: TDMaker.Unity.View.ArtSet.Entry.UsesDirections*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.UsesDirections
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_UsesDirections
+  name: UsesDirections
+  nameWithType: ArtSet.Entry.UsesDirections
+  fullName: TDMaker.Unity.View.ArtSet.Entry.UsesDirections
+- uid: TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame
+  commentId: F:TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_attackReleaseFrame
+  name: attackReleaseFrame
+  nameWithType: ArtSet.Entry.attackReleaseFrame
+  fullName: TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame
+- uid: TDMaker.Unity.View.ArtSet.Entry.AnimatesTower*
+  commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.AnimatesTower
+  isExternal: true
+  href: TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_AnimatesTower
+  name: AnimatesTower
+  nameWithType: ArtSet.Entry.AnimatesTower
+  fullName: TDMaker.Unity.View.ArtSet.Entry.AnimatesTower
 - uid: TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames*
   commentId: Overload:TDMaker.Unity.View.ArtSet.Entry.HasMeleeHitFrames
   isExternal: true

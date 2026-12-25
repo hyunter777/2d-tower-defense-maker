@@ -5,6 +5,8 @@ items:
   id: MapSceneGUI
   parent: TDMaker.Editor
   children:
+  - TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+  - TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32,System.Boolean,System.Single,System.Boolean)
   - TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Boolean,System.Single,System.Boolean)
   - TDMaker.Editor.MapSceneGUI.DrawRect(UnityEngine.Rect,UnityEngine.Color,System.String)
   - TDMaker.Editor.MapSceneGUI.DrawWaveCall(TDMaker.Unity.Authoring.PathAuthoring,System.Boolean)
@@ -17,6 +19,7 @@ items:
   - TDMaker.Editor.MapSceneGUI.PixelRadius(UnityEngine.Vector3,System.Single)
   - TDMaker.Editor.MapSceneGUI.PointHandle
   - TDMaker.Editor.MapSceneGUI.SelectedPointHandle
+  - TDMaker.Editor.MapSceneGUI.TunnelColor(System.Int32)
   - TDMaker.Editor.MapSceneGUI.WaveCallRadius
   - TDMaker.Editor.MapSceneGUI.WidthHandles(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Single)
   langs:
@@ -243,6 +246,107 @@ items:
   nameWithType.vb: MapSceneGUI.DrawPath(PathAuthoring, Integer, Boolean, Single, Boolean)
   fullName.vb: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring, Integer, Boolean, Single, Boolean)
   name.vb: DrawPath(PathAuthoring, Integer, Boolean, Single, Boolean)
+- uid: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32,System.Boolean,System.Single,System.Boolean)
+  commentId: M:TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32,System.Boolean,System.Single,System.Boolean)
+  id: DrawPath(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32,System.Boolean,System.Single,System.Boolean)
+  parent: TDMaker.Editor.MapSceneGUI
+  langs:
+  - csharp
+  - vb
+  name: DrawPath(LevelAuthoring, IReadOnlyList<PathAuthoring>, int, bool, float, bool)
+  nameWithType: MapSceneGUI.DrawPath(LevelAuthoring, IReadOnlyList<PathAuthoring>, int, bool, float, bool)
+  fullName: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.LevelAuthoring, System.Collections.Generic.IReadOnlyList<TDMaker.Unity.Authoring.PathAuthoring>,
+    int, bool, float, bool)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Draws a path of a level like <xref href="TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring%2cSystem.Int32%2cSystem.Boolean%2cSystem.Single%2cSystem.Boolean)"
+    data-throw-if-not-resolved="false"></xref>, with ends that show its links: only
+
+    real entrances and exits get the entry ring and the exit cross. Draw the links with <xref href="TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList%7bTDMaker.Unity.Authoring.PathAuthoring%7d)"
+    data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: public static void DrawPath(LevelAuthoring level, IReadOnlyList<PathAuthoring> paths, int index, bool selected,
+      float roadPadding, bool showEditPoints)
+    parameters:
+    - id: level
+      type: TDMaker.Unity.Authoring.LevelAuthoring
+    - id: paths
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring}
+    - id: index
+      type: System.Int32
+    - id: selected
+      type: System.Boolean
+    - id: roadPadding
+      type: System.Single
+    - id: showEditPoints
+      type: System.Boolean
+    content.vb: Public Shared Sub DrawPath(level As LevelAuthoring, paths As IReadOnlyList(Of PathAuthoring), index As Integer,
+      selected As Boolean, roadPadding As Single, showEditPoints As Boolean)
+  overload: TDMaker.Editor.MapSceneGUI.DrawPath*
+  nameWithType.vb: MapSceneGUI.DrawPath(LevelAuthoring, IReadOnlyList(Of PathAuthoring), Integer, Boolean, Single, Boolean)
+  fullName.vb: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.LevelAuthoring, System.Collections.Generic.IReadOnlyList(Of
+    TDMaker.Unity.Authoring.PathAuthoring), Integer, Boolean, Single, Boolean)
+  name.vb: DrawPath(LevelAuthoring, IReadOnlyList(Of PathAuthoring), Integer, Boolean, Single, Boolean)
+- uid: TDMaker.Editor.MapSceneGUI.TunnelColor(System.Int32)
+  commentId: M:TDMaker.Editor.MapSceneGUI.TunnelColor(System.Int32)
+  id: TunnelColor(System.Int32)
+  parent: TDMaker.Editor.MapSceneGUI
+  langs:
+  - csharp
+  - vb
+  name: TunnelColor(int)
+  nameWithType: MapSceneGUI.TunnelColor(int)
+  fullName: TDMaker.Editor.MapSceneGUI.TunnelColor(int)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Marker colour of the tunnels that come out at the path with this index; entrances and their exit share it.
+  example: []
+  syntax:
+    content: public static Color TunnelColor(int targetIndex)
+    parameters:
+    - id: targetIndex
+      type: System.Int32
+    return:
+      type: UnityEngine.Color
+    content.vb: Public Shared Function TunnelColor(targetIndex As Integer) As Color
+  overload: TDMaker.Editor.MapSceneGUI.TunnelColor*
+  nameWithType.vb: MapSceneGUI.TunnelColor(Integer)
+  fullName.vb: TDMaker.Editor.MapSceneGUI.TunnelColor(Integer)
+  name.vb: TunnelColor(Integer)
+- uid: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+  commentId: M:TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+  id: DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+  parent: TDMaker.Editor.MapSceneGUI
+  langs:
+  - csharp
+  - vb
+  name: DrawLinks(IReadOnlyList<PathAuthoring>)
+  nameWithType: MapSceneGUI.DrawLinks(IReadOnlyList<PathAuthoring>)
+  fullName: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList<TDMaker.Unity.Authoring.PathAuthoring>)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Draws the links between the paths of a level (Repaint only). Walk: a dashed line with an arrow to the next entry.
+    Tunnel: a
+
+    filled gate at the entrance, an open gate in the same colour at the exit and a thin dotted line with the seconds.'
+  example: []
+  syntax:
+    content: public static void DrawLinks(IReadOnlyList<PathAuthoring> paths)
+    parameters:
+    - id: paths
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring}
+    content.vb: Public Shared Sub DrawLinks(paths As IReadOnlyList(Of PathAuthoring))
+  overload: TDMaker.Editor.MapSceneGUI.DrawLinks*
+  nameWithType.vb: MapSceneGUI.DrawLinks(IReadOnlyList(Of PathAuthoring))
+  fullName.vb: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList(Of TDMaker.Unity.Authoring.PathAuthoring))
+  name.vb: DrawLinks(IReadOnlyList(Of PathAuthoring))
 - uid: TDMaker.Editor.MapSceneGUI.DrawWaveCall(TDMaker.Unity.Authoring.PathAuthoring,System.Boolean)
   commentId: M:TDMaker.Editor.MapSceneGUI.DrawWaveCall(TDMaker.Unity.Authoring.PathAuthoring,System.Boolean)
   id: DrawWaveCall(TDMaker.Unity.Authoring.PathAuthoring,System.Boolean)
@@ -857,6 +961,257 @@ references:
   - uid: TDMaker.Unity.Authoring
     name: Authoring
     isExternal: true
+- uid: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Boolean,System.Single,System.Boolean)
+  commentId: M:TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Boolean,System.Single,System.Boolean)
+  isExternal: true
+  href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawPath_TDMaker_Unity_Authoring_PathAuthoring_System_Int32_System_Boolean_System_Single_System_Boolean_
+  name: DrawPath(PathAuthoring, int, bool, float, bool)
+  nameWithType: MapSceneGUI.DrawPath(PathAuthoring, int, bool, float, bool)
+  fullName: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring, int, bool, float, bool)
+  nameWithType.vb: MapSceneGUI.DrawPath(PathAuthoring, Integer, Boolean, Single, Boolean)
+  fullName.vb: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring, Integer, Boolean, Single, Boolean)
+  name.vb: DrawPath(PathAuthoring, Integer, Boolean, Single, Boolean)
+  spec.csharp:
+  - uid: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Boolean,System.Single,System.Boolean)
+    name: DrawPath
+    isExternal: true
+    href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawPath_TDMaker_Unity_Authoring_PathAuthoring_System_Int32_System_Boolean_System_Single_System_Boolean_
+  - name: (
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: ' '
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: ' '
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Boolean,System.Single,System.Boolean)
+    name: DrawPath
+    isExternal: true
+    href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawPath_TDMaker_Unity_Authoring_PathAuthoring_System_Int32_System_Boolean_System_Single_System_Boolean_
+  - name: (
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+  - name: ','
+  - name: ' '
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: ' '
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: ' '
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: ' '
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+  commentId: M:TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+  isExternal: true
+  href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawLinks_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__
+  name: DrawLinks(IReadOnlyList<PathAuthoring>)
+  nameWithType: MapSceneGUI.DrawLinks(IReadOnlyList<PathAuthoring>)
+  fullName: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList<TDMaker.Unity.Authoring.PathAuthoring>)
+  nameWithType.vb: MapSceneGUI.DrawLinks(IReadOnlyList(Of PathAuthoring))
+  fullName.vb: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList(Of TDMaker.Unity.Authoring.PathAuthoring))
+  name.vb: DrawLinks(IReadOnlyList(Of PathAuthoring))
+  spec.csharp:
+  - uid: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+    name: DrawLinks
+    isExternal: true
+    href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawLinks_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})
+    name: DrawLinks
+    isExternal: true
+    href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawLinks_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+  - name: )
+  - name: )
+- uid: TDMaker.Unity.Authoring.LevelAuthoring
+  commentId: T:TDMaker.Unity.Authoring.LevelAuthoring
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.LevelAuthoring.html
+  name: LevelAuthoring
+  nameWithType: LevelAuthoring
+  fullName: TDMaker.Unity.Authoring.LevelAuthoring
+- uid: System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring}
+  commentId: T:System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<PathAuthoring>
+  nameWithType: IReadOnlyList<PathAuthoring>
+  fullName: System.Collections.Generic.IReadOnlyList<TDMaker.Unity.Authoring.PathAuthoring>
+  nameWithType.vb: IReadOnlyList(Of PathAuthoring)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of TDMaker.Unity.Authoring.PathAuthoring)
+  name.vb: IReadOnlyList(Of PathAuthoring)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+    href: TDMaker.Unity.Authoring.PathAuthoring.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+    href: TDMaker.Unity.Authoring.PathAuthoring.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: TDMaker.Editor.MapSceneGUI.TunnelColor*
+  commentId: Overload:TDMaker.Editor.MapSceneGUI.TunnelColor
+  isExternal: true
+  href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_TunnelColor_System_Int32_
+  name: TunnelColor
+  nameWithType: MapSceneGUI.TunnelColor
+  fullName: TDMaker.Editor.MapSceneGUI.TunnelColor
+- uid: UnityEngine.Color
+  commentId: T:UnityEngine.Color
+  parent: UnityEngine
+  isExternal: true
+  name: Color
+  nameWithType: Color
+  fullName: UnityEngine.Color
+- uid: TDMaker.Editor.MapSceneGUI.DrawLinks*
+  commentId: Overload:TDMaker.Editor.MapSceneGUI.DrawLinks
+  isExternal: true
+  href: TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawLinks_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__
+  name: DrawLinks
+  nameWithType: MapSceneGUI.DrawLinks
+  fullName: TDMaker.Editor.MapSceneGUI.DrawLinks
 - uid: TDMaker.Editor.MapSceneGUI.DrawWaveCall*
   commentId: Overload:TDMaker.Editor.MapSceneGUI.DrawWaveCall
   isExternal: true
@@ -913,10 +1268,3 @@ references:
   name: Rect
   nameWithType: Rect
   fullName: UnityEngine.Rect
-- uid: UnityEngine.Color
-  commentId: T:UnityEngine.Color
-  parent: UnityEngine
-  isExternal: true
-  name: Color
-  nameWithType: Color
-  fullName: UnityEngine.Color

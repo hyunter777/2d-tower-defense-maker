@@ -241,7 +241,12 @@ Changing the display language preserves `TemplateId` and the authored `DisplayNa
 
 ## Presentation hooks, VFX and audio
 
-Each entity asset's `View` has **`Hooks`** (`PresentationHooks`): `Spawn / Attack / Hit / Death Vfx` prefabs and `Spawn / Attack / Hit / Death Cue` audio cues. Projectiles have `Launch Vfx`, `Impact Vfx`, `Launch Cue`, `Impact Cue`; spells have `Cast Vfx` and `Cast Cue`. Every slot is optional.
+Each entity asset's `View` has **`Hooks`** (`PresentationHooks`): `Spawn / Attack / Hit / Death Vfx` prefabs and `Spawn / Attack / Wind Up / Hit / Death Cue` audio cues. Projectiles have `Launch Vfx`, `Impact Vfx`, `Launch Cue`, `Impact Cue`; spells have `Cast Vfx` and `Cast Cue`. Every slot is optional.
+
+**When the attack hooks play:** without a delay, `Attack Vfx` and `Attack Cue` play at the attack start. With a `Release Delay` or `Strike Delay`,
+they play when the shot leaves or the strike lands. A burst plays them once per shot, but the cue's `Min Interval` still applies. An attack that
+is cancelled before its shot plays neither, and neither does a delayed melee strike on a target that is immune to its damage. **`Wind Up Cue`** (empty by default) plays at the attack start of attacks with a delay, for example a
+bow being drawn. See [Attack timing](authoring.md#attack-timing-delay-and-bursts).
 
 **`AudioCue`**: `Clips` (one picked at random), `Volume`, `Pitch Min/Max`, `Min Interval` (prevents stacking), `Spatial Blend`. `HasClips` tells whether anything would play.
 
@@ -261,7 +266,7 @@ Three components play sound: `AudioCuePlayer` (one-shot cues), `MusicPlayer` (lo
 | `Max Voices Per Cue` | Copies of one cue that may sound at once (default 3, 0 = no limit). Together with each cue's `Min Interval` this keeps dense fights from stacking. |
 | `Master Volume` | Extra volume of this player (multiplied with the Game Settings volumes). |
 | `Cues` | Global events: wave started, wave callable, **wave called** (button/N, played by the HUD instead of the click), tower built / upgraded / sold, ability purchased, life lost, **coin gained** (an enemy with a bounty died; throttle with `Min Interval`), command rejected, spell ready, **spell cast** (fallback for spells without their own `Cast Cue`), **hero moved** (order approved), hero level-up, **rally set**, victory, defeat, UI click, **build menu opened / closed**. |
-| `Mechanic Cues` | Built-in mechanic events: chain started, trap placed, trap triggered, beam started, healed (give it a long `Min Interval`), shield applied (an effect with a shield was attached), damage reflected, knockback (displacement), path transferred. |
+| `Mechanic Cues` | Built-in mechanic events: chain started, trap placed, trap triggered, beam started, healed (give it a long `Min Interval`), shield applied (an effect with a shield was attached), damage reflected, knockback (displacement), path transferred, tunnel entered, tunnel exited (key: the enemy's template id). |
 | `Keyed Cues` | `Key` + `Cue`: replaces the mechanic default for one mechanic id (chain, trap, beam, pulse, reflection or transfer id) or plays on attach of one status effect id. `SetKeyedCue(key, cue)` from code. |
 | `Ensure Listener` | On Start, adds an `AudioListener` to the main camera when the scene has none. |
 
@@ -302,13 +307,24 @@ An `ArtSet` (Create › 2D Tower Defense Maker › Art Set) maps template view k
 
 The sample characters are animated: each of the 16 sample units has **idle, walk, attack and death** frame loops in `Samples/Art/Units/Anim/<unit>/` (451 frames in all, 160 pixels per unit, pivot at the feet), filled into the art-set entries by the sample generator. Walk and attack use their own frame rates, and idle is repeated, so it plays at a slower cadence than its authored rate. There are no hurt frames – a hit shows the flash and a short code flinch (a quick squash, pushed away from a melee attacker) – and units without frames keep their single sprite. Melee units also carry a **melee hit spark** played on whatever they strike: a gold slash for blades, claws and fangs, a dusty thump for maces, clubs, fists and staffs (`Samples/Art/Fx/Anim/melee_slash`, `melee_thump`). After changing the art, reimport with **Tools > 2D Tower Defense Maker (Dev) > Reimport Sample Art** and regenerate the sample content so the entries pick up the frames.
 
-Per entry: `View Key`, `Sprite`, optional frame loops (`Walk`, `Idle`, `Attack`, `Hurt`, `Death` frames with their frames-per-second), `Death Sprite` + `Death Hold` (e.g. a grave shown briefly), `Icon` (menus and portraits), `Scale`, health-bar height/width, `Walk Bob`, for projectiles `Rotate To Flight`, `Impact Sprite` / `Impact Frames`, `Impact Size`, and for melee attackers `Melee Hit Frames`, `Melee Hit Size` (0 = 0.9) and `Melee Hit Frames Per Second` (0 = 24): the spark plays on the target's body when this unit lands a melee strike, mirrored when the attacker stands on the right, and only for melee damage (projectile, area and effect damage keep their own impacts). Set-wide: build-slot sprite and scale, `Draw Build Slots`, `Build Frames` (played on build, upgrade and sale) with their rate and size, health-bar back/fill/low sprites.
+Per entry: `View Key`, `Sprite`, optional frame loops (`Walk`, `Idle`, `Attack`, `Hurt`, `Death` frames with their frames-per-second), `Death Sprite` + `Death Hold` (e.g. a grave shown briefly), `Icon` (menus and portraits), `Scale`, health-bar height/width, `Walk Bob`, for projectiles `Rotate To Flight`, `Impact Sprite` / `Impact Frames`, `Impact Size`, and for melee attackers `Melee Hit Frames`, `Melee Hit Size` (0 = 0.9) and `Melee Hit Frames Per Second` (0 = 24): the spark plays on the target's body when this unit lands a melee strike, mirrored when the attacker stands on the right, and only for melee damage (projectile, area and effect damage keep their own impacts). Set-wide: build-slot sprite and scale, `Draw Build Slots`, `Tunnel Entrance` / `Tunnel Exit` pictures with `Tunnel Scale` ([Caves, doors and joined roads](path-links.md#what-players-see)), `Build Frames` (played on build, upgrade and sale) with their rate and size, health-bar back/fill/low sprites.
 
 **Facing direction** – draw or import unit art facing either way. Right-facing art needs nothing; for art drawn facing left, tick **`Faces Left`** on its entry. Units face their movement direction; in a melee engagement (and when an attack starts) they use the simulation's latched facing (`Entity.FacingX`), so a blocker and its enemy face each other. Left- and right-facing sheets can be mixed in one set. (Requires the template's `Facing` to be `FlipSprite` or `ScaleX`.)
 
+**Attack Release Frame** – the number of the attack frame that shows the release (the arrow leaves, the blade lands), counted from 0. With a
+`Release Delay` or `Strike Delay` on the attack, this frame appears at the shot. −1 (default) plays all frames at the action frame rate from
+the attack start. See [Attack timing](authoring.md#attack-timing-delay-and-bursts). On a **tower** without up or down pictures, 0 or higher also
+makes the tower play its idle and attack frames in place, without turning. At −1 such a tower keeps its still sprite.
+
+**Release Point** – with `Use Release Point` on, shots, beams and launch effects start at `Release Point` instead of the centre: the bow of an
+archer, the tip of a staff. It is an offset from the sprite pivot in sprite units, before `Scale`, and is mirrored with the picture. Prefab views
+use **Muzzle** instead.
+
+**Directions** – an entry can have its own back and front pictures; see [Directional art](#directional-art).
+
 ## Entity views
 
-`EntityViewRegistry` pools one `EntityView` per entity (prefab from the asset's `View`, the registry's `Overrides`, or a generated primitive). `View` settings: `Shape`/`Color`/`Size`, `Shaded` (outlined style), `Facing` (`None`, `FlipSprite`, `ScaleX`), `Show Health Bar`, `Drive Animator`, `Hooks`.
+`EntityViewRegistry` pools one `EntityView` per entity (prefab from the asset's `View`, the registry's `Overrides`, or a generated primitive). `View` settings: `Shape`/`Color`/`Size`, `Shaded` (outlined style), `Facing` (`None`, `FlipSprite`, `ScaleX`), `Show Health Bar`, `Drive Animator`, `Drive Animator Direction` (off by default), `Hooks`.
 
 **Animator parameters** – with `Drive Animator` on, an `Animator` on the prefab receives the parameters it declares (others are skipped):
 
@@ -316,6 +332,7 @@ Per entry: `View Key`, `Sprite`, optional frame loops (`Walk`, `Idle`, `Attack`,
 |---|---|---|
 | `Move` | Bool | The unit moved this frame |
 | `Speed` | Float | Movement speed (units per second) |
+| `Direction` | Int | Only with `Drive Animator Direction` on. The view direction: 0 = side, 1 = up (back view), 2 = down (front view); see [Directional art](#directional-art) |
 | `Attack` | Trigger | An attack starts |
 | `Hit` | Trigger | Positive damage is taken |
 | `Die` | Trigger | Death fade begins |
@@ -323,6 +340,84 @@ Per entry: `View Key`, `Sprite`, optional frame loops (`Walk`, `Idle`, `Attack`,
 Animator speed follows the game speed. Built-in feedback: hit flash and flinch (units without hurt frames or an Animator `Hit` trigger), melee hit sparks, death fade, status-effect tint and icons, tower tier pips, projectile trails, impact flashes, splash rings, instant-hit beams, spell cast flash.
 
 **Mechanic feedback** (see [Mechanic Library](mechanics.md)): jagged arcs between chain victims, beams for multi-target attacks, rings for every region pulse (including pulse-only regions) and projectile impact areas, heal glows, a shield bubble that fades with the remaining capacity, dust rings on displacement, greyed disarmed units and translucent untargetable units, trap markers (dim while arming, detection ring once armed, trigger flash), pooled continuous beam lines that follow source and target, reflection and life-steal lines, and path-transfer trails. Colours come from each mechanic's `Color` (or the effect tint; transfers use the registry's `Transfer Color`); optional `Vfx` prefabs go through `VfxPool`. Registry toggles: `Mechanic Arcs`, `Pulse Rings`, `Heal Glows`, `Trap Markers`, `Channel Beams`, `Reaction Lines`.
+
+## Directional art
+
+A tower or unit can show a different picture for each direction: the **back** when it looks up the screen, the **front** when it looks down, and
+the **side** otherwise. The side picture is mirrored for left and right, so three views are enough. This is presentation only: it
+does not change the simulation or replays.
+
+| | Which direction counts |
+|---|---|
+| **Towers** | Toward the current target. Without a target, the last direction stays. |
+| **Enemies, soldiers, heroes** | The movement direction. While they fight in melee, they show the side view and face each other. For a ranged attack, they turn to the target. |
+
+The up and down pictures take over when the direction is steeper than **Vertical Angle** (45° by default). Close to that angle the current picture
+is kept, so it does not flicker. During attack frames the direction stays as it was at the attack start.
+
+![The sample Longbow Post aiming left, up, right and down](assets/images/directional-longbow.png)
+
+There are three ways to set it up. Pick the one that fits how you made your art.
+
+### Way 1: Art Set
+
+Use this when your art is sprites or frame sequences. No prefab is needed.
+
+1. Select the Art Set, or open the unit's **Look** tab in the [Unit Workshop](editor-tools.md#unit-workshop). Fill in the entry with the **side** pictures as usual.
+2. Under **Directions (optional)**, open **Up** (back view) and **Down** (front view) and assign the pictures. Use the same pivot and scale as
+   the side pictures.
+3. For attack frames, set **Attack Release Frame**. It counts in the up and down frames too, so all three sequences should release in the
+   same frame.
+4. If shots should leave from the bow or hand, turn on **Use Release Point**. Up and Down can have their own point.
+
+| Field | Default | Meaning |
+|---|---|---|
+| `Up` / `Down` > `Sprite` | empty | Still picture of this direction. |
+| `Up` / `Down` > `Idle Frames`, `Walk Frames`, `Attack Frames` | empty | Frame sequences of this direction. An empty sequence shows the direction's `Sprite`. Without a sprite, the side pictures are used. |
+| `Up` / `Down` > `Use Release Point`, `Release Point` | off | Where shots start in this direction. Never mirrored. Off = the side point. |
+| `Turn To Target` | off | Towers without up or down pictures: mirror the side picture toward the target. A tower with up or down pictures always turns. |
+| `Vertical Angle` | 45 | Degrees above or below the horizontal at which up and down take over. 0 = 45. |
+
+- Towers that turn also play their idle and attack frames. To play them on a tower that does not turn, set **Attack Release Frame** to 0 or
+  higher. A tower without up or down pictures shows its still sprite only while Attack Release Frame is −1 and Turn To Target is off.
+- To fill all three views at once, [drop a folder](editor-tools.md#bulk-frame-registration) with `side`, `up` and `down` in the file names.
+- Up and down pictures are never mirrored.
+- The sample tower **Longbow Post** (`Tower_Longbow`, entry `longbow_1` in `BasicArtSet`) is a complete example. Its release frame is 5.
+- Mirroring needs the template's `View > Facing` set to `FlipSprite` (default) or `ScaleX`.
+- Hurt and death frames exist for the side only. A unit that shows its back or front flinches in code when it is hit.
+
+### Way 2: Prefab with an Animator
+
+Use this when you already have animation clips.
+
+1. Add an **Int** parameter named `Direction` to the Animator Controller.
+2. Make side, up and down versions of your states, for example with transitions on `Direction`.
+3. **Turn on `View > Drive Animator Direction`** to let the view set `Direction`: 0 = side, 1 = up (back view), 2 = down (front view). It is
+   off by default and needs `Drive Animator`. While it is off, the view never writes a parameter named `Direction`, so a controller that
+   already uses this name for something else keeps working as before. While it is on, units are mirrored for left and right only in the side
+   view. The Project Validator warns when the option is on but the prefab's Animator Controller has no Int parameter named `Direction`.
+4. **Units** are mirrored for left and right by their `Facing` setting, as before. **Towers** are not, because the body of a tower prefab is
+   usually its base. To mirror the figure on a tower, assign its SpriteRenderer as **Direction Renderer** on the `EntityView` and leave the three direction
+   sprites empty.
+5. For a delay that fits the clip, see [Attack timing](authoring.md#attack-timing-delay-and-bursts).
+
+### Way 3: Prefab with three sprites
+
+Use this for a figure that stands on a tower base, without an Animator. Set the **Directional sprites** group on the prefab's `EntityView`:
+
+| Field | Default | Meaning |
+|---|---|---|
+| `Direction Renderer` | empty | The SpriteRenderer that changes its picture. Empty = off. |
+| `Direction Side Sprite` | empty | Side view, drawn facing right. For art that faces left, tick **Flip X** on the renderer. Empty = the renderer's own sprite. |
+| `Direction Up Sprite` / `Direction Down Sprite` | empty | Back and front view. Empty = the side view. |
+| `Direction Up Muzzle` / `Direction Down Muzzle` | empty | Where shots start in these views. Empty = `Muzzle`. |
+| `Direction Mirror When Left` | on | Mirror the side view when the direction is to the left. The `Muzzle` is mirrored with it. |
+| `Direction Vertical Angle` | 45 | As `Vertical Angle` above. Also used for the Animator parameter. |
+
+A Direction Renderer that is the **Aim Pivot** or below it is ignored: a turret weapon turns, it does not change its picture. A turret and a figure
+next to it can be used on the same prefab.
+
+**Scripting:** `EntityView.Direction` (a `ViewDirection`) is the current view. `ViewDirections` has the selection rules as plain functions.
 
 ## Turret towers
 
@@ -369,7 +464,7 @@ BallistaView            SpriteRenderer (base), SortingGroup, EntityView
   pivot an X/Y rotation.
 - **Flip.** With `Aim Flip When Left` on, the pivot's Y scale is negated while the weapon points left; a small dead zone around
   straight up and down keeps it from flickering.
-- **Muzzle.** Projectiles start drawn at the muzzle and blend into their simulated flight path, so hits and timing are
+- **Muzzle.** Projectiles start drawn at the muzzle, pointed along their flight, and blend into their simulated flight path, so hits and timing are
   unchanged. Launch effects and sounds, instant-hit and channel beams, chain origins and mechanic lines also start at the
   muzzle.
 - **Recoil.** At the moment the shot is released (not when the attack animation starts), the recoil target jumps back by
@@ -396,7 +491,7 @@ Ballista uses this for its menu picture.
 | **Fit Width Scroll Vertically** | View width = map width | Pan up/down, zoom in |
 | **Fixed View Size** | `viewHeight` world units (capped to the map) | Pan both ways, zoom in |
 
-`startFocus` picks the first view (`Center`, `FirstEntrance`, `FirstExit` of path 0) and `introPan` (`introPanSeconds`) pans along the first path from its entrance to its exit when the level starts, then settles on the start focus; any pan or zoom input skips it. Off-screen wave-call buttons are pulled to the screen edge, so scrolling levels still show every entrance. Fields: `Padding`, `Min Zoom`, `Pan Speed`, `Edge Size`, `Zoom Step`, `Smoothing`. `FitToLevel()`, `Bounds`, `Framing`, `IntroPanActive`, `LeftDragging`, `VisibleRect()`, static `FocusPoint(level, area, focus)`.
+`startFocus` picks the first view (`Center`, `FirstEntrance`, `FirstExit` of path 0) and `introPan` (`introPanSeconds`) pans along the first path from its entrance to its exit (through linked paths, to the final exit) when the level starts, then settles on the start focus; any pan or zoom input skips it. Off-screen wave-call buttons are pulled to the screen edge, so scrolling levels still show every entrance. Fields: `Padding`, `Min Zoom`, `Pan Speed`, `Edge Size`, `Zoom Step`, `Smoothing`. `FitToLevel()`, `Bounds`, `Framing`, `IntroPanActive`, `LeftDragging`, `VisibleRect()`, static `FocusPoint(level, area, focus)`.
 
 By default the whole map is visible and the camera does not move. Scrolling is an opt-in per level for maps larger than the screen.
 

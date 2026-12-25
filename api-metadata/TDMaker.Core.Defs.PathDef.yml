@@ -9,12 +9,15 @@ items:
   - TDMaker.Core.Defs.PathDef.#ctor(TDMaker.Core.Vec2[][],System.Int32,System.Int32)
   - TDMaker.Core.Defs.PathDef.EntryNode
   - TDMaker.Core.Defs.PathDef.ExitNode
+  - TDMaker.Core.Defs.PathDef.FollowingIsTunnel
   - TDMaker.Core.Defs.PathDef.FollowingPathIndex
   - TDMaker.Core.Defs.PathDef.GetNode(System.Int32,System.Int32)
   - TDMaker.Core.Defs.PathDef.GetRemainingDistance(System.Int32,System.Int32)
   - TDMaker.Core.Defs.PathDef.LaneCount
   - TDMaker.Core.Defs.PathDef.NodeCount
+  - TDMaker.Core.Defs.PathDef.TunnelSeconds
   - TDMaker.Core.Defs.PathDef.WithFollowingPath(System.Int32)
+  - TDMaker.Core.Defs.PathDef.WithFollowingTunnel(System.Int32,System.Single)
   langs:
   - csharp
   - vb
@@ -183,6 +186,40 @@ items:
   nameWithType.vb: PathDef.WithFollowingPath(Integer)
   fullName.vb: TDMaker.Core.Defs.PathDef.WithFollowingPath(Integer)
   name.vb: WithFollowingPath(Integer)
+- uid: TDMaker.Core.Defs.PathDef.WithFollowingTunnel(System.Int32,System.Single)
+  commentId: M:TDMaker.Core.Defs.PathDef.WithFollowingTunnel(System.Int32,System.Single)
+  id: WithFollowingTunnel(System.Int32,System.Single)
+  parent: TDMaker.Core.Defs.PathDef
+  langs:
+  - csharp
+  - vb
+  name: WithFollowingTunnel(int, float)
+  nameWithType: PathDef.WithFollowingTunnel(int, float)
+  fullName: TDMaker.Core.Defs.PathDef.WithFollowingTunnel(int, float)
+  type: Method
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Copies immutable geometry with a tunnel to the following path, replacing any earlier connection; the level validates
+    references and cycles.
+  example:
+  - <pre><code class="lang-csharp">var cave = new PathDef(nodes).WithFollowingTunnel(1, 3);</code></pre>
+  syntax:
+    content: public PathDef WithFollowingTunnel(int followingPathIndex, float seconds)
+    parameters:
+    - id: followingPathIndex
+      type: System.Int32
+      description: Path at whose entry node the enemy reappears.
+    - id: seconds
+      type: System.Single
+      description: Simulation time spent inside, independent of movement speed and stuns. Zero passes within one tick.
+    return:
+      type: TDMaker.Core.Defs.PathDef
+    content.vb: Public Function WithFollowingTunnel(followingPathIndex As Integer, seconds As Single) As PathDef
+  overload: TDMaker.Core.Defs.PathDef.WithFollowingTunnel*
+  nameWithType.vb: PathDef.WithFollowingTunnel(Integer, Single)
+  fullName.vb: TDMaker.Core.Defs.PathDef.WithFollowingTunnel(Integer, Single)
+  name.vb: WithFollowingTunnel(Integer, Single)
 - uid: TDMaker.Core.Defs.PathDef.LaneCount
   commentId: P:TDMaker.Core.Defs.PathDef.LaneCount
   id: LaneCount
@@ -298,6 +335,53 @@ items:
       type: System.Int32
     content.vb: Public ReadOnly Property FollowingPathIndex As Integer
   overload: TDMaker.Core.Defs.PathDef.FollowingPathIndex*
+- uid: TDMaker.Core.Defs.PathDef.FollowingIsTunnel
+  commentId: P:TDMaker.Core.Defs.PathDef.FollowingIsTunnel
+  id: FollowingIsTunnel
+  parent: TDMaker.Core.Defs.PathDef
+  langs:
+  - csharp
+  - vb
+  name: FollowingIsTunnel
+  nameWithType: PathDef.FollowingIsTunnel
+  fullName: TDMaker.Core.Defs.PathDef.FollowingIsTunnel
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: 'Whether the connection to the following path is a tunnel: enemies leave play at the exit node and reappear at
+    the next entry.'
+  example: []
+  syntax:
+    content: public bool FollowingIsTunnel { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property FollowingIsTunnel As Boolean
+  overload: TDMaker.Core.Defs.PathDef.FollowingIsTunnel*
+- uid: TDMaker.Core.Defs.PathDef.TunnelSeconds
+  commentId: P:TDMaker.Core.Defs.PathDef.TunnelSeconds
+  id: TunnelSeconds
+  parent: TDMaker.Core.Defs.PathDef
+  langs:
+  - csharp
+  - vb
+  name: TunnelSeconds
+  nameWithType: PathDef.TunnelSeconds
+  fullName: TDMaker.Core.Defs.PathDef.TunnelSeconds
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Defs
+  summary: Simulation seconds an enemy stays inside the tunnel; zero when the connection is not a tunnel.
+  example: []
+  syntax:
+    content: public float TunnelSeconds { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property TunnelSeconds As Single
+  overload: TDMaker.Core.Defs.PathDef.TunnelSeconds*
 references:
 - uid: TDMaker.Core.Defs
   commentId: N:TDMaker.Core.Defs
@@ -660,6 +744,13 @@ references:
   name: PathDef
   nameWithType: PathDef
   fullName: TDMaker.Core.Defs.PathDef
+- uid: TDMaker.Core.Defs.PathDef.WithFollowingTunnel*
+  commentId: Overload:TDMaker.Core.Defs.PathDef.WithFollowingTunnel
+  isExternal: true
+  href: TDMaker.Core.Defs.PathDef.html#TDMaker_Core_Defs_PathDef_WithFollowingTunnel_System_Int32_System_Single_
+  name: WithFollowingTunnel
+  nameWithType: PathDef.WithFollowingTunnel
+  fullName: TDMaker.Core.Defs.PathDef.WithFollowingTunnel
 - uid: TDMaker.Core.Defs.PathDef.LaneCount*
   commentId: Overload:TDMaker.Core.Defs.PathDef.LaneCount
   isExternal: true
@@ -695,3 +786,28 @@ references:
   name: FollowingPathIndex
   nameWithType: PathDef.FollowingPathIndex
   fullName: TDMaker.Core.Defs.PathDef.FollowingPathIndex
+- uid: TDMaker.Core.Defs.PathDef.FollowingIsTunnel*
+  commentId: Overload:TDMaker.Core.Defs.PathDef.FollowingIsTunnel
+  isExternal: true
+  href: TDMaker.Core.Defs.PathDef.html#TDMaker_Core_Defs_PathDef_FollowingIsTunnel
+  name: FollowingIsTunnel
+  nameWithType: PathDef.FollowingIsTunnel
+  fullName: TDMaker.Core.Defs.PathDef.FollowingIsTunnel
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: TDMaker.Core.Defs.PathDef.TunnelSeconds*
+  commentId: Overload:TDMaker.Core.Defs.PathDef.TunnelSeconds
+  isExternal: true
+  href: TDMaker.Core.Defs.PathDef.html#TDMaker_Core_Defs_PathDef_TunnelSeconds
+  name: TunnelSeconds
+  nameWithType: PathDef.TunnelSeconds
+  fullName: TDMaker.Core.Defs.PathDef.TunnelSeconds

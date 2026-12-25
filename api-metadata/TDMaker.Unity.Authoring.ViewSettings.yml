@@ -9,6 +9,7 @@ items:
   - TDMaker.Unity.Authoring.ViewSettings.clickArea
   - TDMaker.Unity.Authoring.ViewSettings.color
   - TDMaker.Unity.Authoring.ViewSettings.driveAnimator
+  - TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection
   - TDMaker.Unity.Authoring.ViewSettings.facing
   - TDMaker.Unity.Authoring.ViewSettings.hooks
   - TDMaker.Unity.Authoring.ViewSettings.prefab
@@ -233,13 +234,65 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Authoring
-  summary: Drive an Animator found on the prefab with the standard parameters (Move, Speed, Attack, Hit, Die).
+  summary: Drive an Animator found on the prefab with the standard parameters (Move, Speed, Attack, Hit, Die; see <xref href="TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection"
+    data-throw-if-not-resolved="false"></xref> for Direction).
   example: []
   syntax:
-    content: public bool driveAnimator
+    content: '[Tooltip("Drive an Animator found on the prefab with the standard parameters: Move, Speed, Attack, Hit and Die.")]
+
+      public bool driveAnimator'
     return:
       type: System.Boolean
-    content.vb: Public driveAnimator As Boolean
+    content.vb: '<Tooltip("Drive an Animator found on the prefab with the standard parameters: Move, Speed, Attack, Hit and
+      Die.")>
+
+      Public driveAnimator As Boolean'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Drive an Animator found on the prefab with the standard parameters: Move, Speed, Attack, Hit and Die.'
+- uid: TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection
+  commentId: F:TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection
+  id: driveAnimatorDirection
+  parent: TDMaker.Unity.Authoring.ViewSettings
+  langs:
+  - csharp
+  - vb
+  name: driveAnimatorDirection
+  nameWithType: ViewSettings.driveAnimatorDirection
+  fullName: TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Also set the Animator''s int parameter Direction (0 side, 1 up, 2 down) from the aim or movement direction. Off
+    by default, so a
+
+    controller with its own Direction parameter is left alone. Needs <xref href="TDMaker.Unity.Authoring.ViewSettings.driveAnimator"
+    data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: '[Tooltip("Also set the Animator''s Int parameter Direction: 0 side, 1 up (back view), 2 down (front view). Units
+      are then mirrored only in the side view. Needs Drive Animator. Leave off when your own scripts use a parameter with
+      this name.")]
+
+      public bool driveAnimatorDirection'
+    return:
+      type: System.Boolean
+    content.vb: '<Tooltip("Also set the Animator''s Int parameter Direction: 0 side, 1 up (back view), 2 down (front view).
+      Units are then mirrored only in the side view. Needs Drive Animator. Leave off when your own scripts use a parameter
+      with this name.")>
+
+      Public driveAnimatorDirection As Boolean'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'Also set the Animator''s Int parameter Direction: 0 side, 1 up (back view), 2 down (front view). Units are then
+        mirrored only in the side view. Needs Drive Animator. Leave off when your own scripts use a parameter with this name.'
 - uid: TDMaker.Unity.Authoring.ViewSettings.hooks
   commentId: F:TDMaker.Unity.Authoring.ViewSettings.hooks
   id: hooks
@@ -616,6 +669,20 @@ references:
   name: FacingMode
   nameWithType: FacingMode
   fullName: TDMaker.Unity.Authoring.FacingMode
+- uid: TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection
+  commentId: F:TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection
+  isExternal: true
+  href: TDMaker.Unity.Authoring.ViewSettings.html#TDMaker_Unity_Authoring_ViewSettings_driveAnimatorDirection
+  name: driveAnimatorDirection
+  nameWithType: ViewSettings.driveAnimatorDirection
+  fullName: TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection
+- uid: TDMaker.Unity.Authoring.ViewSettings.driveAnimator
+  commentId: F:TDMaker.Unity.Authoring.ViewSettings.driveAnimator
+  isExternal: true
+  href: TDMaker.Unity.Authoring.ViewSettings.html#TDMaker_Unity_Authoring_ViewSettings_driveAnimator
+  name: driveAnimator
+  nameWithType: ViewSettings.driveAnimator
+  fullName: TDMaker.Unity.Authoring.ViewSettings.driveAnimator
 - uid: TDMaker.Unity.Authoring.PresentationHooks
   commentId: T:TDMaker.Unity.Authoring.PresentationHooks
   parent: TDMaker.Unity.Authoring

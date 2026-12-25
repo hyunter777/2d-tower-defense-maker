@@ -8,18 +8,25 @@ items:
   - TDMaker.Unity.Authoring.PathData.#ctor
   - TDMaker.Unity.Authoring.PathData.BuildLanes
   - TDMaker.Unity.Authoring.PathData.Clone
+  - TDMaker.Unity.Authoring.PathData.DefaultTunnelSeconds
   - TDMaker.Unity.Authoring.PathData.DefaultWaveCallDistance
+  - TDMaker.Unity.Authoring.PathData.EntryPoint
+  - TDMaker.Unity.Authoring.PathData.ExitPoint
+  - TDMaker.Unity.Authoring.PathData.IsLinked
   - TDMaker.Unity.Authoring.PathData.ToDef
   - TDMaker.Unity.Authoring.PathData.WaveCallPosition(UnityEngine.Vector2,UnityEngine.Vector2)
   - TDMaker.Unity.Authoring.PathData.airRoute
   - TDMaker.Unity.Authoring.PathData.centerLine
+  - TDMaker.Unity.Authoring.PathData.connection
   - TDMaker.Unity.Authoring.PathData.entryNode
   - TDMaker.Unity.Authoring.PathData.exitNode
   - TDMaker.Unity.Authoring.PathData.laneCount
   - TDMaker.Unity.Authoring.PathData.laneSpacing
   - TDMaker.Unity.Authoring.PathData.name
+  - TDMaker.Unity.Authoring.PathData.nextPath
   - TDMaker.Unity.Authoring.PathData.nodeLaneSpacing
   - TDMaker.Unity.Authoring.PathData.overrideWaveCall
+  - TDMaker.Unity.Authoring.PathData.tunnelSeconds
   - TDMaker.Unity.Authoring.PathData.waveCallOffset
   langs:
   - csharp
@@ -302,6 +309,148 @@ items:
     return:
       type: UnityEngine.Vector2
     content.vb: Public waveCallOffset As Vector2
+- uid: TDMaker.Unity.Authoring.PathData.connection
+  commentId: F:TDMaker.Unity.Authoring.PathData.connection
+  id: connection
+  parent: TDMaker.Unity.Authoring.PathData
+  langs:
+  - csharp
+  - vb
+  name: connection
+  nameWithType: PathData.connection
+  fullName: TDMaker.Unity.Authoring.PathData.connection
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: What enemies do at the end of this path. The default leaves the level.
+  example: []
+  syntax:
+    content: '[Tooltip("What enemies do at the end of this path: None = leave the level and cost lives, Walk = walk on to
+      the next path, Tunnel = disappear and come out at the start of the next path.")]
+
+      public PathConnection connection'
+    return:
+      type: TDMaker.Unity.Authoring.PathConnection
+    content.vb: '<Tooltip("What enemies do at the end of this path: None = leave the level and cost lives, Walk = walk on
+      to the next path, Tunnel = disappear and come out at the start of the next path.")>
+
+      Public connection As PathConnection'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: 'What enemies do at the end of this path: None = leave the level and cost lives, Walk = walk on to the next path,
+        Tunnel = disappear and come out at the start of the next path.'
+- uid: TDMaker.Unity.Authoring.PathData.nextPath
+  commentId: F:TDMaker.Unity.Authoring.PathData.nextPath
+  id: nextPath
+  parent: TDMaker.Unity.Authoring.PathData
+  langs:
+  - csharp
+  - vb
+  name: nextPath
+  nameWithType: PathData.nextPath
+  fullName: TDMaker.Unity.Authoring.PathData.nextPath
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Path that enemies continue on (zero-based index into the level's paths); used when <xref href="TDMaker.Unity.Authoring.PathData.connection"
+    data-throw-if-not-resolved="false"></xref> is not None.
+  example: []
+  syntax:
+    content: '[Tooltip("Path that enemies continue on, counted from 0 in the level''s path list. Only used when Connection
+      is Walk or Tunnel.")]
+
+      [Min(0)]
+
+      public int nextPath'
+    return:
+      type: System.Int32
+    content.vb: '<Tooltip("Path that enemies continue on, counted from 0 in the level''s path list. Only used when Connection
+      is Walk or Tunnel.")>
+
+      <Min(0)>
+
+      Public nextPath As Integer'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Path that enemies continue on, counted from 0 in the level's path list. Only used when Connection is Walk or
+        Tunnel.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
+- uid: TDMaker.Unity.Authoring.PathData.tunnelSeconds
+  commentId: F:TDMaker.Unity.Authoring.PathData.tunnelSeconds
+  id: tunnelSeconds
+  parent: TDMaker.Unity.Authoring.PathData
+  langs:
+  - csharp
+  - vb
+  name: tunnelSeconds
+  nameWithType: PathData.tunnelSeconds
+  fullName: TDMaker.Unity.Authoring.PathData.tunnelSeconds
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Seconds an enemy stays inside a tunnel. Movement speed, slows and stuns do not change it.
+  example: []
+  syntax:
+    content: '[Tooltip("Seconds an enemy stays hidden inside the tunnel. Its movement speed does not change this. Only used
+      when Connection is Tunnel.")]
+
+      [Min(0)]
+
+      public float tunnelSeconds'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Seconds an enemy stays hidden inside the tunnel. Its movement speed does not change this. Only
+      used when Connection is Tunnel.")>
+
+      <Min(0)>
+
+      Public tunnelSeconds As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Seconds an enemy stays hidden inside the tunnel. Its movement speed does not change this. Only used when Connection
+        is Tunnel.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
+- uid: TDMaker.Unity.Authoring.PathData.DefaultTunnelSeconds
+  commentId: F:TDMaker.Unity.Authoring.PathData.DefaultTunnelSeconds
+  id: DefaultTunnelSeconds
+  parent: TDMaker.Unity.Authoring.PathData
+  langs:
+  - csharp
+  - vb
+  name: DefaultTunnelSeconds
+  nameWithType: PathData.DefaultTunnelSeconds
+  fullName: TDMaker.Unity.Authoring.PathData.DefaultTunnelSeconds
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Seconds inside a newly made tunnel.
+  example: []
+  syntax:
+    content: public const float DefaultTunnelSeconds = 2
+    return:
+      type: System.Single
+    content.vb: Public Const DefaultTunnelSeconds As Single = 2
 - uid: TDMaker.Unity.Authoring.PathData.DefaultWaveCallDistance
   commentId: F:TDMaker.Unity.Authoring.PathData.DefaultWaveCallDistance
   id: DefaultWaveCallDistance
@@ -441,6 +590,75 @@ items:
   nameWithType.vb: PathData.New()
   fullName.vb: TDMaker.Unity.Authoring.PathData.New()
   name.vb: New()
+- uid: TDMaker.Unity.Authoring.PathData.IsLinked
+  commentId: P:TDMaker.Unity.Authoring.PathData.IsLinked
+  id: IsLinked
+  parent: TDMaker.Unity.Authoring.PathData
+  langs:
+  - csharp
+  - vb
+  name: IsLinked
+  nameWithType: PathData.IsLinked
+  fullName: TDMaker.Unity.Authoring.PathData.IsLinked
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Whether enemies continue on another path at the end of this one.
+  example: []
+  syntax:
+    content: public bool IsLinked { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsLinked As Boolean
+  overload: TDMaker.Unity.Authoring.PathData.IsLinked*
+- uid: TDMaker.Unity.Authoring.PathData.EntryPoint
+  commentId: P:TDMaker.Unity.Authoring.PathData.EntryPoint
+  id: EntryPoint
+  parent: TDMaker.Unity.Authoring.PathData
+  langs:
+  - csharp
+  - vb
+  name: EntryPoint
+  nameWithType: PathData.EntryPoint
+  fullName: TDMaker.Unity.Authoring.PathData.EntryPoint
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: World position of the entry node (zero without points).
+  example: []
+  syntax:
+    content: public Vector2 EntryPoint { get; }
+    parameters: []
+    return:
+      type: UnityEngine.Vector2
+    content.vb: Public ReadOnly Property EntryPoint As Vector2
+  overload: TDMaker.Unity.Authoring.PathData.EntryPoint*
+- uid: TDMaker.Unity.Authoring.PathData.ExitPoint
+  commentId: P:TDMaker.Unity.Authoring.PathData.ExitPoint
+  id: ExitPoint
+  parent: TDMaker.Unity.Authoring.PathData
+  langs:
+  - csharp
+  - vb
+  name: ExitPoint
+  nameWithType: PathData.ExitPoint
+  fullName: TDMaker.Unity.Authoring.PathData.ExitPoint
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: World position of the exit node (zero without points).
+  example: []
+  syntax:
+    content: public Vector2 ExitPoint { get; }
+    parameters: []
+    return:
+      type: UnityEngine.Vector2
+    content.vb: Public ReadOnly Property ExitPoint As Vector2
+  overload: TDMaker.Unity.Authoring.PathData.ExitPoint*
 references:
 - uid: TDMaker.Unity.Authoring
   commentId: N:TDMaker.Unity.Authoring
@@ -903,6 +1121,21 @@ references:
   name: UnityEngine
   nameWithType: UnityEngine
   fullName: UnityEngine
+- uid: TDMaker.Unity.Authoring.PathConnection
+  commentId: T:TDMaker.Unity.Authoring.PathConnection
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PathConnection.html
+  name: PathConnection
+  nameWithType: PathConnection
+  fullName: TDMaker.Unity.Authoring.PathConnection
+- uid: TDMaker.Unity.Authoring.PathData.connection
+  commentId: F:TDMaker.Unity.Authoring.PathData.connection
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PathData.html#TDMaker_Unity_Authoring_PathData_connection
+  name: connection
+  nameWithType: PathData.connection
+  fullName: TDMaker.Unity.Authoring.PathData.connection
 - uid: TDMaker.Unity.Authoring.PathData.DefaultWaveCallDistance
   commentId: F:TDMaker.Unity.Authoring.PathData.DefaultWaveCallDistance
   isExternal: true
@@ -1018,3 +1251,24 @@ references:
   nameWithType.vb: PathData.New
   fullName.vb: TDMaker.Unity.Authoring.PathData.New
   name.vb: New
+- uid: TDMaker.Unity.Authoring.PathData.IsLinked*
+  commentId: Overload:TDMaker.Unity.Authoring.PathData.IsLinked
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PathData.html#TDMaker_Unity_Authoring_PathData_IsLinked
+  name: IsLinked
+  nameWithType: PathData.IsLinked
+  fullName: TDMaker.Unity.Authoring.PathData.IsLinked
+- uid: TDMaker.Unity.Authoring.PathData.EntryPoint*
+  commentId: Overload:TDMaker.Unity.Authoring.PathData.EntryPoint
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PathData.html#TDMaker_Unity_Authoring_PathData_EntryPoint
+  name: EntryPoint
+  nameWithType: PathData.EntryPoint
+  fullName: TDMaker.Unity.Authoring.PathData.EntryPoint
+- uid: TDMaker.Unity.Authoring.PathData.ExitPoint*
+  commentId: Overload:TDMaker.Unity.Authoring.PathData.ExitPoint
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PathData.html#TDMaker_Unity_Authoring_PathData_ExitPoint
+  name: ExitPoint
+  nameWithType: PathData.ExitPoint
+  fullName: TDMaker.Unity.Authoring.PathData.ExitPoint

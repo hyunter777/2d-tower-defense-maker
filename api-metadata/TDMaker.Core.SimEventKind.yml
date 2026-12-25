@@ -73,6 +73,8 @@ items:
   - TDMaker.Core.SimEventKind.TrapPlaced
   - TDMaker.Core.SimEventKind.TrapRemoved
   - TDMaker.Core.SimEventKind.TrapTriggered
+  - TDMaker.Core.SimEventKind.TunnelEntered
+  - TDMaker.Core.SimEventKind.TunnelExited
   - TDMaker.Core.SimEventKind.UnitChanged
   - TDMaker.Core.SimEventKind.UnitDowned
   - TDMaker.Core.SimEventKind.UnitRevived
@@ -1601,6 +1603,47 @@ items:
   example: []
   syntax:
     content: RemainsConsumed = 142
+    return:
+      type: TDMaker.Core.SimEventKind
+- uid: TDMaker.Core.SimEventKind.TunnelEntered
+  commentId: F:TDMaker.Core.SimEventKind.TunnelEntered
+  id: TunnelEntered
+  parent: TDMaker.Core.SimEventKind
+  langs:
+  - csharp
+  - vb
+  name: TunnelEntered
+  nameWithType: SimEventKind.TunnelEntered
+  fullName: TDMaker.Core.SimEventKind.TunnelEntered
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: An enemy left play at a tunnel entrance; IntValue is the path index it left, Value the tunnel seconds, Position
+    the entrance.
+  example: []
+  syntax:
+    content: TunnelEntered = 143
+    return:
+      type: TDMaker.Core.SimEventKind
+- uid: TDMaker.Core.SimEventKind.TunnelExited
+  commentId: F:TDMaker.Core.SimEventKind.TunnelExited
+  id: TunnelExited
+  parent: TDMaker.Core.SimEventKind
+  langs:
+  - csharp
+  - vb
+  name: TunnelExited
+  nameWithType: SimEventKind.TunnelExited
+  fullName: TDMaker.Core.SimEventKind.TunnelExited
+  type: Field
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core
+  summary: An enemy reappeared at a tunnel exit; IntValue is its new path index, Position the exit.
+  example: []
+  syntax:
+    content: TunnelExited = 144
     return:
       type: TDMaker.Core.SimEventKind
 - uid: TDMaker.Core.SimEventKind.CustomEnd

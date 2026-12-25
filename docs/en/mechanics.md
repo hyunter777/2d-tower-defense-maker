@@ -267,7 +267,7 @@ Units without health (towers) cannot be healed. Events: `LifeStolen` (EntityId =
 
 ## Path destination and transfer
 
-A **path destination** (`Path Index`, `Node Index`, `Lane Index`, `Progress`, `Clear Effects`) is an exact point on a level path: the segment starting at `Node Index`, `Progress` of the way to the next node. `Lane Index` -1 keeps the unit's lane (modulo the destination's lane count). It is checked against the level when used: a path, lane or node outside the path's entry..exit range moves nothing (the validator reports it as an error for the level's towers and heroes).
+A **path destination** (`Path Index`, `Node Index`, `Lane Index`, `Progress`, `Clear Effects`) is an exact point on a level path: the segment starting at `Node Index`, `Progress` of the way to the next node. `Lane Index` -1 keeps the unit's lane (modulo the destination's lane count). It is checked against the level when used: a path, lane or node outside the path's entry..exit range moves nothing (the validator reports it as an error for the level's towers and heroes). After you [split a path](path-links.md#put-a-cave-or-door-in-the-middle-of-a-road), check destinations that pointed behind the cut. Enemies inside a tunnel cannot be moved.
 
 A **transfer action** (`Use Transfer` + `Transfer`: `Id`, `Destination`, `Range`, `Max Targets`, `Targets`) moves up to `Max Targets` path-following enemies within `Range`, nearest first. Hits can do the same through `Impact > Use Transfer`.
 

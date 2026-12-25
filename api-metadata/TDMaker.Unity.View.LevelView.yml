@@ -9,6 +9,7 @@ items:
   - TDMaker.Unity.View.LevelView.ComputeBounds(TDMaker.Core.Defs.LevelDef)
   - TDMaker.Unity.View.LevelView.Configure(TDMaker.Unity.View.SimulationRunner,TDMaker.Unity.View.EntityViewRegistry)
   - TDMaker.Unity.View.LevelView.Connect
+  - TDMaker.Unity.View.LevelView.DrawTunnels
   - TDMaker.Unity.View.LevelView.GroundArt
   - TDMaker.Unity.View.LevelView.GroundArtCenter
   - TDMaker.Unity.View.LevelView.GroundArtRect
@@ -27,7 +28,7 @@ items:
   namespace: TDMaker.Unity.View
   summary: 'Draws level geometry for samples and prototypes: a generated ground texture (grass, roads that follow the lanes,
 
-    rocks, tufts and trees), path entry/exit markers and stone build pads. Everything is procedural and deterministic.'
+    rocks, tufts and trees), path entry/exit markers, tunnel ends and stone build pads. Everything is procedural and deterministic.'
   example: []
   syntax:
     content: '[AddComponentMenu("2D Tower Defense Maker/Level View")]
@@ -424,6 +425,29 @@ items:
       type: System.Single
     content.vb: Public ReadOnly Property PathPadding As Single
   overload: TDMaker.Unity.View.LevelView.PathPadding*
+- uid: TDMaker.Unity.View.LevelView.DrawTunnels
+  commentId: P:TDMaker.Unity.View.LevelView.DrawTunnels
+  id: DrawTunnels
+  parent: TDMaker.Unity.View.LevelView
+  langs:
+  - csharp
+  - vb
+  name: DrawTunnels
+  nameWithType: LevelView.DrawTunnels
+  fullName: TDMaker.Unity.View.LevelView.DrawTunnels
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Whether tunnel ends are drawn (turn off for maps with painted caves). Applies when the level is built next.
+  example: []
+  syntax:
+    content: public bool DrawTunnels { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property DrawTunnels As Boolean
+  overload: TDMaker.Unity.View.LevelView.DrawTunnels*
 references:
 - uid: TDMaker.Unity.View
   commentId: N:TDMaker.Unity.View
@@ -7862,3 +7886,21 @@ references:
   nameWithType.vb: Single
   fullName.vb: Single
   name.vb: Single
+- uid: TDMaker.Unity.View.LevelView.DrawTunnels*
+  commentId: Overload:TDMaker.Unity.View.LevelView.DrawTunnels
+  isExternal: true
+  href: TDMaker.Unity.View.LevelView.html#TDMaker_Unity_View_LevelView_DrawTunnels
+  name: DrawTunnels
+  nameWithType: LevelView.DrawTunnels
+  fullName: TDMaker.Unity.View.LevelView.DrawTunnels
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

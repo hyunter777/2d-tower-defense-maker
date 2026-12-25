@@ -6,13 +6,19 @@ items:
   parent: TDMaker.Unity.Authoring
   children:
   - TDMaker.Unity.Authoring.RangedAttackData.#ctor
+  - TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown
+  - TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime
+  - TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack
   - TDMaker.Unity.Authoring.RangedAttackData.ToDef
   - TDMaker.Unity.Authoring.RangedAttackData.ToDef(System.Single,System.Single)
   - TDMaker.Unity.Authoring.RangedAttackData.cooldown
   - TDMaker.Unity.Authoring.RangedAttackData.damage
+  - TDMaker.Unity.Authoring.RangedAttackData.extraShots
   - TDMaker.Unity.Authoring.RangedAttackData.minimumRange
   - TDMaker.Unity.Authoring.RangedAttackData.projectile
   - TDMaker.Unity.Authoring.RangedAttackData.range
+  - TDMaker.Unity.Authoring.RangedAttackData.releaseDelay
+  - TDMaker.Unity.Authoring.RangedAttackData.shotInterval
   - TDMaker.Unity.Authoring.RangedAttackData.targetsFlying
   - TDMaker.Unity.Authoring.RangedAttackData.targetsGround
   langs:
@@ -216,6 +222,148 @@ items:
     return:
       type: System.Boolean
     content.vb: Public targetsGround As Boolean
+- uid: TDMaker.Unity.Authoring.RangedAttackData.releaseDelay
+  commentId: F:TDMaker.Unity.Authoring.RangedAttackData.releaseDelay
+  id: releaseDelay
+  parent: TDMaker.Unity.Authoring.RangedAttackData
+  langs:
+  - csharp
+  - vb
+  name: releaseDelay
+  nameWithType: RangedAttackData.releaseDelay
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.releaseDelay
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Seconds from the start of the attack (its Attack animation) to the first shot. The cooldown counts from the attack
+    start.
+
+    A target lost before a shot is replaced by another one in range at release. An enemy stands still from the attack start
+    to
+
+    its last shot, so a long delay slows its walk while it has a target in range.'
+  example: []
+  syntax:
+    content: '[Tooltip("Seconds from the start of the attack animation to the first shot. The cooldown counts from the attack
+      start. If the target is lost before a shot, another target in range is used. Enemies stand still from the attack start
+      to the last shot.")]
+
+      [Min(0)]
+
+      public float releaseDelay'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Seconds from the start of the attack animation to the first shot. The cooldown counts from the
+      attack start. If the target is lost before a shot, another target in range is used. Enemies stand still from the attack
+      start to the last shot.")>
+
+      <Min(0)>
+
+      Public releaseDelay As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Seconds from the start of the attack animation to the first shot. The cooldown counts from the attack start.
+        If the target is lost before a shot, another target in range is used. Enemies stand still from the attack start to
+        the last shot.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
+- uid: TDMaker.Unity.Authoring.RangedAttackData.extraShots
+  commentId: F:TDMaker.Unity.Authoring.RangedAttackData.extraShots
+  id: extraShots
+  parent: TDMaker.Unity.Authoring.RangedAttackData
+  langs:
+  - csharp
+  - vb
+  name: extraShots
+  nameWithType: RangedAttackData.extraShots
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.extraShots
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Additional shots in the same attack; each shot deals the full damage. An enemy stands still from the attack start
+    to its
+
+    last shot, so a long burst slows its walk while it has a target in range.'
+  example: []
+  syntax:
+    content: '[Tooltip("Additional shots in the same attack (0 = one shot). Each shot deals the full damage. If the target
+      is lost, the next shot goes to another target in range. Enemies stand still from the attack start to the last shot.")]
+
+      [Min(0)]
+
+      public int extraShots'
+    return:
+      type: System.Int32
+    content.vb: '<Tooltip("Additional shots in the same attack (0 = one shot). Each shot deals the full damage. If the target
+      is lost, the next shot goes to another target in range. Enemies stand still from the attack start to the last shot.")>
+
+      <Min(0)>
+
+      Public extraShots As Integer'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Additional shots in the same attack (0 = one shot). Each shot deals the full damage. If the target is lost, the
+        next shot goes to another target in range. Enemies stand still from the attack start to the last shot.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
+- uid: TDMaker.Unity.Authoring.RangedAttackData.shotInterval
+  commentId: F:TDMaker.Unity.Authoring.RangedAttackData.shotInterval
+  id: shotInterval
+  parent: TDMaker.Unity.Authoring.RangedAttackData
+  langs:
+  - csharp
+  - vb
+  name: shotInterval
+  nameWithType: RangedAttackData.shotInterval
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.shotInterval
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Seconds between the shots of one attack; only used with <xref href="TDMaker.Unity.Authoring.RangedAttackData.extraShots"
+    data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: '[Tooltip("Seconds between the shots of one attack. Only used when Extra Shots is above 0. The cooldown still
+      counts from the attack start.")]
+
+      [Min(0)]
+
+      public float shotInterval'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Seconds between the shots of one attack. Only used when Extra Shots is above 0. The cooldown still
+      counts from the attack start.")>
+
+      <Min(0)>
+
+      Public shotInterval As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Seconds between the shots of one attack. Only used when Extra Shots is above 0. The cooldown still counts from
+        the attack start.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
 - uid: TDMaker.Unity.Authoring.RangedAttackData.ToDef
   commentId: M:TDMaker.Unity.Authoring.RangedAttackData.ToDef
   id: ToDef
@@ -289,6 +437,78 @@ items:
   nameWithType.vb: RangedAttackData.New()
   fullName.vb: TDMaker.Unity.Authoring.RangedAttackData.New()
   name.vb: New()
+- uid: TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack
+  commentId: P:TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack
+  id: ShotsPerAttack
+  parent: TDMaker.Unity.Authoring.RangedAttackData
+  langs:
+  - csharp
+  - vb
+  name: ShotsPerAttack
+  nameWithType: RangedAttackData.ShotsPerAttack
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Shots released by one attack: one plus <xref href="TDMaker.Unity.Authoring.RangedAttackData.extraShots" data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: public int ShotsPerAttack { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ShotsPerAttack As Integer
+  overload: TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack*
+- uid: TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime
+  commentId: P:TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime
+  id: LastReleaseTime
+  parent: TDMaker.Unity.Authoring.RangedAttackData
+  langs:
+  - csharp
+  - vb
+  name: LastReleaseTime
+  nameWithType: RangedAttackData.LastReleaseTime
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Seconds from the attack start to its last shot.
+  example: []
+  syntax:
+    content: public float LastReleaseTime { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property LastReleaseTime As Single
+  overload: TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime*
+- uid: TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown
+  commentId: P:TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown
+  id: EffectiveCooldown
+  parent: TDMaker.Unity.Authoring.RangedAttackData
+  langs:
+  - csharp
+  - vb
+  name: EffectiveCooldown
+  nameWithType: RangedAttackData.EffectiveCooldown
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Seconds between attack starts under sustained fire: the cooldown, or - when the last shot leaves at or after the
+    end of the
+
+    cooldown - the simulation tick after that shot (at the default 30 ticks per second).'
+  example: []
+  syntax:
+    content: public float EffectiveCooldown { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property EffectiveCooldown As Single
+  overload: TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown*
 references:
 - uid: TDMaker.Unity.Authoring
   commentId: N:TDMaker.Unity.Authoring
@@ -571,6 +791,24 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: TDMaker.Unity.Authoring.RangedAttackData.extraShots
+  commentId: F:TDMaker.Unity.Authoring.RangedAttackData.extraShots
+  isExternal: true
+  href: TDMaker.Unity.Authoring.RangedAttackData.html#TDMaker_Unity_Authoring_RangedAttackData_extraShots
+  name: extraShots
+  nameWithType: RangedAttackData.extraShots
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.extraShots
 - uid: TDMaker.Unity.Authoring.RangedAttackData.ToDef*
   commentId: Overload:TDMaker.Unity.Authoring.RangedAttackData.ToDef
   isExternal: true
@@ -626,3 +864,24 @@ references:
   nameWithType.vb: RangedAttackData.New
   fullName.vb: TDMaker.Unity.Authoring.RangedAttackData.New
   name.vb: New
+- uid: TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack*
+  commentId: Overload:TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack
+  isExternal: true
+  href: TDMaker.Unity.Authoring.RangedAttackData.html#TDMaker_Unity_Authoring_RangedAttackData_ShotsPerAttack
+  name: ShotsPerAttack
+  nameWithType: RangedAttackData.ShotsPerAttack
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack
+- uid: TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime*
+  commentId: Overload:TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime
+  isExternal: true
+  href: TDMaker.Unity.Authoring.RangedAttackData.html#TDMaker_Unity_Authoring_RangedAttackData_LastReleaseTime
+  name: LastReleaseTime
+  nameWithType: RangedAttackData.LastReleaseTime
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime
+- uid: TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown*
+  commentId: Overload:TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown
+  isExternal: true
+  href: TDMaker.Unity.Authoring.RangedAttackData.html#TDMaker_Unity_Authoring_RangedAttackData_EffectiveCooldown
+  name: EffectiveCooldown
+  nameWithType: RangedAttackData.EffectiveCooldown
+  fullName: TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown

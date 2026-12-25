@@ -126,7 +126,7 @@ Ranged attacks choose among eligible enemies inside the ellipse (and outside `Mi
 
 | Priority | Picks |
 |---|---|
-| **First** (default) | Shortest **remaining real path length** to the exit (sum of actual segment lengths, including connected paths), not "closest to the exit point" |
+| **First** (default) | Shortest **remaining real path length** to the exit (sum of actual segment lengths, including [linked paths](path-links.md); a tunnel adds no length), not "closest to the exit point" |
 | Last | Longest remaining path length |
 | Strongest | Highest current health |
 | Weakest | Lowest current health |

@@ -4,7 +4,7 @@
 
 ## Install the Maker
 
-1. For split archives, import `2D-Tower-Defense-Maker-1.3.0.unitypackage` into a Unity 6 URP 2D project. For a single Asset Store import, include `Runtime`, `Editor` and `Documentation`; to omit the optional examples, uncheck **both** `Samples` and `Editor/Samples` in the import dialog.
+1. For split archives, import `2D-Tower-Defense-Maker-1.4.0.unitypackage` into a Unity 6 URP 2D project. For a single Asset Store import, include `Runtime`, `Editor` and `Documentation`; to omit the optional examples, uncheck **both** `Samples` and `Editor/Samples` in the import dialog.
 2. Import TMP Essential Resources once when prompted.
 3. Open **Tools > 2D Tower Defense Maker > Project Overview**, then **New Level**.
 4. Keep **Fresh starter assets** selected and **Use Sample Sounds** off. Create the level in your own folder, such as `Assets/TDMakerContent/MyLevel`.
@@ -14,7 +14,7 @@ The Maker package works on its own. The default New Level flow does not load the
 
 ## Add optional examples
 
-With split archives, import `2D-Tower-Defense-Maker-Samples-1.3.0.unitypackage` **after** the Maker package. With a single Store import, include both `Samples` and `Editor/Samples`; if previously omitted, import those folders from the same product. Then open **Tools > 2D Tower Defense Maker > Samples > Browse Samples** (the hub's **Samples** page).
+With split archives, import `2D-Tower-Defense-Maker-Samples-1.4.0.unitypackage` **after** the Maker package. With a single Store import, include both `Samples` and `Editor/Samples`; if previously omitted, import those folders from the same product. Then open **Tools > 2D Tower Defense Maker > Samples > Browse Samples** (the hub's **Samples** page).
 
 | Part | Purpose | Location |
 |---|---|---|
@@ -22,7 +22,7 @@ With split archives, import `2D-Tower-Defense-Maker-Samples-1.3.0.unitypackage` 
 | Maker tools | New Level, Workshop, Map Editor, Wave Timeline, Upgrade Tree, Validator and Dry Run | `Assets/TDMaker/Editor/` except `Editor/Samples/` |
 | Your game | Your own scenes, units, waves, settings and chosen presentation | `Assets/TDMakerContent/` by default, or your own folder |
 | Complete sample game | Example title, slots, world map, star shop and three battles | `Assets/TDMaker/Samples/Demo/` |
-| Feature examples | Basic, Crossroads, Winding Pass, Crossroads Endless and compiled extension examples | `Assets/TDMaker/Samples/` |
+| Feature examples | Basic, Crossroads, Winding Pass, Crossroads Endless, Hollow Hill and compiled extension examples | `Assets/TDMaker/Samples/` |
 | Sample presentation | Original art, audio, Inter, Korean fallback and example text tables | `Assets/TDMaker/Samples/` |
 | Sample authoring utilities | Optional generator, sample art importer and screenshot driver | `Assets/TDMaker/Editor/Samples/` |
 

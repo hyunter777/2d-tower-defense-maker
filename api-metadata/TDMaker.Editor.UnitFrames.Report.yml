@@ -7,11 +7,21 @@ items:
   children:
   - TDMaker.Editor.UnitFrames.Report.Attack
   - TDMaker.Editor.UnitFrames.Report.Death
+  - TDMaker.Editor.UnitFrames.Report.DownAttack
+  - TDMaker.Editor.UnitFrames.Report.DownIdle
+  - TDMaker.Editor.UnitFrames.Report.DownSprite
+  - TDMaker.Editor.UnitFrames.Report.DownWalk
   - TDMaker.Editor.UnitFrames.Report.Hurt
   - TDMaker.Editor.UnitFrames.Report.Idle
+  - TDMaker.Editor.UnitFrames.Report.OnlyView
   - TDMaker.Editor.UnitFrames.Report.Reimported
   - TDMaker.Editor.UnitFrames.Report.ToString
   - TDMaker.Editor.UnitFrames.Report.Unsorted
+  - TDMaker.Editor.UnitFrames.Report.Unused
+  - TDMaker.Editor.UnitFrames.Report.UpAttack
+  - TDMaker.Editor.UnitFrames.Report.UpIdle
+  - TDMaker.Editor.UnitFrames.Report.UpSprite
+  - TDMaker.Editor.UnitFrames.Report.UpWalk
   - TDMaker.Editor.UnitFrames.Report.Walk
   langs:
   - csharp
@@ -48,7 +58,7 @@ items:
   assemblies:
   - TDMaker.Editor
   namespace: TDMaker.Editor
-  summary: Frames written per action.
+  summary: Frames written per action to the entry's own (side) sequences.
   example: []
   syntax:
     content: public int Walk
@@ -69,7 +79,7 @@ items:
   assemblies:
   - TDMaker.Editor
   namespace: TDMaker.Editor
-  summary: Frames written per action.
+  summary: Frames written per action to the entry's own (side) sequences.
   example: []
   syntax:
     content: public int Idle
@@ -90,7 +100,7 @@ items:
   assemblies:
   - TDMaker.Editor
   namespace: TDMaker.Editor
-  summary: Frames written per action.
+  summary: Frames written per action to the entry's own (side) sequences.
   example: []
   syntax:
     content: public int Attack
@@ -111,7 +121,7 @@ items:
   assemblies:
   - TDMaker.Editor
   namespace: TDMaker.Editor
-  summary: Frames written per action.
+  summary: Frames written per action to the entry's own (side) sequences.
   example: []
   syntax:
     content: public int Hurt
@@ -132,13 +142,223 @@ items:
   assemblies:
   - TDMaker.Editor
   namespace: TDMaker.Editor
-  summary: Frames written per action.
+  summary: Frames written per action to the entry's own (side) sequences.
   example: []
   syntax:
     content: public int Death
     return:
       type: System.Int32
     content.vb: Public Death As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.UpWalk
+  commentId: F:TDMaker.Editor.UnitFrames.Report.UpWalk
+  id: UpWalk
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: UpWalk
+  nameWithType: UnitFrames.Report.UpWalk
+  fullName: TDMaker.Editor.UnitFrames.Report.UpWalk
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Frames written to the up (back view) group.
+  example: []
+  syntax:
+    content: public int UpWalk
+    return:
+      type: System.Int32
+    content.vb: Public UpWalk As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.UpIdle
+  commentId: F:TDMaker.Editor.UnitFrames.Report.UpIdle
+  id: UpIdle
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: UpIdle
+  nameWithType: UnitFrames.Report.UpIdle
+  fullName: TDMaker.Editor.UnitFrames.Report.UpIdle
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Frames written to the up (back view) group.
+  example: []
+  syntax:
+    content: public int UpIdle
+    return:
+      type: System.Int32
+    content.vb: Public UpIdle As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.UpAttack
+  commentId: F:TDMaker.Editor.UnitFrames.Report.UpAttack
+  id: UpAttack
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: UpAttack
+  nameWithType: UnitFrames.Report.UpAttack
+  fullName: TDMaker.Editor.UnitFrames.Report.UpAttack
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Frames written to the up (back view) group.
+  example: []
+  syntax:
+    content: public int UpAttack
+    return:
+      type: System.Int32
+    content.vb: Public UpAttack As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.DownWalk
+  commentId: F:TDMaker.Editor.UnitFrames.Report.DownWalk
+  id: DownWalk
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: DownWalk
+  nameWithType: UnitFrames.Report.DownWalk
+  fullName: TDMaker.Editor.UnitFrames.Report.DownWalk
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Frames written to the down (front view) group.
+  example: []
+  syntax:
+    content: public int DownWalk
+    return:
+      type: System.Int32
+    content.vb: Public DownWalk As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.DownIdle
+  commentId: F:TDMaker.Editor.UnitFrames.Report.DownIdle
+  id: DownIdle
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: DownIdle
+  nameWithType: UnitFrames.Report.DownIdle
+  fullName: TDMaker.Editor.UnitFrames.Report.DownIdle
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Frames written to the down (front view) group.
+  example: []
+  syntax:
+    content: public int DownIdle
+    return:
+      type: System.Int32
+    content.vb: Public DownIdle As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.DownAttack
+  commentId: F:TDMaker.Editor.UnitFrames.Report.DownAttack
+  id: DownAttack
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: DownAttack
+  nameWithType: UnitFrames.Report.DownAttack
+  fullName: TDMaker.Editor.UnitFrames.Report.DownAttack
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Frames written to the down (front view) group.
+  example: []
+  syntax:
+    content: public int DownAttack
+    return:
+      type: System.Int32
+    content.vb: Public DownAttack As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.UpSprite
+  commentId: F:TDMaker.Editor.UnitFrames.Report.UpSprite
+  id: UpSprite
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: UpSprite
+  nameWithType: UnitFrames.Report.UpSprite
+  fullName: TDMaker.Editor.UnitFrames.Report.UpSprite
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Whether a still picture was set for the up or down group.
+  example: []
+  syntax:
+    content: public bool UpSprite
+    return:
+      type: System.Boolean
+    content.vb: Public UpSprite As Boolean
+- uid: TDMaker.Editor.UnitFrames.Report.DownSprite
+  commentId: F:TDMaker.Editor.UnitFrames.Report.DownSprite
+  id: DownSprite
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: DownSprite
+  nameWithType: UnitFrames.Report.DownSprite
+  fullName: TDMaker.Editor.UnitFrames.Report.DownSprite
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Whether a still picture was set for the up or down group.
+  example: []
+  syntax:
+    content: public bool DownSprite
+    return:
+      type: System.Boolean
+    content.vb: Public DownSprite As Boolean
+- uid: TDMaker.Editor.UnitFrames.Report.Unused
+  commentId: F:TDMaker.Editor.UnitFrames.Report.Unused
+  id: Unused
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: Unused
+  nameWithType: UnitFrames.Report.Unused
+  fullName: TDMaker.Editor.UnitFrames.Report.Unused
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Up and down hurt or death frames that were not used (those sequences exist once, for every view).
+  example: []
+  syntax:
+    content: public int Unused
+    return:
+      type: System.Int32
+    content.vb: Public Unused As Integer
+- uid: TDMaker.Editor.UnitFrames.Report.OnlyView
+  commentId: F:TDMaker.Editor.UnitFrames.Report.OnlyView
+  id: OnlyView
+  parent: TDMaker.Editor.UnitFrames.Report
+  langs:
+  - csharp
+  - vb
+  name: OnlyView
+  nameWithType: UnitFrames.Report.OnlyView
+  fullName: TDMaker.Editor.UnitFrames.Report.OnlyView
+  type: Field
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: The only view found in the drop, whose pictures were used as the side view; null otherwise.
+  example: []
+  syntax:
+    content: public ViewDirection? OnlyView
+    return:
+      type: System.Nullable{TDMaker.Unity.View.ViewDirection}
+    content.vb: Public OnlyView As ViewDirection?
 - uid: TDMaker.Editor.UnitFrames.Report.Unsorted
   commentId: F:TDMaker.Editor.UnitFrames.Report.Unsorted
   id: Unsorted
@@ -433,6 +653,62 @@ references:
   nameWithType.vb: Integer
   fullName.vb: Integer
   name.vb: Integer
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Nullable{TDMaker.Unity.View.ViewDirection}
+  commentId: T:System.Nullable{TDMaker.Unity.View.ViewDirection}
+  parent: System
+  definition: System.Nullable`1
+  name: ViewDirection?
+  nameWithType: ViewDirection?
+  fullName: TDMaker.Unity.View.ViewDirection?
+  spec.csharp:
+  - uid: TDMaker.Unity.View.ViewDirection
+    name: ViewDirection
+    isExternal: true
+  - name: '?'
+  spec.vb:
+  - uid: TDMaker.Unity.View.ViewDirection
+    name: ViewDirection
+    isExternal: true
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T
+  - name: )
 - uid: System.ValueType.ToString
   commentId: M:System.ValueType.ToString
   parent: System.ValueType

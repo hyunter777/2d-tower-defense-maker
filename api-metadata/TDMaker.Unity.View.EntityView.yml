@@ -14,6 +14,8 @@ items:
   - TDMaker.Unity.View.EntityView.BodyColor
   - TDMaker.Unity.View.EntityView.BodySprite
   - TDMaker.Unity.View.EntityView.ControlBits
+  - TDMaker.Unity.View.EntityView.Direction
+  - TDMaker.Unity.View.EntityView.DirectionRenderer
   - TDMaker.Unity.View.EntityView.EffectCount
   - TDMaker.Unity.View.EntityView.EntityId
   - TDMaker.Unity.View.EntityView.FacingLeft
@@ -35,6 +37,8 @@ items:
   - TDMaker.Unity.View.EntityView.TemplateId
   - TDMaker.Unity.View.EntityView.TryGetBodyBounds(UnityEngine.Bounds@)
   - TDMaker.Unity.View.EntityView.TryGetMuzzlePoint(UnityEngine.Vector2@)
+  - TDMaker.Unity.View.EntityView.TunnelFadeTime
+  - TDMaker.Unity.View.EntityView.TunnelVisibility
   langs:
   - csharp
   - vb
@@ -51,8 +55,10 @@ items:
 
     presentation, and an optional Animator driven with the standard parameters
 
-    (<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers; missing
-    parameters are skipped).
+    (<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers and,
+    when the view settings ask for it, <code>Direction</code> int;
+
+    missing parameters are skipped).
 
     Add it to custom prefabs to control sorting and the body renderer; it is added automatically otherwise.'
   example: []
@@ -219,6 +225,27 @@ items:
     arguments:
     - type: System.String
       value: 2D Tower Defense Maker/Entity View
+- uid: TDMaker.Unity.View.EntityView.TunnelFadeTime
+  commentId: F:TDMaker.Unity.View.EntityView.TunnelFadeTime
+  id: TunnelFadeTime
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: TunnelFadeTime
+  nameWithType: EntityView.TunnelFadeTime
+  fullName: TDMaker.Unity.View.EntityView.TunnelFadeTime
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Game seconds of the fade into and out of a tunnel (shorter when the tunnel itself is shorter).
+  example: []
+  syntax:
+    content: public const float TunnelFadeTime = 0.25
+    return:
+      type: System.Single
+    content.vb: Public Const TunnelFadeTime As Single = 0.25
 - uid: TDMaker.Unity.View.EntityView.TryGetBodyBounds(UnityEngine.Bounds@)
   commentId: M:TDMaker.Unity.View.EntityView.TryGetBodyBounds(UnityEngine.Bounds@)
   id: TryGetBodyBounds(UnityEngine.Bounds@)
@@ -261,7 +288,9 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.View
-  summary: World position of the muzzle when one is assigned and active; false otherwise.
+  summary: 'World position where shots start: the prefab''s muzzle for the current direction, or the art set entry''s release
+
+    point; false when neither is set (shots then start at the centre).'
   example: []
   syntax:
     content: public bool TryGetMuzzlePoint(out Vector2 point)
@@ -785,6 +814,53 @@ items:
       type: System.Boolean
     content.vb: Public ReadOnly Property FacingLeft As Boolean
   overload: TDMaker.Unity.View.EntityView.FacingLeft*
+- uid: TDMaker.Unity.View.EntityView.Direction
+  commentId: P:TDMaker.Unity.View.EntityView.Direction
+  id: Direction
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: Direction
+  nameWithType: EntityView.Direction
+  fullName: TDMaker.Unity.View.EntityView.Direction
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: The view currently selected by the aim or movement direction (always <xref href="TDMaker.Unity.View.ViewDirection.Side"
+    data-throw-if-not-resolved="false"></xref> without directional art).
+  example: []
+  syntax:
+    content: public ViewDirection Direction { get; }
+    parameters: []
+    return:
+      type: TDMaker.Unity.View.ViewDirection
+    content.vb: Public ReadOnly Property Direction As ViewDirection
+  overload: TDMaker.Unity.View.EntityView.Direction*
+- uid: TDMaker.Unity.View.EntityView.DirectionRenderer
+  commentId: P:TDMaker.Unity.View.EntityView.DirectionRenderer
+  id: DirectionRenderer
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: DirectionRenderer
+  nameWithType: EntityView.DirectionRenderer
+  fullName: TDMaker.Unity.View.EntityView.DirectionRenderer
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: Renderer whose picture follows the direction on a prefab view, or null.
+  example: []
+  syntax:
+    content: public SpriteRenderer DirectionRenderer { get; }
+    parameters: []
+    return:
+      type: UnityEngine.SpriteRenderer
+    content.vb: Public ReadOnly Property DirectionRenderer As SpriteRenderer
+  overload: TDMaker.Unity.View.EntityView.DirectionRenderer*
 - uid: TDMaker.Unity.View.EntityView.ShieldAmount
   commentId: P:TDMaker.Unity.View.EntityView.ShieldAmount
   id: ShieldAmount
@@ -924,6 +1000,30 @@ items:
       type: System.Single
     content.vb: Public ReadOnly Property LyingAmount As Single
   overload: TDMaker.Unity.View.EntityView.LyingAmount*
+- uid: TDMaker.Unity.View.EntityView.TunnelVisibility
+  commentId: P:TDMaker.Unity.View.EntityView.TunnelVisibility
+  id: TunnelVisibility
+  parent: TDMaker.Unity.View.EntityView
+  langs:
+  - csharp
+  - vb
+  name: TunnelVisibility
+  nameWithType: EntityView.TunnelVisibility
+  fullName: TDMaker.Unity.View.EntityView.TunnelVisibility
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  summary: 'How much of the unit shows while it passes a tunnel: 1 outside, 0 hidden inside, between while it fades at an
+    end.'
+  example: []
+  syntax:
+    content: public float TunnelVisibility { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property TunnelVisibility As Single
+  overload: TDMaker.Unity.View.EntityView.TunnelVisibility*
 references:
 - uid: TDMaker.Unity.View
   commentId: N:TDMaker.Unity.View
@@ -8203,6 +8303,17 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
 - uid: TDMaker.Unity.View.EntityView.TryGetBodyBounds*
   commentId: Overload:TDMaker.Unity.View.EntityView.TryGetBodyBounds
   isExternal: true
@@ -8421,17 +8532,6 @@ references:
   name: SplashRadius
   nameWithType: EntityView.SplashRadius
   fullName: TDMaker.Unity.View.EntityView.SplashRadius
-- uid: System.Single
-  commentId: T:System.Single
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.single
-  name: float
-  nameWithType: float
-  fullName: float
-  nameWithType.vb: Single
-  fullName.vb: Single
-  name.vb: Single
 - uid: TDMaker.Unity.View.EntityView.AimPivot*
   commentId: Overload:TDMaker.Unity.View.EntityView.AimPivot
   isExternal: true
@@ -8544,6 +8644,42 @@ references:
   name: FacingLeft
   nameWithType: EntityView.FacingLeft
   fullName: TDMaker.Unity.View.EntityView.FacingLeft
+- uid: TDMaker.Unity.View.ViewDirection.Side
+  commentId: F:TDMaker.Unity.View.ViewDirection.Side
+  isExternal: true
+  href: TDMaker.Unity.View.ViewDirection.html#TDMaker_Unity_View_ViewDirection_Side
+  name: Side
+  nameWithType: ViewDirection.Side
+  fullName: TDMaker.Unity.View.ViewDirection.Side
+- uid: TDMaker.Unity.View.EntityView.Direction*
+  commentId: Overload:TDMaker.Unity.View.EntityView.Direction
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_Direction
+  name: Direction
+  nameWithType: EntityView.Direction
+  fullName: TDMaker.Unity.View.EntityView.Direction
+- uid: TDMaker.Unity.View.ViewDirection
+  commentId: T:TDMaker.Unity.View.ViewDirection
+  parent: TDMaker.Unity.View
+  isExternal: true
+  href: TDMaker.Unity.View.ViewDirection.html
+  name: ViewDirection
+  nameWithType: ViewDirection
+  fullName: TDMaker.Unity.View.ViewDirection
+- uid: TDMaker.Unity.View.EntityView.DirectionRenderer*
+  commentId: Overload:TDMaker.Unity.View.EntityView.DirectionRenderer
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_DirectionRenderer
+  name: DirectionRenderer
+  nameWithType: EntityView.DirectionRenderer
+  fullName: TDMaker.Unity.View.EntityView.DirectionRenderer
+- uid: UnityEngine.SpriteRenderer
+  commentId: T:UnityEngine.SpriteRenderer
+  parent: UnityEngine
+  isExternal: true
+  name: SpriteRenderer
+  nameWithType: SpriteRenderer
+  fullName: UnityEngine.SpriteRenderer
 - uid: TDMaker.Unity.View.EntityView.ShieldAmount*
   commentId: Overload:TDMaker.Unity.View.EntityView.ShieldAmount
   isExternal: true
@@ -8586,3 +8722,10 @@ references:
   name: LyingAmount
   nameWithType: EntityView.LyingAmount
   fullName: TDMaker.Unity.View.EntityView.LyingAmount
+- uid: TDMaker.Unity.View.EntityView.TunnelVisibility*
+  commentId: Overload:TDMaker.Unity.View.EntityView.TunnelVisibility
+  isExternal: true
+  href: TDMaker.Unity.View.EntityView.html#TDMaker_Unity_View_EntityView_TunnelVisibility
+  name: TunnelVisibility
+  nameWithType: EntityView.TunnelVisibility
+  fullName: TDMaker.Unity.View.EntityView.TunnelVisibility

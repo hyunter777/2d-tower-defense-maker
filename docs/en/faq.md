@@ -105,5 +105,44 @@ In a campaign, in the save slot (`CampaignProgress.GetBestWave`). Outside a camp
 **My turret tower does not turn.**
 The tower needs a view prefab whose `EntityView` has **Aim Pivot** assigned and an **Aim Turn Speed** above 0, and a ranged attack – the weapon follows the target of its ranged attacks (including ranged ability actions) only. If it turns but points the wrong way, adjust **Aim Angle Offset** (0 for art pointing right, −90 for art pointing up). See [Turret towers](presentation.md#turret-towers).
 
+**The arrow leaves before my archer has drawn the bow.**
+Set `Release Delay` on the ranged attack, and `Attack Release Frame` on the art set entry to the frame in which the arrow leaves. With an Animator, set the delay to the time of that frame in the clip. See [Attack timing](authoring.md#attack-timing-delay-and-bursts).
+
+**The attack sound comes too late.**
+On an attack with a delay, `Attack Cue` and `Attack Vfx` play when the shot leaves or the strike lands. Put a sound for the attack start into `Wind Up Cue`, for example the bow being drawn. See [Presentation hooks](presentation.md#presentation-hooks-vfx-and-audio).
+
+**My tower has attack frames but never plays them.**
+On an art set tower without up or down pictures, set `Attack Release Frame` to 0 or higher, or turn on `Turn To Target`. Otherwise the tower keeps its still sprite.
+
+**How do I make a tower fire several shots in a row?**
+Set `Extra Shots` and `Shot Interval` on its ranged attack. `Extra Shots` 2 gives three shots per attack. Each shot deals the full damage, so lower `Damage` to keep the same DPS.
+
+**My tower attacks more slowly than its cooldown.**
+The last shot of the attack does not come before the cooldown ends, and the next attack waits for it. Shorten `Release Delay` or `Shot Interval`, use fewer `Extra Shots`, or raise the `Cooldown`. Project Check warns about this.
+
+**My ranged enemy hardly moves when soldiers are near.**
+An enemy stands still from the start of a ranged attack to its last shot. Shorten `Release Delay` or the burst, or raise the `Cooldown`.
+
+**How do I show my tower or unit from the back and the front?**
+Add **Up** and **Down** pictures to its art set entry, use the Animator parameter `Direction` with `Drive Animator Direction` on, or set the direction sprites on the prefab's `EntityView`. See [Directional art](presentation.md#directional-art).
+
+**My prefab tower changes between up and down but never looks left.**
+A tower prefab's body is not mirrored, because it is usually the base. Assign the figure's SpriteRenderer as **Direction Renderer** on the `EntityView`. With an Animator, leave the three direction sprites empty. See [Directional art](presentation.md#way-2-prefab-with-an-animator).
+
+**How do I put a cave or a door in the middle of a road?**
+Select a point of the path in the Map Editor and press **Split Path Here**, then move the start of the second half to where enemies should come out. See [Caves, doors and joined roads](path-links.md#put-a-cave-or-door-in-the-middle-of-a-road).
+
+**Enemies disappear and come back at the same place.**
+The path was split, but the second half still starts at the cut. Drag its first point to the exit of the cave.
+
+**A stone opening is drawn over the cave on my painted map.**
+Turn off **Draw Tunnels** on the scene's `Level View`.
+
+**Can towers hit enemies inside a cave?**
+No. Hidden enemies cannot be targeted, damaged, healed or slowed. Effects they already have are paused until they come out. See [Rules while an enemy is hidden](path-links.md#rules-while-an-enemy-is-hidden).
+
+**The wave does not end, but I see no enemies.**
+Check for a long tunnel. Enemies inside still count as alive. Project Check warns about tunnels over 30 seconds.
+
 **My question is not answered here. Where can I ask?**
 Post it in [Q&A discussions](https://github.com/hyunter777/2d-tower-defense-maker/discussions/categories/q-a). Report bugs as an [issue](https://github.com/hyunter777/2d-tower-defense-maker/issues), and use **hyunter@flycat.co.kr** for private matters. [Support and licenses](support-license.md#getting-help) lists what to include.

@@ -14,6 +14,7 @@ items:
   - TDMaker.Unity.Authoring.PresentationHooks.hitVfx
   - TDMaker.Unity.Authoring.PresentationHooks.spawnCue
   - TDMaker.Unity.Authoring.PresentationHooks.spawnVfx
+  - TDMaker.Unity.Authoring.PresentationHooks.windUpCue
   langs:
   - csharp
   - vb
@@ -76,13 +77,29 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Authoring
-  summary: Spawned on the entity when it starts an attack.
+  summary: 'Spawned on the entity when it attacks: at the attack start, or at each shot or strike when the attack has a delay.'
   example: []
   syntax:
-    content: public GameObject attackVfx
+    content: '[Tooltip("Spawned on the unit when it attacks. With a Release Delay or Strike Delay it appears when the shot
+      leaves or the strike lands, not at the attack start. Extra Shots spawn it once per shot. An attack cancelled before
+      that shows nothing.")]
+
+      public GameObject attackVfx'
     return:
       type: UnityEngine.GameObject
-    content.vb: Public attackVfx As GameObject
+    content.vb: '<Tooltip("Spawned on the unit when it attacks. With a Release Delay or Strike Delay it appears when the shot
+      leaves or the strike lands, not at the attack start. Extra Shots spawn it once per shot. An attack cancelled before
+      that shows nothing.")>
+
+      Public attackVfx As GameObject'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Spawned on the unit when it attacks. With a Release Delay or Strike Delay it appears when the shot leaves or
+        the strike lands, not at the attack start. Extra Shots spawn it once per shot. An attack cancelled before that shows
+        nothing.
 - uid: TDMaker.Unity.Authoring.PresentationHooks.hitVfx
   commentId: F:TDMaker.Unity.Authoring.PresentationHooks.hitVfx
   id: hitVfx
@@ -160,13 +177,63 @@ items:
   assemblies:
   - TDMaker.Unity
   namespace: TDMaker.Unity.Authoring
-  summary: Played when the entity starts an attack.
+  summary: 'Played when the entity attacks: at the attack start, or at each shot or strike when the attack has a delay.'
   example: []
   syntax:
-    content: public AudioCue attackCue
+    content: '[Tooltip("Played when the unit attacks. With a Release Delay or Strike Delay it plays when the shot leaves or
+      the strike lands, not at the attack start. Extra Shots play it once per shot (the cue''s Min Interval still applies).
+      An attack cancelled before that is silent.")]
+
+      public AudioCue attackCue'
     return:
       type: TDMaker.Unity.Authoring.AudioCue
-    content.vb: Public attackCue As AudioCue
+    content.vb: '<Tooltip("Played when the unit attacks. With a Release Delay or Strike Delay it plays when the shot leaves
+      or the strike lands, not at the attack start. Extra Shots play it once per shot (the cue''s Min Interval still applies).
+      An attack cancelled before that is silent.")>
+
+      Public attackCue As AudioCue'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Played when the unit attacks. With a Release Delay or Strike Delay it plays when the shot leaves or the strike
+        lands, not at the attack start. Extra Shots play it once per shot (the cue's Min Interval still applies). An attack
+        cancelled before that is silent.
+- uid: TDMaker.Unity.Authoring.PresentationHooks.windUpCue
+  commentId: F:TDMaker.Unity.Authoring.PresentationHooks.windUpCue
+  id: windUpCue
+  parent: TDMaker.Unity.Authoring.PresentationHooks
+  langs:
+  - csharp
+  - vb
+  name: windUpCue
+  nameWithType: PresentationHooks.windUpCue
+  fullName: TDMaker.Unity.Authoring.PresentationHooks.windUpCue
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: Optional sound at the start of an attack with a delay (a bow being drawn); attacks without a delay never play it.
+  example: []
+  syntax:
+    content: '[Tooltip("Optional. Played at the attack start when the attack has a Release Delay or Strike Delay, for example
+      a bow being drawn. Attacks without a delay never play it.")]
+
+      public AudioCue windUpCue'
+    return:
+      type: TDMaker.Unity.Authoring.AudioCue
+    content.vb: '<Tooltip("Optional. Played at the attack start when the attack has a Release Delay or Strike Delay, for example
+      a bow being drawn. Attacks without a delay never play it.")>
+
+      Public windUpCue As AudioCue'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Optional. Played at the attack start when the attack has a Release Delay or Strike Delay, for example a bow being
+        drawn. Attacks without a delay never play it.
 - uid: TDMaker.Unity.Authoring.PresentationHooks.hitCue
   commentId: F:TDMaker.Unity.Authoring.PresentationHooks.hitCue
   id: hitCue

@@ -11,6 +11,7 @@ items:
   - TDMaker.Editor.MapEditing.BackgroundHints(UnityEngine.Sprite)
   - TDMaker.Editor.MapEditing.BakeToAsset(TDMaker.Unity.Authoring.LevelAuthoring,System.Boolean)
   - TDMaker.Editor.MapEditing.CameraBounds(TDMaker.Unity.View.TDCameraController)
+  - TDMaker.Editor.MapEditing.CanSplit(TDMaker.Unity.Authoring.PathAuthoring,System.Int32)
   - TDMaker.Editor.MapEditing.Changed(TDMaker.Unity.Authoring.PathAuthoring)
   - TDMaker.Editor.MapEditing.CreateLevel(TDMaker.Unity.Authoring.LevelAsset)
   - TDMaker.Editor.MapEditing.CreatePath(TDMaker.Unity.Authoring.LevelAuthoring,UnityEngine.Vector2,System.Boolean,System.Int32,System.Single,System.Single,System.String)
@@ -23,8 +24,10 @@ items:
   - TDMaker.Editor.MapEditing.EditPoints(TDMaker.Unity.Authoring.PathAuthoring)
   - TDMaker.Editor.MapEditing.EditWidths(TDMaker.Unity.Authoring.PathAuthoring)
   - TDMaker.Editor.MapEditing.EntryOf(TDMaker.Unity.Authoring.PathAuthoring,UnityEngine.Vector2@,UnityEngine.Vector2@)
+  - TDMaker.Editor.MapEditing.ExitOf(TDMaker.Unity.Authoring.PathAuthoring,UnityEngine.Vector2@)
   - TDMaker.Editor.MapEditing.FitCamera(TDMaker.Unity.View.TDCameraController,UnityEngine.Rect)
   - TDMaker.Editor.MapEditing.InsertPoint(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,UnityEngine.Vector2,System.String)
+  - TDMaker.Editor.MapEditing.IsEntrance(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32)
   - TDMaker.Editor.MapEditing.MinPoints(TDMaker.Unity.Authoring.PathAuthoring)
   - TDMaker.Editor.MapEditing.MovePath(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,System.Int32)
   - TDMaker.Editor.MapEditing.MovePoint(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,UnityEngine.Vector2)
@@ -36,15 +39,19 @@ items:
   - TDMaker.Editor.MapEditing.ResetWaveCall(TDMaker.Unity.Authoring.PathAuthoring)
   - TDMaker.Editor.MapEditing.Reverse(TDMaker.Unity.Authoring.PathAuthoring)
   - TDMaker.Editor.MapEditing.ScenePaths(TDMaker.Unity.Authoring.LevelAuthoring)
+  - TDMaker.Editor.MapEditing.SetConnection(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathConnection)
   - TDMaker.Editor.MapEditing.SetCurve(TDMaker.Unity.Authoring.PathAuthoring,System.Boolean)
+  - TDMaker.Editor.MapEditing.SetNextPath(TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathAuthoring)
   - TDMaker.Editor.MapEditing.SetNodeSpacing(TDMaker.Unity.Authoring.PathAuthoring,System.Single)
   - TDMaker.Editor.MapEditing.SetPixelsPerUnit(UnityEngine.Sprite,System.Single)
   - TDMaker.Editor.MapEditing.SetPointWidth(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Single)
+  - TDMaker.Editor.MapEditing.SetTunnelSeconds(TDMaker.Unity.Authoring.PathAuthoring,System.Single)
   - TDMaker.Editor.MapEditing.SetWaveCall(TDMaker.Unity.Authoring.PathAuthoring,UnityEngine.Vector2)
   - TDMaker.Editor.MapEditing.Slots(TDMaker.Unity.Authoring.LevelAuthoring)
   - TDMaker.Editor.MapEditing.SlotsRoot(TDMaker.Unity.Authoring.LevelAuthoring)
   - TDMaker.Editor.MapEditing.SlotsRootName
   - TDMaker.Editor.MapEditing.Snap(UnityEngine.Vector2,System.Single)
+  - TDMaker.Editor.MapEditing.SplitPath(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Single)
   - TDMaker.Editor.MapEditing.SpriteFrom(UnityEngine.Object)
   - TDMaker.Editor.MapEditing.WaveCallPosition(TDMaker.Unity.Authoring.PathAuthoring)
   langs:
@@ -619,7 +626,7 @@ items:
   assemblies:
   - TDMaker.Editor
   namespace: TDMaker.Editor
-  summary: Deletes a path object and removes it from the level's list.
+  summary: Deletes a path object and removes it from the level's list; paths that continued on it leave the level instead.
   example: []
   syntax:
     content: public static void DeletePath(LevelAuthoring level, PathAuthoring path)
@@ -662,6 +669,234 @@ items:
   fullName.vb: TDMaker.Editor.MapEditing.MovePath(TDMaker.Unity.Authoring.LevelAuthoring, TDMaker.Unity.Authoring.PathAuthoring,
     Integer)
   name.vb: MovePath(LevelAuthoring, PathAuthoring, Integer)
+- uid: TDMaker.Editor.MapEditing.SetConnection(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathConnection)
+  commentId: M:TDMaker.Editor.MapEditing.SetConnection(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathConnection)
+  id: SetConnection(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathConnection)
+  parent: TDMaker.Editor.MapEditing
+  langs:
+  - csharp
+  - vb
+  name: SetConnection(LevelAuthoring, PathAuthoring, PathConnection)
+  nameWithType: MapEditing.SetConnection(LevelAuthoring, PathAuthoring, PathConnection)
+  fullName: TDMaker.Editor.MapEditing.SetConnection(TDMaker.Unity.Authoring.LevelAuthoring, TDMaker.Unity.Authoring.PathAuthoring,
+    TDMaker.Unity.Authoring.PathConnection)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Sets what happens at the end of a path. Without a usable next path, the closest entry of another path that makes
+    no loop
+
+    is chosen. Returns false (and changes nothing) when a link is asked for and there is no path to continue on.'
+  example: []
+  syntax:
+    content: public static bool SetConnection(LevelAuthoring level, PathAuthoring path, PathConnection connection)
+    parameters:
+    - id: level
+      type: TDMaker.Unity.Authoring.LevelAuthoring
+    - id: path
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    - id: connection
+      type: TDMaker.Unity.Authoring.PathConnection
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function SetConnection(level As LevelAuthoring, path As PathAuthoring, connection As PathConnection)
+      As Boolean
+  overload: TDMaker.Editor.MapEditing.SetConnection*
+- uid: TDMaker.Editor.MapEditing.SetNextPath(TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathAuthoring)
+  commentId: M:TDMaker.Editor.MapEditing.SetNextPath(TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathAuthoring)
+  id: SetNextPath(TDMaker.Unity.Authoring.PathAuthoring,TDMaker.Unity.Authoring.PathAuthoring)
+  parent: TDMaker.Editor.MapEditing
+  langs:
+  - csharp
+  - vb
+  name: SetNextPath(PathAuthoring, PathAuthoring)
+  nameWithType: MapEditing.SetNextPath(PathAuthoring, PathAuthoring)
+  fullName: TDMaker.Editor.MapEditing.SetNextPath(TDMaker.Unity.Authoring.PathAuthoring, TDMaker.Unity.Authoring.PathAuthoring)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Sets the path that enemies continue on.
+  example: []
+  syntax:
+    content: public static void SetNextPath(PathAuthoring path, PathAuthoring next)
+    parameters:
+    - id: path
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    - id: next
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    content.vb: Public Shared Sub SetNextPath(path As PathAuthoring, [next] As PathAuthoring)
+  overload: TDMaker.Editor.MapEditing.SetNextPath*
+- uid: TDMaker.Editor.MapEditing.SetTunnelSeconds(TDMaker.Unity.Authoring.PathAuthoring,System.Single)
+  commentId: M:TDMaker.Editor.MapEditing.SetTunnelSeconds(TDMaker.Unity.Authoring.PathAuthoring,System.Single)
+  id: SetTunnelSeconds(TDMaker.Unity.Authoring.PathAuthoring,System.Single)
+  parent: TDMaker.Editor.MapEditing
+  langs:
+  - csharp
+  - vb
+  name: SetTunnelSeconds(PathAuthoring, float)
+  nameWithType: MapEditing.SetTunnelSeconds(PathAuthoring, float)
+  fullName: TDMaker.Editor.MapEditing.SetTunnelSeconds(TDMaker.Unity.Authoring.PathAuthoring, float)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: Sets the seconds enemies stay inside the tunnel at the end of a path.
+  example: []
+  syntax:
+    content: public static void SetTunnelSeconds(PathAuthoring path, float seconds)
+    parameters:
+    - id: path
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    - id: seconds
+      type: System.Single
+    content.vb: Public Shared Sub SetTunnelSeconds(path As PathAuthoring, seconds As Single)
+  overload: TDMaker.Editor.MapEditing.SetTunnelSeconds*
+  nameWithType.vb: MapEditing.SetTunnelSeconds(PathAuthoring, Single)
+  fullName.vb: TDMaker.Editor.MapEditing.SetTunnelSeconds(TDMaker.Unity.Authoring.PathAuthoring, Single)
+  name.vb: SetTunnelSeconds(PathAuthoring, Single)
+- uid: TDMaker.Editor.MapEditing.ExitOf(TDMaker.Unity.Authoring.PathAuthoring,UnityEngine.Vector2@)
+  commentId: M:TDMaker.Editor.MapEditing.ExitOf(TDMaker.Unity.Authoring.PathAuthoring,UnityEngine.Vector2@)
+  id: ExitOf(TDMaker.Unity.Authoring.PathAuthoring,UnityEngine.Vector2@)
+  parent: TDMaker.Editor.MapEditing
+  langs:
+  - csharp
+  - vb
+  name: ExitOf(PathAuthoring, out Vector2)
+  nameWithType: MapEditing.ExitOf(PathAuthoring, out Vector2)
+  fullName: TDMaker.Editor.MapEditing.ExitOf(TDMaker.Unity.Authoring.PathAuthoring, out UnityEngine.Vector2)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: World position of the exit node of a scene path.
+  example: []
+  syntax:
+    content: public static bool ExitOf(PathAuthoring path, out Vector2 exit)
+    parameters:
+    - id: path
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    - id: exit
+      type: UnityEngine.Vector2
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function ExitOf(path As PathAuthoring, [exit] As Vector2) As Boolean
+  overload: TDMaker.Editor.MapEditing.ExitOf*
+  nameWithType.vb: MapEditing.ExitOf(PathAuthoring, Vector2)
+  fullName.vb: TDMaker.Editor.MapEditing.ExitOf(TDMaker.Unity.Authoring.PathAuthoring, UnityEngine.Vector2)
+  name.vb: ExitOf(PathAuthoring, Vector2)
+- uid: TDMaker.Editor.MapEditing.IsEntrance(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32)
+  commentId: M:TDMaker.Editor.MapEditing.IsEntrance(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32)
+  id: IsEntrance(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32)
+  parent: TDMaker.Editor.MapEditing
+  langs:
+  - csharp
+  - vb
+  name: IsEntrance(LevelAuthoring, IReadOnlyList<PathAuthoring>, int)
+  nameWithType: MapEditing.IsEntrance(LevelAuthoring, IReadOnlyList<PathAuthoring>, int)
+  fullName: TDMaker.Editor.MapEditing.IsEntrance(TDMaker.Unity.Authoring.LevelAuthoring, System.Collections.Generic.IReadOnlyList<TDMaker.Unity.Authoring.PathAuthoring>,
+    int)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Whether enemies of a wave can appear at the start of a path: every path that is not the continuation of another
+    one, and
+
+    continuations that a wave group of the level spawns on. Only these paths get a wave-call button.'
+  example: []
+  syntax:
+    content: public static bool IsEntrance(LevelAuthoring level, IReadOnlyList<PathAuthoring> paths, int index)
+    parameters:
+    - id: level
+      type: TDMaker.Unity.Authoring.LevelAuthoring
+    - id: paths
+      type: System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring}
+    - id: index
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function IsEntrance(level As LevelAuthoring, paths As IReadOnlyList(Of PathAuthoring), index
+      As Integer) As Boolean
+  overload: TDMaker.Editor.MapEditing.IsEntrance*
+  nameWithType.vb: MapEditing.IsEntrance(LevelAuthoring, IReadOnlyList(Of PathAuthoring), Integer)
+  fullName.vb: TDMaker.Editor.MapEditing.IsEntrance(TDMaker.Unity.Authoring.LevelAuthoring, System.Collections.Generic.IReadOnlyList(Of
+    TDMaker.Unity.Authoring.PathAuthoring), Integer)
+  name.vb: IsEntrance(LevelAuthoring, IReadOnlyList(Of PathAuthoring), Integer)
+- uid: TDMaker.Editor.MapEditing.CanSplit(TDMaker.Unity.Authoring.PathAuthoring,System.Int32)
+  commentId: M:TDMaker.Editor.MapEditing.CanSplit(TDMaker.Unity.Authoring.PathAuthoring,System.Int32)
+  id: CanSplit(TDMaker.Unity.Authoring.PathAuthoring,System.Int32)
+  parent: TDMaker.Editor.MapEditing
+  langs:
+  - csharp
+  - vb
+  name: CanSplit(PathAuthoring, int)
+  nameWithType: MapEditing.CanSplit(PathAuthoring, int)
+  fullName: TDMaker.Editor.MapEditing.CanSplit(TDMaker.Unity.Authoring.PathAuthoring, int)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Whether a path can be split at an edit point: a point between its entry and its exit.'
+  example: []
+  syntax:
+    content: public static bool CanSplit(PathAuthoring path, int index)
+    parameters:
+    - id: path
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    - id: index
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function CanSplit(path As PathAuthoring, index As Integer) As Boolean
+  overload: TDMaker.Editor.MapEditing.CanSplit*
+  nameWithType.vb: MapEditing.CanSplit(PathAuthoring, Integer)
+  fullName.vb: TDMaker.Editor.MapEditing.CanSplit(TDMaker.Unity.Authoring.PathAuthoring, Integer)
+  name.vb: CanSplit(PathAuthoring, Integer)
+- uid: TDMaker.Editor.MapEditing.SplitPath(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Single)
+  commentId: M:TDMaker.Editor.MapEditing.SplitPath(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Single)
+  id: SplitPath(TDMaker.Unity.Authoring.LevelAuthoring,TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Single)
+  parent: TDMaker.Editor.MapEditing
+  langs:
+  - csharp
+  - vb
+  name: SplitPath(LevelAuthoring, PathAuthoring, int, float)
+  nameWithType: MapEditing.SplitPath(LevelAuthoring, PathAuthoring, int, float)
+  fullName: TDMaker.Editor.MapEditing.SplitPath(TDMaker.Unity.Authoring.LevelAuthoring, TDMaker.Unity.Authoring.PathAuthoring,
+    int, float)
+  type: Method
+  assemblies:
+  - TDMaker.Editor
+  namespace: TDMaker.Editor
+  summary: 'Cuts a path in two at an edit point and joins the halves with a tunnel. The path keeps its start, its index and
+    so its wave
+
+    groups; the second half is a new path at the end of the level''s order and takes over what happened at the old end.
+
+    Undoable in one step. Returns the new path, or null when the point cannot be split.'
+  example: []
+  syntax:
+    content: public static PathAuthoring SplitPath(LevelAuthoring level, PathAuthoring path, int index, float tunnelSeconds
+      = 2)
+    parameters:
+    - id: level
+      type: TDMaker.Unity.Authoring.LevelAuthoring
+    - id: path
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    - id: index
+      type: System.Int32
+    - id: tunnelSeconds
+      type: System.Single
+    return:
+      type: TDMaker.Unity.Authoring.PathAuthoring
+    content.vb: Public Shared Function SplitPath(level As LevelAuthoring, path As PathAuthoring, index As Integer, tunnelSeconds
+      As Single = 2) As PathAuthoring
+  overload: TDMaker.Editor.MapEditing.SplitPath*
+  nameWithType.vb: MapEditing.SplitPath(LevelAuthoring, PathAuthoring, Integer, Single)
+  fullName.vb: TDMaker.Editor.MapEditing.SplitPath(TDMaker.Unity.Authoring.LevelAuthoring, TDMaker.Unity.Authoring.PathAuthoring,
+    Integer, Single)
+  name.vb: SplitPath(LevelAuthoring, PathAuthoring, Integer, Single)
 - uid: TDMaker.Editor.MapEditing.Rename(UnityEngine.Object,System.String)
   commentId: M:TDMaker.Editor.MapEditing.Rename(UnityEngine.Object,System.String)
   id: Rename(UnityEngine.Object,System.String)
@@ -2059,6 +2294,126 @@ references:
   name: MovePath
   nameWithType: MapEditing.MovePath
   fullName: TDMaker.Editor.MapEditing.MovePath
+- uid: TDMaker.Editor.MapEditing.SetConnection*
+  commentId: Overload:TDMaker.Editor.MapEditing.SetConnection
+  isExternal: true
+  href: TDMaker.Editor.MapEditing.html#TDMaker_Editor_MapEditing_SetConnection_TDMaker_Unity_Authoring_LevelAuthoring_TDMaker_Unity_Authoring_PathAuthoring_TDMaker_Unity_Authoring_PathConnection_
+  name: SetConnection
+  nameWithType: MapEditing.SetConnection
+  fullName: TDMaker.Editor.MapEditing.SetConnection
+- uid: TDMaker.Unity.Authoring.PathConnection
+  commentId: T:TDMaker.Unity.Authoring.PathConnection
+  parent: TDMaker.Unity.Authoring
+  isExternal: true
+  href: TDMaker.Unity.Authoring.PathConnection.html
+  name: PathConnection
+  nameWithType: PathConnection
+  fullName: TDMaker.Unity.Authoring.PathConnection
+- uid: TDMaker.Editor.MapEditing.SetNextPath*
+  commentId: Overload:TDMaker.Editor.MapEditing.SetNextPath
+  isExternal: true
+  href: TDMaker.Editor.MapEditing.html#TDMaker_Editor_MapEditing_SetNextPath_TDMaker_Unity_Authoring_PathAuthoring_TDMaker_Unity_Authoring_PathAuthoring_
+  name: SetNextPath
+  nameWithType: MapEditing.SetNextPath
+  fullName: TDMaker.Editor.MapEditing.SetNextPath
+- uid: TDMaker.Editor.MapEditing.SetTunnelSeconds*
+  commentId: Overload:TDMaker.Editor.MapEditing.SetTunnelSeconds
+  isExternal: true
+  href: TDMaker.Editor.MapEditing.html#TDMaker_Editor_MapEditing_SetTunnelSeconds_TDMaker_Unity_Authoring_PathAuthoring_System_Single_
+  name: SetTunnelSeconds
+  nameWithType: MapEditing.SetTunnelSeconds
+  fullName: TDMaker.Editor.MapEditing.SetTunnelSeconds
+- uid: TDMaker.Editor.MapEditing.ExitOf*
+  commentId: Overload:TDMaker.Editor.MapEditing.ExitOf
+  isExternal: true
+  href: TDMaker.Editor.MapEditing.html#TDMaker_Editor_MapEditing_ExitOf_TDMaker_Unity_Authoring_PathAuthoring_UnityEngine_Vector2__
+  name: ExitOf
+  nameWithType: MapEditing.ExitOf
+  fullName: TDMaker.Editor.MapEditing.ExitOf
+- uid: TDMaker.Editor.MapEditing.IsEntrance*
+  commentId: Overload:TDMaker.Editor.MapEditing.IsEntrance
+  isExternal: true
+  href: TDMaker.Editor.MapEditing.html#TDMaker_Editor_MapEditing_IsEntrance_TDMaker_Unity_Authoring_LevelAuthoring_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__System_Int32_
+  name: IsEntrance
+  nameWithType: MapEditing.IsEntrance
+  fullName: TDMaker.Editor.MapEditing.IsEntrance
+- uid: System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring}
+  commentId: T:System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<PathAuthoring>
+  nameWithType: IReadOnlyList<PathAuthoring>
+  fullName: System.Collections.Generic.IReadOnlyList<TDMaker.Unity.Authoring.PathAuthoring>
+  nameWithType.vb: IReadOnlyList(Of PathAuthoring)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of TDMaker.Unity.Authoring.PathAuthoring)
+  name.vb: IReadOnlyList(Of PathAuthoring)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+    href: TDMaker.Unity.Authoring.PathAuthoring.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - uid: TDMaker.Unity.Authoring.PathAuthoring
+    name: PathAuthoring
+    isExternal: true
+    href: TDMaker.Unity.Authoring.PathAuthoring.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: ' '
+  - name: T
+  - name: )
+- uid: TDMaker.Editor.MapEditing.CanSplit*
+  commentId: Overload:TDMaker.Editor.MapEditing.CanSplit
+  isExternal: true
+  href: TDMaker.Editor.MapEditing.html#TDMaker_Editor_MapEditing_CanSplit_TDMaker_Unity_Authoring_PathAuthoring_System_Int32_
+  name: CanSplit
+  nameWithType: MapEditing.CanSplit
+  fullName: TDMaker.Editor.MapEditing.CanSplit
+- uid: TDMaker.Editor.MapEditing.SplitPath*
+  commentId: Overload:TDMaker.Editor.MapEditing.SplitPath
+  isExternal: true
+  href: TDMaker.Editor.MapEditing.html#TDMaker_Editor_MapEditing_SplitPath_TDMaker_Unity_Authoring_LevelAuthoring_TDMaker_Unity_Authoring_PathAuthoring_System_Int32_System_Single_
+  name: SplitPath
+  nameWithType: MapEditing.SplitPath
+  fullName: TDMaker.Editor.MapEditing.SplitPath
 - uid: TDMaker.Editor.MapEditing.Rename*
   commentId: Overload:TDMaker.Editor.MapEditing.Rename
   isExternal: true
@@ -2151,34 +2506,6 @@ references:
     name: PathData
     isExternal: true
     href: TDMaker.Unity.Authoring.PathData.html
-  - name: )
-- uid: System.Collections.Generic.IReadOnlyList`1
-  commentId: T:System.Collections.Generic.IReadOnlyList`1
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
-  name: IReadOnlyList<T>
-  nameWithType: IReadOnlyList<T>
-  fullName: System.Collections.Generic.IReadOnlyList<T>
-  nameWithType.vb: IReadOnlyList(Of T)
-  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
-  name.vb: IReadOnlyList(Of T)
-  spec.csharp:
-  - uid: System.Collections.Generic.IReadOnlyList`1
-    name: IReadOnlyList
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
-  - name: <
-  - name: T
-  - name: '>'
-  spec.vb:
-  - uid: System.Collections.Generic.IReadOnlyList`1
-    name: IReadOnlyList
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
-  - name: (
-  - name: Of
-  - name: ' '
-  - name: T
   - name: )
 - uid: TDMaker.Editor.MapEditing.DeleteSlots*
   commentId: Overload:TDMaker.Editor.MapEditing.DeleteSlots

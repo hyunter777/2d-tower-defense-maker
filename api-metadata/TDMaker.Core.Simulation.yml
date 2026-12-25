@@ -296,7 +296,7 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Atomically changes path/lane/cursor/position, clears interception and refreshes the spatial index. Invalid geometry
-    changes nothing.
+    or an enemy inside a tunnel changes nothing.
   example: []
   syntax:
     content: public bool TryTransferToPath(int entityId, PathDestinationDef destination, int sourceId = 0)
@@ -755,7 +755,8 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Queries active enemies using the shared ellipse. Results are ascending Id; the caller owns and reuses its buffer.
+  summary: Queries active enemies using the shared ellipse, without enemies inside a tunnel. Results are ascending Id; the
+    caller owns and reuses its buffer.
   example:
   - <pre><code class="lang-csharp">sim.QueryEnemies(center, 3, cachedBuffer);</code></pre>
   syntax:
@@ -887,6 +888,8 @@ items:
       type: TDMaker.Core.DamageContext
     return:
       type: System.Boolean
+      description: 'False when the request was not queued: a hook cancelled it, a capacity was reached or the target is inside
+        a tunnel.'
     content.vb: Public Function RequestDamage(request As DamageContext) As Boolean
   overload: TDMaker.Core.Simulation.RequestDamage*
 - uid: TDMaker.Core.Simulation.SetEntityPosition(System.Int32,TDMaker.Core.Vec2,System.Boolean)
@@ -903,7 +906,8 @@ items:
   assemblies:
   - TDMaker.Core
   namespace: TDMaker.Core
-  summary: Changes position without advancing a path cursor; invalidates spatial queries immediately.
+  summary: Changes position without advancing a path cursor; invalidates spatial queries immediately. Returns false for a
+    missing entity or an enemy inside a tunnel.
   example: []
   syntax:
     content: public bool SetEntityPosition(int entityId, Vec2 position, bool resetInterpolation = false)
@@ -1334,7 +1338,7 @@ items:
   - TDMaker.Core
   namespace: TDMaker.Core
   summary: Predicts fixed-course aim by traversing path segments from the current position at observed movement speed. Blocked
-    or stationary targets are not led.
+    or stationary targets are not led, and prediction stops at a tunnel entrance.
   remarks: Uses continuous world distance, including connection gaps, rather than rounding to an authored node. Does not anticipate
     later control changes.
   example: []

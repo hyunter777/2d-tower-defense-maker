@@ -14,6 +14,7 @@ The **Maker** is the reusable runtime and authoring tools. The **Samples** add-o
 
 - Fixed-tick simulation (30 Hz by default), deterministic for a given seed and input stream; command recording and replay.
 - Paths with any number of parallel **sub-lanes**; entry/exit markers; lane selection per spawn (fixed, round-robin, random).
+- **Linked paths**: roads that join, and caves or doors where enemies disappear and come out elsewhere ([Caves, doors and joined roads](path-links.md)).
 - Wave timeline model: waves → groups (per path, start delay) → spawn entries (count, interval, delays, alternating enemy types).
 - Early wave calls with a gold reward and optional spell-cooldown credit.
 - **Endless mode**: after the authored waves, deterministic generated waves from an enemy pool and budget, with health and bounty growth, boss waves, an optional wave cap and a saved best wave ([Endless mode](endless.md)).
@@ -21,6 +22,7 @@ The **Maker** is the reusable runtime and authoring tools. The **Samples** add-o
 - **Barracks** that keep a squad of soldiers alive, respawn them and let the player move the rally point; soldiers block enemies.
 - **Heroes** with experience, levels, skills (auto-unlock or spend-points), respawn and click-to-move.
 - **Spells** (reinforcements, area strikes, lingering areas) with cooldowns, unlock waves and shared target-point validation.
+- **Attack timing**: a delay before the shot or strike, and bursts of several shots ([Attack timing](authoring.md#attack-timing-delay-and-bursts)).
 - Damage kinds: physical, magical, true, explosion, electric, poison; **armor / magic resist** as fractional reductions; pierce; area falloff.
 - **Status effects**: slows, stuns, damage over time, healing over time, shields, armor shifts, damage multipliers, range/attack/blocking/targeting modifiers; ranks, families, stacking rules, immunities.
 - **Mechanic library**: chain and multi-target attacks, impact payloads, damage/healing pulses, tag filters, traps and automatic mine fields, channelled beams, reflection/life steal, companions and on-site revival (same-unit returns, successors and body raising).
@@ -33,7 +35,7 @@ The **Maker** is the reusable runtime and authoring tools. The **Samples** add-o
 
 - ScriptableObject authoring for enemies, towers, soldiers, heroes, projectiles, status effects, spells, wave sets and levels.
 - Scene authoring components for paths and build slots.
-- `SimulationRunner` (fixed-step clock, capacities, built-in command recording and replay, template decorators), pooled entity views with interpolation, placeholder primitive sprites (no art required to start); turret tower views that aim at their target, fire from a muzzle point and recoil ([Turret towers](presentation.md#turret-towers)).
+- `SimulationRunner` (fixed-step clock, capacities, built-in command recording and replay, template decorators), pooled entity views with interpolation, placeholder primitive sprites (no art required to start); turret tower views that aim at their target, fire from a muzzle point and recoil ([Turret towers](presentation.md#turret-towers)); side, back and front pictures for towers and units ([Directional art](presentation.md#directional-art)).
 - Production TextMesh Pro/uGUI `GameHud` for PC mouse and keyboard, themeable with a `HudTheme` asset and replaceable English/Korean string tables; damage numbers, pooled VFX and audio hooks, camera controller, player settings, mechanic feedback (chain arcs, pulse rings, shield bubbles).
 - Works with the Input System package or the legacy Input Manager.
 
@@ -47,7 +49,7 @@ The **Maker** is the reusable runtime and authoring tools. The **Samples** add-o
 - Project Validator and headless Dry Run.
 - Campaign: a world map asset with level points and unlock rules (previous level, required levels, star gates, side branches), progress with best stars and a star total, three save slots (JSON files with versioned migration, atomic writes and kept backups; an optional PlayerPrefs-backed store), and ready-made world map and save slot screens with a map editor in the inspector.
 - Permanent star-upgrade shop: six sample tracks, ordered purchases, saved ranks, Undo/Reset and deterministic battle snapshots.
-- One-click sample content generator: four sample levels (one of them endless) and a complete playable sample flow with title, save slots, world map, pause and result screens.
+- One-click sample content generator: five sample levels (one endless, one with a cave and joined roads) and a complete playable sample flow with title, save slots, world map, pause and result screens.
 
 ## A workflow built around your game
 
@@ -74,6 +76,8 @@ Assets/TDMaker/
   Samples/Basic/    Ready-to-play sample scene and its data assets
   Samples/Crossroads/ Second level: three merging entrances, a flying route, two heroes
   Samples/WindingPass/ Third level: one long road, armored and magic-resistant waves, mortar branches, a boss
+  Samples/Endless/  Crossroads with generated waves
+  Samples/HollowHill/ A cave through a hill and a road that joins behind it
   Samples/Demo/     Playable demo flow (title, save slots, world map of the sample campaign, pause and result screens)
   Samples/Extending/ Compiled extension examples (custom system, data, selector, damage hook, action, command)
   Documentation/    Online documentation links and third-party notices

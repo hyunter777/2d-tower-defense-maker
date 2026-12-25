@@ -6,12 +6,14 @@ items:
   parent: TDMaker.Unity.Authoring
   children:
   - TDMaker.Unity.Authoring.MeleeData.#ctor
+  - TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown
   - TDMaker.Unity.Authoring.MeleeData.ToDef
   - TDMaker.Unity.Authoring.MeleeData.ToDef(System.Single,System.Single)
   - TDMaker.Unity.Authoring.MeleeData.cooldown
   - TDMaker.Unity.Authoring.MeleeData.damage
   - TDMaker.Unity.Authoring.MeleeData.enabled
   - TDMaker.Unity.Authoring.MeleeData.range
+  - TDMaker.Unity.Authoring.MeleeData.strikeDelay
   langs:
   - csharp
   - vb
@@ -140,6 +142,52 @@ items:
     arguments:
     - type: System.Single
       value: 0
+- uid: TDMaker.Unity.Authoring.MeleeData.strikeDelay
+  commentId: F:TDMaker.Unity.Authoring.MeleeData.strikeDelay
+  id: strikeDelay
+  parent: TDMaker.Unity.Authoring.MeleeData
+  langs:
+  - csharp
+  - vb
+  name: strikeDelay
+  nameWithType: MeleeData.strikeDelay
+  fullName: TDMaker.Unity.Authoring.MeleeData.strikeDelay
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Seconds from the start of the attack (its Attack animation) to the moment the strike lands. The cooldown counts
+    from the
+
+    attack start. If the opponent is gone when the strike would land, the strike is lost.'
+  example: []
+  syntax:
+    content: '[Tooltip("Seconds from the start of the attack animation to the moment the strike lands. The cooldown counts
+      from the attack start. If the opponent is gone by then, the strike is lost.")]
+
+      [Min(0)]
+
+      public float strikeDelay'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Seconds from the start of the attack animation to the moment the strike lands. The cooldown counts
+      from the attack start. If the opponent is gone by then, the strike is lost.")>
+
+      <Min(0)>
+
+      Public strikeDelay As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Seconds from the start of the attack animation to the moment the strike lands. The cooldown counts from the attack
+        start. If the opponent is gone by then, the strike is lost.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0
 - uid: TDMaker.Unity.Authoring.MeleeData.ToDef
   commentId: M:TDMaker.Unity.Authoring.MeleeData.ToDef
   id: ToDef
@@ -213,6 +261,32 @@ items:
   nameWithType.vb: MeleeData.New()
   fullName.vb: TDMaker.Unity.Authoring.MeleeData.New()
   name.vb: New()
+- uid: TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown
+  commentId: P:TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown
+  id: EffectiveCooldown
+  parent: TDMaker.Unity.Authoring.MeleeData
+  langs:
+  - csharp
+  - vb
+  name: EffectiveCooldown
+  nameWithType: MeleeData.EffectiveCooldown
+  fullName: TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown
+  type: Property
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.Authoring
+  summary: 'Seconds between attack starts in a sustained fight: the cooldown, or - when the strike lands at or after the end
+    of the
+
+    cooldown - the simulation tick after the strike (at the default 30 ticks per second).'
+  example: []
+  syntax:
+    content: public float EffectiveCooldown { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property EffectiveCooldown As Single
+  overload: TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown*
 references:
 - uid: TDMaker.Unity.Authoring
   commentId: N:TDMaker.Unity.Authoring
@@ -542,3 +616,10 @@ references:
   nameWithType.vb: MeleeData.New
   fullName.vb: TDMaker.Unity.Authoring.MeleeData.New
   name.vb: New
+- uid: TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown*
+  commentId: Overload:TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown
+  isExternal: true
+  href: TDMaker.Unity.Authoring.MeleeData.html#TDMaker_Unity_Authoring_MeleeData_EffectiveCooldown
+  name: EffectiveCooldown
+  nameWithType: MeleeData.EffectiveCooldown
+  fullName: TDMaker.Unity.Authoring.MeleeData.EffectiveCooldown

@@ -122,7 +122,7 @@ campaign or of content that no longer exists":
 | Stamp part | What it records |
 |---|---|
 | `campaign` | Name of the campaign asset the slot was saved with. |
-| `contentHash` | FNV-1a of the campaign in authoring order – level keys, `Max Stars Per Level`, the shop's track keys and rank counts – plus the project's module ids and versions. Levels with Endless Rules also add those rules; levels without them hash exactly as in 1.2. |
+| `contentHash` | FNV-1a of the campaign in authoring order – level keys, `Max Stars Per Level`, the shop's track keys and rank counts – plus the project's module ids and versions. Levels with Endless Rules also add those rules, and levels with [linked paths](path-links.md) add the links; levels without them hash exactly as in 1.2. |
 | `compatibility` | The campaign's **Save Compatibility** value at the time. |
 | `modules` | `id@version` of the project modules, for reading a bug report. |
 
@@ -131,7 +131,7 @@ campaign or of content that no longer exists":
 | Result | When | What the player sees |
 |---|---|---|
 | `Same` | Same campaign, same content – or a save made before 1.2, which has no stamp | The slot plays normally |
-| `ContentChanged` | A level key, the star maximum, the shop's tracks or ranks, a level's Endless Rules, or the project's modules changed | **Content changed since this save**; the slot still plays, and is restamped on its next save |
+| `ContentChanged` | A level key, the star maximum, the shop's tracks or ranks, a level's Endless Rules, a level's path links, or the project's modules changed | **Content changed since this save**; the slot still plays, and is restamped on its next save |
 | `Incompatible` | Another campaign name, or a different **Save Compatibility** | **Not compatible with this version of the game**; **Play** is disabled, only **Delete** works |
 
 - **`saveCompatibility`** on the Campaign asset (default 1) is the author's own switch: raise it when an update changes what a

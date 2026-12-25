@@ -1,5 +1,51 @@
 # Changelog
 
+## 1.4.0 (2026-12-24)
+
+1.4.0 adds attacks that wait for their animation, pictures for each direction, and roads that join or lead through caves. All of it is
+optional and needs no code. A project that uses none of the new settings plays as before, and its replays and saves keep working.
+
+### Attack delay and bursts
+
+- **Release Delay** on ranged attacks and **Strike Delay** on melee attacks: the attack animation starts first, and the shot or strike follows after the delay. The cooldown still counts from the attack start.
+- **Extra Shots** and **Shot Interval**: one attack can fire several shots. Each shot deals the full damage and picks another target if the first one is lost.
+- **Attack Release Frame** on art set entries shows the right attack frame at the moment of the shot. It also lets a tower that does not turn play its idle and attack frames.
+- The **attack sound and attack VFX** of an attack with a delay play at each shot or strike. The new, optional **Wind Up Cue** plays at the attack start, for example a bow being drawn. It is the **Wind-up** row in the Workshop's Audio tab.
+- The computed DPS counts bursts and delays, and **Project Check** warns when the last shot does not come before the cooldown ends, and when an enemy would stand still for too long while it shoots. See [Attack timing](authoring.md#attack-timing-delay-and-bursts).
+
+### Directional art
+
+- Towers, enemies, soldiers and heroes can show **side, back and front pictures**. Towers look at their target, units look where they walk. The side picture is mirrored for left and right.
+- Three ways to set it up: **Up** and **Down** groups on art set entries, the Animator parameter **`Direction`** (turn on **Drive Animator Direction**, off by default), or three sprites on a prefab's `EntityView`. See [Directional art](presentation.md#directional-art).
+- **Release Point** on art set entries: shots start at the bow or hand without a prefab. Prefabs can have a separate muzzle for the up and down views.
+- **Unit Workshop**: the Attack preview plays the real timing with a timeline, and shows the pictures for each direction ([Attack timing and direction preview](editor-tools.md#attack-timing-and-direction-preview)).
+- **Bulk frame registration** sorts files with `side`, `up` / `back` and `down` / `front` in their names into the right view. See [Bulk frame registration](editor-tools.md#bulk-frame-registration).
+
+### Caves, doors and joined roads
+
+- A path can **walk on to** another path or **lead through a tunnel** to it. Enemies in a tunnel are hidden for a set time and cannot be targeted or damaged. See [Caves, doors and joined roads](path-links.md).
+- **Map Editor**: **When the path ends** links the selected path, **Split Path Here** puts a cave or door in the middle of a road, and links are drawn in the Scene view.
+- **In the game**: enemies fade in and out at the ends of a tunnel. The Art Set has tunnel pictures, `Level View` has a **Draw Tunnels** switch for painted maps, and there are optional sounds and effects.
+- **Project Check** finds missing targets, loops, wide gaps and very long tunnels.
+- **Scripting**: `Entity.IsInTunnel`, `SimEventKind.TunnelEntered` and `TunnelExited`, `PathDef.WithFollowingTunnel`.
+
+### Samples
+
+- **Hollow Hill** (`Samples/HollowHill/HollowHillSample.unity`): a level with a cave through a hill and two roads that join behind it.
+- **Longbow Post**: a long-range tower with side, back and front pictures that draws its bow before it shoots. See the [Sample gallery](samples.md#hollow-hill).
+
+### Changes and fixes
+
+- **Compatibility:** if your code already set an attack delay or several releases with `RangedAttackDef.WithCycle` or `MeleeDef.WithCycle`, the attack sound and attack VFX now play at each release instead of once at the attack start. For a sound at the start, use `Wind Up Cue`.
+- The camera's **First Exit** focus and the intro pan follow linked paths to the final exit.
+- Shots that start at a **Muzzle** no longer draw a short trail from the tower centre, and point the right way from their first frame.
+- The **X and Y numbers** of positions and offsets are readable in narrow editor windows, such as the Map Editor beside the Scene view.
+- **Content JSON** import: list entries from older files now get the normal default for fields the file does not contain.
+
+### Documentation
+
+- New chapter **Caves, doors and joined roads**, new sections **Attack timing** and **Directional art**, and new FAQ entries.
+
 ## 1.3.0 (2026-12-19)
 
 1.3.0 adds turret towers and an endless mode. Both are data-only: turrets are set up on a view prefab, endless waves come

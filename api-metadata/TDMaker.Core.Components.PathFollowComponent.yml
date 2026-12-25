@@ -19,6 +19,7 @@ items:
   - TDMaker.Core.Components.PathFollowComponent.RepresentativeId
   - TDMaker.Core.Components.PathFollowComponent.SegmentProgress
   - TDMaker.Core.Components.PathFollowComponent.TravelAngle
+  - TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
   langs:
   - csharp
   - vb
@@ -368,6 +369,29 @@ items:
       type: System.Boolean
     content.vb: Public ReadOnly Property IsConnecting As Boolean
   overload: TDMaker.Core.Components.PathFollowComponent.IsConnecting*
+- uid: TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
+  commentId: P:TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
+  id: TunnelRemaining
+  parent: TDMaker.Core.Components.PathFollowComponent
+  langs:
+  - csharp
+  - vb
+  name: TunnelRemaining
+  nameWithType: PathFollowComponent.TunnelRemaining
+  fullName: TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
+  type: Property
+  assemblies:
+  - TDMaker.Core
+  namespace: TDMaker.Core.Components
+  summary: Simulation seconds left inside the current tunnel as of the last movement stage; zero outside a tunnel.
+  example: []
+  syntax:
+    content: public float TunnelRemaining { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property TunnelRemaining As Single
+  overload: TDMaker.Core.Components.PathFollowComponent.TunnelRemaining*
 references:
 - uid: TDMaker.Core.Components
   commentId: N:TDMaker.Core.Components
@@ -746,3 +770,10 @@ references:
   name: IsConnecting
   nameWithType: PathFollowComponent.IsConnecting
   fullName: TDMaker.Core.Components.PathFollowComponent.IsConnecting
+- uid: TDMaker.Core.Components.PathFollowComponent.TunnelRemaining*
+  commentId: Overload:TDMaker.Core.Components.PathFollowComponent.TunnelRemaining
+  isExternal: true
+  href: TDMaker.Core.Components.PathFollowComponent.html#TDMaker_Core_Components_PathFollowComponent_TunnelRemaining
+  name: TunnelRemaining
+  nameWithType: PathFollowComponent.TunnelRemaining
+  fullName: TDMaker.Core.Components.PathFollowComponent.TunnelRemaining

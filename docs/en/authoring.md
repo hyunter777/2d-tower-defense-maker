@@ -54,7 +54,8 @@ Secondary blasts and region pulses use the same fields without `Impact` and `Lif
 |---|---|
 | `Enabled` | Off = no melee slot. Soldiers without melee cannot block. |
 | `Damage` | Damage per strike. |
-| `Cooldown` | Seconds between strikes. |
+| `Cooldown` | Seconds from the start of one attack to the start of the next. |
+| `Strike Delay` | Seconds from the attack start to the moment the strike lands (default 0 = at once). See [Attack timing](#attack-timing-delay-and-bursts). |
 | `Range` | Contact range (range ellipse). |
 
 ### Ranged attack (list; each entry is an independent channel)
@@ -63,10 +64,64 @@ Secondary blasts and region pulses use the same fields without `Impact` and `Lif
 |---|---|
 | `Range` | Horizontal semi-axis `r` of the range ellipse; vertical is `r × k`. |
 | `Minimum Range` | Inner exclusion radius. |
-| `Cooldown` | Seconds between attacks. |
+| `Cooldown` | Seconds from the start of one attack to the start of the next. |
+| `Release Delay` | Seconds from the attack start to the first shot (default 0 = at once). See [Attack timing](#attack-timing-delay-and-bursts). |
+| `Extra Shots` | More shots in the same attack (default 0). Each shot deals the full damage. |
+| `Shot Interval` | Seconds between the shots of one attack (default 0.12). Only used when `Extra Shots` is above 0. |
 | `Damage` | Damage per hit. |
 | `Projectile` | Projectile asset; empty = instant hit. |
 | `Targets Flying` / `Targets Ground` | Eligible target types. |
+
+### Attack timing: delay and bursts
+
+By default, an attack hits or fires in the moment it starts. Use the timing fields when the picture needs time first: an archer draws
+the bow, a knight swings the sword.
+
+```
+attack start        first shot      2nd shot      3rd shot            next attack start
+|--- Release Delay ---|- Shot Interval -|- Shot Interval -|                    |
+|------------------------------- Cooldown -------------------------------------|
+```
+
+- The **Attack animation** starts at the attack start. The projectile, its launch sound and VFX, and the turret recoil come at each shot.
+- The **attack sound and attack VFX** (`Attack Cue` and `Attack Vfx` in the unit's `Hooks`) also come at each shot, or when the delayed strike
+  lands. For a sound at the attack start, such as a bow being drawn, set the optional `Wind Up Cue`. Only attacks with a delay play it.
+  A delayed strike on a target that is immune to its damage makes no attack sound.
+- The **cooldown counts from the attack start**. A delay inside the cooldown does not make the attack slower.
+- If the last shot or strike does not come before the cooldown ends, the next attack waits for it. Project Check warns about this:
+  `the last shot comes 1.4 s after the attack starts, not before its 1 s cooldown ends; …`.
+- **Enemies stand still while they shoot**, from the attack start to the last shot. With a long delay or burst, an enemy that has a target in
+  range hardly moves on. Project Check warns when it stands for half of the attack interval or more. Without a delay or burst it does not
+  stop. Ability attacks do not stop the enemy.
+- **Bursts:** `Extra Shots` 2 means three shots per attack, each with the full damage. Lower `Damage` if the tower should keep its DPS. The
+  DPS values in the inspectors and the Unit Workshop count every shot.
+- **Lost target (ranged):** if the target dies, hides or leaves the range before a shot, that shot goes to another target in range. If there
+  is none, the shot is lost.
+- **Lost target (melee):** a strike never changes its target. If the opponent is gone, the strike is lost.
+- A **stun**, or an effect with `Disable Attacks`, during the delay cancels the attack. The cooldown keeps running.
+- **Ability attacks** (`Use Attack`) use the same delay and burst fields. They repeat on the action's `Cooldown`; the cooldown inside the
+  attack block is not used.
+- Shots leave on simulation ticks (30 per second by default), so times are rounded up to the next tick.
+
+![Attack tab of the Unit Workshop: release delay, extra shots and shot interval, with the timeline of the three shots under the preview](assets/images/workshop-attack-timing.png)
+
+**Match an Attack animation**
+
+*Art Set frames.* Set `Attack Release Frame` on the art entry to the number of the frame that shows the release, counted from 0. Then set
+`Release Delay` (or `Strike Delay`). The frames before the release frame are spread over the delay, the release frame appears at the
+shot, and the rest play at `Action Frames Per Second`. You can change the delay later and the picture still fits.
+
+Example: eight attack frames, the arrow leaves in frame 5, 14 frames per second. A delay of 5 / 14 ≈ 0.36 s plays the draw at its normal
+speed. A delay of 0.6 s plays it more slowly. The three frames from the release on take 3 / 14 ≈ 0.21 s, so give the attack a cooldown of at
+least 0.6 s.
+
+*Prefab with an Animator.* The `Attack` trigger is set at the attack start. Set the delay to the time of the release in the clip: frame
+number ÷ the clip's sample rate. For frame 9 of a 30-samples clip, that is 0.3 s. Use a transition into the attack state without exit time and
+with a duration of 0, or the clip starts late.
+
+Check the result in the [Unit Workshop](editor-tools.md#attack-timing-and-direction-preview).
+
+With a burst, the frames are matched to the **first** shot only. The other shots leave while the following frames play.
 
 ### Recovery (enemy regeneration, hero recovery)
 
@@ -373,7 +428,7 @@ The same rule is used for the HUD's valid/invalid preview and by the simulation 
 
 | Group | Field | Meaning |
 |---|---|---|
-| Geometry | `Paths` | Path data (centre line, `Lane Count`, `Lane Spacing`, `Entry Node`, `Exit Node` (−1 = last), per-node lane spacing, `Air Route`). Usually written from the scene (see Level Authoring). |
+| Geometry | `Paths` | Path data (centre line, `Lane Count`, `Lane Spacing`, `Entry Node`, `Exit Node` (−1 = last), per-node lane spacing, `Air Route`, and the link to a next path: `Connection`, `Next Path`, `Tunnel Seconds`; see [Caves, doors and joined roads](path-links.md)). Usually written from the scene (see Level Authoring). |
 | | `Build Slots` | Slot position and default rally point. |
 | Content | `Waves` | Wave Set asset. |
 | | `Available Towers` | Base towers buildable on empty slots. |
@@ -425,6 +480,9 @@ Buttons: **Write Scene Geometry To Level Asset** (copies paths and slots into th
 | `Points` | Centre line in local space, entry → exit. |
 | `Lane Count` / `Lane Spacing` | Parallel sub-lanes generated from the centre line. Lane 0 is on the left of the travel direction. |
 | `Entry Node` / `Exit Node` | Where enemies appear / leak (−1 = last point). |
+| `Enemies` | What enemies do at the end of the path: `None` = leave the level, `Walk` = walk on to the next path, `Tunnel` = disappear and come out at the start of the next path ([Caves, doors and joined roads](path-links.md)). |
+| `Next Path` | Path of the same level that enemies continue on. |
+| `Seconds Inside` | Time an enemy stays hidden in the tunnel (default 2). |
 | `Point Lane Spacing` | Optional per-point spacing override (0 = default). |
 | `Air Route` | Presentation only: `Level View` draws the path as a dotted flight line instead of a road and leaves it out of the ground texture. Use it for routes that only flying enemies take (assign them in the wave groups); the simulation treats it like any path. |
 | `Gizmo Color` | Scene gizmo colour. |
@@ -462,11 +520,11 @@ Scripting: see [Presentation](presentation.md#simulationrunner-scripting) (`Simu
 
 ### Entity View Registry (`2D Tower Defense Maker/Entity View Registry`)
 
-`Runner` (auto-found), `Sprite Material` (empty = unlit material created at runtime), `Overrides` (view key → prefab, overrides asset prefabs), `Vfx Pool` and `Audio Player` (auto-found), `Prewarm Primitives`, `Death Fade Time`, `Splash Rings`, fallback colours per role, the mechanic toggles `Mechanic Arcs`, `Pulse Rings`, `Heal Glows`, `Trap Markers`, `Channel Beams`, `Reaction Lines`, `Transfer Color` (path-transfer trails), and for mines, companions and revival `Mine Flights`, `Remains Markers`, `Companion Color`, `Revive Color`, `Remains Color`. Art set keys: a mine's id replaces its marker sprite, `remains` replaces the body marker.
+`Runner` (auto-found), `Sprite Material` (empty = unlit material created at runtime), `Overrides` (view key → prefab, overrides asset prefabs), `Vfx Pool` and `Audio Player` (auto-found), `Prewarm Primitives`, `Death Fade Time`, `Splash Rings`, fallback colours per role, the mechanic toggles `Mechanic Arcs`, `Pulse Rings`, `Heal Glows`, `Trap Markers`, `Channel Beams`, `Reaction Lines`, `Transfer Color` (path-transfer trails), and for mines, companions and revival `Mine Flights`, `Remains Markers`, `Companion Color`, `Revive Color`, `Remains Color`. **Tunnels**: `Tunnel Enter Vfx` and `Tunnel Exit Vfx`. Art set keys: a mine's id replaces its marker sprite, `remains` replaces the body marker.
 
 ### Level View (`2D Tower Defense Maker/Level View`)
 
-Placeholder level drawing: a generated ground (grass colours, `Pixels Per Unit`, `Ground Margin`, `Decoration Density`, `Seed`, `Tint Camera Background`), path/border/lane/slot/entry/exit colours, `Path Padding`, `Slot Size`, `Show Lanes`. Replace or disable it when you have real level art.
+Placeholder level drawing: a generated ground (grass colours, `Pixels Per Unit`, `Ground Margin`, `Decoration Density`, `Seed`, `Tint Camera Background`), path/border/lane/slot/entry/exit colours, `Path Padding`, `Slot Size`, `Show Lanes`. `Draw Tunnels` (on by default) draws a cave or door at both ends of every tunnel; turn it off when your painted map already shows them ([Caves, doors and joined roads](path-links.md#what-players-see)). Replace or disable it when you have real level art.
 
 ### Game HUD and other presentation components
 

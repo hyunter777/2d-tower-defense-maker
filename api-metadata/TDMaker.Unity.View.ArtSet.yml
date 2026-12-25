@@ -19,6 +19,9 @@ items:
   - TDMaker.Unity.View.ArtSet.healthBarFill
   - TDMaker.Unity.View.ArtSet.healthBarInset
   - TDMaker.Unity.View.ArtSet.healthBarLow
+  - TDMaker.Unity.View.ArtSet.tunnelEntrance
+  - TDMaker.Unity.View.ArtSet.tunnelExit
+  - TDMaker.Unity.View.ArtSet.tunnelScale
   langs:
   - csharp
   - vb
@@ -247,6 +250,107 @@ items:
     arguments:
     - type: System.String
       value: Draw a marker on every build slot. Turn off when the painted map already shows the plots.
+- uid: TDMaker.Unity.View.ArtSet.tunnelEntrance
+  commentId: F:TDMaker.Unity.View.ArtSet.tunnelEntrance
+  id: tunnelEntrance
+  parent: TDMaker.Unity.View.ArtSet
+  langs:
+  - csharp
+  - vb
+  name: tunnelEntrance
+  nameWithType: ArtSet.tunnelEntrance
+  fullName: TDMaker.Unity.View.ArtSet.tunnelEntrance
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Picture drawn where a path goes into a tunnel (cave mouth, door; pivot at the centre of its ground
+      line). Units are drawn in front of it. Empty draws a generated stone opening; Level View > Draw Tunnels turns the pictures
+      off.")]
+
+      public Sprite tunnelEntrance'
+    return:
+      type: UnityEngine.Sprite
+    content.vb: '<Tooltip("Picture drawn where a path goes into a tunnel (cave mouth, door; pivot at the centre of its ground
+      line). Units are drawn in front of it. Empty draws a generated stone opening; Level View > Draw Tunnels turns the pictures
+      off.")>
+
+      Public tunnelEntrance As Sprite'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Picture drawn where a path goes into a tunnel (cave mouth, door; pivot at the centre of its ground line). Units
+        are drawn in front of it. Empty draws a generated stone opening; Level View > Draw Tunnels turns the pictures off.
+- uid: TDMaker.Unity.View.ArtSet.tunnelExit
+  commentId: F:TDMaker.Unity.View.ArtSet.tunnelExit
+  id: tunnelExit
+  parent: TDMaker.Unity.View.ArtSet
+  langs:
+  - csharp
+  - vb
+  name: tunnelExit
+  nameWithType: ArtSet.tunnelExit
+  fullName: TDMaker.Unity.View.ArtSet.tunnelExit
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Picture drawn where enemies come out of a tunnel. Empty uses the entrance picture.")]
+
+      public Sprite tunnelExit'
+    return:
+      type: UnityEngine.Sprite
+    content.vb: '<Tooltip("Picture drawn where enemies come out of a tunnel. Empty uses the entrance picture.")>
+
+      Public tunnelExit As Sprite'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Picture drawn where enemies come out of a tunnel. Empty uses the entrance picture.
+- uid: TDMaker.Unity.View.ArtSet.tunnelScale
+  commentId: F:TDMaker.Unity.View.ArtSet.tunnelScale
+  id: tunnelScale
+  parent: TDMaker.Unity.View.ArtSet
+  langs:
+  - csharp
+  - vb
+  name: tunnelScale
+  nameWithType: ArtSet.tunnelScale
+  fullName: TDMaker.Unity.View.ArtSet.tunnelScale
+  type: Field
+  assemblies:
+  - TDMaker.Unity
+  namespace: TDMaker.Unity.View
+  syntax:
+    content: '[Tooltip("Uniform world scale of the tunnel pictures.")]
+
+      [Min(0.01)]
+
+      public float tunnelScale'
+    return:
+      type: System.Single
+    content.vb: '<Tooltip("Uniform world scale of the tunnel pictures.")>
+
+      <Min(0.01)>
+
+      Public tunnelScale As Single'
+  attributes:
+  - type: UnityEngine.TooltipAttribute
+    ctor: UnityEngine.TooltipAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: Uniform world scale of the tunnel pictures.
+  - type: UnityEngine.MinAttribute
+    ctor: UnityEngine.MinAttribute.#ctor(System.Single)
+    arguments:
+    - type: System.Single
+      value: 0.01
 - uid: TDMaker.Unity.View.ArtSet.buildFrames
   commentId: F:TDMaker.Unity.View.ArtSet.buildFrames
   id: buildFrames

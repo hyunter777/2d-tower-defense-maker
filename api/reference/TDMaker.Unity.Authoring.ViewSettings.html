@@ -234,12 +234,46 @@ Class ViewSettings
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Drive an Animator found on the prefab with the standard parameters (Move, Speed, Attack, Hit, Die).</p>
+  <div class="markdown level1 summary"><p>Drive an Animator found on the prefab with the standard parameters (Move, Speed, Attack, Hit, Die; see <a class="xref" href="TDMaker.Unity.Authoring.ViewSettings.html#TDMaker_Unity_Authoring_ViewSettings_driveAnimatorDirection">driveAnimatorDirection</a> for Direction).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool driveAnimator</code></pre>
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Drive an Animator found on the prefab with the standard parameters: Move, Speed, Attack, Hit and Die.&quot;)]
+public bool driveAnimator</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_Authoring_ViewSettings_driveAnimatorDirection" data-uid="TDMaker.Unity.Authoring.ViewSettings.driveAnimatorDirection">
+  driveAnimatorDirection
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Also set the Animator's int parameter Direction (0 side, 1 up, 2 down) from the aim or movement direction. Off by default, so a
+controller with its own Direction parameter is left alone. Needs <a class="xref" href="TDMaker.Unity.Authoring.ViewSettings.html#TDMaker_Unity_Authoring_ViewSettings_driveAnimator">driveAnimator</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Also set the Animator&#39;s Int parameter Direction: 0 side, 1 up (back view), 2 down (front view). Units are then mirrored only in the side view. Needs Drive Animator. Leave off when your own scripts use a parameter with this name.&quot;)]
+public bool driveAnimatorDirection</code></pre>
   </div>
 
 

@@ -167,6 +167,37 @@ Class PathData
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_PathData_DefaultTunnelSeconds" data-uid="TDMaker.Unity.Authoring.PathData.DefaultTunnelSeconds">
+  DefaultTunnelSeconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds inside a newly made tunnel.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float DefaultTunnelSeconds = 2</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_PathData_DefaultWaveCallDistance" data-uid="TDMaker.Unity.Authoring.PathData.DefaultWaveCallDistance">
   DefaultWaveCallDistance
   
@@ -249,6 +280,38 @@ treats it like any other path.</p>
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_Authoring_PathData_connection" data-uid="TDMaker.Unity.Authoring.PathData.connection">
+  connection
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>What enemies do at the end of this path. The default leaves the level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;What enemies do at the end of this path: None = leave the level and cost lives, Walk = walk on to the next path, Tunnel = disappear and come out at the start of the next path.&quot;)]
+public PathConnection connection</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.Authoring.PathConnection.html">PathConnection</a></dt>
     <dd></dd>
   </dl>
 
@@ -419,6 +482,39 @@ public float laneSpacing</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_PathData_nextPath" data-uid="TDMaker.Unity.Authoring.PathData.nextPath">
+  nextPath
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Path that enemies continue on (zero-based index into the level's paths); used when <a class="xref" href="TDMaker.Unity.Authoring.PathData.html#TDMaker_Unity_Authoring_PathData_connection">connection</a> is not None.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Path that enemies continue on, counted from 0 in the level&#39;s path list. Only used when Connection is Walk or Tunnel.&quot;)]
+[Min(0)]
+public int nextPath</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_PathData_nodeLaneSpacing" data-uid="TDMaker.Unity.Authoring.PathData.nodeLaneSpacing">
   nodeLaneSpacing
   
@@ -482,6 +578,39 @@ public bool overrideWaveCall</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_PathData_tunnelSeconds" data-uid="TDMaker.Unity.Authoring.PathData.tunnelSeconds">
+  tunnelSeconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds an enemy stays inside a tunnel. Movement speed, slows and stuns do not change it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Seconds an enemy stays hidden inside the tunnel. Its movement speed does not change this. Only used when Connection is Tunnel.&quot;)]
+[Min(0)]
+public float tunnelSeconds</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_PathData_waveCallOffset" data-uid="TDMaker.Unity.Authoring.PathData.waveCallOffset">
   waveCallOffset
   
@@ -504,6 +633,106 @@ public bool overrideWaveCall</code></pre>
     <dd></dd>
   </dl>
 
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="TDMaker_Unity_Authoring_PathData_EntryPoint_" data-uid="TDMaker.Unity.Authoring.PathData.EntryPoint*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_PathData_EntryPoint" data-uid="TDMaker.Unity.Authoring.PathData.EntryPoint">
+  EntryPoint
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World position of the entry node (zero without points).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector2 EntryPoint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Vector2</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Authoring_PathData_ExitPoint_" data-uid="TDMaker.Unity.Authoring.PathData.ExitPoint*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_PathData_ExitPoint" data-uid="TDMaker.Unity.Authoring.PathData.ExitPoint">
+  ExitPoint
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World position of the exit node (zero without points).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector2 ExitPoint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Vector2</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Authoring_PathData_IsLinked_" data-uid="TDMaker.Unity.Authoring.PathData.IsLinked*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_PathData_IsLinked" data-uid="TDMaker.Unity.Authoring.PathData.IsLinked">
+  IsLinked
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether enemies continue on another path at the end of this one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsLinked { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
 
 
 

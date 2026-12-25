@@ -618,6 +618,38 @@ public bool airRoute</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_PathAuthoring_connection" data-uid="TDMaker.Unity.Authoring.PathAuthoring.connection">
+  connection
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>What enemies do at the end of this path. The default leaves the level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;None = leave the level and cost lives, Walk = walk on to the next path, Tunnel = disappear and come out at the start of the next path.&quot;)]
+public PathConnection connection</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.Authoring.PathConnection.html">PathConnection</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_PathAuthoring_controlLaneSpacing" data-uid="TDMaker.Unity.Authoring.PathAuthoring.controlLaneSpacing">
   controlLaneSpacing
   
@@ -904,6 +936,39 @@ public float laneSpacing</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_PathAuthoring_nextPath" data-uid="TDMaker.Unity.Authoring.PathAuthoring.nextPath">
+  nextPath
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Path of the same level that enemies continue on. A reference, so reordering paths keeps it. When it is missing or belongs
+to another level, the path bakes as if <a class="xref" href="TDMaker.Unity.Authoring.PathAuthoring.html#TDMaker_Unity_Authoring_PathAuthoring_connection">connection</a> were None and the validator reports it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Path of the same level that enemies continue on. Only used when Connection is Walk or Tunnel.&quot;)]
+public PathAuthoring nextPath</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.Authoring.PathAuthoring.html">PathAuthoring</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_PathAuthoring_overrideWaveCall" data-uid="TDMaker.Unity.Authoring.PathAuthoring.overrideWaveCall">
   overrideWaveCall
   
@@ -999,6 +1064,39 @@ public bool overrideWaveCall</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_PathAuthoring_tunnelSeconds" data-uid="TDMaker.Unity.Authoring.PathAuthoring.tunnelSeconds">
+  tunnelSeconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds an enemy stays inside a tunnel. Movement speed, slows and stuns do not change it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Seconds an enemy stays hidden inside the tunnel. Its movement speed does not change this. Only used when Connection is Tunnel.&quot;)]
+[Min(0)]
+public float tunnelSeconds</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_PathAuthoring_waveCallOffset" data-uid="TDMaker.Unity.Authoring.PathAuthoring.waveCallOffset">
   waveCallOffset
   
@@ -1069,6 +1167,43 @@ public bool overrideWaveCall</code></pre>
 </h2>
 
 
+  <a id="TDMaker_Unity_Authoring_PathAuthoring_LinkProblem_" data-uid="TDMaker.Unity.Authoring.PathAuthoring.LinkProblem*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_PathAuthoring_LinkProblem_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__" data-uid="TDMaker.Unity.Authoring.PathAuthoring.LinkProblem(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})">
+  LinkProblem(IReadOnlyList&lt;PathAuthoring&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Why the link to the next path cannot be used in a level with <code class="paramref">levelPaths</code>, or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LinkProblem(IReadOnlyList&lt;PathAuthoring&gt; levelPaths)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>levelPaths</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="TDMaker.Unity.Authoring.PathAuthoring.html">PathAuthoring</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="TDMaker_Unity_Authoring_PathAuthoring_RebuildFromCurve_" data-uid="TDMaker.Unity.Authoring.PathAuthoring.RebuildFromCurve*"></a>
 
   <h3 id="TDMaker_Unity_Authoring_PathAuthoring_RebuildFromCurve" data-uid="TDMaker.Unity.Authoring.PathAuthoring.RebuildFromCurve">
@@ -1109,7 +1244,7 @@ the first node and the exit the last. Returns false (and changes nothing) when t
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates path data with world-space points.</p>
+  <div class="markdown level1 summary"><p>Creates path data with world-space points. The link to the next path needs the level's path list and is left out.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1117,6 +1252,44 @@ the first node and the exit the last. Returns false (and changes nothing) when t
     <pre><code class="lang-csharp hljs">public PathData ToPathData()</code></pre>
   </div>
 
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.Authoring.PathData.html">PathData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Authoring_PathAuthoring_ToPathData_" data-uid="TDMaker.Unity.Authoring.PathAuthoring.ToPathData*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_PathAuthoring_ToPathData_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__" data-uid="TDMaker.Unity.Authoring.PathAuthoring.ToPathData(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})">
+  ToPathData(IReadOnlyList&lt;PathAuthoring&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates path data with world-space points and the link to the next path as an index into <code class="paramref">levelPaths</code>
+(the level's paths in order, without empty slots). A link that <a class="xref" href="TDMaker.Unity.Authoring.PathAuthoring.html#TDMaker_Unity_Authoring_PathAuthoring_LinkProblem_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__">LinkProblem(IReadOnlyList&lt;PathAuthoring&gt;)</a> reports becomes None.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PathData ToPathData(IReadOnlyList&lt;PathAuthoring&gt; levelPaths)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>levelPaths</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="TDMaker.Unity.Authoring.PathAuthoring.html">PathAuthoring</a>&gt;</dt>
+    <dd></dd>
+  </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">

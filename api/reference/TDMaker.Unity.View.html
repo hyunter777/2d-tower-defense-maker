@@ -90,6 +90,12 @@ Create one with <code>Assets/Create/2D Tower Defense Maker/Art Set</code>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.ArtSet.DirectionArt.html">ArtSet.DirectionArt</a></dt>
+      <dd><p>Pictures for one direction (up or down) of an <a class="xref" href="TDMaker.Unity.View.ArtSet.Entry.html">ArtSet.Entry</a>. A sequence left empty shows <a class="xref" href="TDMaker.Unity.View.ArtSet.DirectionArt.html#TDMaker_Unity_View_ArtSet_DirectionArt_sprite">sprite</a>;
+without a sprite as well, the entry's own (side) pictures are used.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.ArtSet.Entry.html">ArtSet.Entry</a></dt>
       <dd><p>Sprites for one view key.</p>
 </dd>
@@ -147,7 +153,8 @@ the same ellipse the simulation uses for range checks, so what is drawn is what 
       <dd><p>Pooled visual for one simulation entity: interpolated position, y-sorting, facing, optional health bar, hit flash,
 death fade, status-effect tint and icons, tower tier pips, projectile trail and orientation, hero death/return
 presentation, and an optional Animator driven with the standard parameters
-(<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers; missing parameters are skipped).
+(<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers and, when the view settings ask for it, <code>Direction</code> int;
+missing parameters are skipped).
 Add it to custom prefabs to control sorting and the body renderer; it is added automatically otherwise.</p>
 </dd>
     </dl>
@@ -187,7 +194,7 @@ Also routes per-template presentation hooks (VFX prefabs through <a class="xref"
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.LevelView.html">LevelView</a></dt>
       <dd><p>Draws level geometry for samples and prototypes: a generated ground texture (grass, roads that follow the lanes,
-rocks, tufts and trees), path entry/exit markers and stone build pads. Everything is procedural and deterministic.</p>
+rocks, tufts and trees), path entry/exit markers, tunnel ends and stone build pads. Everything is procedural and deterministic.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -303,6 +310,12 @@ pool after its lifetime (particle duration + start lifetime, or <span class="xre
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.ViewDirections.html">ViewDirections</a></dt>
+      <dd><p>The rules behind directional pictures as pure functions: which view a direction selects, which way the side view is
+mirrored and which attack frame is shown at a time. Used by <a class="xref" href="TDMaker.Unity.View.EntityView.html">EntityView</a>; previews can call them too.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.WaveStartedUnityEvent.html">WaveStartedUnityEvent</a></dt>
       <dd><p>Inspector event for <a class="xref" href="TDMaker.Unity.View.TDGameEvents.html#TDMaker_Unity_View_TDGameEvents_WaveStarted">WaveStarted</a>: wave number, total waves.</p>
 </dd>
@@ -382,6 +395,11 @@ Interfaces
 Enums
 </h3>
     <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.ArtSequence.html">ArtSequence</a></dt>
+      <dd><p>One frame sequence of an <a class="xref" href="TDMaker.Unity.View.ArtSet.Entry.html">ArtSet.Entry</a> that can differ by direction.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.GroundStyle.html">GroundStyle</a></dt>
       <dd><p>How <a class="xref" href="TDMaker.Unity.View.LevelView.html">LevelView</a> draws the ground.</p>
 </dd>
@@ -399,6 +417,11 @@ Enums
     <dl class="jumplist">
       <dt><a class="xref" href="TDMaker.Unity.View.TDKey.html">TDKey</a></dt>
       <dd><p>Keyboard keys used by the default PC controls.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a></dt>
+      <dd><p>Which picture of a tower or unit is shown. The values are also the values of the Animator int parameter <code>Direction</code>.</p>
 </dd>
     </dl>
     <h3 id="delegates">

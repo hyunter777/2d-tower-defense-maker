@@ -619,6 +619,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../path-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caves, doors and joined roads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../endless/" class="md-nav__link">
         
   
@@ -1163,6 +1191,32 @@ Generation depends on the seed. The preview uses the open scene's Simulation Run
 In a campaign, in the save slot (<code>CampaignProgress.GetBestWave</code>). Outside a campaign, <code>GameHud</code> keeps it in <code>TDMakerRecords/level-records.json</code> in the save folder (in the editor, Play Level uses its own <code>PlayLevel/</code> folder). See <a href="../endless/#best-wave">Endless mode – Best wave</a>.</p>
 <p><strong>My turret tower does not turn.</strong>
 The tower needs a view prefab whose <code>EntityView</code> has <strong>Aim Pivot</strong> assigned and an <strong>Aim Turn Speed</strong> above 0, and a ranged attack – the weapon follows the target of its ranged attacks (including ranged ability actions) only. If it turns but points the wrong way, adjust <strong>Aim Angle Offset</strong> (0 for art pointing right, −90 for art pointing up). See <a href="../presentation/#turret-towers">Turret towers</a>.</p>
+<p><strong>The arrow leaves before my archer has drawn the bow.</strong>
+Set <code>Release Delay</code> on the ranged attack, and <code>Attack Release Frame</code> on the art set entry to the frame in which the arrow leaves. With an Animator, set the delay to the time of that frame in the clip. See <a href="../authoring/#attack-timing-delay-and-bursts">Attack timing</a>.</p>
+<p><strong>The attack sound comes too late.</strong>
+On an attack with a delay, <code>Attack Cue</code> and <code>Attack Vfx</code> play when the shot leaves or the strike lands. Put a sound for the attack start into <code>Wind Up Cue</code>, for example the bow being drawn. See <a href="../presentation/#presentation-hooks-vfx-and-audio">Presentation hooks</a>.</p>
+<p><strong>My tower has attack frames but never plays them.</strong>
+On an art set tower without up or down pictures, set <code>Attack Release Frame</code> to 0 or higher, or turn on <code>Turn To Target</code>. Otherwise the tower keeps its still sprite.</p>
+<p><strong>How do I make a tower fire several shots in a row?</strong>
+Set <code>Extra Shots</code> and <code>Shot Interval</code> on its ranged attack. <code>Extra Shots</code> 2 gives three shots per attack. Each shot deals the full damage, so lower <code>Damage</code> to keep the same DPS.</p>
+<p><strong>My tower attacks more slowly than its cooldown.</strong>
+The last shot of the attack does not come before the cooldown ends, and the next attack waits for it. Shorten <code>Release Delay</code> or <code>Shot Interval</code>, use fewer <code>Extra Shots</code>, or raise the <code>Cooldown</code>. Project Check warns about this.</p>
+<p><strong>My ranged enemy hardly moves when soldiers are near.</strong>
+An enemy stands still from the start of a ranged attack to its last shot. Shorten <code>Release Delay</code> or the burst, or raise the <code>Cooldown</code>.</p>
+<p><strong>How do I show my tower or unit from the back and the front?</strong>
+Add <strong>Up</strong> and <strong>Down</strong> pictures to its art set entry, use the Animator parameter <code>Direction</code> with <code>Drive Animator Direction</code> on, or set the direction sprites on the prefab's <code>EntityView</code>. See <a href="../presentation/#directional-art">Directional art</a>.</p>
+<p><strong>My prefab tower changes between up and down but never looks left.</strong>
+A tower prefab's body is not mirrored, because it is usually the base. Assign the figure's SpriteRenderer as <strong>Direction Renderer</strong> on the <code>EntityView</code>. With an Animator, leave the three direction sprites empty. See <a href="../presentation/#way-2-prefab-with-an-animator">Directional art</a>.</p>
+<p><strong>How do I put a cave or a door in the middle of a road?</strong>
+Select a point of the path in the Map Editor and press <strong>Split Path Here</strong>, then move the start of the second half to where enemies should come out. See <a href="../path-links/#put-a-cave-or-door-in-the-middle-of-a-road">Caves, doors and joined roads</a>.</p>
+<p><strong>Enemies disappear and come back at the same place.</strong>
+The path was split, but the second half still starts at the cut. Drag its first point to the exit of the cave.</p>
+<p><strong>A stone opening is drawn over the cave on my painted map.</strong>
+Turn off <strong>Draw Tunnels</strong> on the scene's <code>Level View</code>.</p>
+<p><strong>Can towers hit enemies inside a cave?</strong>
+No. Hidden enemies cannot be targeted, damaged, healed or slowed. Effects they already have are paused until they come out. See <a href="../path-links/#rules-while-an-enemy-is-hidden">Rules while an enemy is hidden</a>.</p>
+<p><strong>The wave does not end, but I see no enemies.</strong>
+Check for a long tunnel. Enemies inside still count as alive. Project Check warns about tunnels over 30 seconds.</p>
 <p><strong>My question is not answered here. Where can I ask?</strong>
 Post it in <a href="https://github.com/hyunter777/2d-tower-defense-maker/discussions/categories/q-a">Q&amp;A discussions</a>. Report bugs as an <a href="https://github.com/hyunter777/2d-tower-defense-maker/issues">issue</a>, and use <strong>hyunter@flycat.co.kr</strong> for private matters. <a href="../support-license/#getting-help">Support and licenses</a> lists what to include.</p>
 

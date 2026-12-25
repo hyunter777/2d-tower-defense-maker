@@ -4153,7 +4153,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "TDMaker.Editor.UnitFrames",
-      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Editor.UnitFrames.yml\" sourcestartlinenumber=\"1\">Bulk frame registration for the Unit Workshop: sorts sprite files into walk / idle / attack / hurt / death sequences by\nfile name (&quot;Orc_Walk_003&quot;, &quot;walk (2)&quot;, &quot;1_ATTACK_005&quot;, &quot;goblinRun07&quot;, &quot;Hit1&quot;), fixes their texture import settings\n(single sprite, pivot at the feet, compressed) and writes the sequences into an <xref href=\"TDMaker.Unity.View.ArtSet.Entry\" data-throw-if-not-resolved=\"false\"></xref>.\nFacing is never guessed; the author ticks Faces Left.</p>\n"
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Editor.UnitFrames.yml\" sourcestartlinenumber=\"1\">Bulk frame registration for the Unit Workshop: sorts sprite files into walk / idle / attack / hurt / death sequences by\nfile name (&quot;Orc_Walk_003&quot;, &quot;walk (2)&quot;, &quot;1_ATTACK_005&quot;, &quot;goblinRun07&quot;, &quot;Hit1&quot;), fixes their texture import settings\n(single sprite, pivot at the feet, compressed) and writes the sequences into an <xref href=\"TDMaker.Unity.View.ArtSet.Entry\" data-throw-if-not-resolved=\"false\"></xref>.\nThe words side, up / back and down / front in a file or subfolder name choose the view (up and down frames go to the\nentry's direction groups; a drop with one of these views only fills the side view). Left or right facing is never guessed; the author ticks Faces Left.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -5403,6 +5403,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "../api-metadata/TDMaker.Unity.Authoring.PathConnection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "reference/TDMaker.Unity.Authoring.PathConnection.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "TDMaker.Unity.Authoring.PathConnection",
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.Authoring.PathConnection.yml\" sourcestartlinenumber=\"1\">What happens to an enemy that reaches the end of a path.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "../api-metadata/TDMaker.Unity.Authoring.PathData.yml",
       "output": {
         ".html": {
@@ -5442,6 +5456,20 @@
       "IsMRef": true,
       "Title": "TDMaker.Unity.Authoring.PathGeometry",
       "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.Authoring.PathGeometry.yml\" sourcestartlinenumber=\"1\">Authoring geometry helpers: smooth curves (centripetal Catmull-Rom) sampled into simulation nodes, and nearest-point\nqueries on path center lines. Used by <xref href=\"TDMaker.Unity.Authoring.PathAuthoring\" data-throw-if-not-resolved=\"false\"></xref> curve mode and the editor's Map Editor.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "../api-metadata/TDMaker.Unity.Authoring.PathLinks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "reference/TDMaker.Unity.Authoring.PathLinks.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "TDMaker.Unity.Authoring.PathLinks",
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.Authoring.PathLinks.yml\" sourcestartlinenumber=\"1\">Helpers for path lists whose paths continue on each other (<xref href=\"TDMaker.Unity.Authoring.PathData.nextPath\" data-throw-if-not-resolved=\"false\"></xref>): list edits that keep every\nlink on the same path, and the link checks shared by the bake and the validator.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -6943,6 +6971,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "../api-metadata/TDMaker.Unity.View.ArtSequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "reference/TDMaker.Unity.View.ArtSequence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "TDMaker.Unity.View.ArtSequence",
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.ArtSequence.yml\" sourcestartlinenumber=\"1\">One frame sequence of an <xref href=\"TDMaker.Unity.View.ArtSet.Entry\" data-throw-if-not-resolved=\"false\"></xref> that can differ by direction.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "../api-metadata/TDMaker.Unity.View.ArtSet.DirectionArt.yml",
+      "output": {
+        ".html": {
+          "relative_path": "reference/TDMaker.Unity.View.ArtSet.DirectionArt.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "TDMaker.Unity.View.ArtSet.DirectionArt",
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.ArtSet.DirectionArt.yml\" sourcestartlinenumber=\"1\">Pictures for one direction (up or down) of an <xref href=\"TDMaker.Unity.View.ArtSet.Entry\" data-throw-if-not-resolved=\"false\"></xref>. A sequence left empty shows <xref href=\"TDMaker.Unity.View.ArtSet.DirectionArt.sprite\" data-throw-if-not-resolved=\"false\"></xref>;\nwithout a sprite as well, the entry's own (side) pictures are used.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "../api-metadata/TDMaker.Unity.View.ArtSet.Entry.yml",
       "output": {
         ".html": {
@@ -7135,7 +7191,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "TDMaker.Unity.View.EntityView",
-      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.EntityView.yml\" sourcestartlinenumber=\"1\">Pooled visual for one simulation entity: interpolated position, y-sorting, facing, optional health bar, hit flash,\ndeath fade, status-effect tint and icons, tower tier pips, projectile trail and orientation, hero death/return\npresentation, and an optional Animator driven with the standard parameters\n(<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers; missing parameters are skipped).\nAdd it to custom prefabs to control sorting and the body renderer; it is added automatically otherwise.</p>\n"
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.EntityView.yml\" sourcestartlinenumber=\"1\">Pooled visual for one simulation entity: interpolated position, y-sorting, facing, optional health bar, hit flash,\ndeath fade, status-effect tint and icons, tower tier pips, projectile trail and orientation, hero death/return\npresentation, and an optional Animator driven with the standard parameters\n(<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers and, when the view settings ask for it, <code>Direction</code> int;\nmissing parameters are skipped).\nAdd it to custom prefabs to control sorting and the body renderer; it is added automatically otherwise.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -7289,7 +7345,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "TDMaker.Unity.View.LevelView",
-      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.LevelView.yml\" sourcestartlinenumber=\"1\">Draws level geometry for samples and prototypes: a generated ground texture (grass, roads that follow the lanes,\nrocks, tufts and trees), path entry/exit markers and stone build pads. Everything is procedural and deterministic.</p>\n"
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.LevelView.yml\" sourcestartlinenumber=\"1\">Draws level geometry for samples and prototypes: a generated ground texture (grass, roads that follow the lanes,\nrocks, tufts and trees), path entry/exit markers, tunnel ends and stone build pads. Everything is procedural and deterministic.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -7682,6 +7738,34 @@
       "IsMRef": true,
       "Title": "TDMaker.Unity.View.VictoryUnityEvent",
       "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.VictoryUnityEvent.yml\" sourcestartlinenumber=\"1\">Inspector event for <xref href=\"TDMaker.Unity.View.TDGameEvents.Victory\" data-throw-if-not-resolved=\"false\"></xref>: star rating.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "../api-metadata/TDMaker.Unity.View.ViewDirection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "reference/TDMaker.Unity.View.ViewDirection.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "TDMaker.Unity.View.ViewDirection",
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.ViewDirection.yml\" sourcestartlinenumber=\"1\">Which picture of a tower or unit is shown. The values are also the values of the Animator int parameter <code>Direction</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "../api-metadata/TDMaker.Unity.View.ViewDirections.yml",
+      "output": {
+        ".html": {
+          "relative_path": "reference/TDMaker.Unity.View.ViewDirections.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "TDMaker.Unity.View.ViewDirections",
+      "Summary": "<p sourcefile=\"../api-metadata/TDMaker.Unity.View.ViewDirections.yml\" sourcestartlinenumber=\"1\">The rules behind directional pictures as pure functions: which view a direction selects, which way the side view is\nmirrored and which attack frame is shown at a time. Used by <xref href=\"TDMaker.Unity.View.EntityView\" data-throw-if-not-resolved=\"false\"></xref>; previews can call them too.</p>\n"
     },
     {
       "type": "ManagedReference",

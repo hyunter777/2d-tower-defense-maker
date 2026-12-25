@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class UnitFrames | 2D Tower Defense Maker API ">
       
-      <meta name="description" content="Bulk frame registration for the Unit Workshop: sorts sprite files into walk / idle / attack / hurt / death sequences by file name (&amp;quot;Orc_Walk_003&amp;quot;, &amp;quot;walk (2)&amp;quot;, &amp;quot;1_ATTACK_005&amp;quot;, &amp;quot;goblinRun07&amp;quot;, &amp;quot;Hit1&amp;quot;), fixes their texture import settings (single sprite, pivot at the feet, compressed) and writes the sequences into an . Facing is never guessed; the author ticks Faces Left.">
+      <meta name="description" content="Bulk frame registration for the Unit Workshop: sorts sprite files into walk / idle / attack / hurt / death sequences by file name (&amp;quot;Orc_Walk_003&amp;quot;, &amp;quot;walk (2)&amp;quot;, &amp;quot;1_ATTACK_005&amp;quot;, &amp;quot;goblinRun07&amp;quot;, &amp;quot;Hit1&amp;quot;), fixes their texture import settings (single sprite, pivot at the feet, compressed) and writes the sequences into an . The words side, up / back and down / front in a file or subfolder name choose the view (up and down frames go to the entry&#39;s direction groups; a drop with one of these views only fills the side view). Left or right facing is never guessed; the author ticks Faces Left.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,7 +86,8 @@ Class UnitFrames
   <div class="markdown summary"><p>Bulk frame registration for the Unit Workshop: sorts sprite files into walk / idle / attack / hurt / death sequences by
 file name (&quot;Orc_Walk_003&quot;, &quot;walk (2)&quot;, &quot;1_ATTACK_005&quot;, &quot;goblinRun07&quot;, &quot;Hit1&quot;), fixes their texture import settings
 (single sprite, pivot at the feet, compressed) and writes the sequences into an <a class="xref" href="TDMaker.Unity.View.ArtSet.Entry.html">ArtSet.Entry</a>.
-Facing is never guessed; the author ticks Faces Left.</p>
+The words side, up / back and down / front in a file or subfolder name choose the view (up and down frames go to the
+entry's direction groups; a drop with one of these views only fills the side view). Left or right facing is never guessed; the author ticks Faces Left.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -254,6 +255,90 @@ centre (the feet), no mip maps, alpha is transparency, normal-quality compressio
 
 
 
+  <a id="TDMaker_Editor_UnitFrames_DirectionOf_" data-uid="TDMaker.Editor.UnitFrames.DirectionOf*"></a>
+
+  <h3 id="TDMaker_Editor_UnitFrames_DirectionOf_System_String_" data-uid="TDMaker.Editor.UnitFrames.DirectionOf(System.String)">
+  DirectionOf(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The view a name asks for with a whole word: &quot;side&quot;, &quot;up&quot; or &quot;back&quot;, &quot;down&quot; or &quot;front&quot; (&quot;backup&quot; and &quot;upgrade&quot; are other
+words, and so are action names such as &quot;knock_back&quot; or &quot;StandUp&quot;). Null without such a word; <a class="xref" href="TDMaker.Unity.View.ViewDirection.html#TDMaker_Unity_View_ViewDirection_Side">Side</a> when the words disagree.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ViewDirection? DirectionOf(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Editor_UnitFrames_DirectionOf_" data-uid="TDMaker.Editor.UnitFrames.DirectionOf*"></a>
+
+  <h3 id="TDMaker_Editor_UnitFrames_DirectionOf_System_String_System_String_System_Collections_Generic_IEnumerable_System_String__" data-uid="TDMaker.Editor.UnitFrames.DirectionOf(System.String,System.String,System.Collections.Generic.IEnumerable{System.String})">
+  DirectionOf(string, string, IEnumerable&lt;string&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The view of a sprite: its own name first, then its file name, then its folders from the nearest up to the dropped one,
+else null. The dropped folder (and the folder of files dropped one by one) usually carries the unit's name, so it counts
+only when it is named after nothing but the view (&quot;up&quot;, &quot;02_back&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ViewDirection? DirectionOf(string spriteName, string texturePath, IEnumerable&lt;string&gt; droppedPaths)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spriteName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Name of the sprite (differs from the file name in sliced sheets).</p>
+</dd>
+    <dt><code>texturePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Asset path of its texture.</p>
+</dd>
+    <dt><code>droppedPaths</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>The dropped asset paths.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="TDMaker_Editor_UnitFrames_LoadSprites_" data-uid="TDMaker.Editor.UnitFrames.LoadSprites*"></a>
 
   <h3 id="TDMaker_Editor_UnitFrames_LoadSprites_System_Collections_Generic_IList_System_String__" data-uid="TDMaker.Editor.UnitFrames.LoadSprites(System.Collections.Generic.IList{System.String})">
@@ -299,7 +384,9 @@ centre (the feet), no mip maps, alpha is transparency, normal-quality compressio
   </h3>
 
   <div class="markdown level1 summary"><p>Registers dropped files or folders into <code class="paramref">entry</code> of <code class="paramref">set</code> (with Undo): sequences that
-were found replace the entry's arrays, the idle sprite is the first idle (or walk) frame when the entry has none.</p>
+were found replace the entry's arrays, the idle sprite is the first idle (or walk) frame when the entry has none.
+Up and down frames go to the entry's direction groups the same way, unless the drop has only one of them (see <span class="xref">TDMaker.Editor.UnitFrames.SplitViews``1(System.Collections.Generic.IList{System.Collections.Generic.KeyValuePair{System.String,``0}},System.Collections.Generic.IList{System.Nullable{TDMaker.Unity.View.ViewDirection}},System.Nullable{TDMaker.Unity.View.ViewDirection}@)</span>). Hurt and death frames exist once per entry: the side
+ones are used, else the down (front) ones, else the up ones.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

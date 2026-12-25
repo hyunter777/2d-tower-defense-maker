@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class EntityView | 2D Tower Defense Maker API ">
       
-      <meta name="description" content="Pooled visual for one simulation entity: interpolated position, y-sorting, facing, optional health bar, hit flash, death fade, status-effect tint and icons, tower tier pips, projectile trail and orientation, hero death/return presentation, and an optional Animator driven with the standard parameters (Move bool, Speed float, Attack/Hit/Die triggers; missing parameters are skipped). Add it to custom prefabs to control sorting and the body renderer; it is added automatically otherwise.">
+      <meta name="description" content="Pooled visual for one simulation entity: interpolated position, y-sorting, facing, optional health bar, hit flash, death fade, status-effect tint and icons, tower tier pips, projectile trail and orientation, hero death/return presentation, and an optional Animator driven with the standard parameters (Move bool, Speed float, Attack/Hit/Die triggers and, when the view settings ask for it, Direction int; missing parameters are skipped). Add it to custom prefabs to control sorting and the body renderer; it is added automatically otherwise.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -86,7 +86,8 @@ Class EntityView
   <div class="markdown summary"><p>Pooled visual for one simulation entity: interpolated position, y-sorting, facing, optional health bar, hit flash,
 death fade, status-effect tint and icons, tower tier pips, projectile trail and orientation, hero death/return
 presentation, and an optional Animator driven with the standard parameters
-(<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers; missing parameters are skipped).
+(<code>Move</code> bool, <code>Speed</code> float, <code>Attack</code>/<code>Hit</code>/<code>Die</code> triggers and, when the view settings ask for it, <code>Direction</code> int;
+missing parameters are skipped).
 Add it to custom prefabs to control sorting and the body renderer; it is added automatically otherwise.</p>
 </div>
   <div class="markdown conceptual"></div>
@@ -582,6 +583,41 @@ public sealed class EntityView : MonoBehaviour</code></pre>
 
 
 
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="TDMaker_Unity_View_EntityView_TunnelFadeTime" data-uid="TDMaker.Unity.View.EntityView.TunnelFadeTime">
+  TunnelFadeTime
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Game seconds of the fade into and out of a tunnel (shorter when the tunnel itself is shorter).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float TunnelFadeTime = 0.25</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
 
@@ -832,6 +868,70 @@ public sealed class EntityView : MonoBehaviour</code></pre>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_View_EntityView_Direction_" data-uid="TDMaker.Unity.View.EntityView.Direction*"></a>
+
+  <h3 id="TDMaker_Unity_View_EntityView_Direction" data-uid="TDMaker.Unity.View.EntityView.Direction">
+  Direction
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The view currently selected by the aim or movement direction (always <a class="xref" href="TDMaker.Unity.View.ViewDirection.html#TDMaker_Unity_View_ViewDirection_Side">Side</a> without directional art).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ViewDirection Direction { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_View_EntityView_DirectionRenderer_" data-uid="TDMaker.Unity.View.EntityView.DirectionRenderer*"></a>
+
+  <h3 id="TDMaker_Unity_View_EntityView_DirectionRenderer" data-uid="TDMaker.Unity.View.EntityView.DirectionRenderer">
+  DirectionRenderer
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Renderer whose picture follows the direction on a prefab view, or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SpriteRenderer DirectionRenderer { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">SpriteRenderer</span></dt>
     <dd></dd>
   </dl>
 
@@ -1418,6 +1518,38 @@ public sealed class EntityView : MonoBehaviour</code></pre>
 
 
 
+  <a id="TDMaker_Unity_View_EntityView_TunnelVisibility_" data-uid="TDMaker.Unity.View.EntityView.TunnelVisibility*"></a>
+
+  <h3 id="TDMaker_Unity_View_EntityView_TunnelVisibility" data-uid="TDMaker.Unity.View.EntityView.TunnelVisibility">
+  TunnelVisibility
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How much of the unit shows while it passes a tunnel: 1 outside, 0 hidden inside, between while it fades at an end.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float TunnelVisibility { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -1503,7 +1635,8 @@ public sealed class EntityView : MonoBehaviour</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>World position of the muzzle when one is assigned and active; false otherwise.</p>
+  <div class="markdown level1 summary"><p>World position where shots start: the prefab's muzzle for the current direction, or the art set entry's release
+point; false when neither is set (shots then start at the centre).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

@@ -1998,7 +1998,7 @@ belongs to the module: when any of them throws, the whole module is disabled for
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Predicts fixed-course aim by traversing path segments from the current position at observed movement speed. Blocked or stationary targets are not led.</p>
+  <div class="markdown level1 summary"><p>Predicts fixed-course aim by traversing path segments from the current position at observed movement speed. Blocked or stationary targets are not led, and prediction stops at a tunnel entrance.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2192,7 +2192,7 @@ recorded as an extension fault.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Queries active enemies using the shared ellipse. Results are ascending Id; the caller owns and reuses its buffer.</p>
+  <div class="markdown level1 summary"><p>Queries active enemies using the shared ellipse, without enemies inside a tunnel. Results are ascending Id; the caller owns and reuses its buffer.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2845,7 +2845,8 @@ for the rest of the run and the fault is recorded in <a class="xref" href="TDMak
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd></dd>
+    <dd><p>False when the request was not queued: a hook cancelled it, a capacity was reached or the target is inside a tunnel.</p>
+</dd>
   </dl>
 
 
@@ -2915,7 +2916,7 @@ been resolved yet, which is how <a class="xref" href="TDMaker.Core.IDeathHook.ht
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Changes position without advancing a path cursor; invalidates spatial queries immediately.</p>
+  <div class="markdown level1 summary"><p>Changes position without advancing a path cursor; invalidates spatial queries immediately. Returns false for a missing entity or an enemy inside a tunnel.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -3356,7 +3357,7 @@ This is a usage error rather than a mismatch, so it is not reported through <cod
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Atomically changes path/lane/cursor/position, clears interception and refreshes the spatial index. Invalid geometry changes nothing.</p>
+  <div class="markdown level1 summary"><p>Atomically changes path/lane/cursor/position, clears interception and refreshes the spatial index. Invalid geometry or an enemy inside a tunnel changes nothing.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

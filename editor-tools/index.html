@@ -858,6 +858,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#attack-timing-and-direction-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack timing and direction preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#turret-preview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1074,6 +1085,34 @@
     
   
     Campaigns and upgrades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../path-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caves, doors and joined roads
   
 
     
@@ -1808,6 +1847,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#attack-timing-and-direction-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack timing and direction preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#turret-preview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2100,7 +2150,7 @@
 </ul>
 <p><img alt="Content page with a tower selected: asset list, sprite preview, problems and the levels and shops that use it" src="../assets/images/content.png" /></p>
 <h3 id="samples-page">Samples page<a class="headerlink" href="#samples-page" title="Permanent link">&para;</a></h3>
-<p><strong>Tools &gt; 2D Tower Defense Maker &gt; Samples &gt; Browse Samples</strong> opens the hub on its <strong>Samples</strong> page, which separates the complete <strong>Sample Game</strong> (title, slots, campaign, star shop and battles) from feature examples (Basic, Crossroads and Winding Pass). It also links back to New Level. Sample regeneration stays in the same <strong>Samples</strong> menu and the page runs it for you; it is available only when the add-on's editor scripts are installed and asks before resetting generated samples. These examples demonstrate choices you can replace in your own game; they are not mandatory Maker configuration.</p>
+<p><strong>Tools &gt; 2D Tower Defense Maker &gt; Samples &gt; Browse Samples</strong> opens the hub on its <strong>Samples</strong> page, which separates the complete <strong>Sample Game</strong> (title, slots, campaign, star shop and battles) from feature examples (Basic, Crossroads, Winding Pass, Crossroads Endless and Hollow Hill). It also links back to New Level. Sample regeneration stays in the same <strong>Samples</strong> menu and the page runs it for you; it is available only when the add-on's editor scripts are installed and asks before resetting generated samples. These examples demonstrate choices you can replace in your own game; they are not mandatory Maker configuration.</p>
 <hr />
 <h2 id="new-level-wizard">New Level wizard<a class="headerlink" href="#new-level-wizard" title="Permanent link">&para;</a></h2>
 <p><strong>Tools &gt; 2D Tower Defense Maker &gt; New Level</strong> makes a playable level in one step.</p>
@@ -2203,6 +2253,9 @@
 <li><strong>Polyline mode</strong>: the original point list, used as it is, with <code>Entry Node</code> / <code>Exit Node</code>. Existing paths stay polylines; switching a polyline to curve mode seeds the control points from its points (entry to exit), so the shape is kept. Switching back keeps the generated nodes.</li>
 <li>The path list renames (type in the row), reorders (▲▼ – waves refer to paths by <strong>index</strong>) and deletes paths. Clicking another path's line in the Scene view selects it.</li>
 <li>Every path shows its road band, all sub-lanes, direction arrows, <code>ENTRY</code> / <code>EXIT</code> markers and its wave-call button.</li>
+<li><strong>When the path ends</strong> chooses what enemies do at the end of the selected path: <strong>Leave the level</strong>, <strong>Walk on to</strong> another path or <strong>Tunnel to</strong> another path, with <strong>Next Path</strong> and <strong>Seconds Inside</strong>. When you choose a link, the path with the nearest start is suggested. Walk links are drawn as a dashed line with an arrow, tunnels as two gates of the same colour with a dotted line and the seconds.</li>
+<li><strong>Split Path Here</strong> cuts the path in two at the selected point and links the halves with a tunnel. Then move the start of the second half to where enemies should come out. See <a href="../path-links/">Caves, doors and joined roads</a>.</li>
+<li>A path that is only reached from another path shows <code>FROM #n</code> instead of <code>ENTRY</code> and has no wave-call button, unless a wave group spawns on it.</li>
 </ul>
 <h3 id="camera-framing-and-larger-maps">Camera framing and larger maps<a class="headerlink" href="#camera-framing-and-larger-maps" title="Permanent link">&para;</a></h3>
 <p>The <strong>Camera Framing</strong> section edits the level's framing (Level Asset, or a scene override on Level Authoring): <strong>Fit Whole Map</strong> (default – the whole map on one screen, no player pan or zoom), <strong>Fit Height Scroll Horizontally</strong>, <strong>Fit Width Scroll Vertically</strong> or <strong>Fixed View Size</strong>, the <strong>Start Focus</strong> and an optional <strong>Intro Pan</strong> along the first path. With <strong>Show start screen</strong> on, the Scene view draws the first screen of the level as a green rectangle for the chosen reference aspect (16:9 by default; 16:10, 21:9, 4:3), using the same math as the game camera – so you see what fits on screen before pressing Play. For a scrolling level, paint the map wider (or taller) than 16:9 and keep the same pixels-per-unit; see <a href="../presentation/">Presentation</a> for the camera inputs.</p>
@@ -2307,6 +2360,7 @@
 <p>Inspector:</p>
 <ul>
 <li><strong>Lanes</strong>: <code>Lane Count</code>, <code>Lane Spacing</code>, <code>Entry Node</code>, <code>Exit At Last Node</code> / <code>Exit Node</code>.</li>
+<li><strong>When The Path Ends</strong>: <code>Enemies</code>, <code>Next Path</code>, <code>Seconds Inside</code> (<a href="../path-links/">Caves, doors and joined roads</a>).</li>
 <li><strong>Scene Editing</strong>: <code>Snap</code> toggle and <code>Step</code> (stored in editor preferences).</li>
 <li><strong>Points</strong> list with per-point <code>Lane Width</code>, plus <strong>Reverse</strong> (swap direction) and <strong>Reset Widths</strong>.</li>
 <li><strong>Build Slots / Ranges</strong> toggles show every build slot, its rally point and tower ranges while you edit paths.</li>
@@ -2473,6 +2527,7 @@
 <li><strong>Import is two steps: a plan, then Apply.</strong> <strong>Tools &gt; 2D Tower Defense Maker &gt; Content &gt; Import JSON…</strong> opens the import window: choose the file, optionally set a <strong>Target folder</strong>, press <strong>Reload plan</strong> and read the plan. Nothing is written while planning, so the plan can sit there as long as you like.</li>
 <li><strong>The plan</strong> matches each entry to an existing asset (same guid, else the same path with the same type – a different type at that path is rejected) or marks it as a creation, builds a temporary copy, fills it field by field, resolves references (guid and local id, then path, then other entries of the same file), runs the asset schema upgrade on the copy, and lists every field change, every reference it could not resolve and every warning. A single rejected entry blocks the whole import.</li>
 <li><strong>Gates.</strong> A file from a newer <code>formatVersion</code> is refused (<em>made by a newer 2D Tower Defense Maker</em>), an unknown asset type is refused with the type, the asset name and its path, and an entry whose schema version is newer than this build is refused.</li>
+<li><strong>Missing fields.</strong> A field that the file does not contain gets its default value, also on an existing asset. The plan lists these changes, so check it before <strong>Apply</strong> when the file comes from an older version.</li>
 <li><strong>Unknown keys</strong> are looked up through <code>[FormerlySerializedAs]</code> on the target type and applied to the renamed field (array elements included); a key with nothing to match is dropped with a warning.</li>
 <li><strong>Apply</strong> refuses to run when a target asset changed after the plan was made, then imports in one undo group named <em>Import Content JSON</em>: new assets are created first, existing ones are updated in place (keeping their guid and name), and the project is saved. <strong>Ctrl+Z</strong> restores the previous field values; created files are not removed by Undo, which is why the window keeps a <strong>Delete created assets</strong> button (also <code>ContentJson.DeleteCreatedAssets</code>).</li>
 <li><strong>Missing references</strong> are reported. An update keeps the value the asset already had unless <strong>Clear references the file cannot resolve</strong> is on; a new asset gets an empty field.</li>
@@ -2507,7 +2562,7 @@
 </tr>
 <tr>
 <td><strong>Attack</strong></td>
-<td>A melee card and one card per ranged attack (reorder, remove, add) with the damage block, target types and the projectile: pick one or press <strong>New</strong> to create it next to the unit, and edit its data in place.</td>
+<td>A melee card and one card per ranged attack (reorder, remove, add) with the damage block, target types, the timing fields (<code>Strike Delay</code>; <code>Release Delay</code>, <code>Extra Shots</code>, <code>Shot Interval</code>; see <a href="../authoring/#attack-timing-delay-and-bursts">Attack timing</a>) and the projectile: pick one or press <strong>New</strong> to create it next to the unit, and edit its data in place.</td>
 </tr>
 <tr>
 <td><strong>Mechanics</strong></td>
@@ -2519,7 +2574,7 @@
 </tr>
 <tr>
 <td><strong>Look</strong></td>
-<td>View settings, the art set entry of this view key (created on request), frame arrays, scale, health bar placement, <strong>Art Faces LEFT</strong>, and the frame drop area (below).</td>
+<td>View settings, the art set entry of this view key (created on request), frame arrays, <code>Attack Release Frame</code>, release point, up and down pictures (<a href="../presentation/#directional-art">Directional art</a>), scale, health bar placement, <strong>Art Faces LEFT</strong>, and the frame drop area (below).</td>
 </tr>
 <tr>
 <td><strong>Hero</strong></td>
@@ -2527,7 +2582,7 @@
 </tr>
 <tr>
 <td><strong>Audio</strong></td>
-<td>Spawn / attack / hit / death cues with <strong>Play</strong> / <strong>Stop</strong>, VFX hooks, the launch / impact cues of the projectiles the unit fires, and the cast cue of spells that call this unit. Projectiles and spells show their own cues.</td>
+<td>Spawn / attack / wind-up / hit / death cues with <strong>Play</strong> / <strong>Stop</strong>, VFX hooks, the launch / impact cues of the projectiles the unit fires, and the cast cue of spells that call this unit. Projectiles and spells show their own cues.</td>
 </tr>
 <tr>
 <td><strong>Engagement</strong></td>
@@ -2545,6 +2600,37 @@
 </table>
 <h3 id="bulk-frame-registration">Bulk frame registration<a class="headerlink" href="#bulk-frame-registration" title="Permanent link">&para;</a></h3>
 <p>Drop a sprite folder or several PNG files on the Look tab's drop area. Each file is sorted by its name: <code>walk</code>, <code>run</code>, <code>move</code>, <code>fly</code> → walk loop; <code>idle</code>, <code>stand</code>, <code>breath</code> → idle; <code>attack</code>, <code>atk</code>, <code>shoot</code>, <code>cast</code>, <code>slash</code> → attack; <code>hurt</code>, <code>hit</code>, <code>take hit</code>, <code>damage</code> → hurt; <code>die</code>, <code>death</code>, <code>dead</code> → death. The last number is the frame number (<code>Orc_Walk_003</code>, <code>walk (2)</code>, <code>1_ATTACK_005</code>, <code>goblinRun07</code>); a number right after the word is a variant (<code>Attack2_05</code>) and only the lowest variant is used. Files without an action word are reported as unsorted. The textures are set to Sprite, pivot bottom centre (the feet), no mip maps, compressed. Found sequences replace the entry's arrays; the idle sprite becomes the first idle (or walk) frame when the entry has none. The direction the art faces is never guessed: check <strong>Art faces LEFT</strong> in the preview.</p>
+<p><strong>Views.</strong> A whole word in the file name chooses the view of the entry (<a href="../presentation/#directional-art">Directional art</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>side</code>, or no such word</td>
+<td>Side (the entry itself)</td>
+</tr>
+<tr>
+<td><code>up</code>, <code>back</code></td>
+<td><strong>Up</strong> group (back view)</td>
+</tr>
+<tr>
+<td><code>down</code>, <code>front</code></td>
+<td><strong>Down</strong> group (front view)</td>
+</tr>
+</tbody>
+</table>
+<p>Examples: <code>up_attack_0</code>, <code>Orc-Back-Walk (2)</code>, <code>goblinFrontRun07</code>.</p>
+<ul>
+<li>If the file name has no view word, the nearest subfolder name counts (<code>up/attack_0.png</code>). The dropped folder's own name counts only when it is nothing but the view (<code>up</code>, <code>02_back</code>). Files with two different views go to the side view.</li>
+<li>If an Up or Down group has no still picture yet, it gets its first idle frame, else its first walk frame.</li>
+<li><strong>A drop that contains only back pictures or only front pictures fills the side view</strong>, and replaces the side frames that are there. The report says so. To add just an up or down group to an entry, drop its frames together with the side frames, or assign them by hand under <strong>Directions</strong>.</li>
+<li>Hurt and death frames exist once per entry: the side ones are used, else the front ones, else the back ones.</li>
+<li>Words inside other words (<code>backup</code>, <code>upgrade</code>) and action names are not views: knock back / down, stand up, standing up, get up, getting up, wake up, fall down / back, falling down / back, lie down, lying down, step back, power up, wind up, level up, back up. This also holds in camel case (<code>KnockBack</code>).</li>
+</ul>
 <h3 id="presets">Presets<a class="headerlink" href="#presets" title="Permanent link">&para;</a></h3>
 <p>Standard, Fast, Armored, Magic Resistant, Healer (permanent healing aura), Splitter (splits into a smaller enemy that is created with it), Flying, Boss, Melee Hero, Ranged Hero, Barracks Soldier, Necromancer (raises weak enemies from the bodies of the fallen; the raised enemy is created with it as <code>_Risen</code>), Revenant (returns once with half its health). A preset scales the project's median enemy and soldier (or built-in defaults) by ratios inside the balance bands: gold per health ×0.5–1.8 of the standard enemy, defenses in the low / medium / strong bands, hero experience steps ×3 then ×1.35. They are starting points; tune them against your towers with the Stats and Sandbox tabs.</p>
 <h3 id="computed-values">Computed values<a class="headerlink" href="#computed-values" title="Permanent link">&para;</a></h3>
@@ -2558,8 +2644,20 @@
 </ul>
 <h3 id="sandbox">Sandbox<a class="headerlink" href="#sandbox" title="Permanent link">&para;</a></h3>
 <p>A straight lane, the towers you list beside it (any tier, unlimited gold) and a wave of the unit (<code>Count</code>, <code>Spawn interval</code>). Heroes and soldiers (a barracks of three) face an opponent enemy instead. <strong>Run headless</strong> plays it with a fixed seed and reports the outcome, spawned / killed / leaked, lives lost, kill time from spawn (average, fastest, slowest), damage taken by enemies and by soldiers or heroes, gold, damage / hits / kills per source and the final state hash – the same inputs always give the same table. <strong>Buy tower abilities</strong> buys every rank of the listed towers' abilities before the wave (mine fields only act once bought). When they happen, mines thrown and traps triggered, companions arrived (and refills), falls and finished rises, and bodies reserved and raised are listed too; a fall of a returning unit is not counted as a kill. <strong>Play in temporary scene</strong> opens an unsaved scene with the lane, the towers, views (with the Workshop's art set) and the debug HUD and enters Play mode; stop Play mode and discard the scene when done.</p>
+<h3 id="attack-timing-and-direction-preview">Attack timing and direction preview<a class="headerlink" href="#attack-timing-and-direction-preview" title="Permanent link">&para;</a></h3>
+<p><strong>Attack</strong> in the preview plays the real timing of the attack: the frames, the release delay, every shot of a burst and the cooldown. Shots
+leave from the entry's release point.</p>
+<ul>
+<li><strong>Timeline</strong> under the preview: attack start, delay, one mark per shot, attack frames, cooldown and the current time. The cooldown mark changes to the
+  warning colour when the last shot makes the attack slower. If the unit has several attacks, a button next to it shows the next one.</li>
+<li><strong>Towers with directions</strong>: a target circles the tower and the picture follows it as in the game. Drag in the preview to place the target
+  yourself; <strong>Target circles</strong> starts it again. The distance of the target is not the range to scale.</li>
+<li><strong>Units with up or down pictures</strong>: <strong>Side</strong>, <strong>Up</strong> and <strong>Down</strong> choose the view. Melee fights and death always show the side.</li>
+<li>Ability attacks are not previewed. The Animator parameter <code>Direction</code> and the direction sprites of a prefab are not shown here either; check those in
+  play.</li>
+</ul>
 <h3 id="turret-preview">Turret preview<a class="headerlink" href="#turret-preview" title="Permanent link">&para;</a></h3>
-<p>A tower whose view prefab has an <strong>Aim Pivot</strong> (<a href="../presentation/#turret-towers">Turret towers</a>) is previewed as it is drawn in play: the prefab's own sprites in sorting order (art set frames are not used for prefab views). A dummy target circles the tower on a pale ring and now and then jumps elsewhere; the weapon follows it with the prefab's <code>Aim Turn Speed</code> and <code>Aim Angle Offset</code>, fires once per cooldown of the first ranged attack with the recoil and a flash at the muzzle, and flips upright when aiming left if <code>Aim Flip When Left</code> is on. Hover the preview to aim at the mouse instead. With <strong>Grid</strong> on, a yellow cross marks the muzzle. A badge such as <em>Turret: turns 360°/s · muzzle set · recoil · flips left</em> sums up the setup, with the fire interval, recoil, offset and flip explained below it. The motion follows Play / Pause, Restart and the speed slider. The ring is not the tower's range to scale, and the short speed boost when a shot starts is not shown. Towers without an aim pivot keep the normal preview.</p>
+<p>A tower whose view prefab has an <strong>Aim Pivot</strong> (<a href="../presentation/#turret-towers">Turret towers</a>) is previewed as it is drawn in play: the prefab's own sprites in sorting order (art set frames are not used for prefab views). A dummy target circles the tower on a pale ring and now and then jumps elsewhere; the weapon follows it with the prefab's <code>Aim Turn Speed</code> and <code>Aim Angle Offset</code>, attacks with the timing of its ranged attack (each shot shows the recoil and a flash at the muzzle), and flips upright when aiming left if <code>Aim Flip When Left</code> is on. Hover the preview to aim at the mouse instead. With <strong>Grid</strong> on, a yellow cross marks the muzzle. A badge such as <em>Turret: turns 360°/s · muzzle set · recoil · flips left</em> sums up the setup, with the fire interval, recoil, offset and flip explained below it. The motion follows Play / Pause, Restart and the speed slider. The ring is not the tower's range to scale, and the short speed boost when a shot starts is not shown. Towers without an aim pivot keep the normal preview.</p>
 <p><img alt="Unit Workshop previewing the sample Ballista turret aiming left and firing" src="../assets/images/workshop-turret.png" /></p>
 <h3 id="shortcuts">Shortcuts<a class="headerlink" href="#shortcuts" title="Permanent link">&para;</a></h3>
 <p>Ctrl+N new · Ctrl+D duplicate · F2 rename · Delete delete · Ctrl+S save · Ctrl+F search · ↑ / ↓ move in the list (Shift extends) · Ctrl+1…9 tabs · Space play / pause the preview · M flip the walking direction · Numpad 1–5 preview action.</p>
@@ -2604,7 +2702,7 @@
 <ul>
 <li>Filter by Errors / Warnings / Notes; click to select the asset, double-click (or Enter) to open the right tool (Wave Timeline for waves, Upgrade Tree for upgrade issues).</li>
 <li><strong>Run check</strong> and <strong>F5</strong> re-run; arrow keys move the selection.</li>
-<li>Checks include: missing references; duplicate template ids and projectile view keys; enemies with zero speed or full immunity; towers that do nothing, list themselves, have empty or duplicate upgrade slots, upgrade cycles, or are not buildable in any level; soldiers that cannot block; zero rally radius; attacks with zero range or no target types; waves without groups or enemies; entries without an enemy; path/lane indices that do not exist; invalid paths (fewer than two points, entry not before exit, coincident points, overlapping lanes); levels without waves, towers, paths or slots; failed bakes; rally points outside the rally radius; mechanics: enabled auras or pulses without a payload, auras that do not follow their unit, chains that cannot jump, multi-target health budgets with area damage.</li>
+<li>Checks include: missing references; duplicate template ids and projectile view keys; enemies with zero speed or full immunity; towers that do nothing, list themselves, have empty or duplicate upgrade slots, upgrade cycles, or are not buildable in any level; soldiers that cannot block; zero rally radius; attacks with zero range or no target types; waves without groups or enemies; entries without an enemy; path/lane indices that do not exist; invalid paths (fewer than two points, entry not before exit, coincident points, overlapping lanes); links between paths without a target, to the path itself or in a loop, walk links over a gap wider than 1 unit and tunnels over 30 seconds (<a href="../path-links/#project-check-messages">messages</a>); attacks whose last shot or strike does not come before the cooldown ends, and enemies that stand still for half of their attack interval or more while they shoot (<a href="../authoring/#attack-timing-delay-and-bursts">Attack timing</a>); levels without waves, towers, paths or slots; failed bakes; rally points outside the rally radius; mechanics: enabled auras or pulses without a payload, auras that do not follow their unit, chains that cannot jump, multi-target health budgets with area damage.</li>
 <li>The <strong>Scripting</strong> category covers custom code: a scripting field (target selector, behavior, impact action, completion rule, movement policy, point rule, upgrade effect, module, ability action, template extension) that points at an asset whose script no longer exists – in the field and, for an asset file, on its own – a subclass that keeps runtime state in a field Unity does not serialize without implementing <code>IStateHashContributor</code>, and an impact payload that is disabled while it still carries a custom action. Scripting-base references are reported here once, with a fuller message, instead of twice. See <a href="../scripting/#determinism-rules">Scripting</a>.</li>
 <li>The <strong>Endless</strong> category checks Endless Rules: empty pools and entries, costs and weights, boss waves without a boss, call delay above auto delay, a first wave that unlocks nothing, and uncapped endless levels counted toward campaign stars. See <a href="../endless/#project-check">Endless mode</a>.</li>
 </ul>
@@ -2628,9 +2726,10 @@
 <li><strong>Budget</strong>: the level's real starting gold, spent by a simple greedy player – start the first wave after three seconds, let later waves arrive on their timers, build the next empty slot (slots in list order, buildable towers cycled per slot) until half the slots hold a tower, then buy the cheapest of the next build (counted double), upgrades and ability ranks; hero and spells assist as in the fortified pass. The line adds lives left, gold left and spent, final tiers and the lives at the start of every wave. A budget-pass victory provides one reproducible winning strategy; use playtesting to assess how clear and forgiving that strategy is for your players. Order your build slots from most to least important – the budget pass builds them in that order.</li>
 </ul>
 <p>The report lists the outcome and time, waves, enemies (killed, lives lost), towers built and upgraded, soldiers, shots, damage, abilities, spells, summons, effects, a mechanics line (chains and links, multi-target hits, region pulses, shields raised and damage absorbed, impact payloads, displacements and knockback payloads), an advanced line (traps placed/armed/triggered and how they ended, beams with pulses, budget and end reasons, path transfers, reflections, life steal), ballistic accuracy per source (fired, landed, damaging, target already gone before landing, landed beside a live target with the average miss distance), heroes, any remaining enemies, and rejected commands by type. Release-mechanic counters list thrown mines, companions, temporary falls/finished rises and reserved/raised bodies; a temporary fall is not a final kill. Rejected commands point to content problems (for example a barracks whose rally point cannot reach a lane).</p>
+<p>Linked paths and tunnels are played as in the game. The automatic player does not aim spells or heroes at enemies inside a tunnel.</p>
 <p>The report header lists the simulation modules the run installed (<code>Modules: &lt;id&gt; v&lt;version&gt;, …</code>, with <code>(faulted)</code> on any that failed) and one <code>fault: &lt;owner&gt; | &lt;stage&gt;/&lt;member&gt; | tick &lt;n&gt; | &lt;ExceptionType&gt;: &lt;message&gt;</code> line per distinct fault across all three passes. A module that throws while installing, or a hook that throws once, is therefore visible before you press Play (<a href="../scripting/#fault-policy">Scripting – Fault policy</a>).</p>
 <p><strong>Endless levels</strong> run past their authored waves: to the cap, or – without a cap – for 30 generated waves or until defeat. Each pass then adds <code>Endless: reached wave N (generated K), &lt;reason&gt;</code> and one line per generated wave (up to ten) with its budget, units, health and bounty multipliers and a boss mark (<a href="../endless/#test-with-dry-run">Endless mode</a>).</p>
-<p>The range Y scale is the level's override when set, otherwise the open scene's <code>Simulation Runner</code> value (0.8 when there is none). Headless: <code>-executeMethod TDMaker.Editor.LevelDryRun.RunSample</code> runs every sample level (Basic, Crossroads, Winding Pass, Crossroads Endless); add <code>-dryRunLevel &lt;asset path&gt;</code> for one level asset. From code: <code>LevelDryRun.Report(levelAsset, out PassResult[] results)</code> returns the report and each pass' phase, stars, lives, time and waves.</p>
+<p>The range Y scale is the level's override when set, otherwise the open scene's <code>Simulation Runner</code> value (0.8 when there is none). Headless: <code>-executeMethod TDMaker.Editor.LevelDryRun.RunSample</code> runs every sample level (Basic, Crossroads, Winding Pass, Crossroads Endless, Hollow Hill); add <code>-dryRunLevel &lt;asset path&gt;</code> for one level asset. From code: <code>LevelDryRun.Report(levelAsset, out PassResult[] results)</code> returns the report and each pass' phase, stars, lives, time and waves.</p>
 <hr />
 <h2 id="play-level">Play Level<a class="headerlink" href="#play-level" title="Permanent link">&para;</a></h2>
 <p><strong>▶ Play Level</strong> starts a level without finding its scene by hand. The button is on the <strong>Map Editor</strong> and <strong>Wave Timeline</strong> toolbars, at the end of the <strong>Level</strong> asset inspector, on the New Level wizard's result page, and in the Project window's right-click menu (<strong>2D Tower Defense Maker &gt; Play Level</strong>, with a single level asset selected).</p>
@@ -2645,7 +2744,7 @@
 <h2 id="permanent-upgrade-shop">Permanent upgrade shop<a class="headerlink" href="#permanent-upgrade-shop" title="Permanent link">&para;</a></h2>
 <p><strong>Tools &gt; 2D Tower Defense Maker &gt; Upgrade Shop</strong> edits ordered track/rank columns, a back-loaded star-price curve and stat/mechanic/template-swap effects, with validation and before/after stat previews. Link the shop on the Campaign asset; the world map then offers <strong>Upgrades</strong>. See <a href="../campaign/#the-star-upgrade-shop">Campaigns, Progress and Saves</a> for purchases, Undo Changes, Reset All, save integration and battle snapshots.</p>
 <h2 id="sample-generator">Sample generator<a class="headerlink" href="#sample-generator" title="Permanent link">&para;</a></h2>
-<p><strong>Tools &gt; 2D Tower Defense Maker &gt; Samples &gt; Regenerate Sample Content</strong> (re)creates every generated sample: <code>Samples/Basic</code> (data assets and <code>BasicSample.unity</code>), <code>Samples/Crossroads</code> and <code>Samples/WindingPass</code> (their own data plus references to the Basic towers, enemies, hero and spells), the Ballista turret tower (<code>Samples/Basic/Data/Tower_Ballista.asset</code> and <code>BallistaView.prefab</code>), <code>Samples/Endless</code> (<code>EndlessLevel</code>, its <code>EndlessRules</code> and <code>EndlessSample.unity</code> on the Crossroads map) and <code>Samples/Demo/DemoSample.unity</code> (title, save slots, world map and result flow over the three levels, with the sample campaign <code>Samples/Demo/Data/SampleCampaign.asset</code> and its map image <code>Samples/Demo/Art/world_map.png</code>; the scripts in <code>Samples/Demo/Scripts</code> are not generated). Re-running updates generated assets in place, including customized sample data. Keep your own game content outside the package folder. Headless: <code>TDMaker.Editor.SampleContentGenerator.Generate()</code>.</p>
+<p><strong>Tools &gt; 2D Tower Defense Maker &gt; Samples &gt; Regenerate Sample Content</strong> (re)creates every generated sample: <code>Samples/Basic</code> (data assets and <code>BasicSample.unity</code>), <code>Samples/Crossroads</code> and <code>Samples/WindingPass</code> (their own data plus references to the Basic towers, enemies, hero and spells), the Ballista turret tower (<code>Samples/Basic/Data/Tower_Ballista.asset</code> and <code>BallistaView.prefab</code>), <code>Samples/Endless</code> (<code>EndlessLevel</code>, its <code>EndlessRules</code> and <code>EndlessSample.unity</code> on the Crossroads map), the Longbow Post (<code>Samples/Basic/Data/Tower_Longbow.asset</code>), <code>Samples/HollowHill</code> (its level, waves and <code>HollowHillSample.unity</code>) and <code>Samples/Demo/DemoSample.unity</code> (title, save slots, world map and result flow over the three levels, with the sample campaign <code>Samples/Demo/Data/SampleCampaign.asset</code> and its map image <code>Samples/Demo/Art/world_map.png</code>; the scripts in <code>Samples/Demo/Scripts</code> are not generated). Re-running updates generated assets in place, including customized sample data. Keep your own game content outside the package folder. Headless: <code>TDMaker.Editor.SampleContentGenerator.Generate()</code>.</p>
 <h2 id="creating-and-checking-content">Creating and checking content<a class="headerlink" href="#creating-and-checking-content" title="Permanent link">&para;</a></h2>
 <ul>
 <li>New Unit Workshop assets clear the active list filters and are selected and scrolled into view. When a user-created level is open, its Data folder is the first save-folder suggestion; packaged sample folders are not the default.</li>

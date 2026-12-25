@@ -230,6 +230,38 @@ public Sprite[] attackFrames</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_attackReleaseFrame" data-uid="TDMaker.Unity.View.ArtSet.Entry.attackReleaseFrame">
+  attackReleaseFrame
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Index of the attack frame that shows the release (arrow leaves, blade lands). When the attack has a release delay, the frames before it are spread over the delay and this frame appears at the release. -1 plays all frames at the action frame rate from the attack start. Towers: 0 or higher also makes a tower without up or down pictures play its idle and attack frames in place, without turning; at -1 such a tower keeps its still sprite.&quot;)]
+[Min(-1)]
+public int attackReleaseFrame</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_View_ArtSet_Entry_deathFrames" data-uid="TDMaker.Unity.View.ArtSet.Entry.deathFrames">
   deathFrames
   
@@ -312,6 +344,37 @@ public Sprite deathSprite</code></pre>
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><span class="xref">Sprite</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_down" data-uid="TDMaker.Unity.View.ArtSet.Entry.down">
+  down
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Pictures shown when the target (towers) or the movement (units) is down the screen: the front view. Empty uses the side pictures.&quot;)]
+public ArtSet.DirectionArt down</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.View.ArtSet.html">ArtSet</a>.<a class="xref" href="TDMaker.Unity.View.ArtSet.DirectionArt.html">DirectionArt</a></dt>
     <dd></dd>
   </dl>
 
@@ -733,6 +796,37 @@ public float meleeHitSize</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_releasePoint" data-uid="TDMaker.Unity.View.ArtSet.Entry.releasePoint">
+  releasePoint
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Where shots leave the picture (bow, staff tip): offset from the pivot in sprite units (before Scale). Mirrored with the picture.&quot;)]
+public Vector2 releasePoint</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Vector2</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_View_ArtSet_Entry_rotateToFlight" data-uid="TDMaker.Unity.View.ArtSet.Entry.rotateToFlight">
   rotateToFlight
   
@@ -815,6 +909,132 @@ public float scale</code></pre>
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><span class="xref">Sprite</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_turnToTarget" data-uid="TDMaker.Unity.View.ArtSet.Entry.turnToTarget">
+  turnToTarget
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Towers: turn toward the target even without up or down pictures (the side pictures are mirrored left and right). A tower with up or down pictures always turns. Towers that turn also play their idle and attack frames; to play them without turning, leave this off and set Attack Release Frame.&quot;)]
+public bool turnToTarget</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_up" data-uid="TDMaker.Unity.View.ArtSet.Entry.up">
+  up
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Header(&quot;Directions (optional)&quot;)]
+[Tooltip(&quot;Pictures shown when the target (towers) or the movement (units) is up the screen: the back view. Empty uses the side pictures.&quot;)]
+public ArtSet.DirectionArt up</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="TDMaker.Unity.View.ArtSet.html">ArtSet</a>.<a class="xref" href="TDMaker.Unity.View.ArtSet.DirectionArt.html">DirectionArt</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_useReleasePoint" data-uid="TDMaker.Unity.View.ArtSet.Entry.useReleasePoint">
+  useReleasePoint
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Start shots, beams and launch effects at Release Point instead of the centre of the tower or unit.&quot;)]
+public bool useReleasePoint</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_verticalAngle" data-uid="TDMaker.Unity.View.ArtSet.Entry.verticalAngle">
+  verticalAngle
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Degrees above or below the horizontal at which the up and down pictures take over (0 = 45).&quot;)]
+[Range(0, 85)]
+public float verticalAngle</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
     <dd></dd>
   </dl>
 
@@ -922,6 +1142,39 @@ public Sprite[] walkFrames</code></pre>
 
   <h2 class="section" id="properties">Properties
 </h2>
+
+
+  <a id="TDMaker_Unity_View_ArtSet_Entry_AnimatesTower_" data-uid="TDMaker.Unity.View.ArtSet.Entry.AnimatesTower*"></a>
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_AnimatesTower" data-uid="TDMaker.Unity.View.ArtSet.Entry.AnimatesTower">
+  AnimatesTower
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a tower plays the idle and attack frames: it follows a direction, or <a class="xref" href="TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_attackReleaseFrame">attackReleaseFrame</a> is set
+(frames play in place, never turned or mirrored toward the target). Other towers keep the still sprite. Units always play them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AnimatesTower { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
 
 
   <a id="TDMaker_Unity_View_ArtSet_Entry_HasActionFrames_" data-uid="TDMaker.Unity.View.ArtSet.Entry.HasActionFrames*"></a>
@@ -1140,6 +1393,174 @@ public Sprite[] walkFrames</code></pre>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
     <dd></dd>
   </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_View_ArtSet_Entry_UsesDirections_" data-uid="TDMaker.Unity.View.ArtSet.Entry.UsesDirections*"></a>
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_UsesDirections" data-uid="TDMaker.Unity.View.ArtSet.Entry.UsesDirections">
+  UsesDirections
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the pictures follow a direction: any up or down picture, or <a class="xref" href="TDMaker.Unity.View.ArtSet.Entry.html#TDMaker_Unity_View_ArtSet_Entry_turnToTarget">turnToTarget</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UsesDirections { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="TDMaker_Unity_View_ArtSet_Entry_GetFrames_" data-uid="TDMaker.Unity.View.ArtSet.Entry.GetFrames*"></a>
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_GetFrames_TDMaker_Unity_View_ViewDirection_TDMaker_Unity_View_ArtSequence_UnityEngine_Sprite__TDMaker_Unity_View_ViewDirection__" data-uid="TDMaker.Unity.View.ArtSet.Entry.GetFrames(TDMaker.Unity.View.ViewDirection,TDMaker.Unity.View.ArtSequence,UnityEngine.Sprite@,TDMaker.Unity.View.ViewDirection@)">
+  GetFrames(ViewDirection, ArtSequence, out Sprite, out ViewDirection)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds the pictures of a sequence in a direction: the direction's frames, else the direction's still sprite, else the
+side frames, else the side sprite.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Sprite[] GetFrames(ViewDirection direction, ArtSequence sequence, out Sprite still, out ViewDirection shown)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>direction</code> <a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a></dt>
+    <dd><p>Wanted view.</p>
+</dd>
+    <dt><code>sequence</code> <a class="xref" href="TDMaker.Unity.View.ArtSequence.html">ArtSequence</a></dt>
+    <dd><p>Wanted sequence.</p>
+</dd>
+    <dt><code>still</code> <span class="xref">Sprite</span></dt>
+    <dd><p>Sprite to show when there are no frames (or a frame is missing).</p>
+</dd>
+    <dt><code>shown</code> <a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a></dt>
+    <dd><p>The view the result belongs to: <a class="xref" href="TDMaker.Unity.View.ViewDirection.html#TDMaker_Unity_View_ViewDirection_Side">Side</a> after a fallback, which is mirrored for left and right.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Sprite</span>[]</dt>
+    <dd><p>The frames, or null when only the still sprite applies.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_View_ArtSet_Entry_HasDirectionArt_" data-uid="TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt*"></a>
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_HasDirectionArt_TDMaker_Unity_View_ViewDirection_" data-uid="TDMaker.Unity.View.ArtSet.Entry.HasDirectionArt(TDMaker.Unity.View.ViewDirection)">
+  HasDirectionArt(ViewDirection)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether own pictures exist for a direction (always false for the side view, which is the entry itself).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasDirectionArt(ViewDirection direction)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>direction</code> <a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_View_ArtSet_Entry_TryGetReleasePoint_" data-uid="TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint*"></a>
+
+  <h3 id="TDMaker_Unity_View_ArtSet_Entry_TryGetReleasePoint_TDMaker_Unity_View_ViewDirection_System_Boolean_UnityEngine_Vector2__" data-uid="TDMaker.Unity.View.ArtSet.Entry.TryGetReleasePoint(TDMaker.Unity.View.ViewDirection,System.Boolean,UnityEngine.Vector2@)">
+  TryGetReleasePoint(ViewDirection, bool, out Vector2)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Offset from the view's ground point to where shots start, in world units (scale applied). A direction with pictures and
+its own point uses that point as it is; everything else follows the side point.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetReleasePoint(ViewDirection direction, bool mirrored, out Vector2 offset)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>direction</code> <a class="xref" href="TDMaker.Unity.View.ViewDirection.html">ViewDirection</a></dt>
+    <dd><p>Current view.</p>
+</dd>
+    <dt><code>mirrored</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether the side picture is mirrored, which mirrors the side point.</p>
+</dd>
+    <dt><code>offset</code> <span class="xref">Vector2</span></dt>
+    <dd><p>The offset, zero when none is set.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether a release point applies.</p>
+</dd>
+  </dl>
+
+
+
 
 
 

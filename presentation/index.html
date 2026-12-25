@@ -619,6 +619,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../path-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caves, doors and joined roads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../endless/" class="md-nav__link">
         
   
@@ -1013,6 +1041,56 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#directional-art" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directional art
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Directional art">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#way-1-art-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Way 1: Art Set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#way-2-prefab-with-an-animator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Way 2: Prefab with an Animator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#way-3-prefab-with-three-sprites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Way 3: Prefab with three sprites
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1663,6 +1741,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#directional-art" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directional art
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Directional art">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#way-1-art-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Way 1: Art Set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#way-2-prefab-with-an-animator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Way 2: Prefab with an Animator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#way-3-prefab-with-three-sprites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Way 3: Prefab with three sprites
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#turret-towers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2256,7 +2384,11 @@
 <p>For example, <code>content.unit.garrison_1.name</code>, <code>content.unit.militia.name</code> and <code>content.ability.piercing_shot.name</code> translate Garrison, Militia and Piercing Shot. Both sample tables include content names and descriptions. Add keys following the same pattern for your own content. When a translation is absent, the original authored name or description is used.</p>
 <p>Changing the display language preserves <code>TemplateId</code> and the authored <code>DisplayName</code>; it does not change core definitions, saves or command replay. Open tower panels, hero names and tooltips update when the language changes. Authoring tools such as Unit Workshop continue to show asset filenames and authored text.</p>
 <h2 id="presentation-hooks-vfx-and-audio">Presentation hooks, VFX and audio<a class="headerlink" href="#presentation-hooks-vfx-and-audio" title="Permanent link">&para;</a></h2>
-<p>Each entity asset's <code>View</code> has <strong><code>Hooks</code></strong> (<code>PresentationHooks</code>): <code>Spawn / Attack / Hit / Death Vfx</code> prefabs and <code>Spawn / Attack / Hit / Death Cue</code> audio cues. Projectiles have <code>Launch Vfx</code>, <code>Impact Vfx</code>, <code>Launch Cue</code>, <code>Impact Cue</code>; spells have <code>Cast Vfx</code> and <code>Cast Cue</code>. Every slot is optional.</p>
+<p>Each entity asset's <code>View</code> has <strong><code>Hooks</code></strong> (<code>PresentationHooks</code>): <code>Spawn / Attack / Hit / Death Vfx</code> prefabs and <code>Spawn / Attack / Wind Up / Hit / Death Cue</code> audio cues. Projectiles have <code>Launch Vfx</code>, <code>Impact Vfx</code>, <code>Launch Cue</code>, <code>Impact Cue</code>; spells have <code>Cast Vfx</code> and <code>Cast Cue</code>. Every slot is optional.</p>
+<p><strong>When the attack hooks play:</strong> without a delay, <code>Attack Vfx</code> and <code>Attack Cue</code> play at the attack start. With a <code>Release Delay</code> or <code>Strike Delay</code>,
+they play when the shot leaves or the strike lands. A burst plays them once per shot, but the cue's <code>Min Interval</code> still applies. An attack that
+is cancelled before its shot plays neither, and neither does a delayed melee strike on a target that is immune to its damage. <strong><code>Wind Up Cue</code></strong> (empty by default) plays at the attack start of attacks with a delay, for example a
+bow being drawn. See <a href="../authoring/#attack-timing-delay-and-bursts">Attack timing</a>.</p>
 <p><strong><code>AudioCue</code></strong>: <code>Clips</code> (one picked at random), <code>Volume</code>, <code>Pitch Min/Max</code>, <code>Min Interval</code> (prevents stacking), <code>Spatial Blend</code>. <code>HasClips</code> tells whether anything would play.</p>
 <p><strong><code>VfxPool</code></strong> (<strong>2D Tower Defense Maker &gt; VFX Pool</strong>): <code>Spawn(prefab, position, lifetime = -1)</code> places a pooled instance; particle systems are restarted on reuse and the instance returns after its particle duration (or <code>Default Lifetime</code>). <code>Max Active</code> caps live instances. Implement <code>IPooledVfx.OnSpawned()</code> on a prefab component to reset custom state. <code>Clear()</code> returns everything.</p>
 <h2 id="audio">Audio<a class="headerlink" href="#audio" title="Permanent link">&para;</a></h2>
@@ -2289,7 +2421,7 @@
 </tr>
 <tr>
 <td><code>Mechanic Cues</code></td>
-<td>Built-in mechanic events: chain started, trap placed, trap triggered, beam started, healed (give it a long <code>Min Interval</code>), shield applied (an effect with a shield was attached), damage reflected, knockback (displacement), path transferred.</td>
+<td>Built-in mechanic events: chain started, trap placed, trap triggered, beam started, healed (give it a long <code>Min Interval</code>), shield applied (an effect with a shield was attached), damage reflected, knockback (displacement), path transferred, tunnel entered, tunnel exited (key: the enemy's template id).</td>
 </tr>
 <tr>
 <td><code>Keyed Cues</code></td>
@@ -2323,10 +2455,18 @@
 <h2 id="art-sets">Art sets<a class="headerlink" href="#art-sets" title="Permanent link">&para;</a></h2>
 <p>An <code>ArtSet</code> (Create › 2D Tower Defense Maker › Art Set) maps template view keys to sprites so a whole look can be swapped without code. Assign it on the <code>EntityViewRegistry</code>; keys without an entry fall back to the asset's prefab or a generated primitive. All three samples use <code>BasicArtSet</code>: original vector units, towers and separate map images. The Hound, Revenant, Gravecaller and Husk have their own entries. Imported sprites remain available even when external authoring tools are absent.</p>
 <p>The sample characters are animated: each of the 16 sample units has <strong>idle, walk, attack and death</strong> frame loops in <code>Samples/Art/Units/Anim/&lt;unit&gt;/</code> (451 frames in all, 160 pixels per unit, pivot at the feet), filled into the art-set entries by the sample generator. Walk and attack use their own frame rates, and idle is repeated, so it plays at a slower cadence than its authored rate. There are no hurt frames – a hit shows the flash and a short code flinch (a quick squash, pushed away from a melee attacker) – and units without frames keep their single sprite. Melee units also carry a <strong>melee hit spark</strong> played on whatever they strike: a gold slash for blades, claws and fangs, a dusty thump for maces, clubs, fists and staffs (<code>Samples/Art/Fx/Anim/melee_slash</code>, <code>melee_thump</code>). After changing the art, reimport with <strong>Tools &gt; 2D Tower Defense Maker (Dev) &gt; Reimport Sample Art</strong> and regenerate the sample content so the entries pick up the frames.</p>
-<p>Per entry: <code>View Key</code>, <code>Sprite</code>, optional frame loops (<code>Walk</code>, <code>Idle</code>, <code>Attack</code>, <code>Hurt</code>, <code>Death</code> frames with their frames-per-second), <code>Death Sprite</code> + <code>Death Hold</code> (e.g. a grave shown briefly), <code>Icon</code> (menus and portraits), <code>Scale</code>, health-bar height/width, <code>Walk Bob</code>, for projectiles <code>Rotate To Flight</code>, <code>Impact Sprite</code> / <code>Impact Frames</code>, <code>Impact Size</code>, and for melee attackers <code>Melee Hit Frames</code>, <code>Melee Hit Size</code> (0 = 0.9) and <code>Melee Hit Frames Per Second</code> (0 = 24): the spark plays on the target's body when this unit lands a melee strike, mirrored when the attacker stands on the right, and only for melee damage (projectile, area and effect damage keep their own impacts). Set-wide: build-slot sprite and scale, <code>Draw Build Slots</code>, <code>Build Frames</code> (played on build, upgrade and sale) with their rate and size, health-bar back/fill/low sprites.</p>
+<p>Per entry: <code>View Key</code>, <code>Sprite</code>, optional frame loops (<code>Walk</code>, <code>Idle</code>, <code>Attack</code>, <code>Hurt</code>, <code>Death</code> frames with their frames-per-second), <code>Death Sprite</code> + <code>Death Hold</code> (e.g. a grave shown briefly), <code>Icon</code> (menus and portraits), <code>Scale</code>, health-bar height/width, <code>Walk Bob</code>, for projectiles <code>Rotate To Flight</code>, <code>Impact Sprite</code> / <code>Impact Frames</code>, <code>Impact Size</code>, and for melee attackers <code>Melee Hit Frames</code>, <code>Melee Hit Size</code> (0 = 0.9) and <code>Melee Hit Frames Per Second</code> (0 = 24): the spark plays on the target's body when this unit lands a melee strike, mirrored when the attacker stands on the right, and only for melee damage (projectile, area and effect damage keep their own impacts). Set-wide: build-slot sprite and scale, <code>Draw Build Slots</code>, <code>Tunnel Entrance</code> / <code>Tunnel Exit</code> pictures with <code>Tunnel Scale</code> (<a href="../path-links/#what-players-see">Caves, doors and joined roads</a>), <code>Build Frames</code> (played on build, upgrade and sale) with their rate and size, health-bar back/fill/low sprites.</p>
 <p><strong>Facing direction</strong> – draw or import unit art facing either way. Right-facing art needs nothing; for art drawn facing left, tick <strong><code>Faces Left</code></strong> on its entry. Units face their movement direction; in a melee engagement (and when an attack starts) they use the simulation's latched facing (<code>Entity.FacingX</code>), so a blocker and its enemy face each other. Left- and right-facing sheets can be mixed in one set. (Requires the template's <code>Facing</code> to be <code>FlipSprite</code> or <code>ScaleX</code>.)</p>
+<p><strong>Attack Release Frame</strong> – the number of the attack frame that shows the release (the arrow leaves, the blade lands), counted from 0. With a
+<code>Release Delay</code> or <code>Strike Delay</code> on the attack, this frame appears at the shot. −1 (default) plays all frames at the action frame rate from
+the attack start. See <a href="../authoring/#attack-timing-delay-and-bursts">Attack timing</a>. On a <strong>tower</strong> without up or down pictures, 0 or higher also
+makes the tower play its idle and attack frames in place, without turning. At −1 such a tower keeps its still sprite.</p>
+<p><strong>Release Point</strong> – with <code>Use Release Point</code> on, shots, beams and launch effects start at <code>Release Point</code> instead of the centre: the bow of an
+archer, the tip of a staff. It is an offset from the sprite pivot in sprite units, before <code>Scale</code>, and is mirrored with the picture. Prefab views
+use <strong>Muzzle</strong> instead.</p>
+<p><strong>Directions</strong> – an entry can have its own back and front pictures; see <a href="#directional-art">Directional art</a>.</p>
 <h2 id="entity-views">Entity views<a class="headerlink" href="#entity-views" title="Permanent link">&para;</a></h2>
-<p><code>EntityViewRegistry</code> pools one <code>EntityView</code> per entity (prefab from the asset's <code>View</code>, the registry's <code>Overrides</code>, or a generated primitive). <code>View</code> settings: <code>Shape</code>/<code>Color</code>/<code>Size</code>, <code>Shaded</code> (outlined style), <code>Facing</code> (<code>None</code>, <code>FlipSprite</code>, <code>ScaleX</code>), <code>Show Health Bar</code>, <code>Drive Animator</code>, <code>Hooks</code>.</p>
+<p><code>EntityViewRegistry</code> pools one <code>EntityView</code> per entity (prefab from the asset's <code>View</code>, the registry's <code>Overrides</code>, or a generated primitive). <code>View</code> settings: <code>Shape</code>/<code>Color</code>/<code>Size</code>, <code>Shaded</code> (outlined style), <code>Facing</code> (<code>None</code>, <code>FlipSprite</code>, <code>ScaleX</code>), <code>Show Health Bar</code>, <code>Drive Animator</code>, <code>Drive Animator Direction</code> (off by default), <code>Hooks</code>.</p>
 <p><strong>Animator parameters</strong> – with <code>Drive Animator</code> on, an <code>Animator</code> on the prefab receives the parameters it declares (others are skipped):</p>
 <table>
 <thead>
@@ -2348,6 +2488,11 @@
 <td>Movement speed (units per second)</td>
 </tr>
 <tr>
+<td><code>Direction</code></td>
+<td>Int</td>
+<td>Only with <code>Drive Animator Direction</code> on. The view direction: 0 = side, 1 = up (back view), 2 = down (front view); see <a href="#directional-art">Directional art</a></td>
+</tr>
+<tr>
 <td><code>Attack</code></td>
 <td>Trigger</td>
 <td>An attack starts</td>
@@ -2366,6 +2511,147 @@
 </table>
 <p>Animator speed follows the game speed. Built-in feedback: hit flash and flinch (units without hurt frames or an Animator <code>Hit</code> trigger), melee hit sparks, death fade, status-effect tint and icons, tower tier pips, projectile trails, impact flashes, splash rings, instant-hit beams, spell cast flash.</p>
 <p><strong>Mechanic feedback</strong> (see <a href="../mechanics/">Mechanic Library</a>): jagged arcs between chain victims, beams for multi-target attacks, rings for every region pulse (including pulse-only regions) and projectile impact areas, heal glows, a shield bubble that fades with the remaining capacity, dust rings on displacement, greyed disarmed units and translucent untargetable units, trap markers (dim while arming, detection ring once armed, trigger flash), pooled continuous beam lines that follow source and target, reflection and life-steal lines, and path-transfer trails. Colours come from each mechanic's <code>Color</code> (or the effect tint; transfers use the registry's <code>Transfer Color</code>); optional <code>Vfx</code> prefabs go through <code>VfxPool</code>. Registry toggles: <code>Mechanic Arcs</code>, <code>Pulse Rings</code>, <code>Heal Glows</code>, <code>Trap Markers</code>, <code>Channel Beams</code>, <code>Reaction Lines</code>.</p>
+<h2 id="directional-art">Directional art<a class="headerlink" href="#directional-art" title="Permanent link">&para;</a></h2>
+<p>A tower or unit can show a different picture for each direction: the <strong>back</strong> when it looks up the screen, the <strong>front</strong> when it looks down, and
+the <strong>side</strong> otherwise. The side picture is mirrored for left and right, so three views are enough. This is presentation only: it
+does not change the simulation or replays.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Which direction counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Towers</strong></td>
+<td>Toward the current target. Without a target, the last direction stays.</td>
+</tr>
+<tr>
+<td><strong>Enemies, soldiers, heroes</strong></td>
+<td>The movement direction. While they fight in melee, they show the side view and face each other. For a ranged attack, they turn to the target.</td>
+</tr>
+</tbody>
+</table>
+<p>The up and down pictures take over when the direction is steeper than <strong>Vertical Angle</strong> (45° by default). Close to that angle the current picture
+is kept, so it does not flicker. During attack frames the direction stays as it was at the attack start.</p>
+<p><img alt="The sample Longbow Post aiming left, up, right and down" src="../assets/images/directional-longbow.png" /></p>
+<p>There are three ways to set it up. Pick the one that fits how you made your art.</p>
+<h3 id="way-1-art-set">Way 1: Art Set<a class="headerlink" href="#way-1-art-set" title="Permanent link">&para;</a></h3>
+<p>Use this when your art is sprites or frame sequences. No prefab is needed.</p>
+<ol>
+<li>Select the Art Set, or open the unit's <strong>Look</strong> tab in the <a href="../editor-tools/#unit-workshop">Unit Workshop</a>. Fill in the entry with the <strong>side</strong> pictures as usual.</li>
+<li>Under <strong>Directions (optional)</strong>, open <strong>Up</strong> (back view) and <strong>Down</strong> (front view) and assign the pictures. Use the same pivot and scale as
+   the side pictures.</li>
+<li>For attack frames, set <strong>Attack Release Frame</strong>. It counts in the up and down frames too, so all three sequences should release in the
+   same frame.</li>
+<li>If shots should leave from the bow or hand, turn on <strong>Use Release Point</strong>. Up and Down can have their own point.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Up</code> / <code>Down</code> &gt; <code>Sprite</code></td>
+<td>empty</td>
+<td>Still picture of this direction.</td>
+</tr>
+<tr>
+<td><code>Up</code> / <code>Down</code> &gt; <code>Idle Frames</code>, <code>Walk Frames</code>, <code>Attack Frames</code></td>
+<td>empty</td>
+<td>Frame sequences of this direction. An empty sequence shows the direction's <code>Sprite</code>. Without a sprite, the side pictures are used.</td>
+</tr>
+<tr>
+<td><code>Up</code> / <code>Down</code> &gt; <code>Use Release Point</code>, <code>Release Point</code></td>
+<td>off</td>
+<td>Where shots start in this direction. Never mirrored. Off = the side point.</td>
+</tr>
+<tr>
+<td><code>Turn To Target</code></td>
+<td>off</td>
+<td>Towers without up or down pictures: mirror the side picture toward the target. A tower with up or down pictures always turns.</td>
+</tr>
+<tr>
+<td><code>Vertical Angle</code></td>
+<td>45</td>
+<td>Degrees above or below the horizontal at which up and down take over. 0 = 45.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Towers that turn also play their idle and attack frames. To play them on a tower that does not turn, set <strong>Attack Release Frame</strong> to 0 or
+  higher. A tower without up or down pictures shows its still sprite only while Attack Release Frame is −1 and Turn To Target is off.</li>
+<li>To fill all three views at once, <a href="../editor-tools/#bulk-frame-registration">drop a folder</a> with <code>side</code>, <code>up</code> and <code>down</code> in the file names.</li>
+<li>Up and down pictures are never mirrored.</li>
+<li>The sample tower <strong>Longbow Post</strong> (<code>Tower_Longbow</code>, entry <code>longbow_1</code> in <code>BasicArtSet</code>) is a complete example. Its release frame is 5.</li>
+<li>Mirroring needs the template's <code>View &gt; Facing</code> set to <code>FlipSprite</code> (default) or <code>ScaleX</code>.</li>
+<li>Hurt and death frames exist for the side only. A unit that shows its back or front flinches in code when it is hit.</li>
+</ul>
+<h3 id="way-2-prefab-with-an-animator">Way 2: Prefab with an Animator<a class="headerlink" href="#way-2-prefab-with-an-animator" title="Permanent link">&para;</a></h3>
+<p>Use this when you already have animation clips.</p>
+<ol>
+<li>Add an <strong>Int</strong> parameter named <code>Direction</code> to the Animator Controller.</li>
+<li>Make side, up and down versions of your states, for example with transitions on <code>Direction</code>.</li>
+<li><strong>Turn on <code>View &gt; Drive Animator Direction</code></strong> to let the view set <code>Direction</code>: 0 = side, 1 = up (back view), 2 = down (front view). It is
+   off by default and needs <code>Drive Animator</code>. While it is off, the view never writes a parameter named <code>Direction</code>, so a controller that
+   already uses this name for something else keeps working as before. While it is on, units are mirrored for left and right only in the side
+   view. The Project Validator warns when the option is on but the prefab's Animator Controller has no Int parameter named <code>Direction</code>.</li>
+<li><strong>Units</strong> are mirrored for left and right by their <code>Facing</code> setting, as before. <strong>Towers</strong> are not, because the body of a tower prefab is
+   usually its base. To mirror the figure on a tower, assign its SpriteRenderer as <strong>Direction Renderer</strong> on the <code>EntityView</code> and leave the three direction
+   sprites empty.</li>
+<li>For a delay that fits the clip, see <a href="../authoring/#attack-timing-delay-and-bursts">Attack timing</a>.</li>
+</ol>
+<h3 id="way-3-prefab-with-three-sprites">Way 3: Prefab with three sprites<a class="headerlink" href="#way-3-prefab-with-three-sprites" title="Permanent link">&para;</a></h3>
+<p>Use this for a figure that stands on a tower base, without an Animator. Set the <strong>Directional sprites</strong> group on the prefab's <code>EntityView</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Direction Renderer</code></td>
+<td>empty</td>
+<td>The SpriteRenderer that changes its picture. Empty = off.</td>
+</tr>
+<tr>
+<td><code>Direction Side Sprite</code></td>
+<td>empty</td>
+<td>Side view, drawn facing right. For art that faces left, tick <strong>Flip X</strong> on the renderer. Empty = the renderer's own sprite.</td>
+</tr>
+<tr>
+<td><code>Direction Up Sprite</code> / <code>Direction Down Sprite</code></td>
+<td>empty</td>
+<td>Back and front view. Empty = the side view.</td>
+</tr>
+<tr>
+<td><code>Direction Up Muzzle</code> / <code>Direction Down Muzzle</code></td>
+<td>empty</td>
+<td>Where shots start in these views. Empty = <code>Muzzle</code>.</td>
+</tr>
+<tr>
+<td><code>Direction Mirror When Left</code></td>
+<td>on</td>
+<td>Mirror the side view when the direction is to the left. The <code>Muzzle</code> is mirrored with it.</td>
+</tr>
+<tr>
+<td><code>Direction Vertical Angle</code></td>
+<td>45</td>
+<td>As <code>Vertical Angle</code> above. Also used for the Animator parameter.</td>
+</tr>
+</tbody>
+</table>
+<p>A Direction Renderer that is the <strong>Aim Pivot</strong> or below it is ignored: a turret weapon turns, it does not change its picture. A turret and a figure
+next to it can be used on the same prefab.</p>
+<p><strong>Scripting:</strong> <code>EntityView.Direction</code> (a <code>ViewDirection</code>) is the current view. <code>ViewDirections</code> has the selection rules as plain functions.</p>
 <h2 id="turret-towers">Turret towers<a class="headerlink" href="#turret-towers" title="Permanent link">&para;</a></h2>
 <p>A tower view prefab can have a weapon that <strong>turns toward its target</strong>, shots that <strong>leave from the barrel tip</strong> and a short
 <strong>recoil</strong> when it fires. All of it is set on the prefab's <code>EntityView</code>, in the <strong>Turret</strong> group; nothing changes in the tower
@@ -2447,7 +2733,7 @@ look exactly as before. The sample <strong>Ballista</strong> (<code>Samples/Basi
   pivot an X/Y rotation.</li>
 <li><strong>Flip.</strong> With <code>Aim Flip When Left</code> on, the pivot's Y scale is negated while the weapon points left; a small dead zone around
   straight up and down keeps it from flickering.</li>
-<li><strong>Muzzle.</strong> Projectiles start drawn at the muzzle and blend into their simulated flight path, so hits and timing are
+<li><strong>Muzzle.</strong> Projectiles start drawn at the muzzle, pointed along their flight, and blend into their simulated flight path, so hits and timing are
   unchanged. Launch effects and sounds, instant-hit and channel beams, chain origins and mechanic lines also start at the
   muzzle.</li>
 <li><strong>Recoil.</strong> At the moment the shot is released (not when the attack animation starts), the recoil target jumps back by
@@ -2494,7 +2780,7 @@ Ballista uses this for its menu picture.</p>
 </tr>
 </tbody>
 </table>
-<p><code>startFocus</code> picks the first view (<code>Center</code>, <code>FirstEntrance</code>, <code>FirstExit</code> of path 0) and <code>introPan</code> (<code>introPanSeconds</code>) pans along the first path from its entrance to its exit when the level starts, then settles on the start focus; any pan or zoom input skips it. Off-screen wave-call buttons are pulled to the screen edge, so scrolling levels still show every entrance. Fields: <code>Padding</code>, <code>Min Zoom</code>, <code>Pan Speed</code>, <code>Edge Size</code>, <code>Zoom Step</code>, <code>Smoothing</code>. <code>FitToLevel()</code>, <code>Bounds</code>, <code>Framing</code>, <code>IntroPanActive</code>, <code>LeftDragging</code>, <code>VisibleRect()</code>, static <code>FocusPoint(level, area, focus)</code>.</p>
+<p><code>startFocus</code> picks the first view (<code>Center</code>, <code>FirstEntrance</code>, <code>FirstExit</code> of path 0) and <code>introPan</code> (<code>introPanSeconds</code>) pans along the first path from its entrance to its exit (through linked paths, to the final exit) when the level starts, then settles on the start focus; any pan or zoom input skips it. Off-screen wave-call buttons are pulled to the screen edge, so scrolling levels still show every entrance. Fields: <code>Padding</code>, <code>Min Zoom</code>, <code>Pan Speed</code>, <code>Edge Size</code>, <code>Zoom Step</code>, <code>Smoothing</code>. <code>FitToLevel()</code>, <code>Bounds</code>, <code>Framing</code>, <code>IntroPanActive</code>, <code>LeftDragging</code>, <code>VisibleRect()</code>, static <code>FocusPoint(level, area, focus)</code>.</p>
 <p>By default the whole map is visible and the camera does not move. Scrolling is an opt-in per level for maps larger than the screen.</p>
 <p><strong><code>TDGameSettings</code></strong>: camera inputs – used only in levels whose framing scrolls – <code>cameraPan</code> (master), <code>edgePan</code> (off by default), <code>dragPan</code> (middle mouse), <code>keyboardPan</code> (WASD/arrows), <code>cameraZoom</code> (wheel, +/−), <code>leftDragPan</code> (left drag on the battlefield past a small threshold, not starting over UI; off by default; a press that became a drag is not also a click); <code>speedControls</code> (show the 1×/2×/3× buttons; off resets the speed to 1×); <code>language</code> and <code>textTables</code> (<a href="#string-tables">string tables</a>; <code>Texts</code>, <code>SetLanguage</code>, <code>GetLanguages</code>, <code>LanguageChanged</code>); <code>damageNumbers</code>, <code>confirmSell</code> (off: selling is one click), <code>showEarlyCallBonus</code> (off by default), <code>allowDebugOverlay</code>. <code>TDGameSettings.Current</code> returns the scene instance (or a hidden default). Bind these to your options menu.</p>
 <p><strong><code>EllipseRenderer</code></strong>: <code>EllipseRenderer.Create(name, parent, material, sortingOrder, width)</code>, then <code>Show(center, range, yScale, lineColor, fillAlpha)</code> / <code>Hide()</code> / <code>SetWidth(width)</code>. The shape comes from <code>RangeShape</code>, so what is drawn is exactly what the simulation tests.</p>

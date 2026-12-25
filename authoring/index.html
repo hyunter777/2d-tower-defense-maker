@@ -625,6 +625,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#attack-timing-delay-and-bursts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack timing: delay and bursts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#recovery-enemy-regeneration-hero-recovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -991,6 +1002,34 @@
     
   
     Campaigns and upgrades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../path-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caves, doors and joined roads
   
 
     
@@ -1520,6 +1559,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#attack-timing-delay-and-bursts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack timing: delay and bursts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#recovery-enemy-regeneration-hero-recovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1963,7 +2013,11 @@
 </tr>
 <tr>
 <td><code>Cooldown</code></td>
-<td>Seconds between strikes.</td>
+<td>Seconds from the start of one attack to the start of the next.</td>
+</tr>
+<tr>
+<td><code>Strike Delay</code></td>
+<td>Seconds from the attack start to the moment the strike lands (default 0 = at once). See <a href="#attack-timing-delay-and-bursts">Attack timing</a>.</td>
 </tr>
 <tr>
 <td><code>Range</code></td>
@@ -1990,7 +2044,19 @@
 </tr>
 <tr>
 <td><code>Cooldown</code></td>
-<td>Seconds between attacks.</td>
+<td>Seconds from the start of one attack to the start of the next.</td>
+</tr>
+<tr>
+<td><code>Release Delay</code></td>
+<td>Seconds from the attack start to the first shot (default 0 = at once). See <a href="#attack-timing-delay-and-bursts">Attack timing</a>.</td>
+</tr>
+<tr>
+<td><code>Extra Shots</code></td>
+<td>More shots in the same attack (default 0). Each shot deals the full damage.</td>
+</tr>
+<tr>
+<td><code>Shot Interval</code></td>
+<td>Seconds between the shots of one attack (default 0.12). Only used when <code>Extra Shots</code> is above 0.</td>
 </tr>
 <tr>
 <td><code>Damage</code></td>
@@ -2006,6 +2072,47 @@
 </tr>
 </tbody>
 </table>
+<h3 id="attack-timing-delay-and-bursts">Attack timing: delay and bursts<a class="headerlink" href="#attack-timing-delay-and-bursts" title="Permanent link">&para;</a></h3>
+<p>By default, an attack hits or fires in the moment it starts. Use the timing fields when the picture needs time first: an archer draws
+the bow, a knight swings the sword.</p>
+<div class="highlight"><pre><span></span><code>attack start        first shot      2nd shot      3rd shot            next attack start
+|--- Release Delay ---|- Shot Interval -|- Shot Interval -|                    |
+|------------------------------- Cooldown -------------------------------------|
+</code></pre></div>
+<ul>
+<li>The <strong>Attack animation</strong> starts at the attack start. The projectile, its launch sound and VFX, and the turret recoil come at each shot.</li>
+<li>The <strong>attack sound and attack VFX</strong> (<code>Attack Cue</code> and <code>Attack Vfx</code> in the unit's <code>Hooks</code>) also come at each shot, or when the delayed strike
+  lands. For a sound at the attack start, such as a bow being drawn, set the optional <code>Wind Up Cue</code>. Only attacks with a delay play it.
+  A delayed strike on a target that is immune to its damage makes no attack sound.</li>
+<li>The <strong>cooldown counts from the attack start</strong>. A delay inside the cooldown does not make the attack slower.</li>
+<li>If the last shot or strike does not come before the cooldown ends, the next attack waits for it. Project Check warns about this:
+  <code>the last shot comes 1.4 s after the attack starts, not before its 1 s cooldown ends; …</code>.</li>
+<li><strong>Enemies stand still while they shoot</strong>, from the attack start to the last shot. With a long delay or burst, an enemy that has a target in
+  range hardly moves on. Project Check warns when it stands for half of the attack interval or more. Without a delay or burst it does not
+  stop. Ability attacks do not stop the enemy.</li>
+<li><strong>Bursts:</strong> <code>Extra Shots</code> 2 means three shots per attack, each with the full damage. Lower <code>Damage</code> if the tower should keep its DPS. The
+  DPS values in the inspectors and the Unit Workshop count every shot.</li>
+<li><strong>Lost target (ranged):</strong> if the target dies, hides or leaves the range before a shot, that shot goes to another target in range. If there
+  is none, the shot is lost.</li>
+<li><strong>Lost target (melee):</strong> a strike never changes its target. If the opponent is gone, the strike is lost.</li>
+<li>A <strong>stun</strong>, or an effect with <code>Disable Attacks</code>, during the delay cancels the attack. The cooldown keeps running.</li>
+<li><strong>Ability attacks</strong> (<code>Use Attack</code>) use the same delay and burst fields. They repeat on the action's <code>Cooldown</code>; the cooldown inside the
+  attack block is not used.</li>
+<li>Shots leave on simulation ticks (30 per second by default), so times are rounded up to the next tick.</li>
+</ul>
+<p><img alt="Attack tab of the Unit Workshop: release delay, extra shots and shot interval, with the timeline of the three shots under the preview" src="../assets/images/workshop-attack-timing.png" /></p>
+<p><strong>Match an Attack animation</strong></p>
+<p><em>Art Set frames.</em> Set <code>Attack Release Frame</code> on the art entry to the number of the frame that shows the release, counted from 0. Then set
+<code>Release Delay</code> (or <code>Strike Delay</code>). The frames before the release frame are spread over the delay, the release frame appears at the
+shot, and the rest play at <code>Action Frames Per Second</code>. You can change the delay later and the picture still fits.</p>
+<p>Example: eight attack frames, the arrow leaves in frame 5, 14 frames per second. A delay of 5 / 14 ≈ 0.36 s plays the draw at its normal
+speed. A delay of 0.6 s plays it more slowly. The three frames from the release on take 3 / 14 ≈ 0.21 s, so give the attack a cooldown of at
+least 0.6 s.</p>
+<p><em>Prefab with an Animator.</em> The <code>Attack</code> trigger is set at the attack start. Set the delay to the time of the release in the clip: frame
+number ÷ the clip's sample rate. For frame 9 of a 30-samples clip, that is 0.3 s. Use a transition into the attack state without exit time and
+with a duration of 0, or the clip starts late.</p>
+<p>Check the result in the <a href="../editor-tools/#attack-timing-and-direction-preview">Unit Workshop</a>.</p>
+<p>With a burst, the frames are matched to the <strong>first</strong> shot only. The other shots leave while the following frames play.</p>
 <h3 id="recovery-enemy-regeneration-hero-recovery">Recovery (enemy regeneration, hero recovery)<a class="headerlink" href="#recovery-enemy-regeneration-hero-recovery" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2948,7 +3055,7 @@
 <tr>
 <td>Geometry</td>
 <td><code>Paths</code></td>
-<td>Path data (centre line, <code>Lane Count</code>, <code>Lane Spacing</code>, <code>Entry Node</code>, <code>Exit Node</code> (−1 = last), per-node lane spacing, <code>Air Route</code>). Usually written from the scene (see Level Authoring).</td>
+<td>Path data (centre line, <code>Lane Count</code>, <code>Lane Spacing</code>, <code>Entry Node</code>, <code>Exit Node</code> (−1 = last), per-node lane spacing, <code>Air Route</code>, and the link to a next path: <code>Connection</code>, <code>Next Path</code>, <code>Tunnel Seconds</code>; see <a href="../path-links/">Caves, doors and joined roads</a>). Usually written from the scene (see Level Authoring).</td>
 </tr>
 <tr>
 <td></td>
@@ -3110,6 +3217,18 @@
 <td>Where enemies appear / leak (−1 = last point).</td>
 </tr>
 <tr>
+<td><code>Enemies</code></td>
+<td>What enemies do at the end of the path: <code>None</code> = leave the level, <code>Walk</code> = walk on to the next path, <code>Tunnel</code> = disappear and come out at the start of the next path (<a href="../path-links/">Caves, doors and joined roads</a>).</td>
+</tr>
+<tr>
+<td><code>Next Path</code></td>
+<td>Path of the same level that enemies continue on.</td>
+</tr>
+<tr>
+<td><code>Seconds Inside</code></td>
+<td>Time an enemy stays hidden in the tunnel (default 2).</td>
+</tr>
+<tr>
 <td><code>Point Lane Spacing</code></td>
 <td>Optional per-point spacing override (0 = default).</td>
 </tr>
@@ -3216,9 +3335,9 @@
 </table>
 <p>Scripting: see <a href="../presentation/#simulationrunner-scripting">Presentation</a> (<code>Simulation</code>, <code>Baked</code>, <code>Enqueue</code>, <code>Advance</code>, <code>SetPaused</code>, <code>SetSpeed</code>, <code>AddTemplateDecorator</code>, recording, events <code>SimulationStarted</code> and <code>EventRaised</code>).</p>
 <h3 id="entity-view-registry-2d-tower-defense-makerentity-view-registry">Entity View Registry (<code>2D Tower Defense Maker/Entity View Registry</code>)<a class="headerlink" href="#entity-view-registry-2d-tower-defense-makerentity-view-registry" title="Permanent link">&para;</a></h3>
-<p><code>Runner</code> (auto-found), <code>Sprite Material</code> (empty = unlit material created at runtime), <code>Overrides</code> (view key → prefab, overrides asset prefabs), <code>Vfx Pool</code> and <code>Audio Player</code> (auto-found), <code>Prewarm Primitives</code>, <code>Death Fade Time</code>, <code>Splash Rings</code>, fallback colours per role, the mechanic toggles <code>Mechanic Arcs</code>, <code>Pulse Rings</code>, <code>Heal Glows</code>, <code>Trap Markers</code>, <code>Channel Beams</code>, <code>Reaction Lines</code>, <code>Transfer Color</code> (path-transfer trails), and for mines, companions and revival <code>Mine Flights</code>, <code>Remains Markers</code>, <code>Companion Color</code>, <code>Revive Color</code>, <code>Remains Color</code>. Art set keys: a mine's id replaces its marker sprite, <code>remains</code> replaces the body marker.</p>
+<p><code>Runner</code> (auto-found), <code>Sprite Material</code> (empty = unlit material created at runtime), <code>Overrides</code> (view key → prefab, overrides asset prefabs), <code>Vfx Pool</code> and <code>Audio Player</code> (auto-found), <code>Prewarm Primitives</code>, <code>Death Fade Time</code>, <code>Splash Rings</code>, fallback colours per role, the mechanic toggles <code>Mechanic Arcs</code>, <code>Pulse Rings</code>, <code>Heal Glows</code>, <code>Trap Markers</code>, <code>Channel Beams</code>, <code>Reaction Lines</code>, <code>Transfer Color</code> (path-transfer trails), and for mines, companions and revival <code>Mine Flights</code>, <code>Remains Markers</code>, <code>Companion Color</code>, <code>Revive Color</code>, <code>Remains Color</code>. <strong>Tunnels</strong>: <code>Tunnel Enter Vfx</code> and <code>Tunnel Exit Vfx</code>. Art set keys: a mine's id replaces its marker sprite, <code>remains</code> replaces the body marker.</p>
 <h3 id="level-view-2d-tower-defense-makerlevel-view">Level View (<code>2D Tower Defense Maker/Level View</code>)<a class="headerlink" href="#level-view-2d-tower-defense-makerlevel-view" title="Permanent link">&para;</a></h3>
-<p>Placeholder level drawing: a generated ground (grass colours, <code>Pixels Per Unit</code>, <code>Ground Margin</code>, <code>Decoration Density</code>, <code>Seed</code>, <code>Tint Camera Background</code>), path/border/lane/slot/entry/exit colours, <code>Path Padding</code>, <code>Slot Size</code>, <code>Show Lanes</code>. Replace or disable it when you have real level art.</p>
+<p>Placeholder level drawing: a generated ground (grass colours, <code>Pixels Per Unit</code>, <code>Ground Margin</code>, <code>Decoration Density</code>, <code>Seed</code>, <code>Tint Camera Background</code>), path/border/lane/slot/entry/exit colours, <code>Path Padding</code>, <code>Slot Size</code>, <code>Show Lanes</code>. <code>Draw Tunnels</code> (on by default) draws a cave or door at both ends of every tunnel; turn it off when your painted map already shows them (<a href="../path-links/#what-players-see">Caves, doors and joined roads</a>). Replace or disable it when you have real level art.</p>
 <h3 id="game-hud-and-other-presentation-components">Game HUD and other presentation components<a class="headerlink" href="#game-hud-and-other-presentation-components" title="Permanent link">&para;</a></h3>
 <p><code>Game HUD</code>, <code>HUD Theme</code>, <code>Damage Numbers</code>, <code>VFX Pool</code>, <code>Audio Cue Player</code>, <code>Camera Controller</code>, <code>Game Settings</code> and <code>Ellipse Renderer</code> are described in <a href="../presentation/">Presentation</a>.</p>
 <h3 id="td-hud-2d-tower-defense-makertd-hud">TD Hud (<code>2D Tower Defense Maker/TD Hud</code>)<a class="headerlink" href="#td-hud-2d-tower-defense-makertd-hud" title="Permanent link">&para;</a></h3>

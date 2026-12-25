@@ -476,6 +476,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hollow-hill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hollow Hill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#title-and-campaign-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -692,6 +703,34 @@
     
   
     Campaigns and upgrades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../path-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caves, doors and joined roads
   
 
     
@@ -1187,6 +1226,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hollow-hill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hollow Hill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#title-and-campaign-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1226,7 +1276,7 @@
 
 
 <h1 id="sample-gallery">Sample gallery<a class="headerlink" href="#sample-gallery" title="Permanent link">&para;</a></h1>
-<p>The optional <strong>Samples content</strong> includes original vector artwork and five playable sample scenes (Sample Game, Basic Battle, Crossroads, Winding Pass and Crossroads Endless). Include it during import, or install the separate Samples archive after the Maker when using split archives. Then open <strong>Tools &gt; 2D Tower Defense Maker &gt; Samples &gt; Browse Samples</strong> (the hub's <strong>Samples</strong> page). The Maker works without these examples; see <a href="../package-layout/">Maker and Samples</a> for folder selection. Import <strong>TMP Essential Resources</strong> once before playing. These images show the included package samples.</p>
+<p>The optional <strong>Samples content</strong> includes original vector artwork and six playable sample scenes (Sample Game, Basic Battle, Crossroads, Winding Pass, Crossroads Endless and Hollow Hill). Include it during import, or install the separate Samples archive after the Maker when using split archives. Then open <strong>Tools &gt; 2D Tower Defense Maker &gt; Samples &gt; Browse Samples</strong> (the hub's <strong>Samples</strong> page). The Maker works without these examples; see <a href="../package-layout/">Maker and Samples</a> for folder selection. Import <strong>TMP Essential Resources</strong> once before playing. These images show the included package samples.</p>
 <h2 id="battle-hud">Battle HUD<a class="headerlink" href="#battle-hud" title="Permanent link">&para;</a></h2>
 <p><img alt="A sample battle with two compact hero cards, towers and spell buttons" src="../assets/images/battle.png" /></p>
 <p>Build towers on the marked slots, upgrade them into branches, command the heroes and use spells. Low hero cards show a portrait, name, level, health and experience, with a border around the selected hero. The sample HUD uses Inter and separate padded text regions for button titles and prices. See <a href="../presentation/">Presentation</a> to replace the theme, fonts and artwork.</p>
@@ -1234,6 +1284,10 @@
 <p><img alt="The Crossroads Endless sample: build menu with the Ballista (85 gold) next to the other towers, and two Start Wave buttons" src="../assets/images/endless-build-menu.png" /></p>
 <p>Open <code>Assets/TDMaker/Samples/Endless/EndlessSample.unity</code> (or <strong>Crossroads Endless</strong> on the hub's <strong>Samples</strong> page) and survive as long as you can. The level uses the Crossroads map, towers, heroes and spells, opens with two short authored waves and then generates waves without a cap until you lose. Its rules (<code>Samples/Endless/Data/EndlessRules.asset</code>) use the default growth values; the pool starts with the two weakest enemies and adds tougher ones from waves 4, 7 and 10, and every fifth generated wave brings the Bulwark as a boss. The result screen shows the wave reached and your best wave, kept in a local record file. The level is not part of the sample campaign. See <a href="../endless/">Endless mode</a>.</p>
 <p><strong>Ballista.</strong> The level also offers the <strong>Ballista</strong>, a one-tier turret tower that fires slow, heavy armor-piercing bolts. Its weapon turns to track the target, bolts leave from the tip of the weapon, the weapon kicks back when it fires and stays upright when aiming left. Its view prefab <code>Samples/Basic/Data/BallistaView.prefab</code> is the reference for your own turrets (<a href="../presentation/#turret-towers">Turret towers</a>); open <code>Tower_Ballista</code> in the Unit Workshop to see the <a href="../editor-tools/#turret-preview">turret preview</a>.</p>
+<h2 id="hollow-hill">Hollow Hill<a class="headerlink" href="#hollow-hill" title="Permanent link">&para;</a></h2>
+<p><img alt="The Hollow Hill sample: two cave mouths in a hill, and the build menu with the Longbow Post (90 gold)" src="../assets/images/hollow-hill-build-menu.png" /></p>
+<p>Open <code>Assets/TDMaker/Samples/HollowHill/HollowHillSample.unity</code> (or <strong>Hollow Hill</strong> on the hub's <strong>Samples</strong> page). Enemies on the upper road go into a cave, stay hidden for three seconds and come out on the other side of the hill. The lower road joins behind the cave, and both lead to the same exit. Towers cannot hit enemies in the cave, so the slots near its exit and the join are valuable. The level has eight waves and is not part of the sample campaign. Select its paths in the Map Editor to see how the tunnel and the walk links are set. See <a href="../path-links/">Caves, doors and joined roads</a>.</p>
+<p><strong>Longbow Post.</strong> This level also offers the <strong>Longbow Post</strong> (<code>Samples/Basic/Data/Tower_Longbow.asset</code>), a one-tier tower with a long range and slow shots. The archer turns to the target with side, back and front pictures, draws the bow for half a second and then shoots. Use it as the reference for <a href="../presentation/#directional-art">directional art</a> and <a href="../authoring/#attack-timing-delay-and-bursts">attack timing</a>.</p>
 <h2 id="title-and-campaign-flow">Title and campaign flow<a class="headerlink" href="#title-and-campaign-flow" title="Permanent link">&para;</a></h2>
 <p><img alt="The package sample title screen" src="../assets/images/title.png" /></p>
 <p>Open <code>Assets/TDMaker/Samples/Demo/DemoSample.unity</code> for the title, save slots, campaign map and three battles. The sample is included in the package. See <a href="../quick-start/">Quick start</a> and <a href="../campaign/">Campaigns</a>.</p>

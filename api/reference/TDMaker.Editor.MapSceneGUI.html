@@ -238,6 +238,82 @@ for curve and polyline paths.</p>
 </h2>
 
 
+  <a id="TDMaker_Editor_MapSceneGUI_DrawLinks_" data-uid="TDMaker.Editor.MapSceneGUI.DrawLinks*"></a>
+
+  <h3 id="TDMaker_Editor_MapSceneGUI_DrawLinks_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__" data-uid="TDMaker.Editor.MapSceneGUI.DrawLinks(System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring})">
+  DrawLinks(IReadOnlyList&lt;PathAuthoring&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the links between the paths of a level (Repaint only). Walk: a dashed line with an arrow to the next entry. Tunnel: a
+filled gate at the entrance, an open gate in the same colour at the exit and a thin dotted line with the seconds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DrawLinks(IReadOnlyList&lt;PathAuthoring&gt; paths)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="TDMaker.Unity.Authoring.PathAuthoring.html">PathAuthoring</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Editor_MapSceneGUI_DrawPath_" data-uid="TDMaker.Editor.MapSceneGUI.DrawPath*"></a>
+
+  <h3 id="TDMaker_Editor_MapSceneGUI_DrawPath_TDMaker_Unity_Authoring_LevelAuthoring_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__System_Int32_System_Boolean_System_Single_System_Boolean_" data-uid="TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.LevelAuthoring,System.Collections.Generic.IReadOnlyList{TDMaker.Unity.Authoring.PathAuthoring},System.Int32,System.Boolean,System.Single,System.Boolean)">
+  DrawPath(LevelAuthoring, IReadOnlyList&lt;PathAuthoring&gt;, int, bool, float, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a path of a level like <a class="xref" href="TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawPath_TDMaker_Unity_Authoring_PathAuthoring_System_Int32_System_Boolean_System_Single_System_Boolean_">DrawPath(PathAuthoring, int, bool, float, bool)</a>, with ends that show its links: only
+real entrances and exits get the entry ring and the exit cross. Draw the links with <a class="xref" href="TDMaker.Editor.MapSceneGUI.html#TDMaker_Editor_MapSceneGUI_DrawLinks_System_Collections_Generic_IReadOnlyList_TDMaker_Unity_Authoring_PathAuthoring__">DrawLinks(IReadOnlyList&lt;PathAuthoring&gt;)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DrawPath(LevelAuthoring level, IReadOnlyList&lt;PathAuthoring&gt; paths, int index, bool selected, float roadPadding, bool showEditPoints)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>level</code> <a class="xref" href="TDMaker.Unity.Authoring.LevelAuthoring.html">LevelAuthoring</a></dt>
+    <dd></dd>
+    <dt><code>paths</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="TDMaker.Unity.Authoring.PathAuthoring.html">PathAuthoring</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>selected</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>roadPadding</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>showEditPoints</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="TDMaker_Editor_MapSceneGUI_DrawPath_" data-uid="TDMaker.Editor.MapSceneGUI.DrawPath*"></a>
 
   <h3 id="TDMaker_Editor_MapSceneGUI_DrawPath_TDMaker_Unity_Authoring_PathAuthoring_System_Int32_System_Boolean_System_Single_System_Boolean_" data-uid="TDMaker.Editor.MapSceneGUI.DrawPath(TDMaker.Unity.Authoring.PathAuthoring,System.Int32,System.Boolean,System.Single,System.Boolean)">
@@ -618,6 +694,43 @@ center line when within <code class="paramref">pickPixels</code>, else -1. <code
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Editor_MapSceneGUI_TunnelColor_" data-uid="TDMaker.Editor.MapSceneGUI.TunnelColor*"></a>
+
+  <h3 id="TDMaker_Editor_MapSceneGUI_TunnelColor_System_Int32_" data-uid="TDMaker.Editor.MapSceneGUI.TunnelColor(System.Int32)">
+  TunnelColor(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Marker colour of the tunnels that come out at the path with this index; entrances and their exit share it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Color TunnelColor(int targetIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Color</span></dt>
     <dd></dd>
   </dl>
 

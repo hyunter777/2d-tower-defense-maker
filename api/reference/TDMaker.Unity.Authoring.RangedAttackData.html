@@ -230,6 +230,40 @@ public float cooldown</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_RangedAttackData_extraShots" data-uid="TDMaker.Unity.Authoring.RangedAttackData.extraShots">
+  extraShots
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Additional shots in the same attack; each shot deals the full damage. An enemy stands still from the attack start to its
+last shot, so a long burst slows its walk while it has a target in range.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Additional shots in the same attack (0 = one shot). Each shot deals the full damage. If the target is lost, the next shot goes to another target in range. Enemies stand still from the attack start to the last shot.&quot;)]
+[Min(0)]
+public int extraShots</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_RangedAttackData_minimumRange" data-uid="TDMaker.Unity.Authoring.RangedAttackData.minimumRange">
   minimumRange
   
@@ -325,6 +359,74 @@ public float range</code></pre>
 
 
 
+  <h3 id="TDMaker_Unity_Authoring_RangedAttackData_releaseDelay" data-uid="TDMaker.Unity.Authoring.RangedAttackData.releaseDelay">
+  releaseDelay
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds from the start of the attack (its Attack animation) to the first shot. The cooldown counts from the attack start.
+A target lost before a shot is replaced by another one in range at release. An enemy stands still from the attack start to
+its last shot, so a long delay slows its walk while it has a target in range.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Seconds from the start of the attack animation to the first shot. The cooldown counts from the attack start. If the target is lost before a shot, another target in range is used. Enemies stand still from the attack start to the last shot.&quot;)]
+[Min(0)]
+public float releaseDelay</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="TDMaker_Unity_Authoring_RangedAttackData_shotInterval" data-uid="TDMaker.Unity.Authoring.RangedAttackData.shotInterval">
+  shotInterval
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds between the shots of one attack; only used with <a class="xref" href="TDMaker.Unity.Authoring.RangedAttackData.html#TDMaker_Unity_Authoring_RangedAttackData_extraShots">extraShots</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Seconds between the shots of one attack. Only used when Extra Shots is above 0. The cooldown still counts from the attack start.&quot;)]
+[Min(0)]
+public float shotInterval</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="TDMaker_Unity_Authoring_RangedAttackData_targetsFlying" data-uid="TDMaker.Unity.Authoring.RangedAttackData.targetsFlying">
   targetsFlying
   
@@ -378,6 +480,107 @@ public float range</code></pre>
     <dd></dd>
   </dl>
 
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="TDMaker_Unity_Authoring_RangedAttackData_EffectiveCooldown_" data-uid="TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_RangedAttackData_EffectiveCooldown" data-uid="TDMaker.Unity.Authoring.RangedAttackData.EffectiveCooldown">
+  EffectiveCooldown
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds between attack starts under sustained fire: the cooldown, or - when the last shot leaves at or after the end of the
+cooldown - the simulation tick after that shot (at the default 30 ticks per second).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float EffectiveCooldown { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Authoring_RangedAttackData_LastReleaseTime_" data-uid="TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_RangedAttackData_LastReleaseTime" data-uid="TDMaker.Unity.Authoring.RangedAttackData.LastReleaseTime">
+  LastReleaseTime
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds from the attack start to its last shot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LastReleaseTime { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="TDMaker_Unity_Authoring_RangedAttackData_ShotsPerAttack_" data-uid="TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack*"></a>
+
+  <h3 id="TDMaker_Unity_Authoring_RangedAttackData_ShotsPerAttack" data-uid="TDMaker.Unity.Authoring.RangedAttackData.ShotsPerAttack">
+  ShotsPerAttack
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shots released by one attack: one plus <a class="xref" href="TDMaker.Unity.Authoring.RangedAttackData.html#TDMaker_Unity_Authoring_RangedAttackData_extraShots">extraShots</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ShotsPerAttack { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
 
 
 

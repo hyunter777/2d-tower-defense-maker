@@ -910,6 +910,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../path-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caves, doors and joined roads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../endless/" class="md-nav__link">
         
   
@@ -2322,7 +2350,7 @@
 </table>
 <p>Units without health (towers) cannot be healed. Events: <code>LifeStolen</code> (EntityId = healed unit, OtherId = victim, Value = restored health) and the usual <code>Healed</code> (heal numbers). The view draws a thin line from the victim to the healed unit.</p>
 <h2 id="path-destination-and-transfer">Path destination and transfer<a class="headerlink" href="#path-destination-and-transfer" title="Permanent link">&para;</a></h2>
-<p>A <strong>path destination</strong> (<code>Path Index</code>, <code>Node Index</code>, <code>Lane Index</code>, <code>Progress</code>, <code>Clear Effects</code>) is an exact point on a level path: the segment starting at <code>Node Index</code>, <code>Progress</code> of the way to the next node. <code>Lane Index</code> -1 keeps the unit's lane (modulo the destination's lane count). It is checked against the level when used: a path, lane or node outside the path's entry..exit range moves nothing (the validator reports it as an error for the level's towers and heroes).</p>
+<p>A <strong>path destination</strong> (<code>Path Index</code>, <code>Node Index</code>, <code>Lane Index</code>, <code>Progress</code>, <code>Clear Effects</code>) is an exact point on a level path: the segment starting at <code>Node Index</code>, <code>Progress</code> of the way to the next node. <code>Lane Index</code> -1 keeps the unit's lane (modulo the destination's lane count). It is checked against the level when used: a path, lane or node outside the path's entry..exit range moves nothing (the validator reports it as an error for the level's towers and heroes). After you <a href="../path-links/#put-a-cave-or-door-in-the-middle-of-a-road">split a path</a>, check destinations that pointed behind the cut. Enemies inside a tunnel cannot be moved.</p>
 <p>A <strong>transfer action</strong> (<code>Use Transfer</code> + <code>Transfer</code>: <code>Id</code>, <code>Destination</code>, <code>Range</code>, <code>Max Targets</code>, <code>Targets</code>) moves up to <code>Max Targets</code> path-following enemies within <code>Range</code>, nearest first. Hits can do the same through <code>Impact &gt; Use Transfer</code>.</p>
 <p>A moved unit is released from blockers, its attack cycles restart, its own cancellable chains and beams end, and with <code>Clear Effects</code> its effects are removed. Event: <code>PathTransferred</code> (EntityId = unit, OtherId = source, IntValue = path index, Value = progress, Position = destination). The view snaps the unit (no sliding across the map), draws a trail from where it was and replays its appear pop; the trail colour is the registry's <code>Transfer Color</code>.</p>
 <h2 id="permanent-auras-area-until-source-lost">Permanent auras (<code>Area &gt; Until Source Lost</code>)<a class="headerlink" href="#permanent-auras-area-until-source-lost" title="Permanent link">&para;</a></h2>
